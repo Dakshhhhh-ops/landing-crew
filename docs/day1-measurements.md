@@ -38,4 +38,17 @@ The 64 alias uses match an independent grep (`relations: *\[|select: *\[` → 64
 
 ## Still to measure
 - The real SonarQube S1874 count (needs a SonarQube Cloud project).
-- How much `@typeorm/codemod v1` covers.
+
+## Official codemod (`npx @typeorm/codemod v1 server/`, codemod 1.0.5)
+Run on the typeorm 1.1.4 commit, it edits 16 files (+214 / −73 lines) and takes tsc from **76 → 8** errors. It fixes every test-file error. Left (all app code):
+- `RelationCount` ×2: the codemod removes the import but leaves the decorator in place.
+- `.exist()` ×2, missed (routes/movie.ts, routes/tv.ts).
+- string-array `select` ×3, missed (routes/user/index.ts).
+- the `'sqlite'` comparison in utils/nestedTransaction.ts ×1.
+
+So compile errors alone are not a night of work. The crew runs the codemod as step 0 inside a Tirion session, and spends the night on what the codemod can't do: the 8 leftovers, the sqlite → better-sqlite3 driver swap (a new native dependency), the 1.0 behaviour changes (INNER JOIN on non-nullable relations, null in where), and getting the test suite green.
+
+## Model limits
+- Groq free tier (checked 17 Dec): every chat model allows 8,000 tokens/min and 100 requests/day. One Tirion request is ≥10k tokens (about 45k with a seerr file), so Groq can't serve Tirion.
+- Local qwen3 8B on a 6 GB GPU: a 16k context fits only half on the GPU, and a seerr edit needs ~45k (`context_overflow`).
+- So the crew needs a free large-context API (Gemini or Cerebras).
