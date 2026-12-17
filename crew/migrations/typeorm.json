@@ -1,0 +1,9 @@
+{
+  "package": "typeorm",
+  "replacements": {
+    "exist": "Repository.exist() is deprecated. Call .exists() with the same arguments.",
+    "RelationCount": "@RelationCount is deprecated and removed in typeorm 1.0. Replace the decorated property with a count loaded by the query that needs it (QueryBuilder.loadRelationCountAndMap) or a @VirtualColumn with a COUNT subquery. Keep the property name and its type.",
+    "FindOptionsRelationByString (type alias)": "The string-array form of `relations` is deprecated. Rewrite it as an object: ['a', 'b.c'] becomes { a: true, b: { c: true } }. Keep every relation.",
+    "FindOptionsSelectByString (type alias)": "The string-array form of `select` is deprecated. Rewrite it as an object: ['id', 'name'] becomes { id: true, name: true }. Keep every column."
+  }
+}

@@ -8,7 +8,14 @@ First target: [seerr-team/seerr#3660](https://github.com/seerr-team/seerr/pull/3
 
 ## Status
 
-Work started 17 Dec 2026 (WeMakeDevs Night Shift). Nothing below is built yet; the design is in [docs/spec.md](docs/spec.md).
+Work started 17 Dec 2026 (WeMakeDevs Night Shift). Design: [docs/spec.md](docs/spec.md). Measurements: [docs/day1-measurements.md](docs/day1-measurements.md).
+
+Built so far:
+- `crew/scout-deprecations.mjs`: finds every deprecated use of a package with the target repo's own type checker, including deprecated type-alias forms that editors and SonarQube S1874 miss.
+- `crew/night.mjs`: one night as a durable Omega workflow, `scout → (migrate → verify → land) per batch → report`. Tirion makes every edit. Code-only checks decide each batch: the diff guard, `tsc`, deprecated uses left, and the touched tests. A refused batch is rolled back. Every step is checkpointed, so running the same command after a kill resumes where it stopped.
+- `npm test`: the Scout fixture test, plus a pull-the-plug test that SIGKILLs a night mid-batch and checks that the resume redoes no finished batch and commits nothing twice.
+
+Not built yet: the SonarQube gate, pin tests, and the Night 1 (breaking changes) crew.
 
 ## How it works (planned)
 

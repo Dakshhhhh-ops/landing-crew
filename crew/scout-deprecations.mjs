@@ -12,7 +12,11 @@ if (!repoDir || !tsconfigRel || !pkg) {
   process.exit(2);
 }
 const root = resolve(repoDir);
-const ts = createRequire(resolve(root, 'package.json'))('typescript');
+// prefer the target repo's own TypeScript; fall back to the crew's
+const ts = (() => {
+  try { return createRequire(resolve(root, 'package.json'))('typescript'); }
+  catch { return createRequire(import.meta.url)('typescript'); }
+})();
 
 const cfgPath = resolve(root, tsconfigRel);
 const cfg = ts.readConfigFile(cfgPath, ts.sys.readFile);

@@ -1,0 +1,1 @@
+{ "package": "fakeorm", "replacements": { "exist": "Use exists().", "RelByString (type alias)": "Use the object form." } }
