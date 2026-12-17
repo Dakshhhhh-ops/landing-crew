@@ -9,6 +9,8 @@ const prompt = arg('--prompt');
 const batch = /batch (b\d+)/.exec(prompt)[1];
 const resumed = argv.includes('--resume');
 appendFileSync(process.env.FAKE_TIRION_LOG, `${JSON.stringify({ batch, resumed })}\n`);
+const session = resumed ? arg('--resume') : `sess_fake${batch}`;
+process.stderr.write(`tirion: session ${session}\n`);
 if (process.env.FAKE_TIRION_HANG === batch && !resumed) setInterval(() => {}, 1000);
 else {
   const files = /Edit only these files: (.+)\.$/m.exec(prompt)[1].split(', ');
@@ -19,5 +21,5 @@ else {
       .replace(/relations: \[([^\]]*)\]/g, (_, list) => `relations: { ${list.split(',').map((s) => `${s.trim().replace(/'/g, '')}: true`).join(', ')} }`);
     writeFileSync(f, src);
   }
-  writeFileSync(arg('--result-file'), JSON.stringify({ session_id: `fake-${batch}`, exit_classification: 'success', outcome: { status: 'completed' }, usage: { turn: { input_tokens: 100, output_tokens: 10 } } }));
+  writeFileSync(arg('--result-file'), JSON.stringify({ session_id: session, exit_classification: 'success', outcome: { status: 'completed' }, usage: { turn: { input_tokens: 100, output_tokens: 10 } } }));
 }

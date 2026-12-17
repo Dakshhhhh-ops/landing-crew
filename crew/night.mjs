@@ -11,7 +11,7 @@
 //     --pkg typeorm --tsc "pnpm -s typecheck:server" [--test "node server/test/index.mts"] \
 //     [--runs runs] [--guide crew/migrations/<pkg>.json] [--batch-size 5] [--tirion-timeout 1800] [--tirion-max-requests 12]
 // Env: TIRION_CMD (default "tirion"; "|" separates a program from its leading args)
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -119,11 +119,12 @@ function prompt(cfg, batch) {
   ].join('\n');
 }
 
-export function migrate(cfg, batchId) {
+export async function migrate(cfg, batchId) {
   const j = readJournal(cfg, batchId);
   if (j.migrated) { log(cfg, 'migrate.skip', { batch: batchId, reason: 'already migrated' }); return j.migrated; }
   const batch = batchOf(cfg, batchId);
-  // shortcut: a kill during a Tirion call loses its session id (Tirion writes it at exit), so that batch reruns from a clean tree; look the session up with `tirion sessions` to resume it instead.
+  // Tirion prints its session id as soon as it starts; we save it at once, so a kill
+  // mid-call resumes that session (--resume) instead of paying for the batch again.
   if (!j.sessionId) git(cfg, `checkout -- ${batch.files.map((f) => `"${f}"`).join(' ')}`);
   j.attempts += 1;
   saveJournal(cfg, j);
@@ -141,7 +142,12 @@ export function migrate(cfg, batchId) {
     '--max-model-requests', String(cfg.tirionMaxRequests),
     ...(j.sessionId ? ['--resume', j.sessionId] : []),
   ];
-  const r = spawnSync(cmd, args, { cwd: cfg.repo, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const r = await runTirion(cmd, args, cfg.repo, (sessionId) => {
+    if (j.sessionId === sessionId) return;
+    j.sessionId = sessionId;
+    saveJournal(cfg, j);
+    log(cfg, 'migrate.session', { batch: batchId, session: sessionId });
+  });
   const res = readJson(resultFile, {});
   j.sessionId = res.session_id ?? j.sessionId;
   saveJournal(cfg, j);
@@ -159,6 +165,23 @@ export function migrate(cfg, batchId) {
   saveJournal(cfg, j);
   log(cfg, 'migrate.done', { batch: batchId, exit: r.status, classification: j.migrated.classification, session: j.sessionId, changed: j.migrated.changedFiles, ...(r.status !== 0 ? { stderr: `${r.error ?? ''}${r.stderr ?? ''}`.slice(-600) } : {}) });
   return j.migrated;
+}
+
+
+// Run Tirion, streaming stderr so the session id is captured the moment it is printed.
+function runTirion(cmd, args, cwd, onSession) {
+  return new Promise((resolveRun) => {
+    const child = spawn(cmd, args, { cwd, stdio: ['ignore', 'ignore', 'pipe'] });
+    let stderr = '';
+    child.stderr.setEncoding('utf8');
+    child.stderr.on('data', (chunk) => {
+      stderr += chunk;
+      const m = /tirion: session (sess_[A-Za-z0-9]+)/.exec(stderr);
+      if (m) onSession(m[1]);
+    });
+    child.on('error', (error) => resolveRun({ status: null, error, stderr }));
+    child.on('close', (status) => resolveRun({ status, stderr }));
+  });
 }
 
 // ---------- Verifier: code decides, never a model ----------
@@ -285,7 +308,7 @@ function createRunner(cfg) {
   const tools = new ToolRegistry();
   const reg = (name, description, inputSchema, fn) => tools.register(tool({ name, description, inputSchema, execute: fn }));
   reg('scout', 'Plan the night from the deprecated call sites.', {}, () => { const p = scout(cfg); return { total: p.total, batches: p.batches.length }; });
-  reg('migrate', 'Have Tirion migrate one batch.', { batchId: 'string' }, ({ batchId }) => migrate(cfg, batchId));
+  reg('migrate', 'Have Tirion migrate one batch.', { batchId: 'string' }, async ({ batchId }) => migrate(cfg, batchId));
   reg('verify', 'Verify one batch with code.', { batchId: 'string' }, ({ batchId }) => verify(cfg, batchId));
   reg('land', 'Commit or refuse one batch.', { batchId: 'string' }, ({ batchId }) => land(cfg, batchId));
   reg('report', 'Write the morning report.', {}, () => report(cfg));

@@ -43,7 +43,8 @@ test('a night killed mid-batch resumes without redoing or re-committing finished
 
   const calls = lines(tirionLog);
   assert.equal(calls.filter((c) => c.batch === 'b01').length, 1, 'batch 1 was not sent to Tirion again');
-  assert.equal(calls.filter((c) => c.batch === 'b02').length, 2, 'batch 2 was in flight at the kill, so it ran again');
+  const b02 = calls.filter((c) => c.batch === 'b02');
+  assert.deepEqual(b02.map((c) => c.resumed), [false, true], 'batch 2 was in flight at the kill: its Tirion session is resumed, not started again');
 
   const log = lines(join(runs, 'night0', 'log.jsonl'));
   assert.equal(log.filter((l) => l.event === 'scout.planned').length, 1, 'planned once');
@@ -53,7 +54,8 @@ test('a night killed mid-batch resumes without redoing or re-committing finished
   const report = readFileSync(join(runs, 'night0', 'morning-report.md'), 'utf8');
   assert.equal(commits.match(/Landing-Crew-Batch: night0\/b01/g)?.length, 1, report);
   assert.equal(commits.match(/Landing-Crew-Batch: night0\/b02/g)?.length, 1);
-  assert.match(commits, /Tirion-Session: fake-b01/);
+  assert.match(commits, /Tirion-Session: sess_fakeb01/);
+  assert.match(commits, /Tirion-Session: sess_fakeb02/);
   assert.match(readFileSync(join(runs, 'night0', 'morning-report.md'), 'utf8'), /Fixed and committed: 3 uses in 2 batches/);
   assert.equal(g(['status', '--porcelain']).stdout.trim(), '', 'working tree is clean');
 });
