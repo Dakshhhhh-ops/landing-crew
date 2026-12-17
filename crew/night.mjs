@@ -17,6 +17,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   AgentWorkflowRunner,
+  FileOmegaDurableTaskJournalStore,
   OmegaRuntime,
   ProviderRegistry,
   ToolRegistry,
@@ -151,8 +152,12 @@ export async function migrate(cfg, batchId) {
   const res = readJson(resultFile, {});
   j.sessionId = res.session_id ?? j.sessionId;
   saveJournal(cfg, j);
-  // exit 75 = provider connection lost, safe to rerun: let Omega's step retry handle it
-  if (r.status === 75) throw new Error(`tirion connection lost on ${batchId}`);
+  // 75 = provider connection lost; anything outside 0/1/143 = Tirion itself crashed.
+  // Both are safe to retry: Omega's step retry resumes the same Tirion session.
+  if (r.status === 75 || ![0, 1, 143].includes(r.status)) {
+    log(cfg, 'migrate.retryable', { batch: batchId, exit: r.status, session: j.sessionId, stderr: `${r.error ?? ''}${r.stderr ?? ''}`.slice(-400) });
+    throw new Error(`tirion exited ${r.status} on ${batchId}; retrying`);
+  }
 
   j.migrated = {
     sessionId: j.sessionId ?? null,
@@ -306,11 +311,15 @@ export function nightWorkflow(cfg) {
 
 function createRunner(cfg) {
   const tools = new ToolRegistry();
-  const reg = (name, description, inputSchema, fn) => tools.register(tool({ name, description, inputSchema, execute: fn }));
+  // Every tool is idempotent per batch (each keeps its own journal under runs/<night>/batches),
+  // so Omega may safely re-run one that was in flight when the night was killed.
+  const reg = (name, description, inputSchema, fn, annotations = {}) =>
+    tools.register(tool({ name, description, inputSchema, execute: fn, annotations: { idempotent: true, ...annotations } }));
+  const long = (sec) => ({ timeoutMs: sec * 1000 });
   reg('scout', 'Plan the night from the deprecated call sites.', {}, () => { const p = scout(cfg); return { total: p.total, batches: p.batches.length }; });
-  reg('migrate', 'Have Tirion migrate one batch.', { batchId: 'string' }, async ({ batchId }) => migrate(cfg, batchId));
-  reg('verify', 'Verify one batch with code.', { batchId: 'string' }, ({ batchId }) => verify(cfg, batchId));
-  reg('land', 'Commit or refuse one batch.', { batchId: 'string' }, ({ batchId }) => land(cfg, batchId));
+  reg('migrate', 'Have Tirion migrate one batch.', { batchId: 'string' }, async ({ batchId }) => migrate(cfg, batchId), { idempotencyKeyArgument: 'batchId', ...long(cfg.tirionTimeout + 300) });
+  reg('verify', 'Verify one batch with code.', { batchId: 'string' }, ({ batchId }) => verify(cfg, batchId), { idempotencyKeyArgument: 'batchId', ...long(3600) });
+  reg('land', 'Commit or refuse one batch.', { batchId: 'string' }, ({ batchId }) => land(cfg, batchId), { idempotencyKeyArgument: 'batchId' });
   reg('report', 'Write the morning report.', {}, () => report(cfg));
 
   const ckpt = join(cfg.runDir, 'checkpoint.json');
@@ -319,8 +328,11 @@ function createRunner(cfg) {
     writeJsonAtomic(ckpt, { workflowRunId: event.workflowRunId, checkpoint: event.checkpoint });
     log(cfg, 'checkpoint', { phase: event.checkpoint.phase, superstep: event.checkpoint.superstep, next: event.checkpoint.nextNodeIds });
   };
-  const runtime = new OmegaRuntime({ tools, providers: new ProviderRegistry() });
-  return new AgentWorkflowRunner({ runtime, agents: [], onEvent });
+  // Omega's own durable tool journal: a restarted night replays succeeded tool steps
+  // instead of re-running them (same runId across restarts).
+  const journal = { runId: `landing-crew-${cfg.night}`, store: new FileOmegaDurableTaskJournalStore(join(cfg.runDir, 'tool-journal.json')) };
+  const runtime = new OmegaRuntime({ tools, providers: new ProviderRegistry(), journal });
+  return new AgentWorkflowRunner({ runtime, journal, agents: [], onEvent });
 }
 
 export async function runNight(cfg) {

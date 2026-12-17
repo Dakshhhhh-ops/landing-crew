@@ -40,6 +40,7 @@ test('a night killed mid-batch resumes without redoing or re-committing finished
   // 2. same command again: resumes and finishes
   const resumed = spawnSync(process.execPath, args, { env, encoding: 'utf8' });
   assert.equal(resumed.status, 0, resumed.stdout + resumed.stderr);
+  assert.doesNotMatch(resumed.stderr, /OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT/, 'Omega has a durable tool journal');
 
   const calls = lines(tirionLog);
   assert.equal(calls.filter((c) => c.batch === 'b01').length, 1, 'batch 1 was not sent to Tirion again');
