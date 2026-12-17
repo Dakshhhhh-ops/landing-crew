@@ -5,3 +5,5 @@ work/
 *.sqlite
 *.db
 .scannerwork/
+
+!crew/test-fixture/node_modules/

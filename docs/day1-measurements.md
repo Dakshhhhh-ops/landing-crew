@@ -19,7 +19,23 @@ Target: seerr-team/seerr#3660, typeorm 0.3.31 → 1.1.4.
 - Smoke test (one-line bug fix, headless, `--format result-json`): the fix was correct, but 4 model calls took 15 min, about 10k input tokens each. On a 6 GB RTX 4050 the 8B model runs 46% on the CPU at a 16k context. The run hit `--timeout` (exit 143) with session `sess_…` resumable via `--resume`.
 - `vortex` was `null` in the result file (Vortex isn't set up).
 
+## typeorm 1.1.4 ("after" commit)
+- `tsc` gives 76 errors (76 unique) in 18 files: 51 in test files and 25 in app code.
+- By code: TS2322 ×67 (string-array `relations`/`select`, and `type: 'sqlite'`), TS2551 ×6 (`exist` → `exists`), TS2305 ×2 (`RelationCount` removed), TS2367 ×1.
+
+## Deprecated uses on 0.3.31 (`crew/scout-deprecations.mjs`)
+The Scout uses the target repo's TypeScript language service. Import lines don't count as uses.
+
+| Kind | Count | Seen by editors / S1874? |
+|---|---|---|
+| `exist()` | 6 | yes (TS 6385) |
+| `RelationCount` | 2 | yes |
+| `relations: [...]` (`FindOptionsRelationByString`, deprecated type alias) | 49 | no |
+| `select: [...]` (`FindOptionsSelectByString`, deprecated type alias) | 15 | no |
+| **Total** | **72** (51 in test files) | |
+
+The 64 alias uses match an independent grep (`relations: *\[|select: *\[` → 64). SonarQube S1874 is therefore expected to show about 8; the other 64 will be imported as external issues from the Scout's report.
+
 ## Still to measure
-- tsc error count on the "after" commit, unique and split by test/non-test file.
-- Real deprecated-call count (TypeScript @deprecated on typeorm symbols, and SonarQube S1874).
+- The real SonarQube S1874 count (needs a SonarQube Cloud project).
 - How much `@typeorm/codemod v1` covers.
