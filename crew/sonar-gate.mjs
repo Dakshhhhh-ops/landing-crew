@@ -1,0 +1,163 @@
+// SonarQube gate for one batch: scan, wait for that exact analysis, read its quality
+// gate and the issues it introduced. Only a computed, passing gate returns OK.
+//
+// The free plan analyses the main branch and pull requests into it, nothing else, so
+// the normal call passes pullRequest (a real GitHub PR number) and branch. The scanner
+// diffs commits, so the batch must be committed and pushed before this runs.
+//
+// Env: SONAR_SCANNER_CMD (shell command, default "npx --yes @sonar/scan@5.1.0")
+//      SONAR_SCANNER_JSON_PARAMS (the scanner's own variable: extra analysis parameters)
+//      SONAR_GATE_TIMEOUT seconds for the scan and again for the analysis (default 900)
+import { spawn, spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { setTimeout as sleep } from 'node:timers/promises';
+
+const PAGE = 500;
+const POLL_MS = 3000;
+
+export async function sonarGate({ repo, projectKey, organization, token, hostUrl = 'https://sonarcloud.io', branch, pullRequest, externalIssues, changedFiles }) {
+  const result = { status: 'ERROR', reason: '', conditions: [], issues: [], analysisId: null, dashboardUrl: null };
+  if (!token) return { ...result, status: 'SKIPPED', reason: 'SONAR_TOKEN is not set: this batch was NOT scanned by SonarQube' };
+
+  const host = hostUrl.replace(/\/+$/, '');
+  const timeoutMs = Number(process.env.SONAR_GATE_TIMEOUT ?? 900) * 1000;
+  const work = mkdtempSync(join(tmpdir(), 'sonar-gate-'));
+  try {
+    const scannerWork = join(work, 'scannerwork');
+    const scan = await runScanner(work, timeoutMs, token, {
+      'sonar.host.url': host,
+      'sonar.projectKey': projectKey,
+      'sonar.organization': organization,
+      'sonar.projectBaseDir': resolve(repo),
+      'sonar.working.directory': scannerWork,
+      ...(externalIssues && { 'sonar.externalIssuesReportPaths': resolve(externalIssues) }),
+      ...(pullRequest
+        ? { 'sonar.pullrequest.key': String(pullRequest), ...(branch && { 'sonar.pullrequest.branch': branch }) }
+        : branch && { 'sonar.branch.name': branch }),
+    });
+    if (scan.error) throw new Error(scan.error);
+
+    const meta = Object.fromEntries(readFileSync(join(scannerWork, 'report-task.txt'), 'utf8').split(/\r?\n/).filter(Boolean)
+      .map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1)]));
+    if (!meta.ceTaskId) throw new Error('the scanner reported no analysis task');
+    result.dashboardUrl = meta.dashboardUrl ?? null;
+
+    const deadline = Date.now() + timeoutMs;
+    const get = (path, params) => getJson(`${host}/api/${path}?${new URLSearchParams(params)}`, token, deadline);
+
+    let task;
+    while (!['SUCCESS', 'FAILED', 'CANCELED'].includes(task?.status)) {
+      if (task) await pause(deadline, `analysis task ${meta.ceTaskId} still ${task.status}`);
+      ({ task } = await get('ce/task', { id: meta.ceTaskId }));
+    }
+    if (task.status !== 'SUCCESS') throw new Error(`analysis task ${task.status}: ${task.errorMessage ?? 'no message'}`);
+    if (!task.analysisId) throw new Error('the analysis task has no analysisId');
+    result.analysisId = task.analysisId;
+
+    const { projectStatus } = await get('qualitygates/project_status', { analysisId: task.analysisId });
+    result.conditions = projectStatus.conditions ?? [];
+
+    const scope = pullRequest ? { pullRequest } : { sinceLeakPeriod: 'true', ...(branch && { branch }) };
+    const found = [];
+    for (let p = 1, total = 1; (p - 1) * PAGE < total; p += 1) {
+      const page = await get('issues/search', { componentKeys: projectKey, ...scope, resolved: 'false', ps: PAGE, p });
+      found.push(...page.issues);
+      total = page.paging.total;
+    }
+    const mine = changedFiles && new Set(changedFiles.map((f) => f.replaceAll('\\', '/')));
+    result.issues = found
+      .map((i) => ({
+        key: i.key,
+        rule: i.rule,
+        severity: i.impacts?.[0]?.severity ?? i.severity,
+        file: i.component.slice(i.component.indexOf(':') + 1),
+        line: i.line ?? null,
+        message: i.message,
+      }))
+      .filter((i) => !mine || mine.has(i.file));
+
+    // Set last, so an error anywhere above can never leave OK behind.
+    const failed = result.conditions.filter((c) => c.status === 'ERROR').map((c) => `${c.metricKey} ${c.actualValue} (limit ${c.errorThreshold})`);
+    if (projectStatus.status === 'OK') {
+      result.status = 'OK';
+      result.reason = `quality gate passed${projectStatus.ignoredConditions ? '; coverage and duplication ignored by SonarQube (under 20 new lines)' : ''}`;
+    } else if (projectStatus.status === 'ERROR') {
+      result.reason = `quality gate failed: ${failed.join(', ')}`;
+    } else {
+      result.reason = `quality gate not computed (${projectStatus.status})`;
+    }
+  } catch (e) {
+    result.reason = `SonarQube check did not finish: ${e.message}`.replaceAll(token, '***');
+  } finally {
+    rmSync(work, { recursive: true, force: true, maxRetries: 5 });
+  }
+  return result;
+}
+
+export function tirionFixPrompt(issues, files) {
+  return [
+    'SonarQube found these issues in the change you just made. Fix exactly these and nothing else:',
+    ...issues.map((i) => `- ${i.file}${i.line ? `:${i.line}` : ''} [${i.rule}, ${i.severity}] ${i.message}`),
+    `Edit only these files: ${files.join(', ')}.`,
+    'Fix the cause and keep behaviour exactly the same. Never hide a finding: no NOSONAR, eslint-disable, @ts-ignore, @ts-expect-error or `any`, and never skip, delete or weaken a test.',
+    'If a finding cannot be fixed without changing behaviour, leave that code alone and say why.',
+    'Do not run builds, tests or linters; the crew verifies your change itself.',
+  ].join('\n');
+}
+
+// Parameters travel in the environment: no shell quoting, and the token is never on a command line.
+// It runs outside the repo so npx ignores the project's own package manager settings.
+function runScanner(cwd, timeoutMs, token, params) {
+  const env = {
+    ...process.env,
+    SONAR_TOKEN: token,
+    SONAR_SCANNER_JSON_PARAMS: JSON.stringify({ ...JSON.parse(process.env.SONAR_SCANNER_JSON_PARAMS ?? '{}'), ...params }),
+  };
+  return new Promise((done) => {
+    const win = process.platform === 'win32';
+    const child = spawn(process.env.SONAR_SCANNER_CMD ?? 'npx --yes @sonar/scan@5.1.0', { cwd, env, shell: true, detached: !win, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
+    let tail = '';
+    const keep = (chunk) => { tail = (tail + chunk).slice(-2000); };
+    child.stdout.on('data', keep);
+    child.stderr.on('data', keep);
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      // the scanner starts a Java child, so stop the whole tree
+      if (win) spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F']);
+      else process.kill(-child.pid, 'SIGKILL');
+    }, timeoutMs);
+    child.on('error', (e) => { clearTimeout(timer); done({ error: `scanner did not start: ${e.message}` }); });
+    child.on('close', (code) => {
+      clearTimeout(timer);
+      if (timedOut) done({ error: `scanner timed out after ${timeoutMs / 1000}s` });
+      else done(code === 0 ? {} : { error: `scanner exited ${code}: ${tail.trim()}` });
+    });
+  });
+}
+
+async function pause(deadline, why) {
+  if (Date.now() + POLL_MS > deadline) throw new Error(`timed out: ${why}`);
+  await sleep(POLL_MS);
+}
+
+// Network errors, 429 and 5xx are retried until the deadline; any other HTTP error is final.
+async function getJson(url, token, deadline) {
+  const name = new URL(url).pathname;
+  for (;;) {
+    let why;
+    try {
+      const signal = AbortSignal.timeout(Math.max(1, Math.min(30_000, deadline - Date.now())));
+      const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, signal });
+      if (res.ok) return await res.json();
+      why = `${name} returned HTTP ${res.status}`;
+      if (res.status !== 429 && res.status < 500) throw Object.assign(new Error(why), { final: true });
+    } catch (e) {
+      if (e.final) throw e;
+      why = `${name}: ${e.cause?.code ?? e.message}`;
+    }
+    await pause(deadline, why);
+  }
+}
