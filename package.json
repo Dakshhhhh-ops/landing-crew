@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "test": "node --test crew/*.test.mjs"
+    "test": "node --test crew/*.test.mjs crew/behaviour/*.test.mjs"
   },
   "dependencies": {
     "@future-agi/omega": "1.4.2",
