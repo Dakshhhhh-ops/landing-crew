@@ -1,0 +1,110 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { renderReport } from './report.mjs';
+
+const SHA = 'a1b2c3d4e5f60718293a4b5c6d7e8f9012345678';
+const at = (min) => new Date(Date.UTC(2026, 11, 18, 20, min)).toISOString();
+const ev = (min, event, data = {}) => ({ ts: at(min), event, ...data });
+const planOf = (...ids) => ({ pkg: 'typeorm', total: ids.length * 2, batches: ids.map((id) => ({ id, files: [`src/${id}.ts`], hits: [{}, {}] })) });
+const good = (id, more = {}) => ({
+  id, attempts: 1, sessionId: `sess_${id}`,
+  modelsTried: [{ model: 'm1', outcome: 'ok' }],
+  migrated: { exit: 0, usage: { input: 1000, output: 50 } },
+  verified: { ok: true, reasons: [], tscErrors: 0, deprecatedLeft: 0, tests: { files: ['x.test.ts'], exit: 0 } },
+  sonar: { status: 'OK', issues: 0, rounds: 1, dashboardUrl: 'https://sonarcloud.io/p?id=x' },
+  behaviour: [{ id: 'null-where', seerrSource: 'server/a.ts:1', kind: 'query', old: [1], new: [], patched: [1] }],
+  landed: { status: 'committed', sha: SHA },
+  ...more,
+});
+const events = [ev(0, 'night.started', { head: 'a60e1da6' }), ev(20, 'land.committed', { batch: 'b01' }), ev(40, 'land.committed', { batch: 'b02' })];
+const render = (journals, more = {}) => renderReport({ night: 'n', plan: planOf('b01', 'b02'), journals, events, meta: { repoUrl: 'https://user:secret@github.com/o/r.git' }, ...more });
+const firstLine = (r) => r.markdown.split('\n')[0];
+
+test('a good night is ready, with links, evidence and numbers', () => {
+  const r = render([good('b01'), good('b02')]);
+  assert.match(firstLine(r), /^# READY FOR REVIEW: all 2 batches landed/);
+  assert.equal(r.summary.verdict, 'READY FOR REVIEW');
+  assert.ok(r.markdown.includes(`[\`a1b2c3d4\`](<https://github.com/o/r/commit/${SHA}>)`));
+  assert.ok(!r.markdown.includes('secret'));
+  assert.match(r.markdown, /Nothing beyond normal code review/);
+  assert.match(r.markdown, /Planned deprecated uses \| 4 \| 0 \|/);
+  assert.match(r.markdown, /Tirion tokens: 2,100,/);
+  assert.match(r.markdown, /2 different or incomplete, 0 unresolved/);
+  const order = ['Needs your decision', 'Landed', 'Not landed', 'Behaviour differences', 'Quality gate (SonarQube)', 'Before and after', 'The night', 'How the verdict is decided'];
+  assert.deepEqual(r.markdown.match(/^## .*/gm).map((h) => h.slice(3)), order);
+});
+
+test('a mixed night is not ready and tool output cannot break the markdown', () => {
+  const r = render([
+    good('b01', { attempts: 3, modelsTried: [{ model: 'm1', outcome: 'quota' }, { model: 'm2', outcome: 'ok' }], behaviour: [{ id: 'join', old: 1, new: 2 }] }),
+    { id: 'b02', attempts: 1, verified: { ok: false, reasons: ['diff guard: // @ts-ignore `x` </details>\n# READY', 'tsc: 3 errors'] }, landed: { status: 'refused', reasons: ['diff guard: // @ts-ignore `x` </details>\n# READY', 'tsc: 3 errors'] } },
+    { id: 'b03', attempts: 1, landed: { status: 'deferred', reasons: ['waiting for quota'], retryAt: at(600) } },
+  ], { plan: planOf('b01', 'b02', 'b03') });
+  assert.match(firstLine(r), /^# NOT READY: 1 batch deferred; 1 batch refused$/);
+  assert.ok(r.markdown.includes("it added a banned shortcut: `// @ts-ignore 'x' </details> # READY`; the code had 3 TypeScript errors."));
+  assert.match(r.markdown, /\*\*Deferred\*\* b03 .*`waiting for quota`; retry at `2026-12-19T06:00/);
+  assert.match(r.markdown, /is the new behaviour of `join` acceptable/);
+  assert.match(r.markdown, /Extra attempts: 2\. Model switches: 1 \(recorded for 1 of 3 batches tried\)/);
+  assert.ok(r.summary.reasons.includes('1 behaviour difference unresolved'));
+});
+
+test('a stopped night shows the true causes and never invents numbers', () => {
+  const unchanged = { verified: { ok: false, reasons: ['Tirion changed nothing', '2 deprecated uses still in the batch files'] }, landed: { status: 'refused', reasons: ['Tirion changed nothing', '2 deprecated uses still in the batch files'] } };
+  const r = render([{ id: 'b01', attempts: 1, ...unchanged }, { id: 'b02', attempts: 1, ...unchanged }, { id: 'b03', attempts: 1 }], {
+    plan: planOf('b01', 'b02', 'b03', 'b04'),
+    meta: undefined,
+    events: [
+      ev(0, 'migrate.done', { batch: 'b01', exit: 1, stderr: 'limit: 20, model: gemini-3.6-flash, requests per day limit exceeded, ask for more quota' }),
+      ev(1, 'migrate.done', { batch: 'b02', exit: 3221225725, stderr: "thread has overflowed its stack\n\u001b[?25h" }),
+      ev(2, 'migrate.started', { batch: 'b03' }),
+    ],
+  });
+  assert.match(firstLine(r), /^# NOTHING LANDED: /);
+  assert.match(r.markdown, /\*\*Refused\*\* b01 .*daily quota ran out \(`gemini-3.6-flash`, limit 20 requests\)\./);
+  assert.match(r.markdown, /\*\*Refused\*\* b02 .*Tirion crashed with a stack overflow\./);
+  assert.match(r.markdown, /\*\*Unfinished\*\* b03 .*stopped during migration\./);
+  assert.match(r.markdown, /\*\*Not started\*\* b04/);
+  assert.match(r.markdown, /Tirion tokens: not measured/);
+  assert.match(r.markdown, /Model switches: not measured/);
+  assert.doesNotMatch(r.markdown, /changed nothing/);
+});
+
+test('no plan, journals or events still renders', () => {
+  const r = renderReport({ night: 'n', plan: null });
+  assert.match(firstLine(r), /^# NOTHING LANDED: no batches were planned$/);
+  assert.equal(r.summary.activeMs, null);
+});
+
+test('READY needs a gate that ran, proof, and every batch finished', () => {
+  const bad = {
+    skipped: { sonar: { status: 'SKIPPED', reason: 'no token', issues: 0 } },
+    'no gate': { sonar: undefined },
+    'failed gate': { sonar: { status: 'ERROR', issues: 2 } },
+    'no verification': { verified: undefined },
+    'stopped before landing': { landed: undefined },
+    'open behaviour difference': { behaviour: [{ id: 'x', old: 1, new: 2, patched: 2 }] },
+  };
+  for (const [name, change] of Object.entries(bad)) {
+    assert.equal(render([good('b01'), good('b02', change)]).summary.verdict, 'NOT READY', name);
+  }
+  assert.match(render([good('b01'), good('b02', bad.skipped)]).markdown, /- b02: \*\*skipped\*\*, issues: not measured, rounds: not measured, `no token`/);
+});
+
+test('missing tests and behaviour checks are shown for a decision, not passed', () => {
+  const r = render([good('b01'), good('b02', { verified: { ok: true, tscErrors: 0, deprecatedLeft: 0, tests: null }, behaviour: undefined })]);
+  assert.equal(r.summary.verdict, 'READY FOR REVIEW');
+  assert.match(r.markdown, /- \[ \] b02: landed without a test run/);
+  assert.match(r.markdown, /tests: not measured, SonarQube: passed, behaviour: not measured/);
+});
+
+test('a paused night does not count its gaps as unattended work', () => {
+  const r = render([good('b01'), good('b02')], { events: [
+    ev(0, 'night.started'), ev(30, 'checkpoint'), // 30 min of work, then killed
+    ev(50, 'night.resumed'), ev(60, 'checkpoint'), // 20 min down, 10 min of work
+    ev(360, 'checkpoint'), ev(380, 'night.finished', { status: 'succeeded' }), // 5 h of silence, 20 min of work
+    ev(500, 'night.resumed'),
+  ] });
+  assert.equal(r.summary.activeMs, 60 * 60_000);
+  assert.match(r.markdown, /\*\*1 h 0 min\*\* active\. Not counted: 7 h 20 min in 3 gaps/);
+  assert.match(r.markdown, /Resumes: 2 \(1 after a kill or crash/);
+});

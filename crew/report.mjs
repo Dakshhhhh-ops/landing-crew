@@ -1,0 +1,283 @@
+// The morning report: pure rendering from one night's plan, journals and events.
+// Usage: node crew/report.mjs <runDir>   (prints the markdown, writes nothing)
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { basename, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { isDeepStrictEqual, stripVTControlCharacters } from 'node:util';
+
+const NM = 'not measured';
+// A silence longer than one Tirion call may take (30 min limit + 5 min grace) is not counted as work.
+// shortcut: fixed limit, pass it in if nights run with a longer --tirion-timeout
+const GAP_MS = 35 * 60_000;
+
+// ---------- text ----------
+const plain = (v) => stripVTControlCharacters(typeof v === 'string' ? v : JSON.stringify(v) ?? NM).replace(/[\p{Cc}\s]+/gu, ' ').trim();
+// Anything a tool or a repo wrote goes in a code span: no markdown, HTML or mentions can act there.
+const code = (v, max = 160) => {
+  const s = plain(v).replaceAll('`', "'");
+  return `\`${(s.length > max ? `${s.slice(0, max)}...` : s) || '(empty)'}\``;
+};
+const link = (label, url) => {
+  if (!URL.canParse(url ?? '')) return label;
+  const u = new URL(url);
+  if (!/^https?:$/.test(u.protocol)) return label;
+  u.username = u.password = '';
+  return `[${label}](<${u.href}>)`;
+};
+const count = (n, word) => `${n.toLocaleString('en-US')} ${word}${n === 1 ? '' : word.endsWith('ch') ? 'es' : 's'}`;
+const ids = (list) => list.slice(0, 8).map((b) => b.id).join(', ') + (list.length > 8 ? ` and ${list.length - 8} more` : '');
+const fold = (lines, max, what) => lines.length <= max ? lines
+  : [...lines.slice(0, max), '', `<details><summary>${lines.length - max} more ${what}</summary>`, '', ...lines.slice(max), '', '</details>'];
+const utc = (ms) => `${new Date(ms).toISOString().slice(0, 16).replace('T', ' ')} UTC`;
+const duration = (ms) => {
+  const s = Math.round(ms / 1000);
+  return s < 3600 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min`;
+};
+
+// ---------- facts ----------
+// Why Tirion itself failed, from its last exit. The journal only knows that nothing changed.
+function tirionFailure(id, j, events) {
+  const e = events.findLast((x) => x.batch === id && (x.event === 'migrate.started' || 'exit' in x));
+  const exit = e ? e.exit : j.migrated?.exit;
+  if (exit === undefined || exit === 0) return null;
+  const err = plain(e?.stderr ?? '');
+  if (/quota|rate.?limit|RESOURCE_EXHAUSTED|\b429\b/i.test(err)) {
+    const model = /model: ([\w.:/-]+)/.exec(err)?.[1];
+    const limit = /limit: (\d+)/.exec(err)?.[1];
+    const what = `${/per day|daily/i.test(err) ? 'daily quota' : 'rate limit'} ran out`;
+    return { quota: true, short: `the model's ${what}`, text: `the model's ${what}${model ? ` (${code(model)}${limit ? `, limit ${limit} requests` : ''})` : ''}` };
+  }
+  if (/overflowed its stack/.test(err) || exit === 0xc00000fd) return { short: 'Tirion crashed', text: 'Tirion crashed with a stack overflow' };
+  if (exit === 143) return { short: 'Tirion was stopped', text: 'Tirion was stopped or hit its time limit (exit 143)' };
+  if (exit === 75) return { short: 'the model connection dropped', text: 'Tirion lost its connection to the model (exit 75)' };
+  const how = exit === null ? 'Tirion did not exit normally' : `Tirion failed with exit ${exit}`;
+  return { short: how, text: `${how}${err ? `: ${code(err.slice(-160))}` : ', no error text recorded'}` };
+}
+
+const PLAIN = [
+  [/^Tirion changed nothing$/, () => 'Tirion finished but changed nothing'],
+  [/^(\d+) deprecated uses still in the batch files$/, (m) => `${count(+m[1], 'deprecated use')} still in its files`],
+  [/^tsc: (\d+) errors$/, (m) => `the code had ${count(+m[1], 'TypeScript error')}`],
+  [/^diff guard: (.*)$/s, (m) => `it added a banned shortcut: ${code(m[1])}`],
+];
+const inWords = (reason) => {
+  for (const [re, say] of PLAIN) { const m = re.exec(reason); if (m) return say(m); }
+  return code(reason);
+};
+function why(b) {
+  let reasons = b.j.landed?.reasons ?? b.j.verified?.reasons ?? [];
+  // If Tirion failed before editing, "changed nothing" and "uses left" are only its consequences.
+  if (b.failure && reasons.includes('Tirion changed nothing')) reasons = reasons.filter((r) => !PLAIN[0][0].test(r) && !PLAIN[1][0].test(r));
+  return [b.failure?.text, ...reasons.map(inWords)].filter(Boolean).join('; ') || 'no reason recorded';
+}
+
+function stateOf(j) {
+  if (['committed', 'refused', 'deferred'].includes(j.landed?.status)) return j.landed.status;
+  return j.attempts > 0 || j.migrated ? 'unfinished' : 'not started';
+}
+
+function nightTime(events) {
+  const t = { activeMs: 0, gapMs: 0, gaps: 0, resumes: 0, kills: 0, finished: null };
+  let prev; let life;
+  for (const e of events) {
+    const at = Date.parse(e.ts);
+    if (Number.isNaN(at)) continue;
+    t.start ??= at;
+    const restarted = /^night\.(started|resumed|already-finished)$/.test(e.event) && life;
+    if (prev !== undefined) {
+      const ms = Math.max(0, at - prev);
+      if (restarted || ms > GAP_MS) { t.gapMs += ms; t.gaps += 1; } else t.activeMs += ms;
+    }
+    if (restarted && e.event !== 'night.already-finished') {
+      t.resumes += 1;
+      if (life !== 'night.finished') t.kills += 1;
+    }
+    if (String(e.event).startsWith('night.')) { life = e.event; t.finished = e.event === 'night.finished' ? e.status ?? 'status not recorded' : null; }
+    prev = at;
+  }
+  t.end = prev;
+  return t;
+}
+
+const behaviourState = (s) => {
+  if (s.old === undefined || s.new === undefined) return 'incomplete';
+  if (isDeepStrictEqual(s.old, s.new)) return 'same';
+  return s.patched !== undefined && isDeepStrictEqual(s.old, s.patched) ? 'fixed' : 'open';
+};
+
+// ---------- the report ----------
+export function renderReport({ night, plan, journals = [], events = [], meta = {} }) {
+  const byId = new Map(journals.map((j) => [j.id, j]));
+  const planned = plan?.batches ?? [];
+  const extra = journals.filter((j) => !planned.some((b) => b.id === j.id)).map((j) => ({ id: j.id }));
+  const batches = [...planned, ...extra].map((b) => {
+    const j = byId.get(b.id) ?? { id: b.id };
+    return { id: b.id, files: b.files ?? [], uses: b.hits?.length, j, state: stateOf(j), failure: tirionFailure(b.id, j, events) };
+  });
+  const is = (s) => batches.filter((b) => b.state === s);
+  const [landed, refused, deferred, unfinished, notStarted] = ['committed', 'refused', 'deferred', 'unfinished', 'not started'].map(is);
+  const notLanded = batches.filter((b) => b.state !== 'committed');
+  const uses = (list) => (list.every((b) => b.uses !== undefined) ? count(list.reduce((n, b) => n + b.uses, 0), 'deprecated use') : `uses ${NM}`);
+  const scenarios = batches.flatMap((b) => (b.j.behaviour ?? []).map((s) => ({ ...s, batch: b, state: behaviourState(s) })));
+  const differences = scenarios.filter((s) => s.state !== 'same');
+  const openDifferences = differences.filter((s) => s.state !== 'fixed');
+  const time = nightTime(events);
+
+  // 1. verdict
+  const unproven = landed.filter(({ j }) => j.verified?.ok !== true || !j.landed.sha || (j.verified.tests && j.verified.tests.exit !== 0));
+  const gate = (status) => landed.filter(({ j }) => (j.sonar?.status ?? null) === status);
+  const gateFailed = gate('ERROR');
+  const gateNotRun = landed.filter((b) => !['OK', 'ERROR'].includes(b.j.sonar?.status));
+  const blockers = [
+    !batches.length && 'no batches were planned',
+    unfinished.length + notStarted.length && `${unfinished.length + notStarted.length} of ${count(batches.length, 'batch')} did not finish`,
+    deferred.length && `${count(deferred.length, 'batch')} deferred`,
+    refused.length && `${count(refused.length, 'batch')} refused`,
+    unproven.length && `no passing verification on record for ${ids(unproven)}`,
+    gateFailed.length && `the SonarQube gate failed for ${ids(gateFailed)}`,
+    gateNotRun.length && `the SonarQube gate did not run for ${ids(gateNotRun)}`,
+    openDifferences.length && `${count(openDifferences.length, 'behaviour difference')} unresolved`,
+  ].filter(Boolean);
+  const verdict = !landed.length ? 'NOTHING LANDED' : blockers.length ? 'NOT READY' : 'READY FOR REVIEW';
+  const failures = [...Map.groupBy(notLanded.filter((b) => b.failure), (b) => b.failure.short)].sort((a, b) => b[1].length - a[1].length);
+  const reasons = verdict === 'READY FOR REVIEW' ? [`all ${count(landed.length, 'batch')} landed, verified and passed the SonarQube gate`]
+    : verdict === 'NOTHING LANDED' && failures.length ? [`${failures[0][0]} (${failures[0][1].length} of ${count(batches.length, 'batch')})`, ...blockers] : blockers;
+
+  // 2. decisions
+  const quota = notLanded.filter((b) => b.failure?.quota && b.state !== 'deferred');
+  const byHand = refused.filter((b) => !b.failure?.quota);
+  const stopped = [...unfinished, ...notStarted].filter((b) => !b.failure?.quota);
+  const untested = landed.filter((b) => !b.j.verified?.tests);
+  const uncompared = landed.filter((b) => !b.j.behaviour?.length);
+  const decisions = [
+    ...openDifferences.map((s) => s.state === 'incomplete' ? `${s.batch.id}: the behaviour check ${code(s.id)} has no full old/new result. Rerun it or accept the risk?`
+      : `${s.batch.id}: is the new behaviour of ${code(s.id)} acceptable?`),
+    unproven.length && `${ids(unproven)}: committed without a passing verification on record. Verify again or revert?`,
+    gateFailed.length && `${ids(gateFailed)}: fix the SonarQube issues or accept them?`,
+    gateNotRun.length && `${ids(gateNotRun)}: run the SonarQube gate before review.`,
+    quota.length && `${ids(quota)}: wait for the model quota to reset, or use another model?`,
+    byHand.length && `${ids(byHand)}: try again, or migrate by hand?`,
+    ...deferred.map((b) => `${b.id}: let it retry${b.j.landed.retryAt ? ` at ${code(b.j.landed.retryAt)}` : ' (no retry time recorded)'}, or take it over?`),
+    stopped.length && `${ids(stopped)}: resume the night to finish?`,
+    untested.length && `${ids(untested)}: landed without a test run. Run the full test suite before merging.`,
+    uncompared.length && `${ids(uncompared)}: landed without an old/new behaviour comparison. Is that enough for these files?`,
+  ].filter(Boolean).map((d) => `- [ ] ${d}`);
+
+  // 3. landed
+  const commit = (sha) => {
+    const label = code(String(sha ?? 'sha not recorded').slice(0, 16)).replace(/^`([0-9a-f]{8})[0-9a-f]+`$/, '`$1`');
+    return /^[0-9a-f]{7,64}$/.test(sha ?? '') && meta.repoUrl ? link(label, `${meta.repoUrl.replace(/(\.git)?\/*$/, '')}/commit/${sha}`) : label;
+  };
+  const sonarWords = (s) => ({ OK: 'passed', ERROR: '**failed**', SKIPPED: '**skipped**' })[s?.status] ?? NM;
+  const evidence = ({ j }) => [
+    `TypeScript errors: ${j.verified?.tscErrors ?? NM}`,
+    `deprecated uses left: ${j.verified?.deprecatedLeft ?? NM}`,
+    `tests: ${j.verified?.tests ? `${j.verified.tests.exit === 0 ? 'passed' : '**failed**'}${j.verified.tests.files ? ` (${count(j.verified.tests.files.length, 'file')})` : ''}` : NM}`,
+    `SonarQube: ${sonarWords(j.sonar)}`,
+    `behaviour: ${j.behaviour?.length ? count(j.behaviour.length, 'check') : NM}`,
+  ].join(', ');
+  const landedLines = landed.map((b) => `- **${b.id}** ${commit(b.j.landed.sha)}: ${uses([b])} in ${b.files.map((f) => code(f)).join(', ') || 'files not recorded'}. Tirion session ${code(b.j.sessionId ?? 'not recorded')}.<br>${evidence(b)}`);
+
+  // 4. not landed, grouped by the real reason
+  const stage = ({ j }) => (!j.migrated ? 'during migration' : !j.verified ? 'before verification' : 'before landing');
+  const explain = (b) => {
+    if (b.state === 'not started') return 'the night stopped before reaching it';
+    if (b.state === 'unfinished') return `the night stopped ${stage(b)}${b.failure || b.j.verified?.reasons?.length ? `; ${why(b)}` : ''}`;
+    return why(b) + (b.state === 'deferred' ? `; retry ${b.j.landed.retryAt ? `at ${code(b.j.landed.retryAt)}` : 'time not recorded'}` : '');
+  };
+  const groups = [...Map.groupBy(notLanded, (b) => `**${b.state[0].toUpperCase()}${b.state.slice(1)}**|${explain(b)}`)];
+  const notLandedLines = groups.map(([key, list]) => {
+    const cut = key.indexOf('|');
+    return `- ${key.slice(0, cut)} ${list.map((b) => b.id).join(', ')} (${uses(list)}): ${key.slice(cut + 1)}.`;
+  });
+  const notLandedFiles = notLanded.map((b) => `- ${b.id}: ${b.files.map((f) => code(f)).join(', ') || 'files not recorded'}${b.j.sessionId ? `; Tirion session ${code(b.j.sessionId)}` : ''}`);
+
+  // 5. behaviour
+  const behaviourLines = differences.map((s) => `- ${s.batch.id} ${code(s.id)}${s.kind ? ` (${code(s.kind)})` : ''}${s.seerrSource ? `, used in ${code(s.seerrSource)}` : ''}: ${
+    { fixed: 'fixed', open: '**not fixed**', incomplete: '**incomplete check**' }[s.state]}<br>old ${code(s.old)}, upgraded ${code(s.new)}, patched ${code(s.patched)}`);
+
+  // 6. quality gate
+  const issues = (s) => (s.status === 'SKIPPED' ? NM : Array.isArray(s.issues) ? s.issues.length : s.issues);
+  const gateLines = batches.filter((b) => b.j.sonar || b.state === 'committed').map(({ id, j: { sonar: s } }) =>
+    `- ${id}: ${sonarWords(s)}${s ? `, issues: ${issues(s) ?? NM}, rounds: ${s.rounds ?? NM}${s.reason ? `, ${code(s.reason)}` : ''}${s.dashboardUrl ? `, ${link('dashboard', s.dashboardUrl)}` : ''}` : ''}`);
+
+  // 7. numbers
+  const usesKnown = plan?.total !== undefined && landed.every((b) => b.uses !== undefined && b.j.verified?.deprecatedLeft !== undefined);
+  const fixed = usesKnown ? landed.reduce((n, b) => n + b.uses - b.j.verified.deprecatedLeft, 0) : null;
+  const lastLandedId = events.findLast((e) => e.event === 'land.committed')?.batch;
+  const lastLanded = landed.find((b) => b.id === lastLandedId) ?? landed.at(-1);
+
+  // 8. the night
+  const tried = batches.filter((b) => b.j.attempts > 0);
+  const counted = tried.filter(({ j }) => Number.isFinite(j.migrated?.usage?.input) && Number.isFinite(j.migrated?.usage?.output));
+  const tokens = counted.reduce((n, { j }) => n + j.migrated.usage.input + j.migrated.usage.output, 0);
+  const withModels = tried.filter((b) => b.j.modelsTried?.length);
+  const switches = withModels.reduce((n, { j }) => n + j.modelsTried.filter((m, i, a) => i && m.model !== a[i - 1].model).length, 0);
+  const modelLines = withModels.filter((b) => b.j.modelsTried.length > 1).map((b) => `- ${b.id}: ${b.j.modelsTried.map((m) => `${code(m.model)} (${code(m.outcome)})`).join(', then ')}`);
+  const coverage = (list) => (list.length < tried.length ? ` (recorded for ${list.length} of ${tried.length} batches tried)` : '');
+  const nightLines = time.start === undefined ? [`- Start, end, hours, kills and resumes: ${NM} (no events)`] : [
+    `- Start: ${utc(time.start)}. Last event: ${utc(time.end)}${time.finished ? ` (finished, ${code(time.finished)})` : notLanded.some((b) => ['unfinished', 'not started'].includes(b.state)) ? ' (the log stops there, with no finish event)' : ''}.`,
+    `- Unattended work: **${duration(time.activeMs)}** active. Not counted: ${time.gaps ? `${duration(time.gapMs)} in ${count(time.gaps, 'gap')}` : 'no gaps found'}.`,
+    `- Resumes: ${time.resumes}${time.resumes ? ` (${time.kills} after a kill or crash, with no finish event before it)` : ''}. Failed Tirion calls retried: ${events.filter((e) => e.event === 'migrate.retryable').length}.`,
+  ];
+
+  const base = meta.baseSha ?? events.find((e) => e.event === 'night.started')?.head;
+  const markdown = [
+    `# ${verdict}: ${reasons.slice(0, 2).join('; ')}`,
+    '',
+    `Landing Crew morning report for ${code(night)}${plan?.pkg ? `, package ${code(plan.pkg)}` : ''}. ${landed.length} of ${count(batches.length, 'batch')} landed. Base ${base ? commit(base) : 'not recorded'}, head ${meta.headSha ? commit(meta.headSha) : 'not recorded'}.`,
+    '',
+    '## Needs your decision',
+    ...(decisions.length ? fold(decisions, 6, 'decisions') : ['Nothing beyond normal code review.']),
+    '',
+    '## Landed',
+    ...(landedLines.length ? fold(landedLines, 10, 'landed batches') : ['None.']),
+    '',
+    '## Not landed',
+    ...(notLandedLines.length ? [...fold(notLandedLines, 8, 'reasons'), '', '<details><summary>Files and Tirion sessions</summary>', '', ...notLandedFiles, '', '</details>'] : ['None.']),
+    '',
+    '## Behaviour differences',
+    scenarios.length ? `${count(scenarios.length, 'check')} recorded, ${differences.length} different or incomplete, ${openDifferences.length} unresolved.` : 'Not measured.',
+    ...(behaviourLines.length ? ['', ...fold(behaviourLines, 5, 'differences')] : []),
+    '',
+    '## Quality gate (SonarQube)',
+    ...(gateLines.length ? fold(gateLines, 10, 'gate results') : ['Not measured.']),
+    '',
+    '## Before and after',
+    '| | Before | After |',
+    '|---|---|---|',
+    `| Planned deprecated uses | ${plan?.total ?? NM} | ${usesKnown ? plan.total - fixed : NM} |`,
+    `| TypeScript errors | ${NM} | ${lastLanded?.j.verified?.tscErrors ?? NM}${lastLanded ? ` (at ${lastLanded.id}, the last commit)` : ''} |`,
+    '',
+    '## The night',
+    ...nightLines,
+    `- Batches tried: ${tried.length}. Extra attempts: ${tried.length ? tried.reduce((n, b) => n + b.j.attempts - 1, 0) : NM}. Model switches: ${withModels.length ? `${switches}${coverage(withModels)}` : NM}.`,
+    `- Tirion tokens: ${counted.length ? `${tokens.toLocaleString('en-US')}${coverage(counted)}, last call of each batch only` : NM}.`,
+    ...fold(modelLines, 4, 'model histories'),
+    '',
+    '## How the verdict is decided',
+    'Fixed rules in code; no model has a say.',
+    '- **NOTHING LANDED**: no batch was committed.',
+    '- **READY FOR REVIEW**: every planned batch was committed with a passing verification and a SonarQube gate that ran and passed, and every recorded behaviour difference is fixed.',
+    '- **NOT READY**: anything else, including a skipped gate or an unfinished, deferred or refused batch. Missing tests or behaviour checks do not block; they are listed for your decision.',
+    `- Time between a stop and a resume, and any silence over ${GAP_MS / 60_000} minutes, is a gap and not counted as work.`,
+    '',
+  ].join('\n');
+  return {
+    markdown,
+    summary: { verdict, reasons, fixed, committed: landed.length, refused: refused.length, deferred: deferred.length, unfinished: unfinished.length + notStarted.length, activeMs: time.start === undefined ? null : time.activeMs },
+  };
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  if (!process.argv[2]) { console.error('usage: node crew/report.mjs <runDir>'); process.exit(2); }
+  const dir = resolve(process.argv[2]);
+  const json = (path) => JSON.parse(readFileSync(path, 'utf8'));
+  const optional = (path, read, fallback) => (existsSync(path) ? read(path) : fallback);
+  const events = optional(join(dir, 'log.jsonl'), (p) => readFileSync(p, 'utf8').split('\n').filter(Boolean).flatMap((line) => {
+    // a kill can leave a half-written line
+    try { return [JSON.parse(line)]; } catch { console.error(`skipped an unreadable log line: ${line.slice(0, 80)}`); return []; }
+  }), []);
+  const journals = optional(join(dir, 'batches'), (p) => readdirSync(p).filter((f) => /^[^.]+\.json$/.test(f)).sort().map((f) => json(join(p, f))), []);
+  console.log(renderReport({ night: basename(dir), plan: optional(join(dir, 'plan.json'), json, null), journals, events }).markdown);
+}
