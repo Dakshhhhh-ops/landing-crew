@@ -1,0 +1,58 @@
+{
+  "createdAt": "2026-12-19T15:18:48.583Z",
+  "pkg": "typeorm",
+  "total": 6,
+  "untracked": [],
+  "batches": [
+    {
+      "id": "b02",
+      "files": [
+        "server/routes/user/usersettings.ts"
+      ],
+      "hits": [
+        {
+          "file": "server/routes/user/usersettings.ts",
+          "line": 292,
+          "col": 30,
+          "symbol": "exist",
+          "test": false
+        },
+        {
+          "file": "server/routes/user/usersettings.ts",
+          "line": 398,
+          "col": 28,
+          "symbol": "exist",
+          "test": false
+        },
+        {
+          "file": "server/routes/user/usersettings.ts",
+          "line": 433,
+          "col": 30,
+          "symbol": "exist",
+          "test": false
+        },
+        {
+          "file": "server/routes/user/usersettings.ts",
+          "line": 577,
+          "col": 30,
+          "symbol": "exist",
+          "test": false
+        },
+        {
+          "file": "server/routes/user/usersettings.ts",
+          "line": 180,
+          "col": 17,
+          "symbol": "FindOptionsSelectByString (type alias)",
+          "test": false
+        },
+        {
+          "file": "server/routes/user/usersettings.ts",
+          "line": 207,
+          "col": 15,
+          "symbol": "FindOptionsSelectByString (type alias)",
+          "test": false
+        }
+      ]
+    }
+  ]
+}

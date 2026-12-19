@@ -1,0 +1,224 @@
+{
+  "id": "b02",
+  "attempts": 3,
+  "startSha": "db9c0f3a889cf0c07b3a94af2a2065ab7cab5d18",
+  "sessionId": "sess_d89e5e24a036ded1",
+  "usage": {
+    "input": 409748,
+    "output": 7373,
+    "requests": 18
+  },
+  "sessionUsage": {
+    "id": "sess_d89e5e24a036ded1",
+    "input": 409748,
+    "output": 7373,
+    "requests": 18
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    },
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    },
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_d89e5e24a036ded1",
+    "changedFiles": [
+      "server/routes/user/usersettings.ts"
+    ],
+    "usage": {
+      "input": 409748,
+      "output": 7373,
+      "requests": 18
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "repairs": 1,
+  "repairReasons": [
+    [
+      "no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:292, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:433, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+    ]
+  ],
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/routes/user/index.test.ts",
+        "server/routes/user/usersettings.test.ts"
+      ],
+      "exit": 0,
+      "changedLines": {
+        "total": 162,
+        "uncovered": [
+          "server/routes/user/usersettings.test.ts:263",
+          "server/routes/user/usersettings.test.ts:264",
+          "server/routes/user/usersettings.test.ts:265",
+          "server/routes/user/usersettings.test.ts:266",
+          "server/routes/user/usersettings.test.ts:267",
+          "server/routes/user/usersettings.test.ts:268",
+          "server/routes/user/usersettings.test.ts:269",
+          "server/routes/user/usersettings.ts:398",
+          "server/routes/user/usersettings.ts:577"
+        ]
+      }
+    }
+  },
+  "baseSha": "db9c0f3a889cf0c07b3a94af2a2065ab7cab5d18",
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "SonarQube quality gate failed: new_coverage 47.8 (limit 80)"
+    ]
+  },
+  "gateHistory": [
+    {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 47.8 (limit 80)",
+      "issues": [
+        {
+          "key": "AaKPLBWov2QS2ug_TZCA",
+          "rule": "external_landing-crew-scout:deprecated-findoptionsselectbystring",
+          "severity": "MEDIUM",
+          "file": "server/routes/user/usersettings.test.ts",
+          "line": 144,
+          "message": "Deprecated typeorm use: FindOptionsSelectByString (type alias)"
+        },
+        {
+          "key": "AaKPLBWov2QS2ug_TZCB",
+          "rule": "external_landing-crew-scout:deprecated-findoptionsselectbystring",
+          "severity": "MEDIUM",
+          "file": "server/routes/user/usersettings.test.ts",
+          "line": 343,
+          "message": "Deprecated typeorm use: FindOptionsSelectByString (type alias)"
+        },
+        {
+          "key": "AaKPLBWov2QS2ug_TZCC",
+          "rule": "external_landing-crew-scout:deprecated-findoptionsselectbystring",
+          "severity": "MEDIUM",
+          "file": "server/routes/user/usersettings.test.ts",
+          "line": 385,
+          "message": "Deprecated typeorm use: FindOptionsSelectByString (type alias)"
+        },
+        {
+          "key": "AaKPLBWov2QS2ug_TZCD",
+          "rule": "external_landing-crew-scout:deprecated-findoptionsselectbystring",
+          "severity": "MEDIUM",
+          "file": "server/routes/user/usersettings.test.ts",
+          "line": 405,
+          "message": "Deprecated typeorm use: FindOptionsSelectByString (type alias)"
+        }
+      ],
+      "analysisId": "7c4ce4df-05e8-41c2-82c8-99bd2a2a0fbd"
+    }
+  ],
+  "gateRepairs": 1,
+  "sonar": {
+    "status": "ERROR",
+    "reason": "quality gate failed: new_coverage 47.8 (limit 80)",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "ERROR",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "47.8"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [
+      {
+        "key": "AaKPLBWov2QS2ug_TZCA",
+        "rule": "external_landing-crew-scout:deprecated-findoptionsselectbystring",
+        "severity": "MEDIUM",
+        "file": "server/routes/user/usersettings.test.ts",
+        "line": 144,
+        "message": "Deprecated typeorm use: FindOptionsSelectByString (type alias)"
+      },
+      {
+        "key": "AaKPLBWov2QS2ug_TZCB",
+        "rule": "external_landing-crew-scout:deprecated-findoptionsselectbystring",
+        "severity": "MEDIUM",
+        "file": "server/routes/user/usersettings.test.ts",
+        "line": 343,
+        "message": "Deprecated typeorm use: FindOptionsSelectByString (type alias)"
+      },
+      {
+        "key": "AaKPLBWov2QS2ug_TZCC",
+        "rule": "external_landing-crew-scout:deprecated-findoptionsselectbystring",
+        "severity": "MEDIUM",
+        "file": "server/routes/user/usersettings.test.ts",
+        "line": 385,
+        "message": "Deprecated typeorm use: FindOptionsSelectByString (type alias)"
+      },
+      {
+        "key": "AaKPLBWov2QS2ug_TZCD",
+        "rule": "external_landing-crew-scout:deprecated-findoptionsselectbystring",
+        "severity": "MEDIUM",
+        "file": "server/routes/user/usersettings.test.ts",
+        "line": 405,
+        "message": "Deprecated typeorm use: FindOptionsSelectByString (type alias)"
+      }
+    ],
+    "analysisId": "7c4ce4df-05e8-41c2-82c8-99bd2a2a0fbd",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=2",
+    "rounds": 0
+  }
+}

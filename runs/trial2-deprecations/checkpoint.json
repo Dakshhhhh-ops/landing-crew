@@ -1,0 +1,1131 @@
+{
+  "workflowRunId": "workflow_run_c0cdb0a7-2679-4c10-9402-556c828039c3",
+  "checkpoint": {
+    "id": "workflow_checkpoint_ee77c202-b2c8-4e17-82bb-54212cc83656",
+    "phase": "finished",
+    "superstep": 8,
+    "createdAt": "2026-12-19T16:40:00.202Z",
+    "completedNodeIds": [
+      "input",
+      "scout",
+      "migrate_b02",
+      "verify_b02",
+      "land_b02",
+      "gate_b02",
+      "full_tests",
+      "report",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout",
+      "migrate_b02",
+      "verify_b02",
+      "land_b02",
+      "gate_b02",
+      "full_tests",
+      "report",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-scout",
+      "scout-migrate-b02",
+      "migrate-b02-verify-b02",
+      "verify-b02-land-b02",
+      "land-b02-gate-b02",
+      "gate-b02-full-tests",
+      "full-tests-report",
+      "report-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "night": "trial2-deprecations"
+      },
+      "nodes": {
+        "input": {
+          "night": "trial2-deprecations"
+        },
+        "scout": {
+          "id": "tool_call_5e54e573-2a97-4a9e-b63b-4052f25ee88d",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "total": 6,
+            "batches": 1
+          },
+          "metadata": {
+            "durationMs": 7,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "migrate_b02": {
+          "id": "tool_call_31c78ea2-3e3a-4e17-b7d2-9b2b16d47306",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "sessionId": "sess_d89e5e24a036ded1",
+            "changedFiles": [
+              "server/routes/user/usersettings.ts"
+            ],
+            "usage": {
+              "input": 53895,
+              "output": 507,
+              "requests": 5
+            },
+            "exit": 0,
+            "classification": "success",
+            "outcome": {
+              "status": "completed"
+            }
+          },
+          "metadata": {
+            "durationMs": 75684,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 24060000
+            }
+          }
+        },
+        "verify_b02": {
+          "id": "tool_call_1fe2ab83-16ca-4a99-8fb8-eae74b695952",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "reasons": [],
+            "tscErrors": 0,
+            "deprecatedLeft": 0,
+            "tests": {
+              "files": [
+                "server/routes/user/index.test.ts",
+                "server/routes/user/usersettings.test.ts"
+              ],
+              "exit": 0,
+              "changedLines": {
+                "total": 162,
+                "uncovered": [
+                  "server/routes/user/usersettings.test.ts:263",
+                  "server/routes/user/usersettings.test.ts:264",
+                  "server/routes/user/usersettings.test.ts:265",
+                  "server/routes/user/usersettings.test.ts:266",
+                  "server/routes/user/usersettings.test.ts:267",
+                  "server/routes/user/usersettings.test.ts:268",
+                  "server/routes/user/usersettings.test.ts:269",
+                  "server/routes/user/usersettings.ts:398",
+                  "server/routes/user/usersettings.ts:577"
+                ]
+              }
+            }
+          },
+          "metadata": {
+            "durationMs": 1014896,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 14660000
+            }
+          }
+        },
+        "land_b02": {
+          "id": "tool_call_1186dba6-9510-43f4-ba76-97547908de27",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "status": "committed",
+            "sha": "e46582d8012cb431cb22dbe241a0f0134455f228"
+          },
+          "metadata": {
+            "durationMs": 82159,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId"
+            }
+          }
+        },
+        "gate_b02": {
+          "id": "tool_call_f0238c53-bc47-4135-8535-7965420eacf5",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "status": "ERROR",
+            "reason": "quality gate failed: new_coverage 47.8 (limit 80)",
+            "conditions": [
+              {
+                "status": "OK",
+                "metricKey": "new_reliability_rating",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "1",
+                "actualValue": "1"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_security_rating",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "1",
+                "actualValue": "1"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_maintainability_rating",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "1",
+                "actualValue": "1"
+              },
+              {
+                "status": "ERROR",
+                "metricKey": "new_coverage",
+                "comparator": "LT",
+                "periodIndex": 1,
+                "errorThreshold": "80",
+                "actualValue": "47.8"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_duplicated_lines_density",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "3",
+                "actualValue": "0.0"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_security_hotspots_reviewed",
+                "comparator": "LT",
+                "periodIndex": 1,
+                "errorThreshold": "100",
+                "actualValue": "100.0"
+              }
+            ],
+            "issues": [
+              {
+                "key": "AaKPLBWov2QS2ug_TZCA",
+                "rule": "external_landing-crew-scout:deprecated-findoptionsselectbystring",
+                "severity": "MEDIUM",
+                "file": "server/routes/user/usersettings.test.ts",
+                "line": 144,
+                "message": "Deprecated typeorm use: FindOptionsSelectByString (type alias)"
+              },
+              {
+                "key": "AaKPLBWov2QS2ug_TZCB",
+                "rule": "external_landing-crew-scout:deprecated-findoptionsselectbystring",
+                "severity": "MEDIUM",
+                "file": "server/routes/user/usersettings.test.ts",
+                "line": 343,
+                "message": "Deprecated typeorm use: FindOptionsSelectByString (type alias)"
+              },
+              {
+                "key": "AaKPLBWov2QS2ug_TZCC",
+                "rule": "external_landing-crew-scout:deprecated-findoptionsselectbystring",
+                "severity": "MEDIUM",
+                "file": "server/routes/user/usersettings.test.ts",
+                "line": 385,
+                "message": "Deprecated typeorm use: FindOptionsSelectByString (type alias)"
+              },
+              {
+                "key": "AaKPLBWov2QS2ug_TZCD",
+                "rule": "external_landing-crew-scout:deprecated-findoptionsselectbystring",
+                "severity": "MEDIUM",
+                "file": "server/routes/user/usersettings.test.ts",
+                "line": 405,
+                "message": "Deprecated typeorm use: FindOptionsSelectByString (type alias)"
+              }
+            ],
+            "analysisId": "7c4ce4df-05e8-41c2-82c8-99bd2a2a0fbd",
+            "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=2",
+            "rounds": 0
+          },
+          "metadata": {
+            "durationMs": 446859,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 14660000
+            }
+          }
+        },
+        "full_tests": {
+          "id": "tool_call_7cb1b3ea-934f-4ede-bcb3-f034e60a222e",
+          "name": "full_tests",
+          "ok": true,
+          "content": {
+            "status": "not run",
+            "head": "2c38016bc109fe0be7481a45e4c1f6533d480997",
+            "exit": null,
+            "reason": "nothing landed"
+          },
+          "metadata": {
+            "durationMs": 71,
+            "annotations": {
+              "idempotent": true,
+              "timeoutMs": 3600000
+            }
+          }
+        },
+        "report": {
+          "id": "tool_call_d73bd7fe-07e2-4957-b4cd-4e651ea182dd",
+          "name": "report",
+          "ok": true,
+          "content": {
+            "verdict": "NOTHING LANDED",
+            "reasons": [
+              "1 batch refused"
+            ],
+            "fixed": 0,
+            "committed": 0,
+            "refused": 1,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 1621115
+          },
+          "metadata": {
+            "durationMs": 86,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "final": {
+          "verdict": "NOTHING LANDED",
+          "reasons": [
+            "1 batch refused"
+          ],
+          "fixed": 0,
+          "committed": 0,
+          "refused": 1,
+          "deferred": 0,
+          "unfinished": 0,
+          "activeMs": 1621115
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-19T16:12:59.050Z",
+          "endedAt": "2026-12-19T16:12:59.079Z",
+          "input": {
+            "night": "trial2-deprecations"
+          },
+          "output": {
+            "night": "trial2-deprecations"
+          }
+        },
+        {
+          "nodeId": "scout",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-19T16:12:59.099Z",
+          "endedAt": "2026-12-19T16:12:59.601Z",
+          "input": {
+            "night": "trial2-deprecations"
+          },
+          "output": {
+            "id": "tool_call_5e54e573-2a97-4a9e-b63b-4052f25ee88d",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 6,
+              "batches": 1
+            },
+            "metadata": {
+              "durationMs": 7,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_5e54e573-2a97-4a9e-b63b-4052f25ee88d",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 6,
+              "batches": 1
+            },
+            "metadata": {
+              "durationMs": 7,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b02",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-19T16:12:59.644Z",
+          "endedAt": "2026-12-19T16:14:15.515Z",
+          "input": {
+            "id": "tool_call_5e54e573-2a97-4a9e-b63b-4052f25ee88d",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 6,
+              "batches": 1
+            },
+            "metadata": {
+              "durationMs": 7,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_31c78ea2-3e3a-4e17-b7d2-9b2b16d47306",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_d89e5e24a036ded1",
+              "changedFiles": [
+                "server/routes/user/usersettings.ts"
+              ],
+              "usage": {
+                "input": 53895,
+                "output": 507,
+                "requests": 5
+              },
+              "exit": 0,
+              "classification": "success",
+              "outcome": {
+                "status": "completed"
+              }
+            },
+            "metadata": {
+              "durationMs": 75684,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_31c78ea2-3e3a-4e17-b7d2-9b2b16d47306",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_d89e5e24a036ded1",
+              "changedFiles": [
+                "server/routes/user/usersettings.ts"
+              ],
+              "usage": {
+                "input": 53895,
+                "output": 507,
+                "requests": 5
+              },
+              "exit": 0,
+              "classification": "success",
+              "outcome": {
+                "status": "completed"
+              }
+            },
+            "metadata": {
+              "durationMs": 75684,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b02",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-19T16:14:15.524Z",
+          "endedAt": "2026-12-19T16:31:10.617Z",
+          "input": {
+            "id": "tool_call_31c78ea2-3e3a-4e17-b7d2-9b2b16d47306",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_d89e5e24a036ded1",
+              "changedFiles": [
+                "server/routes/user/usersettings.ts"
+              ],
+              "usage": {
+                "input": 53895,
+                "output": 507,
+                "requests": 5
+              },
+              "exit": 0,
+              "classification": "success",
+              "outcome": {
+                "status": "completed"
+              }
+            },
+            "metadata": {
+              "durationMs": 75684,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_1fe2ab83-16ca-4a99-8fb8-eae74b695952",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "reasons": [],
+              "tscErrors": 0,
+              "deprecatedLeft": 0,
+              "tests": {
+                "files": [
+                  "server/routes/user/index.test.ts",
+                  "server/routes/user/usersettings.test.ts"
+                ],
+                "exit": 0,
+                "changedLines": {
+                  "total": 162,
+                  "uncovered": [
+                    "server/routes/user/usersettings.test.ts:263",
+                    "server/routes/user/usersettings.test.ts:264",
+                    "server/routes/user/usersettings.test.ts:265",
+                    "server/routes/user/usersettings.test.ts:266",
+                    "server/routes/user/usersettings.test.ts:267",
+                    "server/routes/user/usersettings.test.ts:268",
+                    "server/routes/user/usersettings.test.ts:269",
+                    "server/routes/user/usersettings.ts:398",
+                    "server/routes/user/usersettings.ts:577"
+                  ]
+                }
+              }
+            },
+            "metadata": {
+              "durationMs": 1014896,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_1fe2ab83-16ca-4a99-8fb8-eae74b695952",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "reasons": [],
+              "tscErrors": 0,
+              "deprecatedLeft": 0,
+              "tests": {
+                "files": [
+                  "server/routes/user/index.test.ts",
+                  "server/routes/user/usersettings.test.ts"
+                ],
+                "exit": 0,
+                "changedLines": {
+                  "total": 162,
+                  "uncovered": [
+                    "server/routes/user/usersettings.test.ts:263",
+                    "server/routes/user/usersettings.test.ts:264",
+                    "server/routes/user/usersettings.test.ts:265",
+                    "server/routes/user/usersettings.test.ts:266",
+                    "server/routes/user/usersettings.test.ts:267",
+                    "server/routes/user/usersettings.test.ts:268",
+                    "server/routes/user/usersettings.test.ts:269",
+                    "server/routes/user/usersettings.ts:398",
+                    "server/routes/user/usersettings.ts:577"
+                  ]
+                }
+              }
+            },
+            "metadata": {
+              "durationMs": 1014896,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "land_b02",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-19T16:31:10.637Z",
+          "endedAt": "2026-12-19T16:32:32.983Z",
+          "input": {
+            "id": "tool_call_1fe2ab83-16ca-4a99-8fb8-eae74b695952",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "reasons": [],
+              "tscErrors": 0,
+              "deprecatedLeft": 0,
+              "tests": {
+                "files": [
+                  "server/routes/user/index.test.ts",
+                  "server/routes/user/usersettings.test.ts"
+                ],
+                "exit": 0,
+                "changedLines": {
+                  "total": 162,
+                  "uncovered": [
+                    "server/routes/user/usersettings.test.ts:263",
+                    "server/routes/user/usersettings.test.ts:264",
+                    "server/routes/user/usersettings.test.ts:265",
+                    "server/routes/user/usersettings.test.ts:266",
+                    "server/routes/user/usersettings.test.ts:267",
+                    "server/routes/user/usersettings.test.ts:268",
+                    "server/routes/user/usersettings.test.ts:269",
+                    "server/routes/user/usersettings.ts:398",
+                    "server/routes/user/usersettings.ts:577"
+                  ]
+                }
+              }
+            },
+            "metadata": {
+              "durationMs": 1014896,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_1186dba6-9510-43f4-ba76-97547908de27",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "committed",
+              "sha": "e46582d8012cb431cb22dbe241a0f0134455f228"
+            },
+            "metadata": {
+              "durationMs": 82159,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_1186dba6-9510-43f4-ba76-97547908de27",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "committed",
+              "sha": "e46582d8012cb431cb22dbe241a0f0134455f228"
+            },
+            "metadata": {
+              "durationMs": 82159,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "gate_b02",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-19T16:32:32.996Z",
+          "endedAt": "2026-12-19T16:39:59.974Z",
+          "input": {
+            "id": "tool_call_1186dba6-9510-43f4-ba76-97547908de27",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "committed",
+              "sha": "e46582d8012cb431cb22dbe241a0f0134455f228"
+            },
+            "metadata": {
+              "durationMs": 82159,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_f0238c53-bc47-4135-8535-7965420eacf5",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "status": "ERROR",
+              "reason": "quality gate failed: new_coverage 47.8 (limit 80)",
+              "conditions": [
+                {
+                  "status": "OK",
+                  "metricKey": "new_reliability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_maintainability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "ERROR",
+                  "metricKey": "new_coverage",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "80",
+                  "actualValue": "47.8"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_duplicated_lines_density",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "3",
+                  "actualValue": "0.0"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_hotspots_reviewed",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "100",
+                  "actualValue": "100.0"
+                }
+              ],
+              "issues": [
+                {
+                  "key": "AaKPLBWov2QS2ug_TZCA",
+                  "rule": "external_landing-crew-scout:deprecated-findoptionsselectbystring",
+                  "severity": "MEDIUM",
+                  "file": "server/routes/user/usersettings.test.ts",
+                  "line": 144,
+                  "message": "Deprecated typeorm use: FindOptionsSelectByString (type alias)"
+                },
+                {
+                  "key": "AaKPLBWov2QS2ug_TZCB",
+                  "rule": "external_landing-crew-scout:deprecated-findoptionsselectbystring",
+                  "severity": "MEDIUM",
+                  "file": "server/routes/user/usersettings.test.ts",
+                  "line": 343,
+                  "message": "Deprecated typeorm use: FindOptionsSelectByString (type alias)"
+                },
+                {
+                  "key": "AaKPLBWov2QS2ug_TZCC",
+                  "rule": "external_landing-crew-scout:deprecated-findoptionsselectbystring",
+                  "severity": "MEDIUM",
+                  "file": "server/routes/user/usersettings.test.ts",
+                  "line": 385,
+                  "message": "Deprecated typeorm use: FindOptionsSelectByString (type alias)"
+                },
+                {
+                  "key": "AaKPLBWov2QS2ug_TZCD",
+                  "rule": "external_landing-crew-scout:deprecated-findoptionsselectbystring",
+                  "severity": "MEDIUM",
+                  "file": "server/routes/user/usersettings.test.ts",
+                  "line": 405,
+                  "message": "Deprecated typeorm use: FindOptionsSelectByString (type alias)"
+                }
+              ],
+              "analysisId": "7c4ce4df-05e8-41c2-82c8-99bd2a2a0fbd",
+              "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=2",
+              "rounds": 0
+            },
+            "metadata": {
+              "durationMs": 446859,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_f0238c53-bc47-4135-8535-7965420eacf5",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "status": "ERROR",
+              "reason": "quality gate failed: new_coverage 47.8 (limit 80)",
+              "conditions": [
+                {
+                  "status": "OK",
+                  "metricKey": "new_reliability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_maintainability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "ERROR",
+                  "metricKey": "new_coverage",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "80",
+                  "actualValue": "47.8"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_duplicated_lines_density",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "3",
+                  "actualValue": "0.0"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_hotspots_reviewed",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "100",
+                  "actualValue": "100.0"
+                }
+              ],
+              "issues": [
+                {
+                  "key": "AaKPLBWov2QS2ug_TZCA",
+                  "rule": "external_landing-crew-scout:deprecated-findoptionsselectbystring",
+                  "severity": "MEDIUM",
+                  "file": "server/routes/user/usersettings.test.ts",
+                  "line": 144,
+                  "message": "Deprecated typeorm use: FindOptionsSelectByString (type alias)"
+                },
+                {
+                  "key": "AaKPLBWov2QS2ug_TZCB",
+                  "rule": "external_landing-crew-scout:deprecated-findoptionsselectbystring",
+                  "severity": "MEDIUM",
+                  "file": "server/routes/user/usersettings.test.ts",
+                  "line": 343,
+                  "message": "Deprecated typeorm use: FindOptionsSelectByString (type alias)"
+                },
+                {
+                  "key": "AaKPLBWov2QS2ug_TZCC",
+                  "rule": "external_landing-crew-scout:deprecated-findoptionsselectbystring",
+                  "severity": "MEDIUM",
+                  "file": "server/routes/user/usersettings.test.ts",
+                  "line": 385,
+                  "message": "Deprecated typeorm use: FindOptionsSelectByString (type alias)"
+                },
+                {
+                  "key": "AaKPLBWov2QS2ug_TZCD",
+                  "rule": "external_landing-crew-scout:deprecated-findoptionsselectbystring",
+                  "severity": "MEDIUM",
+                  "file": "server/routes/user/usersettings.test.ts",
+                  "line": 405,
+                  "message": "Deprecated typeorm use: FindOptionsSelectByString (type alias)"
+                }
+              ],
+              "analysisId": "7c4ce4df-05e8-41c2-82c8-99bd2a2a0fbd",
+              "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=2",
+              "rounds": 0
+            },
+            "metadata": {
+              "durationMs": 446859,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "full_tests",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-19T16:39:59.979Z",
+          "endedAt": "2026-12-19T16:40:00.077Z",
+          "input": {
+            "id": "tool_call_f0238c53-bc47-4135-8535-7965420eacf5",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "status": "ERROR",
+              "reason": "quality gate failed: new_coverage 47.8 (limit 80)",
+              "conditions": [
+                {
+                  "status": "OK",
+                  "metricKey": "new_reliability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_maintainability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "ERROR",
+                  "metricKey": "new_coverage",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "80",
+                  "actualValue": "47.8"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_duplicated_lines_density",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "3",
+                  "actualValue": "0.0"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_hotspots_reviewed",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "100",
+                  "actualValue": "100.0"
+                }
+              ],
+              "issues": [
+                {
+                  "key": "AaKPLBWov2QS2ug_TZCA",
+                  "rule": "external_landing-crew-scout:deprecated-findoptionsselectbystring",
+                  "severity": "MEDIUM",
+                  "file": "server/routes/user/usersettings.test.ts",
+                  "line": 144,
+                  "message": "Deprecated typeorm use: FindOptionsSelectByString (type alias)"
+                },
+                {
+                  "key": "AaKPLBWov2QS2ug_TZCB",
+                  "rule": "external_landing-crew-scout:deprecated-findoptionsselectbystring",
+                  "severity": "MEDIUM",
+                  "file": "server/routes/user/usersettings.test.ts",
+                  "line": 343,
+                  "message": "Deprecated typeorm use: FindOptionsSelectByString (type alias)"
+                },
+                {
+                  "key": "AaKPLBWov2QS2ug_TZCC",
+                  "rule": "external_landing-crew-scout:deprecated-findoptionsselectbystring",
+                  "severity": "MEDIUM",
+                  "file": "server/routes/user/usersettings.test.ts",
+                  "line": 385,
+                  "message": "Deprecated typeorm use: FindOptionsSelectByString (type alias)"
+                },
+                {
+                  "key": "AaKPLBWov2QS2ug_TZCD",
+                  "rule": "external_landing-crew-scout:deprecated-findoptionsselectbystring",
+                  "severity": "MEDIUM",
+                  "file": "server/routes/user/usersettings.test.ts",
+                  "line": 405,
+                  "message": "Deprecated typeorm use: FindOptionsSelectByString (type alias)"
+                }
+              ],
+              "analysisId": "7c4ce4df-05e8-41c2-82c8-99bd2a2a0fbd",
+              "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=2",
+              "rounds": 0
+            },
+            "metadata": {
+              "durationMs": 446859,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_7cb1b3ea-934f-4ede-bcb3-f034e60a222e",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "not run",
+              "head": "2c38016bc109fe0be7481a45e4c1f6533d480997",
+              "exit": null,
+              "reason": "nothing landed"
+            },
+            "metadata": {
+              "durationMs": 71,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_7cb1b3ea-934f-4ede-bcb3-f034e60a222e",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "not run",
+              "head": "2c38016bc109fe0be7481a45e4c1f6533d480997",
+              "exit": null,
+              "reason": "nothing landed"
+            },
+            "metadata": {
+              "durationMs": 71,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "report",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-19T16:40:00.080Z",
+          "endedAt": "2026-12-19T16:40:00.193Z",
+          "input": {
+            "id": "tool_call_7cb1b3ea-934f-4ede-bcb3-f034e60a222e",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "not run",
+              "head": "2c38016bc109fe0be7481a45e4c1f6533d480997",
+              "exit": null,
+              "reason": "nothing landed"
+            },
+            "metadata": {
+              "durationMs": 71,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_d73bd7fe-07e2-4957-b4cd-4e651ea182dd",
+            "name": "report",
+            "ok": true,
+            "content": {
+              "verdict": "NOTHING LANDED",
+              "reasons": [
+                "1 batch refused"
+              ],
+              "fixed": 0,
+              "committed": 0,
+              "refused": 1,
+              "deferred": 0,
+              "unfinished": 0,
+              "activeMs": 1621115
+            },
+            "metadata": {
+              "durationMs": 86,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_d73bd7fe-07e2-4957-b4cd-4e651ea182dd",
+            "name": "report",
+            "ok": true,
+            "content": {
+              "verdict": "NOTHING LANDED",
+              "reasons": [
+                "1 batch refused"
+              ],
+              "fixed": 0,
+              "committed": 0,
+              "refused": 1,
+              "deferred": 0,
+              "unfinished": 0,
+              "activeMs": 1621115
+            },
+            "metadata": {
+              "durationMs": 86,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 8,
+          "startedAt": "2026-12-19T16:40:00.196Z",
+          "endedAt": "2026-12-19T16:40:00.198Z",
+          "input": {
+            "verdict": "NOTHING LANDED",
+            "reasons": [
+              "1 batch refused"
+            ],
+            "fixed": 0,
+            "committed": 0,
+            "refused": 1,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 1621115
+          },
+          "output": {
+            "verdict": "NOTHING LANDED",
+            "reasons": [
+              "1 batch refused"
+            ],
+            "fixed": 0,
+            "committed": 0,
+            "refused": 1,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 1621115
+          }
+        }
+      ],
+      "toolJournalRunId": "workflow_lineage_a817db69-2035-45a0-be7f-896c06dff0bd"
+    },
+    "graphFingerprint": "bf757493d82c7106e3fadbbca4c0940799ab540d62974be3dcada6c4635f9e07"
+  }
+}
