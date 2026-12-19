@@ -1,9 +1,8 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 import { stillOpen } from './scout-sonar.mjs';
 
-const issue = (key, line) => ({ key, rule: 'typescript:S9383', component: 'me_app:server/a.ts', message: 'Handle it.', hash: createHash('md5').update(line.replace(/\s/g, '')).digest('hex') });
+const issue = (key, line) => ({ key, rule: 'typescript:S9383', component: 'me_app:server/a.ts', message: 'Handle it.', flagged: line });
 const open = (text, ...issues) => stillOpen(issues, () => text).map((h) => [h.id, h.line]);
 
 test('a SonarQube bug counts as open until its call is handled, even when lines move', () => {
