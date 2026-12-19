@@ -31,9 +31,9 @@ flowchart LR
 
 | Role | What it does |
 |---|---|
-| Scout | Finds work with the target's own type checker: deprecated uses before the upgrade, compile errors after it, then scenarios that behave differently. It sees deprecated type aliases that SonarQube rule S1874 does not (72 uses against 8 expected in seerr). |
+| Scout | Finds work with the target's own type checker: deprecated uses before the upgrade, compile errors after it, then scenarios that behave differently, then bugs SonarQube already reports. It sees deprecated type aliases that SonarQube rule S1874 does not (72 uses against 8 expected in seerr). |
 | Migrator | Sends one small batch to `tirion --prompt`. Its session id is saved as soon as Tirion prints it. |
-| Verifier | Checks that only allowed files changed and that nothing was silenced (`eslint-disable`, `@ts-ignore`, `NOSONAR`, `any`, skipped tests). Then it runs `tsc`, ESLint, the Scout again, and every test that imports a changed file. |
+| Verifier | Checks that only allowed files changed and that nothing was silenced (`eslint-disable`, `@ts-ignore`, `NOSONAR`, `any`, skipped tests). Then it runs `tsc`, ESLint, the Scout again, and every test that imports a changed file. If more than 20% of the changed lines are not run by any test, Tirion has to add one. |
 | Lander | One commit per batch, with the Tirion session id in the message. |
 | Gate | Scans the PR with SonarQube. Findings go back to the same Tirion session and the result is scanned again. A batch that still fails is reverted. |
 | Herald | Writes the [morning report](#the-morning-report) from the logs. Fixed rules decide the verdict. |
@@ -93,7 +93,16 @@ node --env-file=.env crew/night.mjs \
 - Without `--pr-repo` nothing is pushed and the report says that the gate did not run.
 - Another package needs a short replacement guide in [crew/migrations/](crew/migrations/).
 - All options are at the top of [crew/night.mjs](crew/night.mjs). SonarQube setup: [docs/sonarqube-setup.md](docs/sonarqube-setup.md).
-- [crew/shift.mjs](crew/shift.mjs) chains several nights into one unattended, resumable run.
+
+## A whole shift
+
+[crew/shift.mjs](crew/shift.mjs) runs these phases one after another. The seerr shift is [shifts/shift1.json](shifts/shift1.json).
+
+1. **Deprecations**, on the old TypeORM version, where the app still works.
+2. **Bump** to TypeORM 1.1.4 and the new driver.
+3. **Compile errors** that are left.
+4. **Behaviour**: scenarios that answer differently than before.
+5. **SonarQube bugs** that were already in the server code: 47, of which 42 are promises whose failure nobody handles.
 
 ## Logs
 
@@ -104,6 +113,8 @@ Everything in [runs/](runs/) is raw output, failures included.
 | [night0](runs/night0/) | Free quota ran out. Nothing landed. |
 | [night1](runs/night1/) | First batch verified, then seerr's interactive commit prompt stopped the night. |
 | [night2](runs/night2/) | Full loop with real SonarQube scans, including the force-kill above. |
+| [trial1](runs/trial1/) | One batch landed. One was refused: we told Tirion to add tests and, in the same message, to edit only another file. It pointed out the conflict. Stopped by hand to fix that. |
+| [trial2](runs/trial2/) | The refused batch again. Tirion added the tests, but SonarQube sent it back at 47.8% coverage, partly because we had not uploaded the coverage of the earlier batch. Fixed since. |
 
 ## Limits
 
