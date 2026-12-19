@@ -54,7 +54,7 @@ else if (mode === 'stall') {
       .replace(/\bexist\b/g, 'exists')
       .replace(/import \{([^}]*)\}/g, (_, names) => `import { ${[...new Set(names.split(',').map((n) => n.trim()).filter(Boolean))].join(', ')} }`)
       .replace(/relations: \[([^\]]*)\]/g, (_, list) => `relations: { ${list.split(',').map((s) => `${s.trim().replace(/'/g, '')}: true`).join(', ')} }`);
-    if (process.env.FAKE_TIRION_STAGES) process.on('exit', () => spawnSync('git', process.env.FAKE_TIRION_STAGES === 'commit' ? ['commit', '-qam', 'mine'] : ['add', '-A']));
+    if (process.env.FAKE_TIRION_STAGES) process.on('exit', () => spawnSync(process.env.GIT_EXE ?? 'git', process.env.FAKE_TIRION_STAGES === 'commit' ? ['commit', '-qam', 'mine'] : ['add', '-A']));
     writeFileSync(f, prompt.includes('SonarQube found') ? `${src}// tidied\n` : src);
   }
   finish(0);
