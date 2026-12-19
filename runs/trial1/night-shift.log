@@ -1,0 +1,27 @@
+2026-12-19T15:18:31.999Z shift started: deprecations, bump, compile-errors, behaviour
+2026-12-19T15:18:32.002Z deprecations: started
+2026-12-19T15:18:48.697Z scout.planned deprecatedUses=72 batches=9
+2026-12-19T15:18:48.908Z night.started repo=C:\Users\daksh\OneDrive\Desktop\nightshift\landing-crew\work\seerr head=a60e1da6
+2026-12-19T15:18:49.421Z migrate.started batch=b01 files=["server/entity/MediaRequest.ts","server/entity/User.ts","server/routes/movie.ts","server/routes/tv.ts"] uses=5 attempt=1 model=gpt-6-luna resume=null
+2026-12-19T15:18:56.950Z migrate.session batch=b01 session=sess_b1e82bf19d42c5b3
+2026-12-19T15:20:33.209Z migrate.done batch=b01 model=gpt-6-luna exit=0 classification=success session=sess_b1e82bf19d42c5b3 changed=["server/entity/MediaRequest.ts","server/entity/User.ts","server/routes/movie.ts","server/routes/tv.ts"]
+2026-12-19T15:32:09.192Z verify.pass batch=b01 reasons=[]
+2026-12-19T15:32:59.498Z land.committed batch=b01 status=committed sha=db9c0f3a889cf0c07b3a94af2a2065ab7cab5d18
+2026-12-19T15:33:10.357Z gate.pull-request number=2 repo=Dakshhhhh-ops/seerr
+2026-12-19T15:33:10.363Z gate.started batch=b01 pullRequest=2 round=0
+2026-12-19T15:37:22.883Z gate.done batch=b01 status=OK reason=quality gate passed issues=0 rounds=0
+2026-12-19T15:37:23.403Z migrate.started batch=b02 files=["server/routes/user/usersettings.ts"] uses=6 attempt=1 model=gpt-6-luna resume=null
+2026-12-19T15:37:30.736Z migrate.session batch=b02 session=sess_4f0b2cc5eed531a0
+2026-12-19T15:38:28.942Z migrate.done batch=b02 model=gpt-6-luna exit=0 classification=success session=sess_4f0b2cc5eed531a0 changed=["server/routes/user/usersettings.ts"]
+2026-12-19T15:42:28.351Z verify.fail batch=b02 reasons=["no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:292, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:433, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"]
+2026-12-19T15:42:28.361Z verify.repair batch=b02 round=1 reasons=["no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:292, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:433, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"]
+2026-12-19T15:42:28.376Z migrate.started batch=b02 files=["server/routes/user/usersettings.ts"] uses=6 attempt=2 model=gpt-6-luna resume=sess_4f0b2cc5eed531a0
+2026-12-19T15:43:36.490Z repair.done batch=b02 model=gpt-6-luna outcome=ok exit=0
+2026-12-19T15:45:37.669Z verify.fail batch=b02 reasons=["no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:292, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:433, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"]
+2026-12-19T15:45:37.677Z verify.repair batch=b02 round=2 reasons=["no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:292, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:433, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"]
+2026-12-19T15:45:37.688Z migrate.started batch=b02 files=["server/routes/user/usersettings.ts"] uses=6 attempt=3 model=gpt-6-luna resume=sess_4f0b2cc5eed531a0
+2026-12-19T15:47:57.504Z repair.done batch=b02 model=gpt-6-luna outcome=ok exit=0
+2026-12-19T15:49:27.809Z verify.fail batch=b02 reasons=["no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:292, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:433, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"]
+2026-12-19T15:49:28.623Z land.refused batch=b02 status=refused reasons=["no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:292, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:433, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"]
+2026-12-19T15:49:29.129Z migrate.started batch=b03 files=["server/lib/availabilitySync.test.ts"] uses=28 attempt=1 model=gpt-6-luna resume=null
+2026-12-19T15:49:34.619Z migrate.session batch=b03 session=sess_b46c11bbb3b1e7a5

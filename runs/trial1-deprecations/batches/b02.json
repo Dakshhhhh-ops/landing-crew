@@ -1,0 +1,91 @@
+{
+  "id": "b02",
+  "attempts": 3,
+  "startSha": "db9c0f3a889cf0c07b3a94af2a2065ab7cab5d18",
+  "sessionId": "sess_4f0b2cc5eed531a0",
+  "usage": {
+    "input": 401119,
+    "output": 14781,
+    "requests": 23
+  },
+  "sessionUsage": {
+    "id": "sess_4f0b2cc5eed531a0",
+    "input": 401119,
+    "output": 14781,
+    "requests": 23
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    },
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    },
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_4f0b2cc5eed531a0",
+    "changedFiles": [
+      "server/routes/user/usersettings.ts"
+    ],
+    "usage": {
+      "input": 401119,
+      "output": 14781,
+      "requests": 23
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "repairs": 2,
+  "repairReasons": [
+    [
+      "no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:292, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:433, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+    ],
+    [
+      "no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:292, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:433, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+    ]
+  ],
+  "verified": {
+    "ok": false,
+    "reasons": [
+      "no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:292, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:433, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+    ],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/routes/user/index.test.ts",
+        "server/routes/user/usersettings.test.ts"
+      ],
+      "exit": 0,
+      "changedLines": {
+        "total": 6,
+        "uncovered": [
+          "server/routes/user/usersettings.ts:207",
+          "server/routes/user/usersettings.ts:292",
+          "server/routes/user/usersettings.ts:398",
+          "server/routes/user/usersettings.ts:433",
+          "server/routes/user/usersettings.ts:577"
+        ]
+      }
+    }
+  },
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:292, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:433, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+    ]
+  }
+}

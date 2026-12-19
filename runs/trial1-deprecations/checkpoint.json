@@ -1,0 +1,1271 @@
+{
+  "workflowRunId": "workflow_run_af4c5c8a-c1ec-41b5-8915-f73f0393e717",
+  "checkpoint": {
+    "id": "workflow_checkpoint_3435245c-7271-4f91-91a7-a9d577458ad3",
+    "phase": "after_superstep",
+    "superstep": 9,
+    "createdAt": "2026-12-19T15:49:28.670Z",
+    "completedNodeIds": [
+      "input",
+      "scout",
+      "migrate_b01",
+      "verify_b01",
+      "land_b01",
+      "gate_b01",
+      "migrate_b02",
+      "verify_b02",
+      "land_b02",
+      "gate_b02"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout",
+      "migrate_b01",
+      "verify_b01",
+      "land_b01",
+      "gate_b01",
+      "migrate_b02",
+      "verify_b02",
+      "land_b02",
+      "gate_b02"
+    ],
+    "matchedEdgeIds": [
+      "input-scout",
+      "scout-migrate-b01",
+      "migrate-b01-verify-b01",
+      "verify-b01-land-b01",
+      "land-b01-gate-b01",
+      "gate-b01-migrate-b02",
+      "migrate-b02-verify-b02",
+      "verify-b02-land-b02",
+      "land-b02-gate-b02",
+      "gate-b02-migrate-b03"
+    ],
+    "nextNodeIds": [
+      "migrate_b03"
+    ],
+    "state": {
+      "input": {
+        "night": "trial1-deprecations"
+      },
+      "nodes": {
+        "input": {
+          "night": "trial1-deprecations"
+        },
+        "scout": {
+          "id": "tool_call_1c96d977-d221-4b41-8b20-3098e83e32c9",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "total": 72,
+            "batches": 9
+          },
+          "metadata": {
+            "durationMs": 3,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "migrate_b01": {
+          "id": "tool_call_350b024f-efc0-4cca-ad70-9da042f7b1bd",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "sessionId": "sess_b1e82bf19d42c5b3",
+            "changedFiles": [
+              "server/entity/MediaRequest.ts",
+              "server/entity/User.ts",
+              "server/routes/movie.ts",
+              "server/routes/tv.ts"
+            ],
+            "usage": {
+              "input": 220235,
+              "output": 3766,
+              "requests": 10
+            },
+            "exit": 0,
+            "classification": "success",
+            "outcome": {
+              "status": "completed"
+            }
+          },
+          "metadata": {
+            "durationMs": 104221,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 24060000
+            }
+          }
+        },
+        "verify_b01": {
+          "id": "tool_call_3e328dc9-aee7-4da0-8c7c-aacb9f2c7ef1",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "reasons": [],
+            "tscErrors": 0,
+            "deprecatedLeft": 0,
+            "tests": {
+              "files": [
+                "server/api/jellyfin.test.ts",
+                "server/entity/MediaRequest.test.ts",
+                "server/lib/availabilitySync.test.ts",
+                "server/lib/scanners/baseScanner.test.ts",
+                "server/lib/scanners/jellyfin/jellyfin.test.ts",
+                "server/lib/scanners/plex/plex.test.ts",
+                "server/lib/scanners/radarr/radarr.test.ts",
+                "server/lib/scanners/sonarr/sonarr.test.ts",
+                "server/lib/watchlistsync.test.ts",
+                "server/routes/auth.test.ts",
+                "server/routes/blocklist.test.ts",
+                "server/routes/issue.test.ts",
+                "server/routes/media.test.ts",
+                "server/routes/mediaInfo.test.ts",
+                "server/routes/request.test.ts",
+                "server/routes/user/index.test.ts",
+                "server/routes/user/usersettings.test.ts",
+                "server/subscriber/MediaSubscriber.test.ts",
+                "server/utils/seedTestDb.test.ts"
+              ],
+              "exit": 0,
+              "changedLines": {
+                "total": 15,
+                "uncovered": [
+                  "server/entity/MediaRequest.ts:179",
+                  "server/entity/User.ts:122"
+                ]
+              }
+            }
+          },
+          "metadata": {
+            "durationMs": 695961,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 14660000
+            }
+          }
+        },
+        "land_b01": {
+          "id": "tool_call_26ae0a58-0bd8-403f-bc46-00fc4fc0e7f8",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "status": "committed",
+            "sha": "db9c0f3a889cf0c07b3a94af2a2065ab7cab5d18"
+          },
+          "metadata": {
+            "durationMs": 50186,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId"
+            }
+          }
+        },
+        "gate_b01": {
+          "id": "tool_call_3d869c1b-9b8a-4a1f-b54d-6e35aad04efd",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "status": "OK",
+            "reason": "quality gate passed",
+            "conditions": [
+              {
+                "status": "OK",
+                "metricKey": "new_reliability_rating",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "1",
+                "actualValue": "1"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_security_rating",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "1",
+                "actualValue": "1"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_maintainability_rating",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "1",
+                "actualValue": "1"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_coverage",
+                "comparator": "LT",
+                "periodIndex": 1,
+                "errorThreshold": "80",
+                "actualValue": "88.2"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_duplicated_lines_density",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "3",
+                "actualValue": "0.0"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_security_hotspots_reviewed",
+                "comparator": "LT",
+                "periodIndex": 1,
+                "errorThreshold": "100",
+                "actualValue": "100.0"
+              }
+            ],
+            "issues": [],
+            "analysisId": "f63a83bd-2629-47a0-b3d5-1183a3667b61",
+            "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=2",
+            "rounds": 0
+          },
+          "metadata": {
+            "durationMs": 263350,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 14660000
+            }
+          }
+        },
+        "migrate_b02": {
+          "id": "tool_call_adbbadb4-130a-410f-a8c0-6ffc777a8ff2",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "sessionId": "sess_4f0b2cc5eed531a0",
+            "changedFiles": [
+              "server/routes/user/usersettings.ts"
+            ],
+            "usage": {
+              "input": 88699,
+              "output": 1092,
+              "requests": 8
+            },
+            "exit": 0,
+            "classification": "success",
+            "outcome": {
+              "status": "completed"
+            }
+          },
+          "metadata": {
+            "durationMs": 66012,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 24060000
+            }
+          }
+        },
+        "verify_b02": {
+          "id": "tool_call_820d2ba9-4660-407d-bc71-f9ec0a17a4e5",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "ok": false,
+            "reasons": [
+              "no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:292, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:433, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+            ],
+            "tscErrors": 0,
+            "deprecatedLeft": 0,
+            "tests": {
+              "files": [
+                "server/routes/user/index.test.ts",
+                "server/routes/user/usersettings.test.ts"
+              ],
+              "exit": 0,
+              "changedLines": {
+                "total": 6,
+                "uncovered": [
+                  "server/routes/user/usersettings.ts:207",
+                  "server/routes/user/usersettings.ts:292",
+                  "server/routes/user/usersettings.ts:398",
+                  "server/routes/user/usersettings.ts:433",
+                  "server/routes/user/usersettings.ts:577"
+                ]
+              }
+            }
+          },
+          "metadata": {
+            "durationMs": 658854,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 14660000
+            }
+          }
+        },
+        "land_b02": {
+          "id": "tool_call_72b978f0-431a-445b-b64c-eebbb180d550",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "status": "refused",
+            "reasons": [
+              "no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:292, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:433, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+            ]
+          },
+          "metadata": {
+            "durationMs": 728,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId"
+            }
+          }
+        },
+        "gate_b02": {
+          "id": "tool_call_492a3243-f0e0-433c-8020-8c7e5838c258",
+          "name": "gate",
+          "ok": true,
+          "content": null,
+          "metadata": {
+            "durationMs": 1,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 14660000
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-19T15:18:48.918Z",
+          "endedAt": "2026-12-19T15:18:48.923Z",
+          "input": {
+            "night": "trial1-deprecations"
+          },
+          "output": {
+            "night": "trial1-deprecations"
+          }
+        },
+        {
+          "nodeId": "scout",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-19T15:18:48.928Z",
+          "endedAt": "2026-12-19T15:18:48.972Z",
+          "input": {
+            "night": "trial1-deprecations"
+          },
+          "output": {
+            "id": "tool_call_1c96d977-d221-4b41-8b20-3098e83e32c9",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 72,
+              "batches": 9
+            },
+            "metadata": {
+              "durationMs": 3,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_1c96d977-d221-4b41-8b20-3098e83e32c9",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 72,
+              "batches": 9
+            },
+            "metadata": {
+              "durationMs": 3,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-19T15:18:48.976Z",
+          "endedAt": "2026-12-19T15:20:33.222Z",
+          "input": {
+            "id": "tool_call_1c96d977-d221-4b41-8b20-3098e83e32c9",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 72,
+              "batches": 9
+            },
+            "metadata": {
+              "durationMs": 3,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_350b024f-efc0-4cca-ad70-9da042f7b1bd",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_b1e82bf19d42c5b3",
+              "changedFiles": [
+                "server/entity/MediaRequest.ts",
+                "server/entity/User.ts",
+                "server/routes/movie.ts",
+                "server/routes/tv.ts"
+              ],
+              "usage": {
+                "input": 220235,
+                "output": 3766,
+                "requests": 10
+              },
+              "exit": 0,
+              "classification": "success",
+              "outcome": {
+                "status": "completed"
+              }
+            },
+            "metadata": {
+              "durationMs": 104221,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_350b024f-efc0-4cca-ad70-9da042f7b1bd",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_b1e82bf19d42c5b3",
+              "changedFiles": [
+                "server/entity/MediaRequest.ts",
+                "server/entity/User.ts",
+                "server/routes/movie.ts",
+                "server/routes/tv.ts"
+              ],
+              "usage": {
+                "input": 220235,
+                "output": 3766,
+                "requests": 10
+              },
+              "exit": 0,
+              "classification": "success",
+              "outcome": {
+                "status": "completed"
+              }
+            },
+            "metadata": {
+              "durationMs": 104221,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-19T15:20:33.226Z",
+          "endedAt": "2026-12-19T15:32:09.274Z",
+          "input": {
+            "id": "tool_call_350b024f-efc0-4cca-ad70-9da042f7b1bd",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_b1e82bf19d42c5b3",
+              "changedFiles": [
+                "server/entity/MediaRequest.ts",
+                "server/entity/User.ts",
+                "server/routes/movie.ts",
+                "server/routes/tv.ts"
+              ],
+              "usage": {
+                "input": 220235,
+                "output": 3766,
+                "requests": 10
+              },
+              "exit": 0,
+              "classification": "success",
+              "outcome": {
+                "status": "completed"
+              }
+            },
+            "metadata": {
+              "durationMs": 104221,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_3e328dc9-aee7-4da0-8c7c-aacb9f2c7ef1",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "reasons": [],
+              "tscErrors": 0,
+              "deprecatedLeft": 0,
+              "tests": {
+                "files": [
+                  "server/api/jellyfin.test.ts",
+                  "server/entity/MediaRequest.test.ts",
+                  "server/lib/availabilitySync.test.ts",
+                  "server/lib/scanners/baseScanner.test.ts",
+                  "server/lib/scanners/jellyfin/jellyfin.test.ts",
+                  "server/lib/scanners/plex/plex.test.ts",
+                  "server/lib/scanners/radarr/radarr.test.ts",
+                  "server/lib/scanners/sonarr/sonarr.test.ts",
+                  "server/lib/watchlistsync.test.ts",
+                  "server/routes/auth.test.ts",
+                  "server/routes/blocklist.test.ts",
+                  "server/routes/issue.test.ts",
+                  "server/routes/media.test.ts",
+                  "server/routes/mediaInfo.test.ts",
+                  "server/routes/request.test.ts",
+                  "server/routes/user/index.test.ts",
+                  "server/routes/user/usersettings.test.ts",
+                  "server/subscriber/MediaSubscriber.test.ts",
+                  "server/utils/seedTestDb.test.ts"
+                ],
+                "exit": 0,
+                "changedLines": {
+                  "total": 15,
+                  "uncovered": [
+                    "server/entity/MediaRequest.ts:179",
+                    "server/entity/User.ts:122"
+                  ]
+                }
+              }
+            },
+            "metadata": {
+              "durationMs": 695961,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_3e328dc9-aee7-4da0-8c7c-aacb9f2c7ef1",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "reasons": [],
+              "tscErrors": 0,
+              "deprecatedLeft": 0,
+              "tests": {
+                "files": [
+                  "server/api/jellyfin.test.ts",
+                  "server/entity/MediaRequest.test.ts",
+                  "server/lib/availabilitySync.test.ts",
+                  "server/lib/scanners/baseScanner.test.ts",
+                  "server/lib/scanners/jellyfin/jellyfin.test.ts",
+                  "server/lib/scanners/plex/plex.test.ts",
+                  "server/lib/scanners/radarr/radarr.test.ts",
+                  "server/lib/scanners/sonarr/sonarr.test.ts",
+                  "server/lib/watchlistsync.test.ts",
+                  "server/routes/auth.test.ts",
+                  "server/routes/blocklist.test.ts",
+                  "server/routes/issue.test.ts",
+                  "server/routes/media.test.ts",
+                  "server/routes/mediaInfo.test.ts",
+                  "server/routes/request.test.ts",
+                  "server/routes/user/index.test.ts",
+                  "server/routes/user/usersettings.test.ts",
+                  "server/subscriber/MediaSubscriber.test.ts",
+                  "server/utils/seedTestDb.test.ts"
+                ],
+                "exit": 0,
+                "changedLines": {
+                  "total": 15,
+                  "uncovered": [
+                    "server/entity/MediaRequest.ts:179",
+                    "server/entity/User.ts:122"
+                  ]
+                }
+              }
+            },
+            "metadata": {
+              "durationMs": 695961,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "land_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-19T15:32:09.281Z",
+          "endedAt": "2026-12-19T15:32:59.515Z",
+          "input": {
+            "id": "tool_call_3e328dc9-aee7-4da0-8c7c-aacb9f2c7ef1",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "reasons": [],
+              "tscErrors": 0,
+              "deprecatedLeft": 0,
+              "tests": {
+                "files": [
+                  "server/api/jellyfin.test.ts",
+                  "server/entity/MediaRequest.test.ts",
+                  "server/lib/availabilitySync.test.ts",
+                  "server/lib/scanners/baseScanner.test.ts",
+                  "server/lib/scanners/jellyfin/jellyfin.test.ts",
+                  "server/lib/scanners/plex/plex.test.ts",
+                  "server/lib/scanners/radarr/radarr.test.ts",
+                  "server/lib/scanners/sonarr/sonarr.test.ts",
+                  "server/lib/watchlistsync.test.ts",
+                  "server/routes/auth.test.ts",
+                  "server/routes/blocklist.test.ts",
+                  "server/routes/issue.test.ts",
+                  "server/routes/media.test.ts",
+                  "server/routes/mediaInfo.test.ts",
+                  "server/routes/request.test.ts",
+                  "server/routes/user/index.test.ts",
+                  "server/routes/user/usersettings.test.ts",
+                  "server/subscriber/MediaSubscriber.test.ts",
+                  "server/utils/seedTestDb.test.ts"
+                ],
+                "exit": 0,
+                "changedLines": {
+                  "total": 15,
+                  "uncovered": [
+                    "server/entity/MediaRequest.ts:179",
+                    "server/entity/User.ts:122"
+                  ]
+                }
+              }
+            },
+            "metadata": {
+              "durationMs": 695961,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_26ae0a58-0bd8-403f-bc46-00fc4fc0e7f8",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "committed",
+              "sha": "db9c0f3a889cf0c07b3a94af2a2065ab7cab5d18"
+            },
+            "metadata": {
+              "durationMs": 50186,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_26ae0a58-0bd8-403f-bc46-00fc4fc0e7f8",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "committed",
+              "sha": "db9c0f3a889cf0c07b3a94af2a2065ab7cab5d18"
+            },
+            "metadata": {
+              "durationMs": 50186,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "gate_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-19T15:32:59.519Z",
+          "endedAt": "2026-12-19T15:37:22.906Z",
+          "input": {
+            "id": "tool_call_26ae0a58-0bd8-403f-bc46-00fc4fc0e7f8",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "committed",
+              "sha": "db9c0f3a889cf0c07b3a94af2a2065ab7cab5d18"
+            },
+            "metadata": {
+              "durationMs": 50186,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_3d869c1b-9b8a-4a1f-b54d-6e35aad04efd",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "status": "OK",
+              "reason": "quality gate passed",
+              "conditions": [
+                {
+                  "status": "OK",
+                  "metricKey": "new_reliability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_maintainability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_coverage",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "80",
+                  "actualValue": "88.2"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_duplicated_lines_density",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "3",
+                  "actualValue": "0.0"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_hotspots_reviewed",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "100",
+                  "actualValue": "100.0"
+                }
+              ],
+              "issues": [],
+              "analysisId": "f63a83bd-2629-47a0-b3d5-1183a3667b61",
+              "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=2",
+              "rounds": 0
+            },
+            "metadata": {
+              "durationMs": 263350,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_3d869c1b-9b8a-4a1f-b54d-6e35aad04efd",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "status": "OK",
+              "reason": "quality gate passed",
+              "conditions": [
+                {
+                  "status": "OK",
+                  "metricKey": "new_reliability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_maintainability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_coverage",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "80",
+                  "actualValue": "88.2"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_duplicated_lines_density",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "3",
+                  "actualValue": "0.0"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_hotspots_reviewed",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "100",
+                  "actualValue": "100.0"
+                }
+              ],
+              "issues": [],
+              "analysisId": "f63a83bd-2629-47a0-b3d5-1183a3667b61",
+              "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=2",
+              "rounds": 0
+            },
+            "metadata": {
+              "durationMs": 263350,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b02",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-19T15:37:22.911Z",
+          "endedAt": "2026-12-19T15:38:28.957Z",
+          "input": {
+            "id": "tool_call_3d869c1b-9b8a-4a1f-b54d-6e35aad04efd",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "status": "OK",
+              "reason": "quality gate passed",
+              "conditions": [
+                {
+                  "status": "OK",
+                  "metricKey": "new_reliability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_maintainability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_coverage",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "80",
+                  "actualValue": "88.2"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_duplicated_lines_density",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "3",
+                  "actualValue": "0.0"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_hotspots_reviewed",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "100",
+                  "actualValue": "100.0"
+                }
+              ],
+              "issues": [],
+              "analysisId": "f63a83bd-2629-47a0-b3d5-1183a3667b61",
+              "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=2",
+              "rounds": 0
+            },
+            "metadata": {
+              "durationMs": 263350,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_adbbadb4-130a-410f-a8c0-6ffc777a8ff2",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_4f0b2cc5eed531a0",
+              "changedFiles": [
+                "server/routes/user/usersettings.ts"
+              ],
+              "usage": {
+                "input": 88699,
+                "output": 1092,
+                "requests": 8
+              },
+              "exit": 0,
+              "classification": "success",
+              "outcome": {
+                "status": "completed"
+              }
+            },
+            "metadata": {
+              "durationMs": 66012,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_adbbadb4-130a-410f-a8c0-6ffc777a8ff2",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_4f0b2cc5eed531a0",
+              "changedFiles": [
+                "server/routes/user/usersettings.ts"
+              ],
+              "usage": {
+                "input": 88699,
+                "output": 1092,
+                "requests": 8
+              },
+              "exit": 0,
+              "classification": "success",
+              "outcome": {
+                "status": "completed"
+              }
+            },
+            "metadata": {
+              "durationMs": 66012,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b02",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-19T15:38:28.963Z",
+          "endedAt": "2026-12-19T15:49:27.863Z",
+          "input": {
+            "id": "tool_call_adbbadb4-130a-410f-a8c0-6ffc777a8ff2",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_4f0b2cc5eed531a0",
+              "changedFiles": [
+                "server/routes/user/usersettings.ts"
+              ],
+              "usage": {
+                "input": 88699,
+                "output": 1092,
+                "requests": 8
+              },
+              "exit": 0,
+              "classification": "success",
+              "outcome": {
+                "status": "completed"
+              }
+            },
+            "metadata": {
+              "durationMs": 66012,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_820d2ba9-4660-407d-bc71-f9ec0a17a4e5",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "reasons": [
+                "no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:292, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:433, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+              ],
+              "tscErrors": 0,
+              "deprecatedLeft": 0,
+              "tests": {
+                "files": [
+                  "server/routes/user/index.test.ts",
+                  "server/routes/user/usersettings.test.ts"
+                ],
+                "exit": 0,
+                "changedLines": {
+                  "total": 6,
+                  "uncovered": [
+                    "server/routes/user/usersettings.ts:207",
+                    "server/routes/user/usersettings.ts:292",
+                    "server/routes/user/usersettings.ts:398",
+                    "server/routes/user/usersettings.ts:433",
+                    "server/routes/user/usersettings.ts:577"
+                  ]
+                }
+              }
+            },
+            "metadata": {
+              "durationMs": 658854,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_820d2ba9-4660-407d-bc71-f9ec0a17a4e5",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "reasons": [
+                "no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:292, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:433, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+              ],
+              "tscErrors": 0,
+              "deprecatedLeft": 0,
+              "tests": {
+                "files": [
+                  "server/routes/user/index.test.ts",
+                  "server/routes/user/usersettings.test.ts"
+                ],
+                "exit": 0,
+                "changedLines": {
+                  "total": 6,
+                  "uncovered": [
+                    "server/routes/user/usersettings.ts:207",
+                    "server/routes/user/usersettings.ts:292",
+                    "server/routes/user/usersettings.ts:398",
+                    "server/routes/user/usersettings.ts:433",
+                    "server/routes/user/usersettings.ts:577"
+                  ]
+                }
+              }
+            },
+            "metadata": {
+              "durationMs": 658854,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "land_b02",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 8,
+          "startedAt": "2026-12-19T15:49:27.868Z",
+          "endedAt": "2026-12-19T15:49:28.640Z",
+          "input": {
+            "id": "tool_call_820d2ba9-4660-407d-bc71-f9ec0a17a4e5",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "reasons": [
+                "no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:292, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:433, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+              ],
+              "tscErrors": 0,
+              "deprecatedLeft": 0,
+              "tests": {
+                "files": [
+                  "server/routes/user/index.test.ts",
+                  "server/routes/user/usersettings.test.ts"
+                ],
+                "exit": 0,
+                "changedLines": {
+                  "total": 6,
+                  "uncovered": [
+                    "server/routes/user/usersettings.ts:207",
+                    "server/routes/user/usersettings.ts:292",
+                    "server/routes/user/usersettings.ts:398",
+                    "server/routes/user/usersettings.ts:433",
+                    "server/routes/user/usersettings.ts:577"
+                  ]
+                }
+              }
+            },
+            "metadata": {
+              "durationMs": 658854,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_72b978f0-431a-445b-b64c-eebbb180d550",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "refused",
+              "reasons": [
+                "no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:292, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:433, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+              ]
+            },
+            "metadata": {
+              "durationMs": 728,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_72b978f0-431a-445b-b64c-eebbb180d550",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "refused",
+              "reasons": [
+                "no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:292, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:433, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+              ]
+            },
+            "metadata": {
+              "durationMs": 728,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "gate_b02",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 9,
+          "startedAt": "2026-12-19T15:49:28.644Z",
+          "endedAt": "2026-12-19T15:49:28.670Z",
+          "input": {
+            "id": "tool_call_72b978f0-431a-445b-b64c-eebbb180d550",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "refused",
+              "reasons": [
+                "no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:292, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:433, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+              ]
+            },
+            "metadata": {
+              "durationMs": 728,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_492a3243-f0e0-433c-8020-8c7e5838c258",
+            "name": "gate",
+            "ok": true,
+            "content": null,
+            "metadata": {
+              "durationMs": 1,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_492a3243-f0e0-433c-8020-8c7e5838c258",
+            "name": "gate",
+            "ok": true,
+            "content": null,
+            "metadata": {
+              "durationMs": 1,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          }
+        }
+      ],
+      "toolJournalRunId": "workflow_lineage_8cc81ae9-38bd-4694-a7df-dd2388e08116"
+    },
+    "graphFingerprint": "ed0f89a946e342a34989f5518e53a7e2925e9403998cfdd0ad3019b60b8d8ab4"
+  }
+}
