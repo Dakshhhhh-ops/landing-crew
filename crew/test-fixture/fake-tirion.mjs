@@ -2,6 +2,7 @@
 // migrations to the files named in the prompt, writes a result-json, and logs
 // every call. FAKE_TIRION_HANG=<batch> makes a fresh (non-resumed) call hang.
 // FAKE_TIRION_MODES={"<model>":"<mode>"} makes a model fail: quota, quota-once, stall, crash.
+// FAKE_TIRION_BAD_FIRST=<batch>: its first edit does not compile; the repair is right.
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const argv = process.argv.slice(2);
@@ -37,14 +38,20 @@ else if (mode === 'crash') {
 else if (mode === 'stall') {
   process.stderr.write('tirion: provider retry 1, server error, retrying in 0s, The model is overloaded. Please try again later.\n');
   setInterval(() => {}, 1000);
+} else if (process.env.FAKE_TIRION_BAD_FIRST === batch && !resumed) {
+  // a first try that does not compile, so the crew has to send it back
+  const f = /Edit only these files: (.+)\.$/m.exec(prompt)[1].split(', ')[0];
+  writeFileSync(f, `${readFileSync(f, 'utf8')}\nexport const broken: number = 'x';\n`);
+  finish(0);
 } else {
   const files = /Edit only these files: (.+)\.$/m.exec(prompt)[1].split(', ');
   for (const f of files) {
     const src = readFileSync(f, 'utf8')
+      .replace(/\nexport const broken.*\n/, '')
       .replace(/\bexist\b/g, 'exists')
       .replace(/import \{([^}]*)\}/g, (_, names) => `import { ${[...new Set(names.split(',').map((n) => n.trim()).filter(Boolean))].join(', ')} }`)
       .replace(/relations: \[([^\]]*)\]/g, (_, list) => `relations: { ${list.split(',').map((s) => `${s.trim().replace(/'/g, '')}: true`).join(', ')} }`);
-    writeFileSync(f, src);
+    writeFileSync(f, prompt.includes('SonarQube found') ? `${src}// tidied\n` : src);
   }
   finish(0);
 }

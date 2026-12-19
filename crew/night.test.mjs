@@ -4,6 +4,7 @@ import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,6 +35,7 @@ function setup(files = {}) {
   return {
     dir, repo, g, runs, ledger, env, args: argsFor(),
     calls: () => lines(tirionLog),
+    argsFor,
     run(opts = {}) {
       const r = spawnSync(process.execPath, argsFor(opts), { env: { ...env, FAKE_TIRION_MODES: JSON.stringify(opts.modes ?? {}), ...opts.env }, encoding: 'utf8' });
       return { ...r, all: r.stdout + r.stderr };
@@ -269,4 +271,70 @@ test('a source-only batch runs the tests that import it, says so when none do, a
   assert.deepEqual(n.journal('b01', 'night1').landed, { status: 'refused', reasons: ['tests failed (exit 1): src/app.test.ts'] });
   assert.equal(bad.status, 1, 'a failing full suite is not a clean night');
   assert.equal(n.log('night1').at(-1).status, 'full test suite failed');
+});
+
+test('a rejected change goes back to the same Tirion session, then lands; a hopeless one is refused after two repairs', () => {
+  const n = setup();
+  const r = n.run({ env: { FAKE_TIRION_BAD_FIRST: 'b01' } });
+  assert.equal(r.status, 0, r.all);
+  assert.deepEqual(n.calls().map((c) => [c.batch, c.resumed]), [['b01', false], ['b01', true], ['b02', false]]);
+  const j = n.journal('b01');
+  assert.equal(j.landed.status, 'committed');
+  assert.match(j.repairReasons[0].join(), /tsc: 1 errors: .*TS2322/);
+  assert.equal(j.migrated.usage.input, 200, 'the repair is on the bill');
+  assert.equal(j.sonar.status, 'SKIPPED');
+
+  const bad = setup();
+  bad.run({ tscCmd: `node -e "console.log('x.ts(1,1): error TS1: always'); process.exit(1)"` });
+  assert.equal(bad.calls().filter((c) => c.batch === 'b01').length, 3);
+  assert.equal(bad.journal('b01').landed.status, 'refused');
+  assert.equal(bad.commits().length, 0);
+  assert.ok(bad.clean());
+});
+
+test('SonarQube findings go back to Tirion and are scanned again; a batch that still fails is reverted', async () => {
+  const n = setup();
+  const remote = join(n.dir, 'remote.git');
+  n.g(['init', '-q', '--bare', remote]);
+  n.g(['remote', 'add', 'fork', remote]);
+  const scanner = join(n.dir, 'scanner.mjs');
+  writeFileSync(scanner, `import { mkdirSync, writeFileSync } from 'node:fs';
+const d = JSON.parse(process.env.SONAR_SCANNER_JSON_PARAMS)['sonar.working.directory'];
+mkdirSync(d, { recursive: true });
+writeFileSync(d + '/report-task.txt', 'ceTaskId=T\\n');`);
+
+  // scan 1: b01 has a finding. Scan 2: fixed. From then on: b02 always has one.
+  let scans = 0;
+  const bad = () => scans !== 2;
+  const server = createServer((req, res) => {
+    const { pathname } = new URL(req.url, 'http://x');
+    if (pathname === '/api/ce/task') scans += 1;
+    const file = scans < 3 ? 'src/app.ts' : 'src/other.ts';
+    const body = {
+      '/api/ce/task': { task: { status: 'SUCCESS', analysisId: `A${scans}` } },
+      '/api/qualitygates/project_status': { projectStatus: bad() ? { status: 'ERROR', conditions: [{ status: 'ERROR', metricKey: 'new_violations', actualValue: '1', errorThreshold: '0' }] } : { status: 'OK', conditions: [] } },
+      '/api/issues/search': { issues: bad() ? [{ key: 'I', rule: 'ts:S1', severity: 'MINOR', component: `k:${file}`, line: 1, message: 'tidy this' }] : [], paging: { total: bad() ? 1 : 0 } },
+    }[pathname];
+    res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(body));
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const env = { ...n.env, SONAR_TOKEN: 'secret-token', SONAR_PROJECT_KEY: 'k', SONAR_ORGANIZATION: 'o', SONAR_HOST_URL: `http://127.0.0.1:${server.address().port}`, SONAR_SCANNER_CMD: `"${process.execPath}" "${scanner}"` };
+  const child = spawn(process.execPath, n.argsFor({ more: ['--pr-repo', 'me/fork', '--pr', '7', '--push-remote', 'fork'] }), { env });
+  let out = '';
+  for (const s of [child.stdout, child.stderr]) s.on('data', (d) => { out += d; });
+  const code = await new Promise((r) => child.on('close', r));
+  server.close(); server.closeAllConnections();
+
+  const [b01, b02] = [n.journal('b01'), n.journal('b02')];
+  assert.equal(code, 0, out);
+  assert.equal(b01.landed.status, 'committed');
+  assert.deepEqual([b01.sonar.status, b01.sonar.rounds, b01.gateHistory.length], ['OK', 1, 2]);
+  assert.deepEqual([b02.landed.status, b02.sonar.status, b02.sonar.rounds], ['refused', 'ERROR', 2]);
+  assert.match(b02.landed.reasons[0], /new_violations 1/);
+  assert.match(readFileSync(join(n.repo, 'src', 'app.ts'), 'utf8'), /tidied/);
+  assert.match(readFileSync(join(n.repo, 'src', 'other.ts'), 'utf8'), /\bexist\b/, 'b02 is back as it was');
+  const branch = n.g(['branch', '--show-current']).stdout.trim();
+  assert.equal(n.g(['--git-dir', remote, 'rev-parse', branch]).stdout, n.g(['rev-parse', 'HEAD']).stdout, 'the revert was pushed');
+  assert.ok(n.clean());
+  assert.doesNotMatch(out, /secret-token/);
 });

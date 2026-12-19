@@ -1,0 +1,75 @@
+{
+  "id": "b01",
+  "attempts": 1,
+  "sessionId": "sess_978b6d108b590a8d",
+  "usage": {
+    "input": 212033,
+    "output": 3003,
+    "requests": 10
+  },
+  "sessionUsage": {
+    "id": "sess_978b6d108b590a8d",
+    "input": 212033,
+    "output": 3003,
+    "requests": 10
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_978b6d108b590a8d",
+    "changedFiles": [
+      "server/entity/MediaRequest.ts",
+      "server/entity/User.ts",
+      "server/routes/movie.ts",
+      "server/routes/tv.ts"
+    ],
+    "usage": {
+      "input": 212033,
+      "output": 3003,
+      "requests": 10
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/api/jellyfin.test.ts",
+        "server/entity/MediaRequest.test.ts",
+        "server/lib/availabilitySync.test.ts",
+        "server/lib/scanners/baseScanner.test.ts",
+        "server/lib/scanners/jellyfin/jellyfin.test.ts",
+        "server/lib/scanners/plex/plex.test.ts",
+        "server/lib/scanners/radarr/radarr.test.ts",
+        "server/lib/scanners/sonarr/sonarr.test.ts",
+        "server/lib/watchlistsync.test.ts",
+        "server/routes/auth.test.ts",
+        "server/routes/blocklist.test.ts",
+        "server/routes/issue.test.ts",
+        "server/routes/media.test.ts",
+        "server/routes/mediaInfo.test.ts",
+        "server/routes/request.test.ts",
+        "server/routes/user/index.test.ts",
+        "server/routes/user/usersettings.test.ts",
+        "server/subscriber/MediaSubscriber.test.ts",
+        "server/utils/seedTestDb.test.ts"
+      ],
+      "exit": 0
+    }
+  }
+}

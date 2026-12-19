@@ -17,7 +17,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 const PAGE = 500;
 const POLL_MS = 3000;
 
-export async function sonarGate({ repo, projectKey, organization, token, hostUrl = 'https://sonarcloud.io', branch, pullRequest, externalIssues, changedFiles }) {
+export async function sonarGate({ repo, projectKey, organization, token, hostUrl = 'https://sonarcloud.io', branch, pullRequest, externalIssues, changedFiles, params = {} }) {
   const result = { status: 'ERROR', reason: '', conditions: [], issues: [], analysisId: null, dashboardUrl: null };
   if (!token) return { ...result, status: 'SKIPPED', reason: 'SONAR_TOKEN is not set: this batch was NOT scanned by SonarQube' };
 
@@ -27,6 +27,7 @@ export async function sonarGate({ repo, projectKey, organization, token, hostUrl
   try {
     const scannerWork = join(work, 'scannerwork');
     const scan = await runScanner(work, timeoutMs, token, {
+      ...params,
       'sonar.host.url': host,
       'sonar.projectKey': projectKey,
       'sonar.organization': organization,
