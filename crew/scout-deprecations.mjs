@@ -49,7 +49,7 @@ for (const file of parsed.fileNames) {
     // keep only symbols declared inside the target package
     const node = findNode(sf, d.start);
     const sym = node && checker.getSymbolAtLocation(node);
-    const target = sym && (sym.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(sym) : sym);
+    const target = sym && ((sym.flags & ts.SymbolFlags.Alias) !== 0 ? checker.getAliasedSymbol(sym) : sym);
     const decl = target?.declarations?.[0]?.getSourceFile().fileName.replace(/\\/g, '/') ?? '';
     if (!decl.includes(pkgDir)) continue;
     // an import line is not a use; count the call sites only

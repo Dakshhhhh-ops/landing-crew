@@ -1,6 +1,6 @@
 // The morning report: pure rendering from one night's plan, journals and events.
-// Usage: node crew/report.mjs <runDir>   (prints the markdown, writes nothing)
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+// Usage: node crew/report.mjs <runDir>   (writes <runDir>/morning-report.md)
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import paths from './paths.cjs';
@@ -287,8 +287,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const optional = (path, read, fallback) => (existsSync(path) ? read(path) : fallback);
   const events = optional(join(dir, 'log.jsonl'), (p) => readFileSync(p, 'utf8').split('\n').filter(Boolean).flatMap((line) => {
     // a kill can leave a half-written line
-    try { return [JSON.parse(line)]; } catch { console.error(`skipped an unreadable log line: ${line.slice(0, 80)}`); return []; }
+    try { return [JSON.parse(line)]; } catch { console.error('skipped an unreadable log line'); return []; }
   }), []);
   const journals = optional(join(dir, 'batches'), (p) => readdirSync(p).filter((f) => /^[^.]+\.json$/.test(f)).sort().map((f) => json(join(p, f))), []);
-  console.log(renderReport({ night: basename(dir), plan: optional(join(dir, 'plan.json'), json, null), journals, events }).markdown);
+  writeFileSync(join(dir, 'morning-report.md'), renderReport({ night: basename(dir), plan: optional(join(dir, 'plan.json'), json, null), journals, events }).markdown);
+  console.log('wrote morning-report.md');
 }

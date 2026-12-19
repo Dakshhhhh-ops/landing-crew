@@ -14,7 +14,7 @@ const MIN = 60_000;
 const UNIT = { h: 60 * MIN, m: MIN, s: 1000, ms: 1 };
 function retryDelay(text) {
   const m = /(?:retry|try again) in (\d[\d.hms ]*)/i.exec(text);
-  return m ? [...m[1].matchAll(/([\d.]+)(ms|h|m|s)/g)].reduce((t, [, n, u]) => t + Number(n) * UNIT[u], 0) : null;
+  return m ? [...m[1].matchAll(/(\d[\d.]{0,11})(ms|h|m|s)/g)].reduce((t, [, n, u]) => t + Number(n) * UNIT[u], 0) : null;
 }
 
 // outcome: ok | incomplete | quota | rate-limited | connection | rejected | crash | setup

@@ -15,7 +15,7 @@ const pnpm = path.join(repo, 'node_modules', '.pnpm');
 const typeormDir = path.join(pnpm, fs.readdirSync(pnpm).find((d) => d.startsWith(`typeorm@${variant.typeorm}${variant.ref ? '_' : ''}`)), 'node_modules', 'typeorm');
 globalThis.__sqliteDriver = require('better-sqlite3');
 
-const git = (...a) => execFileSync(GIT, ['-C', repo, ...a], { encoding: 'utf8', maxBuffer: 1 << 28 });
+const git = (...a) => execFileSync(GIT, a, { cwd: repo, encoding: 'utf8', maxBuffer: 1 << 28 });
 const show = (rel) => (variant.ref ? git('show', `${variant.ref}:${rel}`) : fs.readFileSync(path.join(repo, rel), 'utf8'));
 const files = new Set(git(...(variant.ref ? ['ls-tree', '-r', '--name-only', variant.ref] : ['ls-files']), 'server', 'package.json').split('\n'));
 const unusedEdits = new Set(variant.edits);
