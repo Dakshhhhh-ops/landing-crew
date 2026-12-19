@@ -3,6 +3,7 @@
 import { spawnSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import paths from './paths.cjs';
 
 export function parseErrors(text) {
   const hits = new Map();
@@ -18,7 +19,8 @@ export function parseErrors(text) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [cmd, repo, out] = process.argv.slice(2);
+  const [cmd, ...dirs] = process.argv.slice(2);
+  const [repo, out] = dirs.map(paths.insideProject);
   const r = spawnSync(cmd, { cwd: repo, shell: true, encoding: 'utf8', maxBuffer: 1 << 28 });
   const hits = parseErrors(r.stdout ?? '');
   if (!hits.length && r.status !== 0) { console.error(`tsc could not run (exit ${r.status}): ${r.stdout}${r.stderr}`); process.exit(1); }

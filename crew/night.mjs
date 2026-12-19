@@ -377,7 +377,7 @@ export function relatedTests(cfg, changed) {
   }
   const seen = new Map(changed.map((f) => [key(join(cfg.repo, f)), join(cfg.repo, f)]));
   for (const k of seen.keys()) for (const f of importers.get(k) ?? []) if (!seen.has(key(f))) seen.set(key(f), f); // a Map visits keys added on the way
-  return [...seen.values()].filter((f) => /\.(test|spec)\.tsx?$/.test(f)).map((f) => relative(cfg.repo, f).replaceAll('\\', '/')).sort();
+  return [...seen.values()].filter((f) => /\.(test|spec)\.tsx?$/.test(f)).map((f) => relative(cfg.repo, f).replaceAll('\\', '/')).sort((a, b) => a.localeCompare(b));
 }
 
 export async function verify(cfg, batchId) {
@@ -573,7 +573,7 @@ export async function gate(cfg, batchId) {
 // The night's one PR, always inside --pr-repo. Opened after the first push, found again on later batches.
 function pullRequestOf(cfg, branch) {
   if (cfg.gate.pr) return cfg.gate.pr;
-  const gh = (args) => { const r = spawnSync('gh', args, { cwd: cfg.repo, encoding: 'utf8' }); return { ...r, all: `${r.stdout ?? ''}${r.stderr ?? ''}` }; };
+  const gh = (args) => { const r = spawnSync(process.env.GH_EXE ?? 'gh', args, { cwd: cfg.repo, encoding: 'utf8' }); return { ...r, all: `${r.stdout ?? ''}${r.stderr ?? ''}` }; };
   const { prRepo, prBase } = cfg.gate;
   const find = () => Number(gh(['pr', 'list', '--repo', prRepo, '--head', branch, '--base', prBase, '--state', 'open', '--json', 'number', '--jq', '.[0].number']).stdout?.trim());
   const found = find();

@@ -4,15 +4,18 @@ const fs = require('node:fs');
 const Module = require('node:module');
 const path = require('node:path');
 const ts = require('typescript');
+const { insideProject } = require('../paths.cjs');
 
-const [, , name, repoArg, out] = process.argv;
-const repo = path.resolve(repoArg);
+const [, , name, repoArg, outArg] = process.argv;
+const repo = insideProject(repoArg);
+const out = insideProject(outArg);
+const GIT = process.env.GIT_EXE ?? 'git'; // set it to pin one git binary
 const variant = require('./variants.cjs')[name];
 const pnpm = path.join(repo, 'node_modules', '.pnpm');
 const typeormDir = path.join(pnpm, fs.readdirSync(pnpm).find((d) => d.startsWith(`typeorm@${variant.typeorm}${variant.ref ? '_' : ''}`)), 'node_modules', 'typeorm');
 globalThis.__sqliteDriver = require('better-sqlite3');
 
-const git = (...a) => execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8', maxBuffer: 1 << 28 });
+const git = (...a) => execFileSync(GIT, ['-C', repo, ...a], { encoding: 'utf8', maxBuffer: 1 << 28 });
 const show = (rel) => (variant.ref ? git('show', `${variant.ref}:${rel}`) : fs.readFileSync(path.join(repo, rel), 'utf8'));
 const files = new Set(git(...(variant.ref ? ['ls-tree', '-r', '--name-only', variant.ref] : ['ls-files']), 'server', 'package.json').split('\n'));
 const unusedEdits = new Set(variant.edits);

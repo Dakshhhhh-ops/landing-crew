@@ -36,6 +36,6 @@ export function differences(before, after) {
   const text = (side) => found.slice(0, 6).map((f) => `${f.path.join('.')} = ${f[side] === undefined ? 'missing' : JSON.stringify(f[side]).slice(0, 200)}`).join('; ')
     + (found.length > 6 ? `; and ${found.length - 6} more` : '');
   // Scenarios with the same symptom (same field, same kind of change) most likely share one cause.
-  const group = [...new Set(found.map((f) => `${f.path.slice(-3).filter((k) => !/^\d+$/.test(k)).join('.')}:${typeof f.a}>${typeof f.b}`))].sort().join('|');
+  const group = [...new Set(found.map((f) => `${f.path.slice(-3).filter((k) => !/^\d+$/.test(k)).join('.')}:${typeof f.a}>${typeof f.b}`))].sort((a, b) => a.localeCompare(b)).join('|');
   return { old: text('a'), new: text('b'), group };
 }

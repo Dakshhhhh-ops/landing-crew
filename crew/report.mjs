@@ -3,6 +3,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import paths from './paths.cjs';
 import { isDeepStrictEqual, stripVTControlCharacters } from 'node:util';
 
 const NM = 'not measured';
@@ -175,7 +176,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   // 3. landed
   const commit = (sha) => {
     const label = code(String(sha ?? 'sha not recorded').slice(0, 16)).replace(/^`([0-9a-f]{8})[0-9a-f]+`$/, '`$1`');
-    return /^[0-9a-f]{7,64}$/.test(sha ?? '') && meta.repoUrl ? link(label, `${meta.repoUrl.replace(/(\.git)?\/*$/, '')}/commit/${sha}`) : label;
+    return /^[0-9a-f]{7,64}$/.test(sha ?? '') && meta.repoUrl ? link(label, `${meta.repoUrl.replace(/\/$/, '').replace(/\.git$/, '')}/commit/${sha}`) : label;
   };
   const sonarWords = (s) => ({ OK: 'passed', ERROR: '**failed**', SKIPPED: '**skipped**' })[s?.status] ?? NM;
   const evidence = ({ j }) => [
@@ -281,7 +282,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   if (!process.argv[2]) { console.error('usage: node crew/report.mjs <runDir>'); process.exit(2); }
-  const dir = resolve(process.argv[2]);
+  const dir = paths.insideProject(process.argv[2]);
   const json = (path) => JSON.parse(readFileSync(path, 'utf8'));
   const optional = (path, read, fallback) => (existsSync(path) ? read(path) : fallback);
   const events = optional(join(dir, 'log.jsonl'), (p) => readFileSync(p, 'utf8').split('\n').filter(Boolean).flatMap((line) => {

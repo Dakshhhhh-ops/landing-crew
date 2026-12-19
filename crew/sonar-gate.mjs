@@ -21,7 +21,7 @@ export async function sonarGate({ repo, projectKey, organization, token, hostUrl
   const result = { status: 'ERROR', reason: '', conditions: [], issues: [], analysisId: null, dashboardUrl: null };
   if (!token) return { ...result, status: 'SKIPPED', reason: 'SONAR_TOKEN is not set: this batch was NOT scanned by SonarQube' };
 
-  const host = hostUrl.replace(/\/+$/, '');
+  const host = hostUrl.replace(/\/$/, '');
   const timeoutMs = Number(process.env.SONAR_GATE_TIMEOUT ?? 900) * 1000;
   const work = mkdtempSync(join(tmpdir(), 'sonar-gate-'));
   try {
@@ -127,7 +127,7 @@ function runScanner(cwd, timeoutMs, token, params) {
     const timer = setTimeout(() => {
       timedOut = true;
       // the scanner starts a Java child, so stop the whole tree
-      if (win) spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F']);
+      if (win) spawnSync(join(process.env.SystemRoot, 'System32', 'taskkill.exe'), ['/pid', String(child.pid), '/T', '/F']);
       else process.kill(-child.pid, 'SIGKILL');
     }, timeoutMs);
     child.on('error', (e) => { clearTimeout(timer); done({ error: `scanner did not start: ${e.message}` }); });

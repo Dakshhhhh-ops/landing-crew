@@ -3,21 +3,21 @@
 // Usage: node crew/behaviour/scout.mjs <repo> <out.json>   (first run crew/behaviour/run.mjs once, for production.json)
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { classify, differences, normalise } from './compare.mjs';
+import paths from '../paths.cjs';
 import { scenarios } from './scenarios.cjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
-const [repo, out] = process.argv.slice(2);
+const [repo, out] = process.argv.slice(2).map(paths.insideProject);
 const production = process.env.BEHAVIOUR_BASELINE ?? join(here, '../../work/behaviour/production.json');
 const year = new Date().getUTCFullYear();
 
-const tmp = mkdtempSync(join(tmpdir(), 'landing-crew-behaviour-'));
+const tmp = mkdtempSync(join(here, '../../work/behaviour-'));
 mkdirSync(join(tmp, 'config'));
 const file = join(tmp, 'worktree.json');
-const r = spawnSync(process.execPath, ['--no-warnings', join(here, 'child.cjs'), 'worktree', resolve(repo), file], {
+const r = spawnSync(process.execPath, ['--no-warnings', join(here, 'child.cjs'), 'worktree', repo, file], {
   encoding: 'utf8', env: { ...process.env, NODE_ENV: 'test', CONFIG_DIRECTORY: join(tmp, 'config') },
 });
 if (r.status !== 0) { console.error(`the scenarios could not run: ${r.stderr.slice(-1500)}`); process.exit(1); }

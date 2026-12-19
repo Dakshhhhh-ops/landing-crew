@@ -2,15 +2,16 @@
 // Usage: node crew/behaviour/run.mjs [seerr repo] [out dir]
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { classify, normalise } from './compare.mjs';
 import { scenarios } from './scenarios.cjs';
+import paths from '../paths.cjs';
 import variants from './variants.cjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
-const repo = resolve(process.argv[2] ?? join(here, '../../work/seerr'));
-const out = resolve(process.argv[3] ?? join(here, '../../work/behaviour'));
+const repo = paths.insideProject(process.argv[2] ?? join(here, '../../work/seerr'));
+const out = paths.insideProject(process.argv[3] ?? join(here, '../../work/behaviour'));
 mkdirSync(join(out, 'config'), { recursive: true });
 
 const runs = {};

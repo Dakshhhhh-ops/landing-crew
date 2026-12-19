@@ -13,7 +13,7 @@ const MIN = 60_000;
 // ---------- why did Tirion fail? ----------
 const UNIT = { h: 60 * MIN, m: MIN, s: 1000, ms: 1 };
 function retryDelay(text) {
-  const m = /(?:retry|try again) in ((?:[\d.]+(?:ms|h|m|s)\s*)+)/i.exec(text);
+  const m = /(?:retry|try again) in (\d[\d.hms ]*)/i.exec(text);
   return m ? [...m[1].matchAll(/([\d.]+)(ms|h|m|s)/g)].reduce((t, [, n, u]) => t + Number(n) * UNIT[u], 0) : null;
 }
 
