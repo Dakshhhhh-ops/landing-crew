@@ -1,18 +1,43 @@
 // Stand-in for `tirion --prompt` in keyless tests. Applies the two fixture
 // migrations to the files named in the prompt, writes a result-json, and logs
 // every call. FAKE_TIRION_HANG=<batch> makes a fresh (non-resumed) call hang.
-import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+// FAKE_TIRION_MODES={"<model>":"<mode>"} makes a model fail: quota, quota-once, stall, crash.
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const argv = process.argv.slice(2);
 const arg = (k) => argv[argv.indexOf(k) + 1];
 const prompt = arg('--prompt');
 const batch = /batch (b\d+)/.exec(prompt)[1];
 const resumed = argv.includes('--resume');
-appendFileSync(process.env.FAKE_TIRION_LOG, `${JSON.stringify({ batch, resumed })}\n`);
+const model = arg('--build-base-model');
+const log = process.env.FAKE_TIRION_LOG;
+const earlier = existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];
+appendFileSync(log, `${JSON.stringify({ batch, resumed, model, configSet: argv.includes('--config-set') ? arg('--config-set') : null })}\n`);
 const session = resumed ? arg('--resume') : `sess_fake${batch}`;
+const mode = JSON.parse(process.env.FAKE_TIRION_MODES ?? '{}')[model];
+
+// like the real one: usage.turn is this run, usage.session adds up over every run of the session
+const before = earlier.filter((c) => c.batch === batch).length;
+const finish = (code, more = {}) => {
+  const turn = { input_tokens: 100, output_tokens: 10, estimated_usd_micros: 20, provider_request_attempts: 1 };
+  const total = Object.fromEntries(Object.entries(turn).map(([k, v]) => [k, v * (before + 1)]));
+  writeFileSync(arg('--result-file'), JSON.stringify({ session_id: session, exit_code: code, exit_classification: code ? 'failure' : 'success', outcome: { status: code ? 'failed' : 'completed' }, effective_model: model, usage: { turn, session: total }, ...more }));
+  if (more.error) process.stderr.write(`error: ${more.error}\n`);
+  process.exitCode = code;
+};
+// error texts copied from real Tirion 0.5.0 runs
+const quota = `provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: ${process.env.FAKE_TIRION_QUOTA_MODEL ?? model}, description: Generate content requests per day limit exceeded on Free Tier. Please retry in ${process.env.FAKE_TIRION_RETRY ?? '6h3m23.17s'}.`;
+
 process.stderr.write(`tirion: session ${session}\n`);
 if (process.env.FAKE_TIRION_HANG === batch && !resumed) setInterval(() => {}, 1000);
-else {
+else if (mode === 'crash') {
+  process.stderr.write("thread 'tokio-rt-worker' has overflowed its stack\n");
+  process.exitCode = 101;
+} else if (mode === 'quota' || (mode === 'quota-once' && !earlier.some((c) => c.model === model))) finish(1, { error: quota });
+else if (mode === 'stall') {
+  process.stderr.write('tirion: provider retry 1, server error, retrying in 0s, The model is overloaded. Please try again later.\n');
+  setInterval(() => {}, 1000);
+} else {
   const files = /Edit only these files: (.+)\.$/m.exec(prompt)[1].split(', ');
   for (const f of files) {
     const src = readFileSync(f, 'utf8')
@@ -21,5 +46,5 @@ else {
       .replace(/relations: \[([^\]]*)\]/g, (_, list) => `relations: { ${list.split(',').map((s) => `${s.trim().replace(/'/g, '')}: true`).join(', ')} }`);
     writeFileSync(f, src);
   }
-  writeFileSync(arg('--result-file'), JSON.stringify({ session_id: session, exit_classification: 'success', outcome: { status: 'completed' }, usage: { turn: { input_tokens: 100, output_tokens: 10 } } }));
+  finish(0);
 }

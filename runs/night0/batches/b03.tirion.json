@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "session_id": "sess_e363abdfb4daa617",
+  "outcome": {
+    "status": "failed"
+  },
+  "exit_code": 1,
+  "exit_classification": "failure",
+  "tools": {
+    "calls": 0,
+    "successes": 0,
+    "errors": 0,
+    "denials": 0
+  },
+  "permissions": {
+    "mode": "auto-approve-ask",
+    "auto_approved": 0,
+    "denied": 0
+  },
+  "usage": {
+    "pricing_status": [
+      {
+        "provider": "google",
+        "provider_profile": "google",
+        "model": "gemini-3.5-flash",
+        "pricing": {
+          "origin": "models_dev_reference",
+          "estimate_only": false,
+          "accounting_unavailable": false
+        },
+        "reference_input_usd_micros_per_mtok": 1500000,
+        "reference_output_usd_micros_per_mtok": 9000000,
+        "unpriced_reason": "the provider returned no token counts or charged amount",
+        "accounting_available": false,
+        "pin_rate_config_path": [
+          "base_model_facts",
+          "google:gemini-3.5-flash"
+        ],
+        "refused_before_tokens": true
+      }
+    ],
+    "turn": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "cached_input_tokens": null,
+      "cache_write_input_tokens": null,
+      "estimated_usd_micros": null
+    },
+    "session": {
+      "input_tokens": 4035,
+      "output_tokens": 158,
+      "reasoning_output_tokens": 157,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": null,
+      "estimated_usd_micros": 3618,
+      "usd_origin": "local_estimate",
+      "pricing": [
+        {
+          "origin": "models_dev_reference",
+          "estimate_only": false,
+          "accounting_unavailable": false
+        }
+      ],
+      "applied_pricing": [
+        {
+          "provider": "google",
+          "model": "gemini-3.6-flash",
+          "metadata": {
+            "reference_source": {
+              "store": "disk_cache",
+              "url": "https://models.dev/api.json",
+              "captured_at": 1797469494
+            },
+            "rates": {
+              "input": 750000,
+              "output": 3750000,
+              "cache_read": 75000,
+              "cache_write": null,
+              "cache_write_1h": null,
+              "context_overflow": []
+            },
+            "field_sources": {
+              "cache_read": "models_dev",
+              "input": "models_dev",
+              "output": "models_dev"
+            },
+            "source_models": {
+              "models_dev": {
+                "provider": "google",
+                "model": "gemini-3.6-flash"
+              }
+            },
+            "legacy_replacement": false,
+            "adjustments": [],
+            "accounting_unavailable": false,
+            "estimate_only": false
+          }
+        }
+      ],
+      "priced_provider_calls": 1,
+      "pricing_coverage_unknown": true,
+      "provider_request_attempts": 2,
+      "provider_requests": [
+        {
+          "process_scope_id": "e0ec2c560467c6b514f3a1f787d97be8",
+          "sequence": 2,
+          "logical_request_sequence": 2,
+          "attempt": 1,
+          "lane": "memory_extraction",
+          "requested_provider": "google",
+          "provider_profile": "google",
+          "requested_model": "gemini-3.5-flash",
+          "wire_protocol": "google_generate_content",
+          "requested_service_tier": "standard",
+          "served_model": "gemini-3.6-flash",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 4035,
+          "cached_input_tokens": 0,
+          "output_tokens": 158,
+          "reasoning_output_tokens": 157,
+          "estimated_input_tokens": 3485,
+          "raw_context_window_tokens": 1048576,
+          "effective_input_window_tokens": 984147,
+          "context_limit_source": "user override",
+          "context_limit_confidence": "exact",
+          "requested_output_tokens": 2048,
+          "estimated_context_utilization_millionths": 5276,
+          "actual_context_utilization_millionths": 3998,
+          "estimated_usd_micros": 3618,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": false,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "served"
+        }
+      ],
+      "served_models": [
+        "gemini-3.6-flash"
+      ]
+    }
+  },
+  "provider": "google",
+  "configured_model": "gemini-3.5-flash",
+  "memory_extraction_route": {
+    "provider": "google",
+    "model": "gemini-3.5-flash"
+  },
+  "model_steps": 0,
+  "sandbox_degraded": false,
+  "approval_bypass": true,
+  "error": "provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 6h4m45.894343746s. · wait for Google's daily reset or ask Google for more quota",
+  "effective_restrictions": {
+    "max_model_requests": 15
+  }
+}

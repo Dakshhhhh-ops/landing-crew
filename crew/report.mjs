@@ -123,8 +123,13 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   const openDifferences = differences.filter((s) => s.state !== 'fixed');
   const time = nightTime(events);
 
+  // Only a full run made after the last commit says anything about what landed.
+  const lastCommit = events.findLastIndex((e) => e.event === 'land.committed');
+  const suite = events.findLast((e, i) => e.event === 'tests.full' && i > lastCommit) ?? { status: 'not run', reason: 'no result recorded' };
+  const tested = ({ j }) => Number.isInteger(j.verified?.tests?.exit);
+
   // 1. verdict
-  const unproven = landed.filter(({ j }) => j.verified?.ok !== true || !j.landed.sha || (j.verified.tests && j.verified.tests.exit !== 0));
+  const unproven = landed.filter(({ j }) => j.verified?.ok !== true || !j.landed.sha || (tested({ j }) && j.verified.tests.exit !== 0));
   const gate = (status) => landed.filter(({ j }) => (j.sonar?.status ?? null) === status);
   const gateFailed = gate('ERROR');
   const gateNotRun = landed.filter((b) => !['OK', 'ERROR'].includes(b.j.sonar?.status));
@@ -134,6 +139,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
     deferred.length && `${count(deferred.length, 'batch')} deferred`,
     refused.length && `${count(refused.length, 'batch')} refused`,
     unproven.length && `no passing verification on record for ${ids(unproven)}`,
+    landed.length && suite.status === 'failed' && 'the full test suite failed',
     gateFailed.length && `the SonarQube gate failed for ${ids(gateFailed)}`,
     gateNotRun.length && `the SonarQube gate did not run for ${ids(gateNotRun)}`,
     openDifferences.length && `${count(openDifferences.length, 'behaviour difference')} unresolved`,
@@ -147,7 +153,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   const quota = notLanded.filter((b) => b.failure?.quota && b.state !== 'deferred');
   const byHand = refused.filter((b) => !b.failure?.quota);
   const stopped = [...unfinished, ...notStarted].filter((b) => !b.failure?.quota);
-  const untested = landed.filter((b) => !b.j.verified?.tests);
+  const untested = landed.filter((b) => !tested(b));
   const uncompared = landed.filter((b) => !b.j.behaviour?.length);
   const decisions = [
     ...openDifferences.map((s) => s.state === 'incomplete' ? `${s.batch.id}: the behaviour check ${code(s.id)} has no full old/new result. Rerun it or accept the risk?`
@@ -159,7 +165,9 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
     byHand.length && `${ids(byHand)}: try again, or migrate by hand?`,
     ...deferred.map((b) => `${b.id}: let it retry${b.j.landed.retryAt ? ` at ${code(b.j.landed.retryAt)}` : ' (no retry time recorded)'}, or take it over?`),
     stopped.length && `${ids(stopped)}: resume the night to finish?`,
-    untested.length && `${ids(untested)}: landed without a test run. Run the full test suite before merging.`,
+    landed.length && suite.status === 'failed' && `the full test suite failed (exit ${suite.exit ?? 'not recorded'}) on the final commit. Find the batch that broke it before merging.`,
+    landed.length && !['passed', 'failed'].includes(suite.status) && `the full test suite was not run (${code(suite.reason ?? 'no reason recorded')}). Run it before merging.`,
+    untested.length && `${ids(untested)}: landed without a test run${untested.every((b) => b.j.verified?.tests) ? ' (no related tests)' : ''}. Review these by hand.`,
     uncompared.length && `${ids(uncompared)}: landed without an old/new behaviour comparison. Is that enough for these files?`,
   ].filter(Boolean).map((d) => `- [ ] ${d}`);
 
@@ -172,7 +180,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   const evidence = ({ j }) => [
     `TypeScript errors: ${j.verified?.tscErrors ?? NM}`,
     `deprecated uses left: ${j.verified?.deprecatedLeft ?? NM}`,
-    `tests: ${j.verified?.tests ? `${j.verified.tests.exit === 0 ? 'passed' : '**failed**'}${j.verified.tests.files ? ` (${count(j.verified.tests.files.length, 'file')})` : ''}` : NM}`,
+    `tests: ${j.verified?.tests && !tested({ j }) ? `**not tested** (${code(j.verified.tests.reason ?? 'no reason recorded')})` : j.verified?.tests ? `${j.verified.tests.exit === 0 ? 'passed' : '**failed**'}${j.verified.tests.files ? ` (${count(j.verified.tests.files.length, 'file')})` : ''}` : NM}`,
     `SonarQube: ${sonarWords(j.sonar)}`,
     `behaviour: ${j.behaviour?.length ? count(j.behaviour.length, 'check') : NM}`,
   ].join(', ');
@@ -248,17 +256,18 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
     '|---|---|---|',
     `| Planned deprecated uses | ${plan?.total ?? NM} | ${usesKnown ? plan.total - fixed : NM} |`,
     `| TypeScript errors | ${NM} | ${lastLanded?.j.verified?.tscErrors ?? NM}${lastLanded ? ` (at ${lastLanded.id}, the last commit)` : ''} |`,
+    `| Full test suite | ${NM} | ${{ passed: 'passed', failed: '**failed**' }[suite.status] ?? `not run (${code(suite.reason ?? 'no reason recorded')})`} |`,
     '',
     '## The night',
     ...nightLines,
     `- Batches tried: ${tried.length}. Extra attempts: ${tried.length ? tried.reduce((n, b) => n + b.j.attempts - 1, 0) : NM}. Model switches: ${withModels.length ? `${switches}${coverage(withModels)}` : NM}.`,
-    `- Tirion tokens: ${counted.length ? `${tokens.toLocaleString('en-US')}${coverage(counted)}, last call of each batch only` : NM}.`,
+    `- Tirion tokens: ${counted.length ? `${tokens.toLocaleString('en-US')}${coverage(counted)}, all attempts` : NM}.`,
     ...fold(modelLines, 4, 'model histories'),
     '',
     '## How the verdict is decided',
     'Fixed rules in code; no model has a say.',
     '- **NOTHING LANDED**: no batch was committed.',
-    '- **READY FOR REVIEW**: every planned batch was committed with a passing verification and a SonarQube gate that ran and passed, and every recorded behaviour difference is fixed.',
+    '- **READY FOR REVIEW**: every planned batch was committed with a passing verification and a SonarQube gate that ran and passed, the full test suite did not fail, and every recorded behaviour difference is fixed.',
     '- **NOT READY**: anything else, including a skipped gate or an unfinished, deferred or refused batch. Missing tests or behaviour checks do not block; they are listed for your decision.',
     `- Time between a stop and a resume, and any silence over ${GAP_MS / 60_000} minutes, is a gap and not counted as work.`,
     '',

@@ -120,7 +120,7 @@ test('a gate that was not computed is an ERROR', async () => {
 });
 
 test('analysis timeout is an ERROR', async () => {
-  process.env.SONAR_GATE_TIMEOUT = '2';
+  process.env.SONAR_GATE_TIMEOUT = '10'; // the limit also covers starting the fake scanner
   routes['/api/ce/task'] = () => [200, { task: { status: 'IN_PROGRESS' } }];
   const r = await run();
   assert.equal(r.status, 'ERROR');

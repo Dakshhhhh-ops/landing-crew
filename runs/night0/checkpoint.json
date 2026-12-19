@@ -1,0 +1,1415 @@
+{
+  "workflowRunId": "workflow_run_7d3dd7b6-6056-439a-87e3-c3c833e81159",
+  "checkpoint": {
+    "id": "workflow_checkpoint_48089dde-331c-4ce7-a2f3-f3485bf79300",
+    "phase": "after_superstep",
+    "superstep": 17,
+    "createdAt": "2026-12-17T01:56:10.387Z",
+    "completedNodeIds": [
+      "input",
+      "scout",
+      "migrate_b01",
+      "verify_b01",
+      "land_b01",
+      "migrate_b02",
+      "verify_b02",
+      "land_b02",
+      "migrate_b03",
+      "verify_b03",
+      "land_b03",
+      "migrate_b04",
+      "verify_b04",
+      "land_b04",
+      "migrate_b05",
+      "verify_b05",
+      "land_b05",
+      "migrate_b06"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout",
+      "migrate_b01",
+      "verify_b01",
+      "land_b01",
+      "migrate_b02",
+      "verify_b02",
+      "land_b02",
+      "migrate_b03",
+      "verify_b03",
+      "land_b03",
+      "migrate_b04",
+      "verify_b04",
+      "land_b04",
+      "migrate_b05",
+      "verify_b05",
+      "land_b05",
+      "migrate_b06"
+    ],
+    "matchedEdgeIds": [
+      "input-scout",
+      "scout-migrate-b01",
+      "migrate-b01-verify-b01",
+      "verify-b01-land-b01",
+      "land-b01-migrate-b02",
+      "migrate-b02-verify-b02",
+      "verify-b02-land-b02",
+      "land-b02-migrate-b03",
+      "migrate-b03-verify-b03",
+      "verify-b03-land-b03",
+      "land-b03-migrate-b04",
+      "migrate-b04-verify-b04",
+      "verify-b04-land-b04",
+      "land-b04-migrate-b05",
+      "migrate-b05-verify-b05",
+      "verify-b05-land-b05",
+      "land-b05-migrate-b06",
+      "migrate-b06-verify-b06"
+    ],
+    "nextNodeIds": [
+      "verify_b06"
+    ],
+    "state": {
+      "input": {
+        "night": "night0"
+      },
+      "nodes": {
+        "input": {
+          "night": "night0"
+        },
+        "scout": {
+          "id": "tool_call_cfe86ed8-4cdd-4edf-99d0-cc77d4fbc1db",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "total": 72,
+            "batches": 9
+          },
+          "metadata": {
+            "durationMs": 6
+          }
+        },
+        "migrate_b01": {
+          "id": "tool_call_2b7912d3-5fe9-4275-8edd-179353562d13",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "sessionId": "sess_569532d918d4fee7",
+            "exit": 3221225725,
+            "classification": null,
+            "outcome": null,
+            "changedFiles": [],
+            "usage": null
+          },
+          "metadata": {
+            "durationMs": 70292
+          }
+        },
+        "verify_b01": {
+          "id": "tool_call_b8209ce7-f752-4903-9fa0-6e2a7343b03b",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "ok": false,
+            "reasons": [
+              "Tirion changed nothing",
+              "5 deprecated uses still in the batch files"
+            ],
+            "tscErrors": 0,
+            "deprecatedLeft": 5,
+            "tests": null
+          },
+          "metadata": {
+            "durationMs": 41955
+          }
+        },
+        "land_b01": {
+          "id": "tool_call_21ee9587-76e1-4b56-b053-20b4f310aa3d",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "status": "refused",
+            "reasons": [
+              "Tirion changed nothing",
+              "5 deprecated uses still in the batch files"
+            ]
+          },
+          "metadata": {
+            "durationMs": 472
+          }
+        },
+        "migrate_b02": {
+          "id": "tool_call_ce6c6d99-2bb0-4c07-ac93-40631a58cad3",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "sessionId": "sess_61fa5533f84e5a60",
+            "exit": 1,
+            "classification": "failure",
+            "outcome": {
+              "status": "failed"
+            },
+            "changedFiles": [],
+            "usage": {
+              "input": 13945,
+              "output": 464
+            }
+          },
+          "metadata": {
+            "durationMs": 71150
+          }
+        },
+        "verify_b02": {
+          "id": "tool_call_a0a4996c-9afe-4056-b22b-34c09409229a",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "ok": false,
+            "reasons": [
+              "Tirion changed nothing",
+              "6 deprecated uses still in the batch files"
+            ],
+            "tscErrors": 0,
+            "deprecatedLeft": 6,
+            "tests": null
+          },
+          "metadata": {
+            "durationMs": 13782
+          }
+        },
+        "land_b02": {
+          "id": "tool_call_0c6e6f05-3b0f-4144-b02d-b591c89637ae",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "status": "refused",
+            "reasons": [
+              "Tirion changed nothing",
+              "6 deprecated uses still in the batch files"
+            ]
+          },
+          "metadata": {
+            "durationMs": 410
+          }
+        },
+        "migrate_b03": {
+          "id": "tool_call_9bd89196-b52c-4f4f-84d7-9e5f0cf39af1",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "sessionId": "sess_e363abdfb4daa617",
+            "exit": 1,
+            "classification": "failure",
+            "outcome": {
+              "status": "failed"
+            },
+            "changedFiles": [],
+            "usage": {
+              "input": null,
+              "output": null
+            }
+          },
+          "metadata": {
+            "durationMs": 23402
+          }
+        },
+        "verify_b03": {
+          "id": "tool_call_4b831104-b44c-4f5e-84d2-8879aa3e1371",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "ok": false,
+            "reasons": [
+              "Tirion changed nothing",
+              "28 deprecated uses still in the batch files"
+            ],
+            "tscErrors": 0,
+            "deprecatedLeft": 28,
+            "tests": null
+          },
+          "metadata": {
+            "durationMs": 13311
+          }
+        },
+        "land_b03": {
+          "id": "tool_call_859fa932-074f-4bf9-b2de-770fa05e498d",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "status": "refused",
+            "reasons": [
+              "Tirion changed nothing",
+              "28 deprecated uses still in the batch files"
+            ]
+          },
+          "metadata": {
+            "durationMs": 401
+          }
+        },
+        "migrate_b04": {
+          "id": "tool_call_d313b16c-31a2-46ab-bc4d-ec3d7b8c2d65",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "sessionId": "sess_8344bd57761fa19a",
+            "exit": 1,
+            "classification": "failure",
+            "outcome": {
+              "status": "failed"
+            },
+            "changedFiles": [],
+            "usage": {
+              "input": null,
+              "output": null
+            }
+          },
+          "metadata": {
+            "durationMs": 8757
+          }
+        },
+        "verify_b04": {
+          "id": "tool_call_0930bba2-79c4-4b45-945c-ca229de41ac7",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "ok": false,
+            "reasons": [
+              "Tirion changed nothing",
+              "5 deprecated uses still in the batch files"
+            ],
+            "tscErrors": 0,
+            "deprecatedLeft": 5,
+            "tests": null
+          },
+          "metadata": {
+            "durationMs": 14297
+          }
+        },
+        "land_b04": {
+          "id": "tool_call_74cabc76-1e17-48e6-af95-572d04998b60",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "status": "refused",
+            "reasons": [
+              "Tirion changed nothing",
+              "5 deprecated uses still in the batch files"
+            ]
+          },
+          "metadata": {
+            "durationMs": 407
+          }
+        },
+        "migrate_b05": {
+          "id": "tool_call_e17b2078-4ace-436a-913d-b58c6c0324c1",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "sessionId": "sess_fa1ec55f6545f4ac",
+            "exit": 1,
+            "classification": "failure",
+            "outcome": {
+              "status": "failed"
+            },
+            "changedFiles": [],
+            "usage": {
+              "input": null,
+              "output": null
+            }
+          },
+          "metadata": {
+            "durationMs": 6452
+          }
+        },
+        "verify_b05": {
+          "id": "tool_call_6f79c5c6-a08d-434c-8fad-365525b15d14",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "ok": false,
+            "reasons": [
+              "Tirion changed nothing",
+              "2 deprecated uses still in the batch files"
+            ],
+            "tscErrors": 0,
+            "deprecatedLeft": 2,
+            "tests": null
+          },
+          "metadata": {
+            "durationMs": 14835
+          }
+        },
+        "land_b05": {
+          "id": "tool_call_73358b8a-b472-4ed7-9054-a0b21e87240f",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "status": "refused",
+            "reasons": [
+              "Tirion changed nothing",
+              "2 deprecated uses still in the batch files"
+            ]
+          },
+          "metadata": {
+            "durationMs": 396
+          }
+        },
+        "migrate_b06": {
+          "id": "tool_call_241f3cda-f152-4b21-ac29-98e767a60214",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "sessionId": "sess_619f305362f311cb",
+            "exit": 1,
+            "classification": "failure",
+            "outcome": {
+              "status": "failed"
+            },
+            "changedFiles": [],
+            "usage": {
+              "input": null,
+              "output": null
+            }
+          },
+          "metadata": {
+            "durationMs": 6377
+          }
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-17T01:51:23.501Z",
+          "endedAt": "2026-12-17T01:51:23.514Z",
+          "input": {
+            "night": "night0"
+          },
+          "output": {
+            "night": "night0"
+          }
+        },
+        {
+          "nodeId": "scout",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-17T01:51:23.529Z",
+          "endedAt": "2026-12-17T01:51:23.551Z",
+          "input": {
+            "night": "night0"
+          },
+          "output": {
+            "id": "tool_call_cfe86ed8-4cdd-4edf-99d0-cc77d4fbc1db",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 72,
+              "batches": 9
+            },
+            "metadata": {
+              "durationMs": 6
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_cfe86ed8-4cdd-4edf-99d0-cc77d4fbc1db",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 72,
+              "batches": 9
+            },
+            "metadata": {
+              "durationMs": 6
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-17T01:51:23.559Z",
+          "endedAt": "2026-12-17T01:52:33.864Z",
+          "input": {
+            "id": "tool_call_cfe86ed8-4cdd-4edf-99d0-cc77d4fbc1db",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 72,
+              "batches": 9
+            },
+            "metadata": {
+              "durationMs": 6
+            }
+          },
+          "output": {
+            "id": "tool_call_2b7912d3-5fe9-4275-8edd-179353562d13",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_569532d918d4fee7",
+              "exit": 3221225725,
+              "classification": null,
+              "outcome": null,
+              "changedFiles": [],
+              "usage": null
+            },
+            "metadata": {
+              "durationMs": 70292
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_2b7912d3-5fe9-4275-8edd-179353562d13",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_569532d918d4fee7",
+              "exit": 3221225725,
+              "classification": null,
+              "outcome": null,
+              "changedFiles": [],
+              "usage": null
+            },
+            "metadata": {
+              "durationMs": 70292
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-17T01:52:33.897Z",
+          "endedAt": "2026-12-17T01:53:15.865Z",
+          "input": {
+            "id": "tool_call_2b7912d3-5fe9-4275-8edd-179353562d13",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_569532d918d4fee7",
+              "exit": 3221225725,
+              "classification": null,
+              "outcome": null,
+              "changedFiles": [],
+              "usage": null
+            },
+            "metadata": {
+              "durationMs": 70292
+            }
+          },
+          "output": {
+            "id": "tool_call_b8209ce7-f752-4903-9fa0-6e2a7343b03b",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "reasons": [
+                "Tirion changed nothing",
+                "5 deprecated uses still in the batch files"
+              ],
+              "tscErrors": 0,
+              "deprecatedLeft": 5,
+              "tests": null
+            },
+            "metadata": {
+              "durationMs": 41955
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_b8209ce7-f752-4903-9fa0-6e2a7343b03b",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "reasons": [
+                "Tirion changed nothing",
+                "5 deprecated uses still in the batch files"
+              ],
+              "tscErrors": 0,
+              "deprecatedLeft": 5,
+              "tests": null
+            },
+            "metadata": {
+              "durationMs": 41955
+            }
+          }
+        },
+        {
+          "nodeId": "land_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-17T01:53:15.868Z",
+          "endedAt": "2026-12-17T01:53:16.344Z",
+          "input": {
+            "id": "tool_call_b8209ce7-f752-4903-9fa0-6e2a7343b03b",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "reasons": [
+                "Tirion changed nothing",
+                "5 deprecated uses still in the batch files"
+              ],
+              "tscErrors": 0,
+              "deprecatedLeft": 5,
+              "tests": null
+            },
+            "metadata": {
+              "durationMs": 41955
+            }
+          },
+          "output": {
+            "id": "tool_call_21ee9587-76e1-4b56-b053-20b4f310aa3d",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "refused",
+              "reasons": [
+                "Tirion changed nothing",
+                "5 deprecated uses still in the batch files"
+              ]
+            },
+            "metadata": {
+              "durationMs": 472
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_21ee9587-76e1-4b56-b053-20b4f310aa3d",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "refused",
+              "reasons": [
+                "Tirion changed nothing",
+                "5 deprecated uses still in the batch files"
+              ]
+            },
+            "metadata": {
+              "durationMs": 472
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b02",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-17T01:53:16.347Z",
+          "endedAt": "2026-12-17T01:54:27.498Z",
+          "input": {
+            "id": "tool_call_21ee9587-76e1-4b56-b053-20b4f310aa3d",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "refused",
+              "reasons": [
+                "Tirion changed nothing",
+                "5 deprecated uses still in the batch files"
+              ]
+            },
+            "metadata": {
+              "durationMs": 472
+            }
+          },
+          "output": {
+            "id": "tool_call_ce6c6d99-2bb0-4c07-ac93-40631a58cad3",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_61fa5533f84e5a60",
+              "exit": 1,
+              "classification": "failure",
+              "outcome": {
+                "status": "failed"
+              },
+              "changedFiles": [],
+              "usage": {
+                "input": 13945,
+                "output": 464
+              }
+            },
+            "metadata": {
+              "durationMs": 71150
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_ce6c6d99-2bb0-4c07-ac93-40631a58cad3",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_61fa5533f84e5a60",
+              "exit": 1,
+              "classification": "failure",
+              "outcome": {
+                "status": "failed"
+              },
+              "changedFiles": [],
+              "usage": {
+                "input": 13945,
+                "output": 464
+              }
+            },
+            "metadata": {
+              "durationMs": 71150
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b02",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-17T01:54:27.502Z",
+          "endedAt": "2026-12-17T01:54:41.286Z",
+          "input": {
+            "id": "tool_call_ce6c6d99-2bb0-4c07-ac93-40631a58cad3",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_61fa5533f84e5a60",
+              "exit": 1,
+              "classification": "failure",
+              "outcome": {
+                "status": "failed"
+              },
+              "changedFiles": [],
+              "usage": {
+                "input": 13945,
+                "output": 464
+              }
+            },
+            "metadata": {
+              "durationMs": 71150
+            }
+          },
+          "output": {
+            "id": "tool_call_a0a4996c-9afe-4056-b22b-34c09409229a",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "reasons": [
+                "Tirion changed nothing",
+                "6 deprecated uses still in the batch files"
+              ],
+              "tscErrors": 0,
+              "deprecatedLeft": 6,
+              "tests": null
+            },
+            "metadata": {
+              "durationMs": 13782
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_a0a4996c-9afe-4056-b22b-34c09409229a",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "reasons": [
+                "Tirion changed nothing",
+                "6 deprecated uses still in the batch files"
+              ],
+              "tscErrors": 0,
+              "deprecatedLeft": 6,
+              "tests": null
+            },
+            "metadata": {
+              "durationMs": 13782
+            }
+          }
+        },
+        {
+          "nodeId": "land_b02",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-17T01:54:41.289Z",
+          "endedAt": "2026-12-17T01:54:41.700Z",
+          "input": {
+            "id": "tool_call_a0a4996c-9afe-4056-b22b-34c09409229a",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "reasons": [
+                "Tirion changed nothing",
+                "6 deprecated uses still in the batch files"
+              ],
+              "tscErrors": 0,
+              "deprecatedLeft": 6,
+              "tests": null
+            },
+            "metadata": {
+              "durationMs": 13782
+            }
+          },
+          "output": {
+            "id": "tool_call_0c6e6f05-3b0f-4144-b02d-b591c89637ae",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "refused",
+              "reasons": [
+                "Tirion changed nothing",
+                "6 deprecated uses still in the batch files"
+              ]
+            },
+            "metadata": {
+              "durationMs": 410
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_0c6e6f05-3b0f-4144-b02d-b591c89637ae",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "refused",
+              "reasons": [
+                "Tirion changed nothing",
+                "6 deprecated uses still in the batch files"
+              ]
+            },
+            "metadata": {
+              "durationMs": 410
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b03",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 8,
+          "startedAt": "2026-12-17T01:54:41.703Z",
+          "endedAt": "2026-12-17T01:55:05.106Z",
+          "input": {
+            "id": "tool_call_0c6e6f05-3b0f-4144-b02d-b591c89637ae",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "refused",
+              "reasons": [
+                "Tirion changed nothing",
+                "6 deprecated uses still in the batch files"
+              ]
+            },
+            "metadata": {
+              "durationMs": 410
+            }
+          },
+          "output": {
+            "id": "tool_call_9bd89196-b52c-4f4f-84d7-9e5f0cf39af1",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_e363abdfb4daa617",
+              "exit": 1,
+              "classification": "failure",
+              "outcome": {
+                "status": "failed"
+              },
+              "changedFiles": [],
+              "usage": {
+                "input": null,
+                "output": null
+              }
+            },
+            "metadata": {
+              "durationMs": 23402
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_9bd89196-b52c-4f4f-84d7-9e5f0cf39af1",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_e363abdfb4daa617",
+              "exit": 1,
+              "classification": "failure",
+              "outcome": {
+                "status": "failed"
+              },
+              "changedFiles": [],
+              "usage": {
+                "input": null,
+                "output": null
+              }
+            },
+            "metadata": {
+              "durationMs": 23402
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b03",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 9,
+          "startedAt": "2026-12-17T01:55:05.110Z",
+          "endedAt": "2026-12-17T01:55:18.424Z",
+          "input": {
+            "id": "tool_call_9bd89196-b52c-4f4f-84d7-9e5f0cf39af1",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_e363abdfb4daa617",
+              "exit": 1,
+              "classification": "failure",
+              "outcome": {
+                "status": "failed"
+              },
+              "changedFiles": [],
+              "usage": {
+                "input": null,
+                "output": null
+              }
+            },
+            "metadata": {
+              "durationMs": 23402
+            }
+          },
+          "output": {
+            "id": "tool_call_4b831104-b44c-4f5e-84d2-8879aa3e1371",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "reasons": [
+                "Tirion changed nothing",
+                "28 deprecated uses still in the batch files"
+              ],
+              "tscErrors": 0,
+              "deprecatedLeft": 28,
+              "tests": null
+            },
+            "metadata": {
+              "durationMs": 13311
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_4b831104-b44c-4f5e-84d2-8879aa3e1371",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "reasons": [
+                "Tirion changed nothing",
+                "28 deprecated uses still in the batch files"
+              ],
+              "tscErrors": 0,
+              "deprecatedLeft": 28,
+              "tests": null
+            },
+            "metadata": {
+              "durationMs": 13311
+            }
+          }
+        },
+        {
+          "nodeId": "land_b03",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 10,
+          "startedAt": "2026-12-17T01:55:18.427Z",
+          "endedAt": "2026-12-17T01:55:18.829Z",
+          "input": {
+            "id": "tool_call_4b831104-b44c-4f5e-84d2-8879aa3e1371",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "reasons": [
+                "Tirion changed nothing",
+                "28 deprecated uses still in the batch files"
+              ],
+              "tscErrors": 0,
+              "deprecatedLeft": 28,
+              "tests": null
+            },
+            "metadata": {
+              "durationMs": 13311
+            }
+          },
+          "output": {
+            "id": "tool_call_859fa932-074f-4bf9-b2de-770fa05e498d",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "refused",
+              "reasons": [
+                "Tirion changed nothing",
+                "28 deprecated uses still in the batch files"
+              ]
+            },
+            "metadata": {
+              "durationMs": 401
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_859fa932-074f-4bf9-b2de-770fa05e498d",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "refused",
+              "reasons": [
+                "Tirion changed nothing",
+                "28 deprecated uses still in the batch files"
+              ]
+            },
+            "metadata": {
+              "durationMs": 401
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b04",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 11,
+          "startedAt": "2026-12-17T01:55:18.832Z",
+          "endedAt": "2026-12-17T01:55:27.590Z",
+          "input": {
+            "id": "tool_call_859fa932-074f-4bf9-b2de-770fa05e498d",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "refused",
+              "reasons": [
+                "Tirion changed nothing",
+                "28 deprecated uses still in the batch files"
+              ]
+            },
+            "metadata": {
+              "durationMs": 401
+            }
+          },
+          "output": {
+            "id": "tool_call_d313b16c-31a2-46ab-bc4d-ec3d7b8c2d65",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_8344bd57761fa19a",
+              "exit": 1,
+              "classification": "failure",
+              "outcome": {
+                "status": "failed"
+              },
+              "changedFiles": [],
+              "usage": {
+                "input": null,
+                "output": null
+              }
+            },
+            "metadata": {
+              "durationMs": 8757
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_d313b16c-31a2-46ab-bc4d-ec3d7b8c2d65",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_8344bd57761fa19a",
+              "exit": 1,
+              "classification": "failure",
+              "outcome": {
+                "status": "failed"
+              },
+              "changedFiles": [],
+              "usage": {
+                "input": null,
+                "output": null
+              }
+            },
+            "metadata": {
+              "durationMs": 8757
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b04",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 12,
+          "startedAt": "2026-12-17T01:55:27.595Z",
+          "endedAt": "2026-12-17T01:55:41.893Z",
+          "input": {
+            "id": "tool_call_d313b16c-31a2-46ab-bc4d-ec3d7b8c2d65",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_8344bd57761fa19a",
+              "exit": 1,
+              "classification": "failure",
+              "outcome": {
+                "status": "failed"
+              },
+              "changedFiles": [],
+              "usage": {
+                "input": null,
+                "output": null
+              }
+            },
+            "metadata": {
+              "durationMs": 8757
+            }
+          },
+          "output": {
+            "id": "tool_call_0930bba2-79c4-4b45-945c-ca229de41ac7",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "reasons": [
+                "Tirion changed nothing",
+                "5 deprecated uses still in the batch files"
+              ],
+              "tscErrors": 0,
+              "deprecatedLeft": 5,
+              "tests": null
+            },
+            "metadata": {
+              "durationMs": 14297
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_0930bba2-79c4-4b45-945c-ca229de41ac7",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "reasons": [
+                "Tirion changed nothing",
+                "5 deprecated uses still in the batch files"
+              ],
+              "tscErrors": 0,
+              "deprecatedLeft": 5,
+              "tests": null
+            },
+            "metadata": {
+              "durationMs": 14297
+            }
+          }
+        },
+        {
+          "nodeId": "land_b04",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 13,
+          "startedAt": "2026-12-17T01:55:41.896Z",
+          "endedAt": "2026-12-17T01:55:42.305Z",
+          "input": {
+            "id": "tool_call_0930bba2-79c4-4b45-945c-ca229de41ac7",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "reasons": [
+                "Tirion changed nothing",
+                "5 deprecated uses still in the batch files"
+              ],
+              "tscErrors": 0,
+              "deprecatedLeft": 5,
+              "tests": null
+            },
+            "metadata": {
+              "durationMs": 14297
+            }
+          },
+          "output": {
+            "id": "tool_call_74cabc76-1e17-48e6-af95-572d04998b60",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "refused",
+              "reasons": [
+                "Tirion changed nothing",
+                "5 deprecated uses still in the batch files"
+              ]
+            },
+            "metadata": {
+              "durationMs": 407
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_74cabc76-1e17-48e6-af95-572d04998b60",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "refused",
+              "reasons": [
+                "Tirion changed nothing",
+                "5 deprecated uses still in the batch files"
+              ]
+            },
+            "metadata": {
+              "durationMs": 407
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b05",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 14,
+          "startedAt": "2026-12-17T01:55:42.310Z",
+          "endedAt": "2026-12-17T01:55:48.763Z",
+          "input": {
+            "id": "tool_call_74cabc76-1e17-48e6-af95-572d04998b60",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "refused",
+              "reasons": [
+                "Tirion changed nothing",
+                "5 deprecated uses still in the batch files"
+              ]
+            },
+            "metadata": {
+              "durationMs": 407
+            }
+          },
+          "output": {
+            "id": "tool_call_e17b2078-4ace-436a-913d-b58c6c0324c1",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_fa1ec55f6545f4ac",
+              "exit": 1,
+              "classification": "failure",
+              "outcome": {
+                "status": "failed"
+              },
+              "changedFiles": [],
+              "usage": {
+                "input": null,
+                "output": null
+              }
+            },
+            "metadata": {
+              "durationMs": 6452
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_e17b2078-4ace-436a-913d-b58c6c0324c1",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_fa1ec55f6545f4ac",
+              "exit": 1,
+              "classification": "failure",
+              "outcome": {
+                "status": "failed"
+              },
+              "changedFiles": [],
+              "usage": {
+                "input": null,
+                "output": null
+              }
+            },
+            "metadata": {
+              "durationMs": 6452
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b05",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 15,
+          "startedAt": "2026-12-17T01:55:48.766Z",
+          "endedAt": "2026-12-17T01:56:03.603Z",
+          "input": {
+            "id": "tool_call_e17b2078-4ace-436a-913d-b58c6c0324c1",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_fa1ec55f6545f4ac",
+              "exit": 1,
+              "classification": "failure",
+              "outcome": {
+                "status": "failed"
+              },
+              "changedFiles": [],
+              "usage": {
+                "input": null,
+                "output": null
+              }
+            },
+            "metadata": {
+              "durationMs": 6452
+            }
+          },
+          "output": {
+            "id": "tool_call_6f79c5c6-a08d-434c-8fad-365525b15d14",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "reasons": [
+                "Tirion changed nothing",
+                "2 deprecated uses still in the batch files"
+              ],
+              "tscErrors": 0,
+              "deprecatedLeft": 2,
+              "tests": null
+            },
+            "metadata": {
+              "durationMs": 14835
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_6f79c5c6-a08d-434c-8fad-365525b15d14",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "reasons": [
+                "Tirion changed nothing",
+                "2 deprecated uses still in the batch files"
+              ],
+              "tscErrors": 0,
+              "deprecatedLeft": 2,
+              "tests": null
+            },
+            "metadata": {
+              "durationMs": 14835
+            }
+          }
+        },
+        {
+          "nodeId": "land_b05",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 16,
+          "startedAt": "2026-12-17T01:56:03.607Z",
+          "endedAt": "2026-12-17T01:56:04.005Z",
+          "input": {
+            "id": "tool_call_6f79c5c6-a08d-434c-8fad-365525b15d14",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "reasons": [
+                "Tirion changed nothing",
+                "2 deprecated uses still in the batch files"
+              ],
+              "tscErrors": 0,
+              "deprecatedLeft": 2,
+              "tests": null
+            },
+            "metadata": {
+              "durationMs": 14835
+            }
+          },
+          "output": {
+            "id": "tool_call_73358b8a-b472-4ed7-9054-a0b21e87240f",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "refused",
+              "reasons": [
+                "Tirion changed nothing",
+                "2 deprecated uses still in the batch files"
+              ]
+            },
+            "metadata": {
+              "durationMs": 396
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_73358b8a-b472-4ed7-9054-a0b21e87240f",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "refused",
+              "reasons": [
+                "Tirion changed nothing",
+                "2 deprecated uses still in the batch files"
+              ]
+            },
+            "metadata": {
+              "durationMs": 396
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b06",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 17,
+          "startedAt": "2026-12-17T01:56:04.008Z",
+          "endedAt": "2026-12-17T01:56:10.386Z",
+          "input": {
+            "id": "tool_call_73358b8a-b472-4ed7-9054-a0b21e87240f",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "refused",
+              "reasons": [
+                "Tirion changed nothing",
+                "2 deprecated uses still in the batch files"
+              ]
+            },
+            "metadata": {
+              "durationMs": 396
+            }
+          },
+          "output": {
+            "id": "tool_call_241f3cda-f152-4b21-ac29-98e767a60214",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_619f305362f311cb",
+              "exit": 1,
+              "classification": "failure",
+              "outcome": {
+                "status": "failed"
+              },
+              "changedFiles": [],
+              "usage": {
+                "input": null,
+                "output": null
+              }
+            },
+            "metadata": {
+              "durationMs": 6377
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_241f3cda-f152-4b21-ac29-98e767a60214",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_619f305362f311cb",
+              "exit": 1,
+              "classification": "failure",
+              "outcome": {
+                "status": "failed"
+              },
+              "changedFiles": [],
+              "usage": {
+                "input": null,
+                "output": null
+              }
+            },
+            "metadata": {
+              "durationMs": 6377
+            }
+          },
+          "attempts": 1
+        }
+      ]
+    },
+    "graphFingerprint": "ac96452a0e28c51de74c202381b12695b2acb2ae55b142a43fb67323ed0182a8"
+  }
+}

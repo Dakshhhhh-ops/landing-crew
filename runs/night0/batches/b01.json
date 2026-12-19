@@ -1,0 +1,30 @@
+{
+  "id": "b01",
+  "attempts": 1,
+  "sessionId": "sess_569532d918d4fee7",
+  "migrated": {
+    "sessionId": "sess_569532d918d4fee7",
+    "exit": 3221225725,
+    "classification": null,
+    "outcome": null,
+    "changedFiles": [],
+    "usage": null
+  },
+  "verified": {
+    "ok": false,
+    "reasons": [
+      "Tirion changed nothing",
+      "5 deprecated uses still in the batch files"
+    ],
+    "tscErrors": 0,
+    "deprecatedLeft": 5,
+    "tests": null
+  },
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "Tirion changed nothing",
+      "5 deprecated uses still in the batch files"
+    ]
+  }
+}

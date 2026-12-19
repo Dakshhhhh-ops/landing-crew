@@ -1,0 +1,64 @@
+2026-12-17T01:51:23.141Z scout.planned deprecatedUses=72 batches=9
+2026-12-17T01:51:23.462Z night.started repo=C:\Users\daksh\OneDrive\Desktop\nightshift\landing-crew\work\seerr head=a60e1da6
+2026-12-17T01:51:23.525Z checkpoint phase=after_superstep superstep=0 next=["scout"]
+2026-12-17T01:51:23.557Z checkpoint phase=after_superstep superstep=1 next=["migrate_b01"]
+2026-12-17T01:51:24.827Z migrate.started batch=b01 files=["server/entity/MediaRequest.ts","server/entity/User.ts","server/routes/movie.ts","server/routes/tv.ts"] uses=5 attempt=1 resume=null
+(node:12524) [OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT] Warning: tool calls re-run on resume: no durable tool journal. Set up a tool journal, or move effects after the last workflowInterrupt() call; see https://docs.futureagi.com/docs/omega/orchestration/workflows-execution#pause-inside-a-tool-step
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-17T01:51:42.836Z migrate.session batch=b01 session=sess_569532d918d4fee7
+2026-12-17T01:52:33.844Z migrate.done batch=b01 exit=3221225725 classification=null session=sess_569532d918d4fee7 changed=[] stderr=tirion: session sess_569532d918d4fee7
+
+thread 'tokio-rt-worker' (14232) has overflowed its stack
+[?2004l[?1000l[?1002l[?1003l[?1006l[?1015l[?1004l[?1007l[?1049l[?25h[0m
+
+2026-12-17T01:52:33.886Z checkpoint phase=after_superstep superstep=2 next=["verify_b01"]
+2026-12-17T01:53:15.861Z verify.fail batch=b01 reasons=["Tirion changed nothing","5 deprecated uses still in the batch files"]
+2026-12-17T01:53:15.868Z checkpoint phase=after_superstep superstep=3 next=["land_b01"]
+2026-12-17T01:53:16.343Z land.refused batch=b01 status=refused reasons=["Tirion changed nothing","5 deprecated uses still in the batch files"]
+2026-12-17T01:53:16.346Z checkpoint phase=after_superstep superstep=4 next=["migrate_b02"]
+2026-12-17T01:53:16.687Z migrate.started batch=b02 files=["server/routes/user/usersettings.ts"] uses=6 attempt=1 resume=null
+2026-12-17T01:53:21.539Z migrate.session batch=b02 session=sess_61fa5533f84e5a60
+2026-12-17T01:54:27.497Z migrate.done batch=b02 exit=1 classification=failure session=sess_61fa5533f84e5a60 changed=[] stderr=guage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 6h5m6.361444483s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_61fa5533f84e5a60`, or now on another provider's model with `tirion --resume sess_61fa5533f84e5a60 --build-provider-profile <profile> --build-base-model <id>`
+
+2026-12-17T01:54:27.502Z checkpoint phase=after_superstep superstep=5 next=["verify_b02"]
+2026-12-17T01:54:41.285Z verify.fail batch=b02 reasons=["Tirion changed nothing","6 deprecated uses still in the batch files"]
+2026-12-17T01:54:41.288Z checkpoint phase=after_superstep superstep=6 next=["land_b02"]
+2026-12-17T01:54:41.700Z land.refused batch=b02 status=refused reasons=["Tirion changed nothing","6 deprecated uses still in the batch files"]
+2026-12-17T01:54:41.702Z checkpoint phase=after_superstep superstep=7 next=["migrate_b03"]
+2026-12-17T01:54:42.017Z migrate.started batch=b03 files=["server/lib/availabilitySync.test.ts"] uses=28 attempt=1 resume=null
+2026-12-17T01:54:44.882Z migrate.session batch=b03 session=sess_e363abdfb4daa617
+2026-12-17T01:55:05.106Z migrate.done batch=b03 exit=1 classification=failure session=sess_e363abdfb4daa617 changed=[] stderr=uage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 6h4m45.894343746s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_e363abdfb4daa617`, or now on another provider's model with `tirion --resume sess_e363abdfb4daa617 --build-provider-profile <profile> --build-base-model <id>`
+
+2026-12-17T01:55:05.109Z checkpoint phase=after_superstep superstep=8 next=["verify_b03"]
+2026-12-17T01:55:18.423Z verify.fail batch=b03 reasons=["Tirion changed nothing","28 deprecated uses still in the batch files"]
+2026-12-17T01:55:18.426Z checkpoint phase=after_superstep superstep=9 next=["land_b03"]
+2026-12-17T01:55:18.828Z land.refused batch=b03 status=refused reasons=["Tirion changed nothing","28 deprecated uses still in the batch files"]
+2026-12-17T01:55:18.832Z checkpoint phase=after_superstep superstep=10 next=["migrate_b04"]
+2026-12-17T01:55:19.179Z migrate.started batch=b04 files=["server/lib/availabilitySync.ts","server/lib/scanners/jellyfin/index.ts","server/lib/scanners/jellyfin/jellyfin.test.ts"] uses=5 attempt=1 resume=null
+2026-12-17T01:55:22.196Z migrate.session batch=b04 session=sess_8344bd57761fa19a
+2026-12-17T01:55:27.589Z migrate.done batch=b04 exit=1 classification=failure session=sess_8344bd57761fa19a changed=[] stderr=guage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 6h4m5.984853796s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_8344bd57761fa19a`, or now on another provider's model with `tirion --resume sess_8344bd57761fa19a --build-provider-profile <profile> --build-base-model <id>`
+
+2026-12-17T01:55:27.594Z checkpoint phase=after_superstep superstep=11 next=["verify_b04"]
+2026-12-17T01:55:41.892Z verify.fail batch=b04 reasons=["Tirion changed nothing","5 deprecated uses still in the batch files"]
+2026-12-17T01:55:41.895Z checkpoint phase=after_superstep superstep=12 next=["land_b04"]
+2026-12-17T01:55:42.305Z land.refused batch=b04 status=refused reasons=["Tirion changed nothing","5 deprecated uses still in the batch files"]
+2026-12-17T01:55:42.309Z checkpoint phase=after_superstep superstep=13 next=["migrate_b05"]
+2026-12-17T01:55:42.636Z migrate.started batch=b05 files=["server/lib/scanners/plex/plex.test.ts"] uses=2 attempt=1 resume=null
+2026-12-17T01:55:45.668Z migrate.session batch=b05 session=sess_fa1ec55f6545f4ac
+2026-12-17T01:55:48.762Z migrate.done batch=b05 exit=1 classification=failure session=sess_fa1ec55f6545f4ac changed=[] stderr=uage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 6h3m44.352348187s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_fa1ec55f6545f4ac`, or now on another provider's model with `tirion --resume sess_fa1ec55f6545f4ac --build-provider-profile <profile> --build-base-model <id>`
+
+2026-12-17T01:55:48.765Z checkpoint phase=after_superstep superstep=14 next=["verify_b05"]
+2026-12-17T01:56:03.601Z verify.fail batch=b05 reasons=["Tirion changed nothing","2 deprecated uses still in the batch files"]
+2026-12-17T01:56:03.606Z checkpoint phase=after_superstep superstep=15 next=["land_b05"]
+2026-12-17T01:56:04.004Z land.refused batch=b05 status=refused reasons=["Tirion changed nothing","2 deprecated uses still in the batch files"]
+2026-12-17T01:56:04.007Z checkpoint phase=after_superstep superstep=16 next=["migrate_b06"]
+2026-12-17T01:56:04.368Z migrate.started batch=b06 files=["server/lib/scanners/sonarr/sonarr.test.ts"] uses=15 attempt=1 resume=null
+2026-12-17T01:56:07.543Z migrate.session batch=b06 session=sess_619f305362f311cb
+2026-12-17T01:56:10.386Z migrate.done batch=b06 exit=1 classification=failure session=sess_619f305362f311cb changed=[] stderr=uage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 6h3m23.170210796s. · wait for Google's daily reset or ask Google for more quota
+  next: wait for Google's daily reset or ask Google for more quota, then continue it in the session with `tirion --resume sess_619f305362f311cb`, or now on another provider's model with `tirion --resume sess_619f305362f311cb --build-provider-profile <profile> --build-base-model <id>`
+
+2026-12-17T01:56:10.389Z checkpoint phase=after_superstep superstep=17 next=["verify_b06"]

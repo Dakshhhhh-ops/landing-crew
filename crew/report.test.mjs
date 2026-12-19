@@ -16,7 +16,7 @@ const good = (id, more = {}) => ({
   landed: { status: 'committed', sha: SHA },
   ...more,
 });
-const events = [ev(0, 'night.started', { head: 'a60e1da6' }), ev(20, 'land.committed', { batch: 'b01' }), ev(40, 'land.committed', { batch: 'b02' })];
+const events = [ev(0, 'night.started', { head: 'a60e1da6' }), ev(20, 'land.committed', { batch: 'b01' }), ev(40, 'land.committed', { batch: 'b02' }), ev(50, 'tests.full', { status: 'passed', exit: 0 })];
 const render = (journals, more = {}) => renderReport({ night: 'n', plan: planOf('b01', 'b02'), journals, events, meta: { repoUrl: 'https://user:secret@github.com/o/r.git' }, ...more });
 const firstLine = (r) => r.markdown.split('\n')[0];
 
@@ -107,4 +107,18 @@ test('a paused night does not count its gaps as unattended work', () => {
   assert.equal(r.summary.activeMs, 60 * 60_000);
   assert.match(r.markdown, /\*\*1 h 0 min\*\* active\. Not counted: 7 h 20 min in 3 gaps/);
   assert.match(r.markdown, /Resumes: 2 \(1 after a kill or crash/);
+});
+
+test('a batch with no related tests reads as not tested, and the full suite decides the verdict', () => {
+  const b02 = good('b02', { verified: { ok: true, reasons: [], tscErrors: 0, deprecatedLeft: 0, tests: { files: [], exit: null, reason: 'no related tests' } } });
+  const r = render([good('b01'), b02]);
+  assert.equal(r.summary.verdict, 'READY FOR REVIEW');
+  assert.match(r.markdown, /tests: \*\*not tested\*\* \(`no related tests`\)/);
+  assert.match(r.markdown, /b02: landed without a test run \(no related tests\)/);
+  assert.match(r.markdown, /\| Full test suite \| not measured \| passed \|/);
+
+  const failed = render([good('b01'), b02], { events: [...events, ev(60, 'tests.full', { status: 'failed', exit: 1 })] });
+  assert.match(firstLine(failed), /^# NOT READY: the full test suite failed/);
+  const stale = render([good('b01'), b02], { events: [...events, ev(60, 'land.committed', { batch: 'b02' })] });
+  assert.match(stale.markdown, /the full test suite was not run/, 'a run from before the last commit does not count');
 });

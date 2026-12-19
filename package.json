@@ -6,13 +6,14 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "test": "node --test crew/*.test.mjs crew/behaviour/*.test.mjs"
+    "test": "node --test --test-concurrency=1 crew/*.test.mjs crew/behaviour/*.test.mjs"
   },
   "dependencies": {
     "@future-agi/omega": "1.4.2",
     "@future-agi/omega-core": "1.4.2"
   },
   "devDependencies": {
+    "better-sqlite3": "^13.2.0",
     "typescript": "5.4.5"
   }
 }

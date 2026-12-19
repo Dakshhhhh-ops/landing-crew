@@ -10,7 +10,7 @@ const repo = path.resolve(repoArg);
 const variant = require('./variants.cjs')[name];
 const pnpm = path.join(repo, 'node_modules', '.pnpm');
 const typeormDir = path.join(pnpm, fs.readdirSync(pnpm).find((d) => d.startsWith(`typeorm@${variant.typeorm}_`)), 'node_modules', 'typeorm');
-globalThis.__sqliteDriver = require('./better-sqlite3-api.cjs');
+globalThis.__sqliteDriver = require('better-sqlite3');
 
 const git = (...a) => execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8', maxBuffer: 1 << 28 });
 const files = new Set(git('ls-tree', '-r', '--name-only', variant.ref, 'server', 'package.json').split('\n'));

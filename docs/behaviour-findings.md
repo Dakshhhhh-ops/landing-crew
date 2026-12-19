@@ -1,6 +1,6 @@
 # Behaviour comparison: seerr on TypeORM 0.3.31 and 1.1.4
 
-`node crew/behaviour/run.mjs` runs seerr's real route code against a fresh SQLite database in four variants: production (0.3.31 with sqlite3), old (0.3.31 with the better-sqlite3 API), new (1.1.4, code that compiles) and patched (new plus the fixes below). It compares HTTP responses, errors and final database state.
+`node crew/behaviour/run.mjs` runs seerr's real route code against a fresh SQLite database in four variants: production (0.3.31 with sqlite3), old (0.3.31 with better-sqlite3), new (1.1.4, code that compiles) and patched (new plus the fixes below). It compares HTTP responses, errors and final database state.
 
 Run on 19 Dec 2026: 38 scenarios, 31 the same, 7 different.
 
@@ -22,7 +22,7 @@ The cause is the driver change that comes with the upgrade, not TypeORM's query 
 
 ## Limits
 
-- better-sqlite3 itself has not been run. A small shim over Node's `node:sqlite` stands in for it, with the error shape copied from better-sqlite3's published source.
+- Run with better-sqlite3 13.2.0 from npm. An earlier run the same day used a small stand-in for it and gave the same 7 differences.
 - Only SQLite was run, not Postgres.
 - No silent data corruption and no wrong query results were found in these 38 scenarios.
 - seerr's own test suite has not been completed on 1.1.4.
