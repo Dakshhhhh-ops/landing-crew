@@ -1,0 +1,74 @@
+{"ts":"2026-12-19T14:35:41.144Z","night":"night2","event":"scout.planned","deprecatedUses":72,"batches":9}
+{"ts":"2026-12-19T14:35:41.335Z","night":"night2","event":"night.started","repo":"C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\landing-crew\\work\\seerr","head":"a60e1da6"}
+{"ts":"2026-12-19T14:35:41.355Z","night":"night2","event":"checkpoint","phase":"after_superstep","superstep":0,"next":["scout"]}
+{"ts":"2026-12-19T14:35:41.398Z","night":"night2","event":"checkpoint","phase":"after_superstep","superstep":1,"next":["migrate_b01"]}
+{"ts":"2026-12-19T14:35:41.534Z","night":"night2","event":"migrate.started","batch":"b01","files":["server/entity/MediaRequest.ts","server/entity/User.ts","server/routes/movie.ts","server/routes/tv.ts"],"uses":5,"attempt":1,"model":"gpt-6-luna","resume":null}
+{"ts":"2026-12-19T14:35:47.901Z","night":"night2","event":"migrate.session","batch":"b01","session":"sess_56cdbbd8f49284a8"}
+{"ts":"2026-12-19T14:37:20.600Z","night":"night2","event":"migrate.done","batch":"b01","model":"gpt-6-luna","exit":1,"classification":"incomplete","session":"sess_56cdbbd8f49284a8","changed":["server/entity/MediaRequest.ts","server/entity/User.ts","server/routes/movie.ts","server/routes/tv.ts"],"stderr":"nRequest\ntool: apply_patch, server/entity/User.ts\ntool: shell, git diff --check; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git diff -- server/entity/MediaRequest.ts server/entity/User.ts server/routes/movie.ts server/routes/tv.ts\ntirion: incomplete after 1m 32s, 16 tool calls, 5 files, gpt-6-luna, 252,753 input and 5,689 output tokens, $0.01, session sess_56cdbbd8f49284a8\nwarning: stopped at the model-request limit for one turn before the work was finished. Tirion used all 12 model requests available for this turn, continue it in the session with `tirion --resume sess_56cdbbd8f49284a8`\n"}
+{"ts":"2026-12-19T14:37:20.623Z","night":"night2","event":"checkpoint","phase":"after_superstep","superstep":2,"next":["verify_b01"]}
+{"ts":"2026-12-19T14:47:11.747Z","night":"night2","event":"verify.pass","batch":"b01","reasons":[]}
+{"ts":"2026-12-19T14:47:11.767Z","night":"night2","event":"checkpoint","phase":"after_superstep","superstep":3,"next":["land_b01"]}
+{"ts":"2026-12-19T14:47:33.146Z","night":"night2","event":"land.committed","batch":"b01","status":"committed","sha":"b7efd2a9c4b87a5830464a7b2fca43cffcecaf0a"}
+{"ts":"2026-12-19T14:47:33.168Z","night":"night2","event":"checkpoint","phase":"after_superstep","superstep":4,"next":["gate_b01"]}
+{"ts":"2026-12-19T14:47:42.316Z","night":"night2","event":"gate.pull-request","number":1,"repo":"Dakshhhhh-ops/seerr"}
+{"ts":"2026-12-19T14:47:42.322Z","night":"night2","event":"gate.started","batch":"b01","pullRequest":1,"round":0}
+{"ts":"2026-12-19T14:49:54.476Z","night":"night2","event":"gate.done","batch":"b01","status":"OK","reason":"quality gate passed","issues":0,"rounds":0}
+{"ts":"2026-12-19T14:49:54.495Z","night":"night2","event":"checkpoint","phase":"after_superstep","superstep":5,"next":["migrate_b02"]}
+{"ts":"2026-12-19T14:49:54.630Z","night":"night2","event":"migrate.started","batch":"b02","files":["server/routes/user/usersettings.ts"],"uses":6,"attempt":1,"model":"gpt-6-luna","resume":null}
+{"ts":"2026-12-19T14:49:59.798Z","night":"night2","event":"migrate.session","batch":"b02","session":"sess_71d18673a1674207"}
+{"ts":"2026-12-19T14:50:34.890Z","night":"night2","event":"night.resumed","skipping":["input","scout","migrate_b01","verify_b01","land_b01","gate_b01"],"next":["migrate_b02"]}
+{"ts":"2026-12-19T14:50:34.935Z","night":"night2","event":"migrate.started","batch":"b02","files":["server/routes/user/usersettings.ts"],"uses":6,"attempt":2,"model":"gpt-6-luna","resume":"sess_71d18673a1674207"}
+{"ts":"2026-12-19T14:50:47.754Z","night":"night2","event":"migrate.done","batch":"b02","model":"gpt-6-luna","exit":0,"classification":"success","session":"sess_71d18673a1674207","changed":["server/routes/user/usersettings.ts"]}
+{"ts":"2026-12-19T14:50:47.760Z","night":"night2","event":"checkpoint","phase":"after_superstep","superstep":6,"next":["verify_b02"]}
+{"ts":"2026-12-19T14:52:14.268Z","night":"night2","event":"verify.pass","batch":"b02","reasons":[]}
+{"ts":"2026-12-19T14:52:14.295Z","night":"night2","event":"checkpoint","phase":"after_superstep","superstep":7,"next":["land_b02"]}
+{"ts":"2026-12-19T14:52:34.988Z","night":"night2","event":"land.committed","batch":"b02","status":"committed","sha":"56824519a7895e91fc66e5a9ab7a73b84c883507"}
+{"ts":"2026-12-19T14:52:35.007Z","night":"night2","event":"checkpoint","phase":"after_superstep","superstep":8,"next":["gate_b02"]}
+{"ts":"2026-12-19T14:52:40.506Z","night":"night2","event":"gate.started","batch":"b02","pullRequest":1,"round":0}
+{"ts":"2026-12-19T14:54:46.554Z","night":"night2","event":"gate.done","batch":"b02","status":"OK","reason":"quality gate passed; coverage and duplication ignored by SonarQube (under 20 new lines)","issues":0,"rounds":0}
+{"ts":"2026-12-19T14:54:46.570Z","night":"night2","event":"checkpoint","phase":"after_superstep","superstep":9,"next":["migrate_b03"]}
+{"ts":"2026-12-19T14:54:46.709Z","night":"night2","event":"migrate.started","batch":"b03","files":["server/lib/availabilitySync.test.ts"],"uses":28,"attempt":1,"model":"gpt-6-luna","resume":null}
+{"ts":"2026-12-19T14:54:50.838Z","night":"night2","event":"migrate.session","batch":"b03","session":"sess_d25c1847d841d3be"}
+{"ts":"2026-12-19T14:55:12.853Z","night":"night2","event":"migrate.done","batch":"b03","model":"gpt-6-luna","exit":0,"classification":"success","session":"sess_d25c1847d841d3be","changed":["server/lib/availabilitySync.test.ts"]}
+{"ts":"2026-12-19T14:55:12.870Z","night":"night2","event":"checkpoint","phase":"after_superstep","superstep":10,"next":["verify_b03"]}
+{"ts":"2026-12-19T14:55:56.856Z","night":"night2","event":"verify.pass","batch":"b03","reasons":[]}
+{"ts":"2026-12-19T14:55:56.875Z","night":"night2","event":"checkpoint","phase":"after_superstep","superstep":11,"next":["land_b03"]}
+{"ts":"2026-12-19T14:56:16.686Z","night":"night2","event":"land.committed","batch":"b03","status":"committed","sha":"29dbae1a01c112ac2c5c396530e6b9e402ac3eef"}
+{"ts":"2026-12-19T14:56:16.702Z","night":"night2","event":"checkpoint","phase":"after_superstep","superstep":12,"next":["gate_b03"]}
+{"ts":"2026-12-19T14:56:22.677Z","night":"night2","event":"gate.started","batch":"b03","pullRequest":1,"round":0}
+{"ts":"2026-12-19T14:58:25.926Z","night":"night2","event":"gate.reverted","batch":"b03","reason":"quality gate failed: new_coverage 66.7 (limit 80)"}
+{"ts":"2026-12-19T14:58:25.929Z","night":"night2","event":"gate.done","batch":"b03","status":"ERROR","reason":"quality gate failed: new_coverage 66.7 (limit 80)","issues":0,"rounds":0}
+{"ts":"2026-12-19T14:58:25.948Z","night":"night2","event":"checkpoint","phase":"after_superstep","superstep":13,"next":["migrate_b04"]}
+{"ts":"2026-12-19T14:58:26.083Z","night":"night2","event":"migrate.started","batch":"b04","files":["server/lib/availabilitySync.ts","server/lib/scanners/jellyfin/index.ts","server/lib/scanners/jellyfin/jellyfin.test.ts"],"uses":5,"attempt":1,"model":"gpt-6-luna","resume":null}
+{"ts":"2026-12-19T14:58:30.080Z","night":"night2","event":"migrate.session","batch":"b04","session":"sess_ef1a8cf3055adbc4"}
+{"ts":"2026-12-19T14:59:48.265Z","night":"night2","event":"migrate.done","batch":"b04","model":"gpt-6-luna","exit":0,"classification":"success","session":"sess_ef1a8cf3055adbc4","changed":[]}
+{"ts":"2026-12-19T14:59:48.281Z","night":"night2","event":"checkpoint","phase":"after_superstep","superstep":14,"next":["verify_b04"]}
+{"ts":"2026-12-19T15:00:03.062Z","night":"night2","event":"verify.fail","batch":"b04","reasons":["Tirion changed nothing"]}
+{"ts":"2026-12-19T15:00:03.068Z","night":"night2","event":"verify.repair","batch":"b04","round":1,"reasons":["Tirion changed nothing"]}
+{"ts":"2026-12-19T15:00:03.079Z","night":"night2","event":"migrate.started","batch":"b04","files":["server/lib/availabilitySync.ts","server/lib/scanners/jellyfin/index.ts","server/lib/scanners/jellyfin/jellyfin.test.ts"],"uses":5,"attempt":2,"model":"gpt-6-luna","resume":"sess_ef1a8cf3055adbc4"}
+{"ts":"2026-12-19T15:00:34.314Z","night":"night2","event":"repair.done","batch":"b04","model":"gpt-6-luna","outcome":"ok","exit":0}
+{"ts":"2026-12-19T15:00:47.756Z","night":"night2","event":"verify.fail","batch":"b04","reasons":["Tirion changed nothing"]}
+{"ts":"2026-12-19T15:00:47.762Z","night":"night2","event":"verify.repair","batch":"b04","round":2,"reasons":["Tirion changed nothing"]}
+{"ts":"2026-12-19T15:00:47.772Z","night":"night2","event":"migrate.started","batch":"b04","files":["server/lib/availabilitySync.ts","server/lib/scanners/jellyfin/index.ts","server/lib/scanners/jellyfin/jellyfin.test.ts"],"uses":5,"attempt":3,"model":"gpt-6-luna","resume":"sess_ef1a8cf3055adbc4"}
+{"ts":"2026-12-19T15:01:31.215Z","night":"night2","event":"repair.done","batch":"b04","model":"gpt-6-luna","outcome":"ok","exit":0}
+{"ts":"2026-12-19T15:01:44.796Z","night":"night2","event":"verify.fail","batch":"b04","reasons":["Tirion changed nothing"]}
+{"ts":"2026-12-19T15:01:44.816Z","night":"night2","event":"checkpoint","phase":"after_superstep","superstep":15,"next":["land_b04"]}
+{"ts":"2026-12-19T15:01:45.162Z","night":"night2","event":"land.refused","batch":"b04","status":"refused","reasons":["Tirion changed nothing"]}
+{"ts":"2026-12-19T15:01:45.176Z","night":"night2","event":"checkpoint","phase":"after_superstep","superstep":16,"next":["gate_b04"]}
+{"ts":"2026-12-19T15:01:45.206Z","night":"night2","event":"checkpoint","phase":"after_superstep","superstep":17,"next":["migrate_b05"]}
+{"ts":"2026-12-19T15:01:45.341Z","night":"night2","event":"migrate.started","batch":"b05","files":["server/lib/scanners/plex/plex.test.ts"],"uses":2,"attempt":1,"model":"gpt-6-luna","resume":null}
+{"ts":"2026-12-19T15:01:48.483Z","night":"night2","event":"migrate.session","batch":"b05","session":"sess_c7b2306b5121bd33"}
+{"ts":"2026-12-19T15:02:10.643Z","night":"night2","event":"migrate.done","batch":"b05","model":"gpt-6-luna","exit":0,"classification":"success","session":"sess_c7b2306b5121bd33","changed":["server/lib/scanners/plex/plex.test.ts"]}
+{"ts":"2026-12-19T15:02:10.660Z","night":"night2","event":"checkpoint","phase":"after_superstep","superstep":18,"next":["verify_b05"]}
+{"ts":"2026-12-19T15:02:54.293Z","night":"night2","event":"verify.pass","batch":"b05","reasons":[]}
+{"ts":"2026-12-19T15:02:54.322Z","night":"night2","event":"checkpoint","phase":"after_superstep","superstep":19,"next":["land_b05"]}
+{"ts":"2026-12-19T15:03:18.834Z","night":"night2","event":"land.committed","batch":"b05","status":"committed","sha":"d27fb4253867c0df0b98d4e2295b94b27120f912"}
+{"ts":"2026-12-19T15:03:18.859Z","night":"night2","event":"checkpoint","phase":"after_superstep","superstep":20,"next":["gate_b05"]}
+{"ts":"2026-12-19T15:03:25.321Z","night":"night2","event":"gate.started","batch":"b05","pullRequest":1,"round":0}
+{"ts":"2026-12-19T15:05:40.550Z","night":"night2","event":"gate.reverted","batch":"b05","reason":"quality gate failed: new_coverage 66.7 (limit 80)"}
+{"ts":"2026-12-19T15:05:40.554Z","night":"night2","event":"gate.done","batch":"b05","status":"ERROR","reason":"quality gate failed: new_coverage 66.7 (limit 80)","issues":0,"rounds":0}
+{"ts":"2026-12-19T15:05:40.574Z","night":"night2","event":"checkpoint","phase":"after_superstep","superstep":21,"next":["migrate_b06"]}
+{"ts":"2026-12-19T15:05:40.722Z","night":"night2","event":"migrate.started","batch":"b06","files":["server/lib/scanners/sonarr/sonarr.test.ts"],"uses":15,"attempt":1,"model":"gpt-6-luna","resume":null}
+{"ts":"2026-12-19T15:05:45.005Z","night":"night2","event":"migrate.session","batch":"b06","session":"sess_86c86a4dcfb1aa47"}
+{"ts":"2026-12-19T15:06:12.286Z","night":"night2","event":"migrate.done","batch":"b06","model":"gpt-6-luna","exit":0,"classification":"success","session":"sess_86c86a4dcfb1aa47","changed":["server/lib/scanners/sonarr/sonarr.test.ts"]}
+{"ts":"2026-12-19T15:06:12.303Z","night":"night2","event":"checkpoint","phase":"after_superstep","superstep":22,"next":["verify_b06"]}

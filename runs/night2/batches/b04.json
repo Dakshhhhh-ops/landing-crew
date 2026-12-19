@@ -1,0 +1,72 @@
+{
+  "id": "b04",
+  "attempts": 3,
+  "sessionId": "sess_ef1a8cf3055adbc4",
+  "usage": {
+    "input": 237162,
+    "output": 7483,
+    "requests": 16
+  },
+  "sessionUsage": {
+    "id": "sess_ef1a8cf3055adbc4",
+    "input": 237162,
+    "output": 7483,
+    "requests": 16
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    },
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    },
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_ef1a8cf3055adbc4",
+    "changedFiles": [],
+    "usage": {
+      "input": 237162,
+      "output": 7483,
+      "requests": 16
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "repairs": 2,
+  "repairReasons": [
+    [
+      "Tirion changed nothing"
+    ],
+    [
+      "Tirion changed nothing"
+    ]
+  ],
+  "verified": {
+    "ok": false,
+    "reasons": [
+      "Tirion changed nothing"
+    ],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": null
+  },
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "Tirion changed nothing"
+    ]
+  }
+}

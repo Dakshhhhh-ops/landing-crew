@@ -1,0 +1,42 @@
+{
+  "id": "b06",
+  "attempts": 1,
+  "sessionId": "sess_86c86a4dcfb1aa47",
+  "usage": {
+    "input": 56726,
+    "output": 703,
+    "requests": 5
+  },
+  "sessionUsage": {
+    "id": "sess_86c86a4dcfb1aa47",
+    "input": 56726,
+    "output": 703,
+    "requests": 5
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_86c86a4dcfb1aa47",
+    "changedFiles": [
+      "server/lib/scanners/sonarr/sonarr.test.ts"
+    ],
+    "usage": {
+      "input": 56726,
+      "output": 703,
+      "requests": 5
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  }
+}
