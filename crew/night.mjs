@@ -153,7 +153,8 @@ export function scout(cfg) {
   const out = join(cfg.runDir, 'scout.json');
   const r = runScout(cfg, out);
   if (r.status !== 0) throw new Error(`scout failed: ${r.error?.message ?? ''} ${r.stderr}`);
-  const { hits: all, needsHuman } = readJson(out);
+  // a custom scout may say what its work is called: unit, intro (for the prompt), subject (for the commit)
+  const { hits: all, needsHuman, unit, intro, subject } = readJson(out);
   const hits = all.filter((h) => h.problem || cfg.guide[h.symbol]);
   // Batches never split a file, so line numbers stay valid for every batch.
   const byFile = new Map();
@@ -172,6 +173,9 @@ export function scout(cfg) {
     total: hits.length,
     untracked: untracked(cfg),
     ...(needsHuman && { needsHuman }),
+    unit,
+    intro,
+    subject,
     batches: batches.map((b, i) => ({ id: `b${String(i + 1).padStart(2, '0')}`, files: [...new Set(b.map((h) => h.file))], hits: b })),
   };
   writeJsonAtomic(planPath, plan);
@@ -192,7 +196,7 @@ const scope = (cfg, batch) => (cfg.editUnder
 function prompt(cfg, batch) {
   const lines = batch.hits.map((h) => `- ${h.file}:${h.line} \`${h.symbol}\`: ${h.problem ?? cfg.guide[h.symbol]}`);
   return [
-    cfg.scoutCmd ? `Landing Crew batch ${batch.id}. ${cfg.pkg} was just upgraded to a new major version in this repository. Fix what that broke:`
+    cfg.scoutCmd ? `Landing Crew batch ${batch.id}. ${scout(cfg).intro ?? `${cfg.pkg} was just upgraded to a new major version in this repository. Fix what that broke:`}`
       : `Landing Crew batch ${batch.id}. Migrate these deprecated ${cfg.pkg} uses to their replacements:`,
     ...lines,
     scope(cfg, batch),
@@ -527,7 +531,7 @@ export function land(cfg, batchId) {
     saveJournal(cfg, j);
     git(cfg, `add -- ${files}`);
     const msg = [
-      cfg.scoutCmd ? `fix(${cfg.pkg}): repair ${batch.hits.length} upgrade breaks (${batchId})` : `refactor(${cfg.pkg}): migrate ${batch.hits.length} deprecated uses (${batchId})`,
+      cfg.scoutCmd ? `${scout(cfg).subject ?? `fix(${cfg.pkg}): repair`} ${batch.hits.length} ${scout(cfg).unit ?? 'upgrade break'}s (${batchId})` : `refactor(${cfg.pkg}): migrate ${batch.hits.length} deprecated uses (${batchId})`,
       '',
       ...batch.hits.map((h) => `- ${h.file}:${h.line} ${h.symbol}`.slice(0, 100)), // commitlint's usual line limit
       '',

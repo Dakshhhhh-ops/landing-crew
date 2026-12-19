@@ -24,6 +24,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const r = spawnSync(cmd, { cwd: repo, shell: true, encoding: 'utf8', maxBuffer: 1 << 28 });
   const hits = parseErrors(r.stdout ?? '');
   if (!hits.length && r.status !== 0) { console.error(`tsc could not run (exit ${r.status}): ${r.stdout}${r.stderr}`); process.exit(1); }
-  writeFileSync(out, JSON.stringify({ hits }, null, 2));
+  writeFileSync(out, JSON.stringify({ unit: 'TypeScript error', hits }, null, 2));
   console.log(`${hits.length} TypeScript errors -> ${out}`);
 }

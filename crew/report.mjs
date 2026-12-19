@@ -118,7 +118,8 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   const is = (s) => batches.filter((b) => b.state === s);
   const [landed, refused, deferred, unfinished, notStarted] = ['committed', 'refused', 'deferred', 'unfinished', 'not started'].map(is);
   const notLanded = batches.filter((b) => b.state !== 'committed');
-  const uses = (list) => (list.every((b) => b.uses !== undefined) ? count(list.reduce((n, b) => n + b.uses, 0), 'deprecated use') : `uses ${NM}`);
+  const unit = plan?.unit ?? 'deprecated use';
+  const uses = (list) => (list.every((b) => b.uses !== undefined) ? count(list.reduce((n, b) => n + b.uses, 0), unit) : `uses ${NM}`);
   const scenarios = batches.flatMap((b) => (b.j.behaviour ?? []).map((s) => ({ ...s, batch: b, state: behaviourState(s) })));
   for (const s of plan?.needsHuman ?? []) scenarios.push({ ...s, batch: { id: 'plan' }, state: 'open' });
   const differences = scenarios.filter((s) => s.state !== 'same');
@@ -181,7 +182,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   const sonarWords = (s) => ({ OK: 'passed', ERROR: '**failed**', SKIPPED: '**skipped**' })[s?.status] ?? NM;
   const evidence = ({ j }) => [
     `TypeScript errors: ${j.verified?.tscErrors ?? NM}`,
-    `deprecated uses left: ${j.verified?.deprecatedLeft ?? NM}`,
+    `${unit}s left: ${j.verified?.deprecatedLeft ?? NM}`,
     `tests: ${j.verified?.tests && !tested({ j }) ? `**not tested** (${code(j.verified.tests.reason ?? 'no reason recorded')})` : j.verified?.tests ? `${j.verified.tests.exit === 0 ? 'passed' : '**failed**'}${j.verified.tests.files ? ` (${count(j.verified.tests.files.length, 'file')})` : ''}` : NM}`,
     `SonarQube: ${sonarWords(j.sonar)}`,
     `behaviour: ${j.behaviour?.length ? count(j.behaviour.length, 'check') : NM}`,
@@ -256,7 +257,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
     '## Before and after',
     '| | Before | After |',
     '|---|---|---|',
-    `| Planned deprecated uses | ${plan?.total ?? NM} | ${usesKnown ? plan.total - fixed : NM} |`,
+    `| Planned ${unit}s | ${plan?.total ?? NM} | ${usesKnown ? plan.total - fixed : NM} |`,
     `| TypeScript errors | ${NM} | ${lastLanded?.j.verified?.tscErrors ?? NM}${lastLanded ? ` (at ${lastLanded.id}, the last commit)` : ''} |`,
     `| Full test suite | ${NM} | ${{ passed: 'passed', failed: '**failed**' }[suite.status] ?? `not run (${code(suite.reason ?? 'no reason recorded')})`} |`,
     '',

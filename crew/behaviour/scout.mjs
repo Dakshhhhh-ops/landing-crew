@@ -39,5 +39,5 @@ for (const { id, seerrSource, needs, constructed, decision, what } of scenarios)
     problem: `${what ?? 'The call behaves differently after the upgrade.'} Before the upgrade: ${d.old}. Now: ${d.new}. Make it behave as before.${needs ? ` Input: ${needs}.` : ''}`,
   });
 }
-writeFileSync(out, JSON.stringify({ hits, needsHuman }, null, 2));
+writeFileSync(out, JSON.stringify({ unit: 'behaviour change', hits, needsHuman }, null, 2));
 console.log(`${scenarios.length} scenarios, ${hits.length} to fix, ${needsHuman.length} for a human -> ${out}`);
