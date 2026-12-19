@@ -1,0 +1,26 @@
+[
+  {
+    "name": "deprecations",
+    "run": "node crew/night.mjs --repo work/seerr --night shift2-deprecations --push-remote fork --pkg typeorm --tsconfig server/tsconfig.json --tsc \"pnpm -s typecheck:server\" --lint \"pnpm -s exec eslint\" --test \"pnpm -s test\" --coverage \"--coverage --test-reporter spec --test-reporter-destination stdout --test-reporter lcov --test-reporter-destination {file}\" --config-set luna --models gemini-3.6-flash --tirion-max-requests 16 --pr-repo Dakshhhhh-ops/seerr --pr-base develop --repo-url https://github.com/Dakshhhhh-ops/seerr --batch-size 5",
+    "goOn": true
+  },
+  {
+    "name": "bump",
+    "run": "git -C work/seerr-up fetch -q origin landing-crew/shift2 && git -C work/seerr-up checkout -q -B landing-crew/shift2-upgrade FETCH_HEAD && git -C work/seerr-up cherry-pick landing-crew/upgrade"
+  },
+  {
+    "name": "compile-errors",
+    "run": "node crew/night.mjs --repo work/seerr-up --night shift2-compile-errors --push-remote origin --pkg typeorm --tsconfig server/tsconfig.json --tsc \"pnpm -s typecheck:server\" --lint \"pnpm -s exec eslint\" --test \"pnpm -s test\" --coverage \"--coverage --test-reporter spec --test-reporter-destination stdout --test-reporter lcov --test-reporter-destination {file}\" --config-set luna --models gemini-3.6-flash --tirion-max-requests 16 --pr-repo Dakshhhhh-ops/seerr --pr-base develop --repo-url https://github.com/Dakshhhhh-ops/seerr --scout \"node crew/scout-tsc.mjs \\\"pnpm -s typecheck:server\\\"\" --batch-size 100 --coverage-from shift2-deprecations",
+    "goOn": true
+  },
+  {
+    "name": "behaviour",
+    "run": "node crew/night.mjs --repo work/seerr-up --night shift2-behaviour --push-remote origin --pkg typeorm --tsconfig server/tsconfig.json --tsc \"pnpm -s typecheck:server\" --lint \"pnpm -s exec eslint\" --test \"pnpm -s test\" --coverage \"--coverage --test-reporter spec --test-reporter-destination stdout --test-reporter lcov --test-reporter-destination {file}\" --config-set luna --models gemini-3.6-flash --tirion-max-requests 16 --pr-repo Dakshhhhh-ops/seerr --pr-base develop --repo-url https://github.com/Dakshhhhh-ops/seerr --scout \"node crew/behaviour/scout.mjs\" --edit-under server/ --batch-size 1 --coverage-from shift2-deprecations,shift2-compile-errors",
+    "goOn": true
+  },
+  {
+    "name": "sonar-bugs",
+    "run": "node crew/night.mjs --repo work/seerr-up --night shift2-sonar-bugs --push-remote origin --pkg typeorm --tsconfig server/tsconfig.json --tsc \"pnpm -s typecheck:server\" --lint \"pnpm -s exec eslint\" --test \"pnpm -s test\" --coverage \"--coverage --test-reporter spec --test-reporter-destination stdout --test-reporter lcov --test-reporter-destination {file}\" --config-set luna --models gemini-3.6-flash --tirion-max-requests 16 --pr-repo Dakshhhhh-ops/seerr --pr-base develop --repo-url https://github.com/Dakshhhhh-ops/seerr --scout \"node crew/scout-sonar.mjs Dakshhhhh-ops_seerr server/\" --batch-size 5 --wait-for-quota --coverage-from shift2-deprecations,shift2-compile-errors,shift2-behaviour",
+    "goOn": true
+  }
+]

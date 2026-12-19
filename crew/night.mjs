@@ -108,8 +108,8 @@ export function parseArgs(argv) {
 const withoutSecrets = () => Object.fromEntries(Object.entries(process.env).filter(([k]) => !/(_API_KEY|_TOKEN)$/.test(k)));
 // A hung test must not hang the night: seerr's whole suite takes minutes, so nothing honest needs this long.
 const COMMAND_LIMIT = 45 * 60_000;
-export const sh = (cmd, cwd, limit = COMMAND_LIMIT) => {
-  const r = spawnSync(cmd, { cwd, shell: true, env: withoutSecrets(), encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, timeout: limit });
+export const sh = (cmd, cwd, limit = COMMAND_LIMIT, env = {}) => {
+  const r = spawnSync(cmd, { cwd, shell: true, env: { ...withoutSecrets(), ...env }, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, timeout: limit });
   const stopped = r.error?.code === 'ETIMEDOUT' ? `\nstopped: still running after ${Math.round(limit / 1000)} s` : '';
   // out = stdout only (git file lists); all = stdout + stderr (tool output to scan)
   return { code: r.status, out: r.stdout ?? '', all: `${r.stdout ?? ''}${r.stderr ?? ''}${stopped}` };
@@ -494,7 +494,9 @@ function check(cfg, batchId, { repairing = false } = {}) {
       if (testFiles.length) {
         const lcov = join(cfg.runDir, 'batches', `${batchId}.lcov`);
         const coverage = cfg.coverage ? ` ${cfg.coverage.replaceAll('{file}', `"${lcov}"`)}` : '';
-        const t = sh(`${cfg.testCmd}${coverage} ${testFiles.map((f) => `"${f}"`).join(' ')}`, cfg.repo);
+        // without source maps, Node reports coverage of TypeScript on the line numbers of the compiled JavaScript
+        const maps = cfg.coverage ? { NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ''} --enable-source-maps`.trim() } : {};
+        const t = sh(`${cfg.testCmd}${coverage} ${testFiles.map((f) => `"${f}"`).join(' ')}`, cfg.repo, COMMAND_LIMIT, maps);
         tests = { files: testFiles, exit: t.code };
         if (t.code === 0 && cfg.coverage) {
           // SonarQube asks for 80% on new code, so find untested changes now and not after they are committed

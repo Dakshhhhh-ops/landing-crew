@@ -354,8 +354,8 @@ test('work that Tirion staged or committed by itself is still checked and landed
 
 test('a changed line that no test runs is sent back for a test; the new test file lands with the batch', () => {
   const n = setup({ 'package.json': '{}' });
-  // coverage says line 1 is never run, until a test file exists
-  const test = `node -e "const fs=require('fs');const f=process.argv.find(a=>a.endsWith('.lcov'));if(f)fs.writeFileSync(f,['app','other'].map(x=>'SF:src/'+x+'.ts\\nDA:1,'+(fs.existsSync('src/'+x+'.test.ts')?1:0)+'\\nend_of_record\\n').join(''))"`;
+  // coverage says line 1 is never run, until a test file exists; without source maps real coverage is on the wrong lines, so refuse to run
+  const test = `node -e "const fs=require('fs');const f=process.argv.find(a=>a.endsWith('.lcov'));if(f&&!(process.env.NODE_OPTIONS||'').includes('--enable-source-maps'))process.exit(1);if(f)fs.writeFileSync(f,['app','other'].map(x=>'SF:src/'+x+'.ts\\nDA:1,'+(fs.existsSync('src/'+x+'.test.ts')?1:0)+'\\nend_of_record\\n').join(''))"`;
   for (const f of ['app', 'other']) writeFileSync(join(n.repo, 'src', `${f}.spec.ts`), `import './${f}';\n`);
   n.g(['add', '-A']); n.g(['commit', '-qm', 'specs']);
   const r = n.run({ more: ['--test', `${test} --`, '--coverage', '{file}'], env: { FAKE_TIRION_WRITES_TESTS: '1' } });
