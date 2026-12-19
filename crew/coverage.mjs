@@ -30,6 +30,10 @@ export function addedLines(diff) {
   return added;
 }
 
+// The parts of an lcov report about files that `isCurrent` accepts: after a later edit the line numbers are wrong.
+export const currentRecords = (text, isCurrent) => text.split(/(?<=^end_of_record\r?\n)/m)
+  .filter((record) => { const sf = /^SF:(.+)$/m.exec(record); return sf && isCurrent(norm(sf[1])); }).join('');
+
 // Only lines the report knows about count: types, comments and brackets cannot be run.
 export function changedLineCoverage(diff, lcov) {
   const files = readLcov(lcov);

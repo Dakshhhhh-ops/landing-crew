@@ -12,6 +12,7 @@
 //   node crew/night.mjs --repo <dir> --night night0 --tsconfig server/tsconfig.json \
 //     --pkg typeorm --tsc "pnpm -s typecheck:server" [--test "node server/test/index.mts"] \
 //     [--runs runs] [--guide crew/migrations/<pkg>.json] [--batch-size 5] [--tirion-timeout 1800] [--tirion-max-requests 12] \
+//     [--coverage-from <earlier nights on this branch, comma separated>] \
 //     [--models gemini-a-flash,gemini-b-flash] [--config-set luna] [--wait-for-quota] [--max-night-requests N] \
 //     [--pr-repo <you>/<fork> --pr-base develop --push-remote fork] [--lint "<command, gets the changed files>"] [--coverage "<test args with {file}>"] \
 //     [--repo-url https://github.com/<you>/<fork>] [--max-crashes 3] [--retry-backoff 30] [--retry-stall 120]
@@ -41,7 +42,7 @@ import {
   tool,
   toolStep,
 } from '@future-agi/omega-core';
-import { changedLineCoverage } from './coverage.mjs';
+import { addedLines, changedLineCoverage, currentRecords } from './coverage.mjs';
 import { classify, providerState, reserve, routesOf, settle } from './providers.mjs';
 import { renderReport } from './report.mjs';
 import { toSonar } from './sonar-external.mjs';
@@ -79,6 +80,7 @@ export function parseArgs(argv) {
     tscCmd: a.tsc,
     testCmd: a.test,
     coverage: a.coverage,
+    coverageFrom: (a['coverage-from'] ?? '').split(',').filter(Boolean).map((night) => resolve(a.runs ?? join(HERE, '..', 'runs'), night)),
     lintCmd: a.lint,
     scoutCmd: a.scout,
     editUnder: a['edit-under'],
@@ -440,7 +442,8 @@ function check(cfg, batchId, { repairing = false } = {}) {
   const diff = git(cfg, 'diff HEAD -U0').out;
   for (const f of changed.filter((x) => isTest(x) && !batch.files.includes(x))) {
     // a longer import list shows up as a removed line; that is not a removed test
-    const removed = list(cfg, `diff HEAD -U0 -- "${f}"`).filter((l) => l.startsWith('-') && !l.startsWith('---') && !/^-(import .*;)?$/.test(l));
+    // in a gate repair, tests this batch added itself may still change
+    const removed = list(cfg, `diff ${repairing ? j.baseSha : 'HEAD'} -U0 -- "${f}"`).filter((l) => l.startsWith('-') && !l.startsWith('---') && !/^-(import .*;)?$/.test(l));
     if (removed.length) reasons.push(`removed lines from an existing test file: ${f}; only add to it`);
   }
   if (!changed.length) reasons.push('Tirion changed nothing');
@@ -480,6 +483,9 @@ function check(cfg, batchId, { repairing = false } = {}) {
   } else if (sc.status === 0 && existsSync(out)) left = readJson(out).hits.filter((h) => batch.files.includes(h.file) && cfg.guide[h.symbol]).length;
   else reasons.push(`deprecated-use check could not run (exit ${sc.status}): ${tail(sc)}`);
   if (left > 0 && !cfg.scoutCmd) reasons.push(`${left} deprecated uses still in the batch files`);
+  if (left !== null && !cfg.scoutCmd) {
+    for (const h of readJson(out).hits.filter(onAddedLine(diff))) if (!batch.files.includes(h.file) && cfg.guide[h.symbol]) reasons.push(`you added a deprecated use: ${h.file}:${h.line} ${h.symbol}: ${cfg.guide[h.symbol]}`);
+  }
 
   let tests = null;
   if (cfg.testCmd && !reasons.length) { // an already failed batch is not worth minutes of tests
@@ -492,7 +498,7 @@ function check(cfg, batchId, { repairing = false } = {}) {
         tests = { files: testFiles, exit: t.code };
         if (t.code === 0 && cfg.coverage) {
           // SonarQube asks for 80% on new code, so find untested changes now and not after they are committed
-          const covered = changedLineCoverage(diff, readFileSync(lcov, 'utf8'));
+          const covered = changedLineCoverage(diff, currentRecords(readFileSync(lcov, 'utf8'), (f) => !isTest(f)));
           tests.changedLines = covered;
           if (covered.uncovered.length > covered.total * 0.2) {
             reasons.push(`no test runs these changed lines: ${covered.uncovered.join(', ')}. Add tests that run them and check the result, in ${besideTests([...new Set(covered.uncovered.map((x) => x.replace(/:\d+$/, '')))]).join(' and ')} (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: ${cfg.testCmd} <test file>`);
@@ -554,6 +560,21 @@ export function land(cfg, batchId) {
   return j.landed;
 }
 
+const onAddedLine = (diff) => { const added = new Set(addedLines(diff).map((x) => `${x.file}:${x.line}`)); return (h) => added.has(`${h.file}:${h.line}`); };
+
+// SonarQube judges everything in the pull request, so it needs the coverage of every landed batch, earlier nights on this branch included.
+function mergedCoverage(cfg) {
+  const tree = (sha) => new Map(list(cfg, `ls-tree -r ${sha}`).map((row) => { const [meta, file] = row.split('\t'); return [file, meta.split(' ')[2]]; }));
+  const head = tree('HEAD');
+  return [...cfg.coverageFrom, cfg.runDir].flatMap((dir) => readJson(join(dir, 'plan.json'), { batches: [] }).batches.map((b) => {
+    const { landed } = readJson(join(dir, 'batches', `${b.id}.json`), {});
+    const lcov = join(dir, 'batches', `${b.id}.lcov`);
+    if (landed?.status !== 'committed' || !existsSync(lcov)) return '';
+    const then = tree(landed.sha);
+    return currentRecords(readFileSync(lcov, 'utf8'), (f) => head.has(f) && then.get(f) === head.get(f));
+  })).join('');
+}
+
 // ---------- SonarQube gate: scan what landed, send findings back to Tirion, take the batch out if it still fails ----------
 export async function gate(cfg, batchId) {
   const j = readJournal(cfg, batchId);
@@ -568,11 +589,15 @@ export async function gate(cfg, batchId) {
     if (push.code !== 0) throw new Error(`push failed for ${batchId}: ${tail(push)}`);
     const pullRequest = pullRequestOf(cfg, branch);
     const external = join(cfg.runDir, 'batches', `${batchId}.sonar.json`);
-    writeFileSync(external, JSON.stringify(toSonar({ package: cfg.pkg, ...readJson(join(cfg.runDir, 'batches', `${batchId}.scout.json`)) })));
-    const lcov = scout(cfg).batches.map((b) => join(cfg.runDir, 'batches', `${b.id}.lcov`)).filter(existsSync);
+    // only what this batch wrote: uses that were already in its files belong to other batches
+    const left = readJson(join(cfg.runDir, 'batches', `${batchId}.scout.json`));
+    const wrote = onAddedLine(git(cfg, `diff -U0 ${j.baseSha} HEAD`).out);
+    writeFileSync(external, JSON.stringify(toSonar({ package: cfg.pkg, ...left, hits: left.hits.filter(wrote) })));
+    const lcov = join(cfg.runDir, 'batches', `${batchId}.merged.lcov`);
+    writeFileSync(lcov, mergedCoverage(cfg));
     log(cfg, 'gate.started', { batch: batchId, pullRequest, round: j.gateRepairs ?? 0 });
     const { token, projectKey, organization, hostUrl } = cfg.gate;
-    const sonar = { ...await sonarGate({ repo: cfg.repo, projectKey, organization, token, hostUrl, branch, pullRequest, externalIssues: external, changedFiles: git(cfg, `diff --name-only ${j.baseSha} HEAD`).out.split('\n').map((f) => f.trim()).filter(Boolean), params: lcov.length ? { 'sonar.javascript.lcov.reportPaths': lcov.join(',') } : {} }), rounds: j.gateRepairs ?? 0 };
+    const sonar = { ...await sonarGate({ repo: cfg.repo, projectKey, organization, token, hostUrl, branch, pullRequest, externalIssues: external, changedFiles: git(cfg, `diff --name-only ${j.baseSha} HEAD`).out.split('\n').map((f) => f.trim()).filter(Boolean), params: cfg.coverage ? { 'sonar.javascript.lcov.reportPaths': lcov } : {} }), rounds: j.gateRepairs ?? 0 };
     (j.gateHistory ??= []).push({ status: sonar.status, reason: sonar.reason, issues: sonar.issues, analysisId: sonar.analysisId });
     saveJournal(cfg, j);
     if (sonar.status === 'OK' && !sonar.issues.length) return save(sonar);
