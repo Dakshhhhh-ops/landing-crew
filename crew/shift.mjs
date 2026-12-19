@@ -1,0 +1,47 @@
+// A whole shift: several nights and the steps between them, one after another, with nobody touching it.
+// Finished steps are saved, so the same command after a kill goes straight to the step that was running,
+// and that night then resumes from its own checkpoint.
+// Usage: node crew/shift.mjs <shift.json> <run dir>
+// shift.json: [{"name": "...", "run": "<shell command>", "goOn": true}]  goOn: a failure does not end the shift
+import { spawn } from 'node:child_process';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import paths from './paths.cjs';
+
+const [file, dir] = process.argv.slice(2).map(paths.insideProject);
+const steps = JSON.parse(readFileSync(file, 'utf8'));
+mkdirSync(dir, { recursive: true });
+const statePath = join(dir, 'shift-state.json');
+const done = existsSync(statePath) ? JSON.parse(readFileSync(statePath, 'utf8')) : {};
+const log = (text) => {
+  const line = `${new Date().toISOString()} ${text}`;
+  appendFileSync(join(dir, 'night-shift.log'), `${line}\n`);
+  console.log(line);
+};
+
+log(Object.keys(done).length ? `shift resumed, already done: ${Object.keys(done).join(', ')}` : `shift started: ${steps.map((s) => s.name).join(', ')}`);
+for (const { name, run, goOn } of steps) {
+  if (done[name]) continue;
+  log(`${name}: started`);
+  const code = await new Promise((finish) => {
+    const child = spawn(run, { shell: true, stdio: ['ignore', 'pipe', 'pipe'] });
+    for (const out of [child.stdout, child.stderr]) {
+      out.setEncoding('utf8');
+      let rest = '';
+      out.on('data', (text) => {
+        const lines = (rest + text).split(/\r?\n/);
+        rest = lines.pop();
+        // a night stamps its own lines; keep those, and leave the rest of its output out of the shift log
+        for (const l of lines) if (/^\d{4}-\d\d-\d\dT\S+ (?!checkpoint)/.test(l)) appendFileSync(join(dir, 'night-shift.log'), `${l.slice(0, 600)}\n`);
+      });
+    }
+    child.on('error', () => finish(1));
+    child.on('close', finish);
+  });
+  log(`${name}: finished with exit ${code}`);
+  if (code !== 0 && !goOn) { log('shift stopped; run the same command to try this step again'); process.exit(1); }
+  done[name] = { at: new Date().toISOString(), exit: code };
+  writeFileSync(`${statePath}.tmp`, JSON.stringify(done, null, 2));
+  renameSync(`${statePath}.tmp`, statePath);
+}
+log('shift finished');

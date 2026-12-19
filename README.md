@@ -1,32 +1,116 @@
 # Landing Crew
 
-Landing Crew never bumps versions. It starts where the bot stopped and migrates your code.
+Dependency bots open upgrade PRs. Landing Crew finishes them overnight: it migrates the code, catches behaviour that changed without a compile error, checks every change before it lands, and leaves one PR and a report to read in the morning.
 
-A dependency bot opens a major-version upgrade, CI goes red because the application code breaks, and the PR sits there. Landing Crew is a crew of agents that finishes that migration overnight: every code change is made by Tirion, every batch is gated by SonarQube, and the whole run is a durable Omega workflow that survives being killed. In the morning a human approves one green PR.
+A bot such as Renovate opens a major-version PR and, where an admin allows it, can run your codemod before committing. It does not decide how to fix the code a codemod misses, and it leaves checking behaviour to your CI. So the PR goes red and waits. That waiting PR is where this crew starts.
 
-First target: [seerr-team/seerr#3660](https://github.com/seerr-team/seerr/pull/3660), TypeORM 0.3.31 → 1.1.4, run on a fork frozen at the PR's head commit.
+First target: [seerr-team/seerr#3660](https://github.com/seerr-team/seerr/pull/3660), TypeORM 0.3.31 to 1.1.4. On that upgrade seerr has 76 TypeScript errors in 18 files. All work happens in a fork, never upstream.
 
-## Status
+## What it found
 
-Work started 17 Dec 2026 (WeMakeDevs Night Shift). Design: [docs/spec.md](docs/spec.md). Measurements: [docs/day1-measurements.md](docs/day1-measurements.md).
+Adding a title that is already blocklisted used to answer "Item already blocklisted" (412). After the upgrade it answers "Something wrong" (409). The code compiles in both cases. The new database driver that TypeORM 1.x requires reports errors in a different shape, so seerr's check for duplicates stops matching.
 
-Built so far:
-- `crew/scout-deprecations.mjs`: finds every deprecated use of a package with the target repo's own type checker, including deprecated type-alias forms that editors and SonarQube S1874 miss.
-- `crew/night.mjs`: one night as a durable Omega workflow, `scout → (migrate → verify → land) per batch → report`. Tirion makes every edit. Code-only checks decide each batch: the diff guard, `tsc`, deprecated uses left, and the touched tests. A refused batch is rolled back. Every step is checkpointed, so running the same command after a kill resumes where it stopped.
-- `npm test`: the Scout fixture test, plus a pull-the-plug test that SIGKILLs a night mid-batch and checks that the resume redoes no finished batch and commits nothing twice.
+Landing Crew runs seerr's own routes on both versions and compares the answers: 38 scenarios, 7 differences. Details and limits: [docs/behaviour-findings.md](docs/behaviour-findings.md).
 
-Not built yet: the SonarQube gate, pin tests, and the Night 1 (breaking changes) crew.
+## The crew
 
-## How it works (planned)
+Every role is a step in one durable [Omega](https://github.com/future-agi/omega) workflow. [Tirion](https://www.tirioncode.com/) is the only thing that edits the target's code.
 
-1. **Night 0:** fix calls that are deprecated on the current version, where their replacements already exist. The build stays green.
-2. **Night 1:** migrate what the new major actually breaks, a few call sites per batch.
-3. **Proof per call site:** a test that passes on the old version, fails on the new one, and passes after the fix.
-4. **Gate per batch:** SonarQube quality gate on the batch; issues found in the crew's own code are sent back and fixed, never suppressed.
-5. **Durable:** each step is checkpointed. Kill the run and resume: finished steps are skipped with no repeated model calls.
-6. **Morning report:** what was fixed, what was proven, and what the crew refused to change (schema changes, behaviour changes).
+```mermaid
+flowchart LR
+  S[Scout<br/>finds the work] --> M[Migrator<br/>Tirion edits one batch]
+  M --> V{Verifier<br/>code, not a model}
+  V -- rejected, max 2 repairs --> M
+  V -- passed --> L[Lander<br/>commit and push]
+  L --> Q{SonarQube gate<br/>on the PR}
+  Q -- findings, max 2 repairs --> M
+  Q -- still failing --> R[Revert the batch]
+  Q -- passed --> N[Next batch]
+  N --> F[Full test suite] --> H[Morning report]
+```
 
-Run logs go in [runs/](runs/).
+| Role | What it does |
+|---|---|
+| Scout | Finds work with the target's own type checker: deprecated uses before the upgrade, compile errors after it, then scenarios that behave differently. It sees deprecated type aliases that SonarQube rule S1874 does not (72 uses against 8 expected in seerr). |
+| Migrator | Sends one small batch to `tirion --prompt`. Its session id is saved as soon as Tirion prints it. |
+| Verifier | Checks that only allowed files changed and that nothing was silenced (`eslint-disable`, `@ts-ignore`, `NOSONAR`, `any`, skipped tests). Then it runs `tsc`, ESLint, the Scout again, and every test that imports a changed file. |
+| Lander | One commit per batch, with the Tirion session id in the message. |
+| Gate | Scans the PR with SonarQube. Findings go back to the same Tirion session and the result is scanned again. A batch that still fails is reverted. |
+| Herald | Writes the [morning report](#the-morning-report) from the logs. Fixed rules decide the verdict. |
+
+## Pull the plug
+
+Kill it at any moment and run the same command again. Finished steps are skipped, and Tirion reopens the session that was cut off.
+
+This happened for real in `night2`: the process tree was force-killed while Tirion was editing batch 2. From [the log](runs/night2/log.jsonl):
+
+```
+14:49:59 migrate.session  b02  sess_71d18673a1674207
+14:50:22 (killed)
+14:50:34 night.resumed    skipping scout, migrate_b01, verify_b01, land_b01, gate_b01
+14:50:34 migrate.started  b02  resume=sess_71d18673a1674207
+14:50:47 migrate.done     b02
+```
+
+`npm test` does the same with a stand-in for Tirion, so you can check it without any key.
+
+## What keeps it safe to leave alone
+
+- **Spending:** a hard cap for the whole project ($2 here). The worst case is reserved before each paid call, and a crashed call keeps its reservation.
+- **Quota:** when a model runs out, the next one takes over. If none is left, the batch is deferred and the same command picks it up later.
+- **Limits:** capped model requests, time, crashes and repairs for each batch.
+- **Scope:** a batch may edit only its own files. Your repo's scripts never see the crew's keys.
+- **No merging:** it opens a PR inside your fork and stops. A person reviews and merges.
+- **No hiding:** it has no code that can accept, mute or close a SonarQube issue, or change a gate.
+
+## The morning report
+
+The first line is a verdict: `READY FOR REVIEW`, `NOT READY` or `NOTHING LANDED`, with the reason. Next come the decisions that need a person, then what landed, what did not and why, behaviour differences, gate results, and how long it really worked. Anything not measured says "not measured".
+
+An honest bad one: [night0](runs/night0/morning-report.md), where the free model quota ran out.
+
+## Run it
+
+You need Node 24, git, the [GitHub CLI](https://cli.github.com/) (signed in) and [Tirion](https://www.tirioncode.com/) 0.5 or later.
+
+```bash
+git clone https://github.com/Dakshhhhh-ops/landing-crew && cd landing-crew
+npm ci
+npm test        # no keys needed
+```
+
+A night on your own fork, checked out at `work/<repo>` with its dependencies installed:
+
+```bash
+cp .env.example .env   # add your keys
+node --env-file=.env crew/night.mjs \
+  --repo work/seerr --night night1 --pkg typeorm --tsconfig server/tsconfig.json \
+  --tsc "pnpm -s typecheck:server" --lint "pnpm -s exec eslint" --test "pnpm -s test" \
+  --pr-repo <you>/<fork> --pr-base develop --push-remote fork
+```
+
+- It uses the free Gemini Flash tier by default. `--config-set luna` picks a paid Tirion config set, under the cap.
+- Without `--pr-repo` nothing is pushed and the report says that the gate did not run.
+- Another package needs a short replacement guide in [crew/migrations/](crew/migrations/).
+- All options are at the top of [crew/night.mjs](crew/night.mjs). SonarQube setup: [docs/sonarqube-setup.md](docs/sonarqube-setup.md).
+- [crew/shift.mjs](crew/shift.mjs) chains several nights into one unattended, resumable run.
+
+## Logs
+
+Everything in [runs/](runs/) is raw output, failures included.
+
+| Run | What happened |
+|---|---|
+| [night0](runs/night0/) | Free quota ran out. Nothing landed. |
+| [night1](runs/night1/) | First batch verified, then seerr's interactive commit prompt stopped the night. |
+| [night2](runs/night2/) | Full loop with real SonarQube scans, including the force-kill above. |
+
+## Limits
+
+- Only TypeScript repos, and only tried on seerr so far.
+- The behaviour scenarios were written for seerr by hand. Another repo needs its own.
+- Behaviour was compared on SQLite, not Postgres.
+- AI tools that fix breaking upgrades already exist. In the docs we read (GitLab Duo, GitHub's agents, AWS Transform, bumpgen), we did not find one that compares old and new behaviour.
 
 ## License
 
