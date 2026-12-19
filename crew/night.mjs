@@ -187,11 +187,11 @@ const batchOf = (cfg, id) => scout(cfg).batches.find((b) => b.id === id);
 
 // ---------- Migrator: Tirion is the only thing that edits code ----------
 // The test next to a batch's file: Tirion may add to it, or create it, to cover a line it changed.
-const besideTests = (batch) => batch.files.filter((f) => !isTest(f)).map((f) => f.replace(/\.ts$/, '.test.ts'));
-const mayEdit = (cfg, batch, f) => batch.files.includes(f) || besideTests(batch).includes(f) || (cfg.editUnder && f.startsWith(cfg.editUnder) && !isTest(f));
+const besideTests = (files) => files.filter((f) => !isTest(f)).map((f) => f.replace(/\.ts$/, '.test.ts'));
+const mayEdit = (cfg, batch, f) => batch.files.includes(f) || besideTests(batch.files).includes(f) || Boolean(cfg.editUnder && f.startsWith(cfg.editUnder));
 const scope = (cfg, batch) => (cfg.editUnder
-  ? `The cause may be in another file. You may edit any file under ${cfg.editUnder} except tests; make the smallest change that fixes the cause, in every place it occurs.`
-  : `Edit only these files: ${batch.files.join(', ')}.`);
+  ? `The cause may be in another file. You may edit any file under ${cfg.editUnder}, but only add to test files; make the smallest change that fixes the cause, in every place it occurs.`
+  : [`Edit only these files: ${batch.files.join(', ')}.`, ...(besideTests(batch.files).length ? [`You may also add tests, without removing any, in: ${besideTests(batch.files).join(', ')}.`] : [])].join('\n'));
 
 function prompt(cfg, batch) {
   const lines = batch.hits.map((h) => `- ${h.file}:${h.line} \`${h.symbol}\`: ${h.problem ?? cfg.guide[h.symbol]}`);
@@ -438,9 +438,10 @@ function check(cfg, batchId, { repairing = false } = {}) {
   const changed = changedFiles(cfg);
   for (const f of newFiles(cfg)) git(cfg, `add -N -- "${f}"`); // so a new file shows up in the diffs below
   const diff = git(cfg, 'diff HEAD -U0').out;
-  for (const row of list(cfg, 'diff HEAD --numstat')) {
-    const [, removed, f] = row.split('\t');
-    if (besideTests(batch).includes(f) && !batch.files.includes(f) && Number(removed) > 0) reasons.push(`removed lines from an existing test file: ${f}; only add to it`);
+  for (const f of changed.filter((x) => isTest(x) && !batch.files.includes(x))) {
+    // a longer import list shows up as a removed line; that is not a removed test
+    const removed = list(cfg, `diff HEAD -U0 -- "${f}"`).filter((l) => l.startsWith('-') && !l.startsWith('---') && !/^-(import .*;)?$/.test(l));
+    if (removed.length) reasons.push(`removed lines from an existing test file: ${f}; only add to it`);
   }
   if (!changed.length) reasons.push('Tirion changed nothing');
   for (const f of changed) if (!mayEdit(cfg, batch, f)) reasons.push(`edited a file outside the batch: ${f}`);
@@ -494,7 +495,7 @@ function check(cfg, batchId, { repairing = false } = {}) {
           const covered = changedLineCoverage(diff, readFileSync(lcov, 'utf8'));
           tests.changedLines = covered;
           if (covered.uncovered.length > covered.total * 0.2) {
-            reasons.push(`no test runs these changed lines: ${covered.uncovered.join(', ')}. Add tests that run them and check the result, in ${besideTests(batch).join(' or ')} (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: ${cfg.testCmd} <test file>`);
+            reasons.push(`no test runs these changed lines: ${covered.uncovered.join(', ')}. Add tests that run them and check the result, in ${besideTests([...new Set(covered.uncovered.map((x) => x.replace(/:\d+$/, '')))]).join(' and ')} (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: ${cfg.testCmd} <test file>`);
           }
         }
         if (t.code !== 0) reasons.push(`tests failed (exit ${t.code}): ${testFiles.join(', ')}\n${t.all.trim().slice(-1500)}`.trim());

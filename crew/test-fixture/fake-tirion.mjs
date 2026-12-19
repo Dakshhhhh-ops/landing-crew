@@ -47,7 +47,7 @@ else if (mode === 'stall') {
   finish(0);
 } else {
   const files = /Edit only these files: (.+)\.$/m.exec(prompt)[1].split(', ');
-  if (process.env.FAKE_TIRION_WRITES_TESTS && prompt.includes('no test runs')) writeFileSync(files[0].replace(/\.ts$/, '.test.ts'), `import './${files[0].slice(4, -3)}';\n`);
+  if (process.env.FAKE_TIRION_WRITES_TESTS && prompt.includes('no test runs') && prompt.includes('You may also add tests')) writeFileSync(files[0].replace(/\.ts$/, '.test.ts'), `import './${files[0].slice(4, -3)}';\n`);
   for (const f of files) {
     const src = readFileSync(f, 'utf8')
       .replace(/\nexport const broken.*\n/, '')
