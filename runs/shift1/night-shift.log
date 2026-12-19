@@ -1,0 +1,36 @@
+2026-12-19T16:49:14.317Z shift started: deprecations, bump, compile-errors, behaviour, sonar-bugs
+2026-12-19T16:49:14.321Z deprecations: started
+2026-12-19T16:49:32.694Z scout.planned deprecatedUses=72 batches=9
+2026-12-19T16:49:32.896Z night.started repo=C:\Users\daksh\OneDrive\Desktop\nightshift\landing-crew\work\seerr head=a60e1da6
+2026-12-19T16:49:33.419Z migrate.started batch=b01 files=["server/entity/MediaRequest.ts","server/entity/User.ts","server/routes/movie.ts","server/routes/tv.ts"] uses=5 attempt=1 model=gpt-6-luna resume=null
+2026-12-19T16:49:40.996Z migrate.session batch=b01 session=sess_de266a9cfc2cdad4
+2026-12-19T16:52:55.117Z migrate.done batch=b01 model=gpt-6-luna exit=1 classification=incomplete session=sess_de266a9cfc2cdad4 changed=["server/entity/MediaRequest.ts","server/entity/User.ts","server/routes/movie.ts","server/routes/tv.ts"] stderr=utes/movie.ts server/routes/tv.ts; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git diff --cached --name-only; git commit -m "Replace deprecated TypeORM APIs"; Write-Output "commit exit=$LASTEXITCODE"; git status --short
+2026-12-19T17:03:47.021Z verify.pass batch=b01 reasons=[]
+2026-12-19T17:04:50.354Z land.committed batch=b01 status=committed sha=451d1a2f0cd6741de05ce2a49404f38000e3d64b
+2026-12-19T17:04:59.891Z gate.pull-request number=3 repo=Dakshhhhh-ops/seerr
+2026-12-19T17:05:00.220Z gate.started batch=b01 pullRequest=3 round=0
+2026-12-19T17:07:52.848Z gate.done batch=b01 status=OK reason=quality gate passed issues=0 rounds=0
+2026-12-19T17:07:53.326Z migrate.started batch=b02 files=["server/routes/user/usersettings.ts"] uses=6 attempt=1 model=gpt-6-luna resume=null
+2026-12-19T17:07:59.743Z migrate.session batch=b02 session=sess_8dc0efcaefd54474
+2026-12-19T17:08:48.387Z migrate.done batch=b02 model=gpt-6-luna exit=0 classification=success session=sess_8dc0efcaefd54474 changed=["server/routes/user/usersettings.ts"]
+2026-12-19T17:11:33.607Z verify.fail batch=b02 reasons=["no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:292, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:433, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"]
+2026-12-19T17:11:33.616Z verify.repair batch=b02 round=1 reasons=["no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:292, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:433, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"]
+2026-12-19T17:11:33.627Z migrate.started batch=b02 files=["server/routes/user/usersettings.ts"] uses=6 attempt=2 model=gpt-6-luna resume=sess_8dc0efcaefd54474
+2026-12-19T17:13:27.475Z repair.done batch=b02 model=gpt-6-luna outcome=ok exit=0
+2026-12-19T17:14:57.254Z verify.fail batch=b02 reasons=["no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"]
+2026-12-19T17:14:57.262Z verify.repair batch=b02 round=2 reasons=["no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"]
+2026-12-19T17:14:57.273Z migrate.started batch=b02 files=["server/routes/user/usersettings.ts"] uses=6 attempt=3 model=gpt-6-luna resume=sess_8dc0efcaefd54474
+2026-12-19T17:17:47.299Z repair.done batch=b02 model=gpt-6-luna outcome=ok exit=0
+2026-12-19T17:19:25.519Z verify.fail batch=b02 reasons=["no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"]
+2026-12-19T17:19:26.245Z land.refused batch=b02 status=refused reasons=["no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"]
+2026-12-19T17:19:26.698Z migrate.started batch=b03 files=["server/lib/availabilitySync.test.ts"] uses=28 attempt=1 model=gpt-6-luna resume=null
+2026-12-19T17:19:30.692Z migrate.session batch=b03 session=sess_62d95bda2b46ef62
+2026-12-19T17:19:49.473Z migrate.done batch=b03 model=gpt-6-luna exit=0 classification=success session=sess_62d95bda2b46ef62 changed=["server/lib/availabilitySync.test.ts"]
+2026-12-19T17:20:34.969Z verify.pass batch=b03 reasons=[]
+2026-12-19T17:22:13.582Z land.committed batch=b03 status=committed sha=27bbb5fda10511f823369c6b2dfd940dd3e4a728
+2026-12-19T17:22:32.683Z gate.started batch=b03 pullRequest=3 round=0
+2026-12-19T17:32:55.646Z gate.done batch=b03 status=OK reason=quality gate passed issues=0 rounds=0
+2026-12-19T17:32:58.005Z migrate.started batch=b04 files=["server/lib/availabilitySync.ts","server/lib/scanners/jellyfin/index.ts","server/lib/scanners/jellyfin/jellyfin.test.ts"] uses=5 attempt=1 model=gpt-6-luna resume=null
+2026-12-19T17:33:26.568Z migrate.session batch=b04 session=sess_0678bc96cc608fcf
+2026-12-19T17:34:17.766Z migrate.done batch=b04 model=gpt-6-luna exit=0 classification=success session=sess_0678bc96cc608fcf changed=["server/lib/availabilitySync.ts","server/lib/scanners/jellyfin/index.ts","server/lib/scanners/jellyfin/jellyfin.test.ts"]
+2026-12-19T17:38:44.520Z verify.fail batch=b04 reasons=["tests failed (exit 1): server/api/jellyfin.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts\n▶ JellyfinAPI getEpisodes\n  ✔ filters special and virtual episodes (31.8531ms)\n  ✔ keeps episodes without a 

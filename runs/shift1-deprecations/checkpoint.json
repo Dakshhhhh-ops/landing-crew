@@ -1,0 +1,2011 @@
+{
+  "workflowRunId": "workflow_run_cd33f3f1-0787-4cfa-9e64-b1654460dc40",
+  "checkpoint": {
+    "id": "workflow_checkpoint_3d8c3134-1f5b-488a-b1af-24568aeb2498",
+    "phase": "after_superstep",
+    "superstep": 14,
+    "createdAt": "2026-12-19T17:34:17.889Z",
+    "completedNodeIds": [
+      "input",
+      "scout",
+      "migrate_b01",
+      "verify_b01",
+      "land_b01",
+      "gate_b01",
+      "migrate_b02",
+      "verify_b02",
+      "land_b02",
+      "gate_b02",
+      "migrate_b03",
+      "verify_b03",
+      "land_b03",
+      "gate_b03",
+      "migrate_b04"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout",
+      "migrate_b01",
+      "verify_b01",
+      "land_b01",
+      "gate_b01",
+      "migrate_b02",
+      "verify_b02",
+      "land_b02",
+      "gate_b02",
+      "migrate_b03",
+      "verify_b03",
+      "land_b03",
+      "gate_b03",
+      "migrate_b04"
+    ],
+    "matchedEdgeIds": [
+      "input-scout",
+      "scout-migrate-b01",
+      "migrate-b01-verify-b01",
+      "verify-b01-land-b01",
+      "land-b01-gate-b01",
+      "gate-b01-migrate-b02",
+      "migrate-b02-verify-b02",
+      "verify-b02-land-b02",
+      "land-b02-gate-b02",
+      "gate-b02-migrate-b03",
+      "migrate-b03-verify-b03",
+      "verify-b03-land-b03",
+      "land-b03-gate-b03",
+      "gate-b03-migrate-b04",
+      "migrate-b04-verify-b04"
+    ],
+    "nextNodeIds": [
+      "verify_b04"
+    ],
+    "state": {
+      "input": {
+        "night": "shift1-deprecations"
+      },
+      "nodes": {
+        "input": {
+          "night": "shift1-deprecations"
+        },
+        "scout": {
+          "id": "tool_call_0d0da1aa-02a3-4b66-9414-f6d3faaf922e",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "total": 72,
+            "batches": 9
+          },
+          "metadata": {
+            "durationMs": 3,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "migrate_b01": {
+          "id": "tool_call_c918df9e-b66c-446f-a6c3-19d31eceb171",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "sessionId": "sess_de266a9cfc2cdad4",
+            "changedFiles": [
+              "server/entity/MediaRequest.ts",
+              "server/entity/User.ts",
+              "server/routes/movie.ts",
+              "server/routes/tv.ts"
+            ],
+            "usage": {
+              "input": 454141,
+              "output": 9912,
+              "requests": 17
+            },
+            "exit": 1,
+            "classification": "incomplete",
+            "outcome": {
+              "status": "incomplete",
+              "reason": "step_limit"
+            }
+          },
+          "metadata": {
+            "durationMs": 202134,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 24060000
+            }
+          }
+        },
+        "verify_b01": {
+          "id": "tool_call_615c0449-d7af-40f9-9c05-d2102567d1b6",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "reasons": [],
+            "tscErrors": 0,
+            "deprecatedLeft": 0,
+            "tests": {
+              "files": [
+                "server/api/jellyfin.test.ts",
+                "server/entity/MediaRequest.test.ts",
+                "server/lib/availabilitySync.test.ts",
+                "server/lib/scanners/baseScanner.test.ts",
+                "server/lib/scanners/jellyfin/jellyfin.test.ts",
+                "server/lib/scanners/plex/plex.test.ts",
+                "server/lib/scanners/radarr/radarr.test.ts",
+                "server/lib/scanners/sonarr/sonarr.test.ts",
+                "server/lib/watchlistsync.test.ts",
+                "server/routes/auth.test.ts",
+                "server/routes/blocklist.test.ts",
+                "server/routes/issue.test.ts",
+                "server/routes/media.test.ts",
+                "server/routes/mediaInfo.test.ts",
+                "server/routes/request.test.ts",
+                "server/routes/user/index.test.ts",
+                "server/routes/user/usersettings.test.ts",
+                "server/subscriber/MediaSubscriber.test.ts",
+                "server/utils/seedTestDb.test.ts"
+              ],
+              "exit": 0,
+              "changedLines": {
+                "total": 13,
+                "uncovered": [
+                  "server/entity/MediaRequest.ts:179",
+                  "server/entity/User.ts:120"
+                ]
+              }
+            }
+          },
+          "metadata": {
+            "durationMs": 651883,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 14660000
+            }
+          }
+        },
+        "land_b01": {
+          "id": "tool_call_3037b15f-45d0-4865-aa60-b89863284e2e",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "status": "committed",
+            "sha": "451d1a2f0cd6741de05ce2a49404f38000e3d64b"
+          },
+          "metadata": {
+            "durationMs": 63227,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId"
+            }
+          }
+        },
+        "gate_b01": {
+          "id": "tool_call_0941e65f-03a8-427f-84b9-3991c05572b8",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "status": "OK",
+            "reason": "quality gate passed",
+            "conditions": [
+              {
+                "status": "OK",
+                "metricKey": "new_reliability_rating",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "1",
+                "actualValue": "1"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_security_rating",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "1",
+                "actualValue": "1"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_maintainability_rating",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "1",
+                "actualValue": "1"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_coverage",
+                "comparator": "LT",
+                "periodIndex": 1,
+                "errorThreshold": "80",
+                "actualValue": "86.7"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_duplicated_lines_density",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "3",
+                "actualValue": "0.0"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_security_hotspots_reviewed",
+                "comparator": "LT",
+                "periodIndex": 1,
+                "errorThreshold": "100",
+                "actualValue": "100.0"
+              }
+            ],
+            "issues": [],
+            "analysisId": "26bc1ac8-fdbc-4f72-bd7d-6ee188987b5f",
+            "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=3",
+            "rounds": 0
+          },
+          "metadata": {
+            "durationMs": 182464,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 14660000
+            }
+          }
+        },
+        "migrate_b02": {
+          "id": "tool_call_e1af8428-4a43-4142-827b-3e03d3385730",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "sessionId": "sess_8dc0efcaefd54474",
+            "changedFiles": [
+              "server/routes/user/usersettings.ts"
+            ],
+            "usage": {
+              "input": 114914,
+              "output": 1586,
+              "requests": 10
+            },
+            "exit": 0,
+            "classification": "success",
+            "outcome": {
+              "status": "completed"
+            }
+          },
+          "metadata": {
+            "durationMs": 55505,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 24060000
+            }
+          }
+        },
+        "verify_b02": {
+          "id": "tool_call_362708e2-b4c1-40c9-b7a0-65f1d18af51a",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "ok": false,
+            "reasons": [
+              "no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+            ],
+            "tscErrors": 0,
+            "deprecatedLeft": 0,
+            "tests": {
+              "files": [
+                "server/routes/user/index.test.ts",
+                "server/routes/user/usersettings.test.ts"
+              ],
+              "exit": 0,
+              "changedLines": {
+                "total": 6,
+                "uncovered": [
+                  "server/routes/user/usersettings.ts:207",
+                  "server/routes/user/usersettings.ts:398",
+                  "server/routes/user/usersettings.ts:577"
+                ]
+              }
+            }
+          },
+          "metadata": {
+            "durationMs": 637103,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 14660000
+            }
+          }
+        },
+        "land_b02": {
+          "id": "tool_call_48ac6dbe-f20e-4a56-b030-5c81896ed105",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "status": "refused",
+            "reasons": [
+              "no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+            ]
+          },
+          "metadata": {
+            "durationMs": 673,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId"
+            }
+          }
+        },
+        "gate_b02": {
+          "id": "tool_call_30271e6f-3377-490f-a143-77fbde490dec",
+          "name": "gate",
+          "ok": true,
+          "content": null,
+          "metadata": {
+            "durationMs": 2,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 14660000
+            }
+          }
+        },
+        "migrate_b03": {
+          "id": "tool_call_ee0cf8ed-33f7-4785-8fb8-a7741f442f7e",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "sessionId": "sess_62d95bda2b46ef62",
+            "changedFiles": [
+              "server/lib/availabilitySync.test.ts"
+            ],
+            "usage": {
+              "input": 49796,
+              "output": 432,
+              "requests": 4
+            },
+            "exit": 0,
+            "classification": "success",
+            "outcome": {
+              "status": "completed"
+            }
+          },
+          "metadata": {
+            "durationMs": 23173,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 24060000
+            }
+          }
+        },
+        "verify_b03": {
+          "id": "tool_call_73954aba-2a91-4010-bd35-3728db3fa91a",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "reasons": [],
+            "tscErrors": 0,
+            "deprecatedLeft": 0,
+            "tests": {
+              "files": [
+                "server/lib/availabilitySync.test.ts"
+              ],
+              "exit": 0,
+              "changedLines": {
+                "total": 0,
+                "uncovered": []
+              }
+            }
+          },
+          "metadata": {
+            "durationMs": 45471,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 14660000
+            }
+          }
+        },
+        "land_b03": {
+          "id": "tool_call_3e1b20a1-eaaf-4daa-8f57-1e6e250b5a5e",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "status": "committed",
+            "sha": "27bbb5fda10511f823369c6b2dfd940dd3e4a728"
+          },
+          "metadata": {
+            "durationMs": 98595,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId"
+            }
+          }
+        },
+        "gate_b03": {
+          "id": "tool_call_d9a89a98-6d09-4cc0-863c-59730ac3002d",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "status": "OK",
+            "reason": "quality gate passed",
+            "conditions": [
+              {
+                "status": "OK",
+                "metricKey": "new_reliability_rating",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "1",
+                "actualValue": "1"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_security_rating",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "1",
+                "actualValue": "1"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_maintainability_rating",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "1",
+                "actualValue": "1"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_coverage",
+                "comparator": "LT",
+                "periodIndex": 1,
+                "errorThreshold": "80",
+                "actualValue": "86.7"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_duplicated_lines_density",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "3",
+                "actualValue": "0.0"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_security_hotspots_reviewed",
+                "comparator": "LT",
+                "periodIndex": 1,
+                "errorThreshold": "100",
+                "actualValue": "100.0"
+              }
+            ],
+            "issues": [],
+            "analysisId": "b601b6e2-9849-498e-a159-ec44e959223b",
+            "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=3",
+            "rounds": 0
+          },
+          "metadata": {
+            "durationMs": 641638,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 14660000
+            }
+          }
+        },
+        "migrate_b04": {
+          "id": "tool_call_86c2581e-e2f0-4af2-badf-c1b74f4d3027",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "sessionId": "sess_0678bc96cc608fcf",
+            "changedFiles": [
+              "server/lib/availabilitySync.ts",
+              "server/lib/scanners/jellyfin/index.ts",
+              "server/lib/scanners/jellyfin/jellyfin.test.ts"
+            ],
+            "usage": {
+              "input": 56613,
+              "output": 983,
+              "requests": 5
+            },
+            "exit": 0,
+            "classification": "success",
+            "outcome": {
+              "status": "completed"
+            }
+          },
+          "metadata": {
+            "durationMs": 81916,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 24060000
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-19T16:49:32.906Z",
+          "endedAt": "2026-12-19T16:49:32.911Z",
+          "input": {
+            "night": "shift1-deprecations"
+          },
+          "output": {
+            "night": "shift1-deprecations"
+          }
+        },
+        {
+          "nodeId": "scout",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-19T16:49:32.915Z",
+          "endedAt": "2026-12-19T16:49:32.967Z",
+          "input": {
+            "night": "shift1-deprecations"
+          },
+          "output": {
+            "id": "tool_call_0d0da1aa-02a3-4b66-9414-f6d3faaf922e",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 72,
+              "batches": 9
+            },
+            "metadata": {
+              "durationMs": 3,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_0d0da1aa-02a3-4b66-9414-f6d3faaf922e",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 72,
+              "batches": 9
+            },
+            "metadata": {
+              "durationMs": 3,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-19T16:49:32.971Z",
+          "endedAt": "2026-12-19T16:52:55.131Z",
+          "input": {
+            "id": "tool_call_0d0da1aa-02a3-4b66-9414-f6d3faaf922e",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 72,
+              "batches": 9
+            },
+            "metadata": {
+              "durationMs": 3,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_c918df9e-b66c-446f-a6c3-19d31eceb171",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_de266a9cfc2cdad4",
+              "changedFiles": [
+                "server/entity/MediaRequest.ts",
+                "server/entity/User.ts",
+                "server/routes/movie.ts",
+                "server/routes/tv.ts"
+              ],
+              "usage": {
+                "input": 454141,
+                "output": 9912,
+                "requests": 17
+              },
+              "exit": 1,
+              "classification": "incomplete",
+              "outcome": {
+                "status": "incomplete",
+                "reason": "step_limit"
+              }
+            },
+            "metadata": {
+              "durationMs": 202134,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_c918df9e-b66c-446f-a6c3-19d31eceb171",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_de266a9cfc2cdad4",
+              "changedFiles": [
+                "server/entity/MediaRequest.ts",
+                "server/entity/User.ts",
+                "server/routes/movie.ts",
+                "server/routes/tv.ts"
+              ],
+              "usage": {
+                "input": 454141,
+                "output": 9912,
+                "requests": 17
+              },
+              "exit": 1,
+              "classification": "incomplete",
+              "outcome": {
+                "status": "incomplete",
+                "reason": "step_limit"
+              }
+            },
+            "metadata": {
+              "durationMs": 202134,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-19T16:52:55.136Z",
+          "endedAt": "2026-12-19T17:03:47.095Z",
+          "input": {
+            "id": "tool_call_c918df9e-b66c-446f-a6c3-19d31eceb171",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_de266a9cfc2cdad4",
+              "changedFiles": [
+                "server/entity/MediaRequest.ts",
+                "server/entity/User.ts",
+                "server/routes/movie.ts",
+                "server/routes/tv.ts"
+              ],
+              "usage": {
+                "input": 454141,
+                "output": 9912,
+                "requests": 17
+              },
+              "exit": 1,
+              "classification": "incomplete",
+              "outcome": {
+                "status": "incomplete",
+                "reason": "step_limit"
+              }
+            },
+            "metadata": {
+              "durationMs": 202134,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_615c0449-d7af-40f9-9c05-d2102567d1b6",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "reasons": [],
+              "tscErrors": 0,
+              "deprecatedLeft": 0,
+              "tests": {
+                "files": [
+                  "server/api/jellyfin.test.ts",
+                  "server/entity/MediaRequest.test.ts",
+                  "server/lib/availabilitySync.test.ts",
+                  "server/lib/scanners/baseScanner.test.ts",
+                  "server/lib/scanners/jellyfin/jellyfin.test.ts",
+                  "server/lib/scanners/plex/plex.test.ts",
+                  "server/lib/scanners/radarr/radarr.test.ts",
+                  "server/lib/scanners/sonarr/sonarr.test.ts",
+                  "server/lib/watchlistsync.test.ts",
+                  "server/routes/auth.test.ts",
+                  "server/routes/blocklist.test.ts",
+                  "server/routes/issue.test.ts",
+                  "server/routes/media.test.ts",
+                  "server/routes/mediaInfo.test.ts",
+                  "server/routes/request.test.ts",
+                  "server/routes/user/index.test.ts",
+                  "server/routes/user/usersettings.test.ts",
+                  "server/subscriber/MediaSubscriber.test.ts",
+                  "server/utils/seedTestDb.test.ts"
+                ],
+                "exit": 0,
+                "changedLines": {
+                  "total": 13,
+                  "uncovered": [
+                    "server/entity/MediaRequest.ts:179",
+                    "server/entity/User.ts:120"
+                  ]
+                }
+              }
+            },
+            "metadata": {
+              "durationMs": 651883,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_615c0449-d7af-40f9-9c05-d2102567d1b6",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "reasons": [],
+              "tscErrors": 0,
+              "deprecatedLeft": 0,
+              "tests": {
+                "files": [
+                  "server/api/jellyfin.test.ts",
+                  "server/entity/MediaRequest.test.ts",
+                  "server/lib/availabilitySync.test.ts",
+                  "server/lib/scanners/baseScanner.test.ts",
+                  "server/lib/scanners/jellyfin/jellyfin.test.ts",
+                  "server/lib/scanners/plex/plex.test.ts",
+                  "server/lib/scanners/radarr/radarr.test.ts",
+                  "server/lib/scanners/sonarr/sonarr.test.ts",
+                  "server/lib/watchlistsync.test.ts",
+                  "server/routes/auth.test.ts",
+                  "server/routes/blocklist.test.ts",
+                  "server/routes/issue.test.ts",
+                  "server/routes/media.test.ts",
+                  "server/routes/mediaInfo.test.ts",
+                  "server/routes/request.test.ts",
+                  "server/routes/user/index.test.ts",
+                  "server/routes/user/usersettings.test.ts",
+                  "server/subscriber/MediaSubscriber.test.ts",
+                  "server/utils/seedTestDb.test.ts"
+                ],
+                "exit": 0,
+                "changedLines": {
+                  "total": 13,
+                  "uncovered": [
+                    "server/entity/MediaRequest.ts:179",
+                    "server/entity/User.ts:120"
+                  ]
+                }
+              }
+            },
+            "metadata": {
+              "durationMs": 651883,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "land_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-19T17:03:47.101Z",
+          "endedAt": "2026-12-19T17:04:50.368Z",
+          "input": {
+            "id": "tool_call_615c0449-d7af-40f9-9c05-d2102567d1b6",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "reasons": [],
+              "tscErrors": 0,
+              "deprecatedLeft": 0,
+              "tests": {
+                "files": [
+                  "server/api/jellyfin.test.ts",
+                  "server/entity/MediaRequest.test.ts",
+                  "server/lib/availabilitySync.test.ts",
+                  "server/lib/scanners/baseScanner.test.ts",
+                  "server/lib/scanners/jellyfin/jellyfin.test.ts",
+                  "server/lib/scanners/plex/plex.test.ts",
+                  "server/lib/scanners/radarr/radarr.test.ts",
+                  "server/lib/scanners/sonarr/sonarr.test.ts",
+                  "server/lib/watchlistsync.test.ts",
+                  "server/routes/auth.test.ts",
+                  "server/routes/blocklist.test.ts",
+                  "server/routes/issue.test.ts",
+                  "server/routes/media.test.ts",
+                  "server/routes/mediaInfo.test.ts",
+                  "server/routes/request.test.ts",
+                  "server/routes/user/index.test.ts",
+                  "server/routes/user/usersettings.test.ts",
+                  "server/subscriber/MediaSubscriber.test.ts",
+                  "server/utils/seedTestDb.test.ts"
+                ],
+                "exit": 0,
+                "changedLines": {
+                  "total": 13,
+                  "uncovered": [
+                    "server/entity/MediaRequest.ts:179",
+                    "server/entity/User.ts:120"
+                  ]
+                }
+              }
+            },
+            "metadata": {
+              "durationMs": 651883,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_3037b15f-45d0-4865-aa60-b89863284e2e",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "committed",
+              "sha": "451d1a2f0cd6741de05ce2a49404f38000e3d64b"
+            },
+            "metadata": {
+              "durationMs": 63227,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_3037b15f-45d0-4865-aa60-b89863284e2e",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "committed",
+              "sha": "451d1a2f0cd6741de05ce2a49404f38000e3d64b"
+            },
+            "metadata": {
+              "durationMs": 63227,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "gate_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-19T17:04:50.372Z",
+          "endedAt": "2026-12-19T17:07:52.863Z",
+          "input": {
+            "id": "tool_call_3037b15f-45d0-4865-aa60-b89863284e2e",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "committed",
+              "sha": "451d1a2f0cd6741de05ce2a49404f38000e3d64b"
+            },
+            "metadata": {
+              "durationMs": 63227,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_0941e65f-03a8-427f-84b9-3991c05572b8",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "status": "OK",
+              "reason": "quality gate passed",
+              "conditions": [
+                {
+                  "status": "OK",
+                  "metricKey": "new_reliability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_maintainability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_coverage",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "80",
+                  "actualValue": "86.7"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_duplicated_lines_density",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "3",
+                  "actualValue": "0.0"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_hotspots_reviewed",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "100",
+                  "actualValue": "100.0"
+                }
+              ],
+              "issues": [],
+              "analysisId": "26bc1ac8-fdbc-4f72-bd7d-6ee188987b5f",
+              "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=3",
+              "rounds": 0
+            },
+            "metadata": {
+              "durationMs": 182464,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_0941e65f-03a8-427f-84b9-3991c05572b8",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "status": "OK",
+              "reason": "quality gate passed",
+              "conditions": [
+                {
+                  "status": "OK",
+                  "metricKey": "new_reliability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_maintainability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_coverage",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "80",
+                  "actualValue": "86.7"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_duplicated_lines_density",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "3",
+                  "actualValue": "0.0"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_hotspots_reviewed",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "100",
+                  "actualValue": "100.0"
+                }
+              ],
+              "issues": [],
+              "analysisId": "26bc1ac8-fdbc-4f72-bd7d-6ee188987b5f",
+              "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=3",
+              "rounds": 0
+            },
+            "metadata": {
+              "durationMs": 182464,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b02",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-19T17:07:52.867Z",
+          "endedAt": "2026-12-19T17:08:48.401Z",
+          "input": {
+            "id": "tool_call_0941e65f-03a8-427f-84b9-3991c05572b8",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "status": "OK",
+              "reason": "quality gate passed",
+              "conditions": [
+                {
+                  "status": "OK",
+                  "metricKey": "new_reliability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_maintainability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_coverage",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "80",
+                  "actualValue": "86.7"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_duplicated_lines_density",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "3",
+                  "actualValue": "0.0"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_hotspots_reviewed",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "100",
+                  "actualValue": "100.0"
+                }
+              ],
+              "issues": [],
+              "analysisId": "26bc1ac8-fdbc-4f72-bd7d-6ee188987b5f",
+              "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=3",
+              "rounds": 0
+            },
+            "metadata": {
+              "durationMs": 182464,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_e1af8428-4a43-4142-827b-3e03d3385730",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_8dc0efcaefd54474",
+              "changedFiles": [
+                "server/routes/user/usersettings.ts"
+              ],
+              "usage": {
+                "input": 114914,
+                "output": 1586,
+                "requests": 10
+              },
+              "exit": 0,
+              "classification": "success",
+              "outcome": {
+                "status": "completed"
+              }
+            },
+            "metadata": {
+              "durationMs": 55505,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_e1af8428-4a43-4142-827b-3e03d3385730",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_8dc0efcaefd54474",
+              "changedFiles": [
+                "server/routes/user/usersettings.ts"
+              ],
+              "usage": {
+                "input": 114914,
+                "output": 1586,
+                "requests": 10
+              },
+              "exit": 0,
+              "classification": "success",
+              "outcome": {
+                "status": "completed"
+              }
+            },
+            "metadata": {
+              "durationMs": 55505,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b02",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-19T17:08:48.405Z",
+          "endedAt": "2026-12-19T17:19:25.552Z",
+          "input": {
+            "id": "tool_call_e1af8428-4a43-4142-827b-3e03d3385730",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_8dc0efcaefd54474",
+              "changedFiles": [
+                "server/routes/user/usersettings.ts"
+              ],
+              "usage": {
+                "input": 114914,
+                "output": 1586,
+                "requests": 10
+              },
+              "exit": 0,
+              "classification": "success",
+              "outcome": {
+                "status": "completed"
+              }
+            },
+            "metadata": {
+              "durationMs": 55505,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_362708e2-b4c1-40c9-b7a0-65f1d18af51a",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "reasons": [
+                "no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+              ],
+              "tscErrors": 0,
+              "deprecatedLeft": 0,
+              "tests": {
+                "files": [
+                  "server/routes/user/index.test.ts",
+                  "server/routes/user/usersettings.test.ts"
+                ],
+                "exit": 0,
+                "changedLines": {
+                  "total": 6,
+                  "uncovered": [
+                    "server/routes/user/usersettings.ts:207",
+                    "server/routes/user/usersettings.ts:398",
+                    "server/routes/user/usersettings.ts:577"
+                  ]
+                }
+              }
+            },
+            "metadata": {
+              "durationMs": 637103,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_362708e2-b4c1-40c9-b7a0-65f1d18af51a",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "reasons": [
+                "no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+              ],
+              "tscErrors": 0,
+              "deprecatedLeft": 0,
+              "tests": {
+                "files": [
+                  "server/routes/user/index.test.ts",
+                  "server/routes/user/usersettings.test.ts"
+                ],
+                "exit": 0,
+                "changedLines": {
+                  "total": 6,
+                  "uncovered": [
+                    "server/routes/user/usersettings.ts:207",
+                    "server/routes/user/usersettings.ts:398",
+                    "server/routes/user/usersettings.ts:577"
+                  ]
+                }
+              }
+            },
+            "metadata": {
+              "durationMs": 637103,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "land_b02",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 8,
+          "startedAt": "2026-12-19T17:19:25.557Z",
+          "endedAt": "2026-12-19T17:19:26.257Z",
+          "input": {
+            "id": "tool_call_362708e2-b4c1-40c9-b7a0-65f1d18af51a",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "reasons": [
+                "no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+              ],
+              "tscErrors": 0,
+              "deprecatedLeft": 0,
+              "tests": {
+                "files": [
+                  "server/routes/user/index.test.ts",
+                  "server/routes/user/usersettings.test.ts"
+                ],
+                "exit": 0,
+                "changedLines": {
+                  "total": 6,
+                  "uncovered": [
+                    "server/routes/user/usersettings.ts:207",
+                    "server/routes/user/usersettings.ts:398",
+                    "server/routes/user/usersettings.ts:577"
+                  ]
+                }
+              }
+            },
+            "metadata": {
+              "durationMs": 637103,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_48ac6dbe-f20e-4a56-b030-5c81896ed105",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "refused",
+              "reasons": [
+                "no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+              ]
+            },
+            "metadata": {
+              "durationMs": 673,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_48ac6dbe-f20e-4a56-b030-5c81896ed105",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "refused",
+              "reasons": [
+                "no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+              ]
+            },
+            "metadata": {
+              "durationMs": 673,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "gate_b02",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 9,
+          "startedAt": "2026-12-19T17:19:26.260Z",
+          "endedAt": "2026-12-19T17:19:26.284Z",
+          "input": {
+            "id": "tool_call_48ac6dbe-f20e-4a56-b030-5c81896ed105",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "refused",
+              "reasons": [
+                "no test runs these changed lines: server/routes/user/usersettings.ts:207, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:577. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+              ]
+            },
+            "metadata": {
+              "durationMs": 673,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_30271e6f-3377-490f-a143-77fbde490dec",
+            "name": "gate",
+            "ok": true,
+            "content": null,
+            "metadata": {
+              "durationMs": 2,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_30271e6f-3377-490f-a143-77fbde490dec",
+            "name": "gate",
+            "ok": true,
+            "content": null,
+            "metadata": {
+              "durationMs": 2,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b03",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 10,
+          "startedAt": "2026-12-19T17:19:26.288Z",
+          "endedAt": "2026-12-19T17:19:49.485Z",
+          "input": {
+            "id": "tool_call_30271e6f-3377-490f-a143-77fbde490dec",
+            "name": "gate",
+            "ok": true,
+            "content": null,
+            "metadata": {
+              "durationMs": 2,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_ee0cf8ed-33f7-4785-8fb8-a7741f442f7e",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_62d95bda2b46ef62",
+              "changedFiles": [
+                "server/lib/availabilitySync.test.ts"
+              ],
+              "usage": {
+                "input": 49796,
+                "output": 432,
+                "requests": 4
+              },
+              "exit": 0,
+              "classification": "success",
+              "outcome": {
+                "status": "completed"
+              }
+            },
+            "metadata": {
+              "durationMs": 23173,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_ee0cf8ed-33f7-4785-8fb8-a7741f442f7e",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_62d95bda2b46ef62",
+              "changedFiles": [
+                "server/lib/availabilitySync.test.ts"
+              ],
+              "usage": {
+                "input": 49796,
+                "output": 432,
+                "requests": 4
+              },
+              "exit": 0,
+              "classification": "success",
+              "outcome": {
+                "status": "completed"
+              }
+            },
+            "metadata": {
+              "durationMs": 23173,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b03",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 11,
+          "startedAt": "2026-12-19T17:19:49.489Z",
+          "endedAt": "2026-12-19T17:20:34.984Z",
+          "input": {
+            "id": "tool_call_ee0cf8ed-33f7-4785-8fb8-a7741f442f7e",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_62d95bda2b46ef62",
+              "changedFiles": [
+                "server/lib/availabilitySync.test.ts"
+              ],
+              "usage": {
+                "input": 49796,
+                "output": 432,
+                "requests": 4
+              },
+              "exit": 0,
+              "classification": "success",
+              "outcome": {
+                "status": "completed"
+              }
+            },
+            "metadata": {
+              "durationMs": 23173,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_73954aba-2a91-4010-bd35-3728db3fa91a",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "reasons": [],
+              "tscErrors": 0,
+              "deprecatedLeft": 0,
+              "tests": {
+                "files": [
+                  "server/lib/availabilitySync.test.ts"
+                ],
+                "exit": 0,
+                "changedLines": {
+                  "total": 0,
+                  "uncovered": []
+                }
+              }
+            },
+            "metadata": {
+              "durationMs": 45471,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_73954aba-2a91-4010-bd35-3728db3fa91a",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "reasons": [],
+              "tscErrors": 0,
+              "deprecatedLeft": 0,
+              "tests": {
+                "files": [
+                  "server/lib/availabilitySync.test.ts"
+                ],
+                "exit": 0,
+                "changedLines": {
+                  "total": 0,
+                  "uncovered": []
+                }
+              }
+            },
+            "metadata": {
+              "durationMs": 45471,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "land_b03",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 12,
+          "startedAt": "2026-12-19T17:20:34.987Z",
+          "endedAt": "2026-12-19T17:22:13.797Z",
+          "input": {
+            "id": "tool_call_73954aba-2a91-4010-bd35-3728db3fa91a",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "reasons": [],
+              "tscErrors": 0,
+              "deprecatedLeft": 0,
+              "tests": {
+                "files": [
+                  "server/lib/availabilitySync.test.ts"
+                ],
+                "exit": 0,
+                "changedLines": {
+                  "total": 0,
+                  "uncovered": []
+                }
+              }
+            },
+            "metadata": {
+              "durationMs": 45471,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_3e1b20a1-eaaf-4daa-8f57-1e6e250b5a5e",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "committed",
+              "sha": "27bbb5fda10511f823369c6b2dfd940dd3e4a728"
+            },
+            "metadata": {
+              "durationMs": 98595,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_3e1b20a1-eaaf-4daa-8f57-1e6e250b5a5e",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "committed",
+              "sha": "27bbb5fda10511f823369c6b2dfd940dd3e4a728"
+            },
+            "metadata": {
+              "durationMs": 98595,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "gate_b03",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 13,
+          "startedAt": "2026-12-19T17:22:13.824Z",
+          "endedAt": "2026-12-19T17:32:55.749Z",
+          "input": {
+            "id": "tool_call_3e1b20a1-eaaf-4daa-8f57-1e6e250b5a5e",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "committed",
+              "sha": "27bbb5fda10511f823369c6b2dfd940dd3e4a728"
+            },
+            "metadata": {
+              "durationMs": 98595,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_d9a89a98-6d09-4cc0-863c-59730ac3002d",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "status": "OK",
+              "reason": "quality gate passed",
+              "conditions": [
+                {
+                  "status": "OK",
+                  "metricKey": "new_reliability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_maintainability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_coverage",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "80",
+                  "actualValue": "86.7"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_duplicated_lines_density",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "3",
+                  "actualValue": "0.0"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_hotspots_reviewed",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "100",
+                  "actualValue": "100.0"
+                }
+              ],
+              "issues": [],
+              "analysisId": "b601b6e2-9849-498e-a159-ec44e959223b",
+              "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=3",
+              "rounds": 0
+            },
+            "metadata": {
+              "durationMs": 641638,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_d9a89a98-6d09-4cc0-863c-59730ac3002d",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "status": "OK",
+              "reason": "quality gate passed",
+              "conditions": [
+                {
+                  "status": "OK",
+                  "metricKey": "new_reliability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_maintainability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_coverage",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "80",
+                  "actualValue": "86.7"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_duplicated_lines_density",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "3",
+                  "actualValue": "0.0"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_hotspots_reviewed",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "100",
+                  "actualValue": "100.0"
+                }
+              ],
+              "issues": [],
+              "analysisId": "b601b6e2-9849-498e-a159-ec44e959223b",
+              "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=3",
+              "rounds": 0
+            },
+            "metadata": {
+              "durationMs": 641638,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b04",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 14,
+          "startedAt": "2026-12-19T17:32:55.769Z",
+          "endedAt": "2026-12-19T17:34:17.889Z",
+          "input": {
+            "id": "tool_call_d9a89a98-6d09-4cc0-863c-59730ac3002d",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "status": "OK",
+              "reason": "quality gate passed",
+              "conditions": [
+                {
+                  "status": "OK",
+                  "metricKey": "new_reliability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_maintainability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_coverage",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "80",
+                  "actualValue": "86.7"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_duplicated_lines_density",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "3",
+                  "actualValue": "0.0"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_hotspots_reviewed",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "100",
+                  "actualValue": "100.0"
+                }
+              ],
+              "issues": [],
+              "analysisId": "b601b6e2-9849-498e-a159-ec44e959223b",
+              "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=3",
+              "rounds": 0
+            },
+            "metadata": {
+              "durationMs": 641638,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_86c2581e-e2f0-4af2-badf-c1b74f4d3027",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_0678bc96cc608fcf",
+              "changedFiles": [
+                "server/lib/availabilitySync.ts",
+                "server/lib/scanners/jellyfin/index.ts",
+                "server/lib/scanners/jellyfin/jellyfin.test.ts"
+              ],
+              "usage": {
+                "input": 56613,
+                "output": 983,
+                "requests": 5
+              },
+              "exit": 0,
+              "classification": "success",
+              "outcome": {
+                "status": "completed"
+              }
+            },
+            "metadata": {
+              "durationMs": 81916,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_86c2581e-e2f0-4af2-badf-c1b74f4d3027",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_0678bc96cc608fcf",
+              "changedFiles": [
+                "server/lib/availabilitySync.ts",
+                "server/lib/scanners/jellyfin/index.ts",
+                "server/lib/scanners/jellyfin/jellyfin.test.ts"
+              ],
+              "usage": {
+                "input": 56613,
+                "output": 983,
+                "requests": 5
+              },
+              "exit": 0,
+              "classification": "success",
+              "outcome": {
+                "status": "completed"
+              }
+            },
+            "metadata": {
+              "durationMs": 81916,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "attempts": 1
+        }
+      ],
+      "toolJournalRunId": "workflow_lineage_c5f8613c-d210-4072-a020-9df89541daf1"
+    },
+    "graphFingerprint": "fd0a40c4b195a31dacd1a0c8dac760167bf80571171b8e6f7456a9627a9d9fb6"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "id": "b03",
+  "attempts": 1,
+  "startSha": "451d1a2f0cd6741de05ce2a49404f38000e3d64b",
+  "sessionId": "sess_62d95bda2b46ef62",
+  "usage": {
+    "input": 49796,
+    "output": 432,
+    "requests": 4
+  },
+  "sessionUsage": {
+    "id": "sess_62d95bda2b46ef62",
+    "input": 49796,
+    "output": 432,
+    "requests": 4
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_62d95bda2b46ef62",
+    "changedFiles": [
+      "server/lib/availabilitySync.test.ts"
+    ],
+    "usage": {
+      "input": 49796,
+      "output": 432,
+      "requests": 4
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/lib/availabilitySync.test.ts"
+      ],
+      "exit": 0,
+      "changedLines": {
+        "total": 0,
+        "uncovered": []
+      }
+    }
+  },
+  "baseSha": "451d1a2f0cd6741de05ce2a49404f38000e3d64b",
+  "landed": {
+    "status": "committed",
+    "sha": "27bbb5fda10511f823369c6b2dfd940dd3e4a728"
+  },
+  "gateHistory": [
+    {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "issues": [],
+      "analysisId": "b601b6e2-9849-498e-a159-ec44e959223b"
+    }
+  ],
+  "sonar": {
+    "status": "OK",
+    "reason": "quality gate passed",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "86.7"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "b601b6e2-9849-498e-a159-ec44e959223b",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=3",
+    "rounds": 0
+  }
+}

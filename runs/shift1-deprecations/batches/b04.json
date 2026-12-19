@@ -1,0 +1,45 @@
+{
+  "id": "b04",
+  "attempts": 1,
+  "startSha": "27bbb5fda10511f823369c6b2dfd940dd3e4a728",
+  "sessionId": "sess_0678bc96cc608fcf",
+  "usage": {
+    "input": 56613,
+    "output": 983,
+    "requests": 5
+  },
+  "sessionUsage": {
+    "id": "sess_0678bc96cc608fcf",
+    "input": 56613,
+    "output": 983,
+    "requests": 5
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_0678bc96cc608fcf",
+    "changedFiles": [
+      "server/lib/availabilitySync.ts",
+      "server/lib/scanners/jellyfin/index.ts",
+      "server/lib/scanners/jellyfin/jellyfin.test.ts"
+    ],
+    "usage": {
+      "input": 56613,
+      "output": 983,
+      "requests": 5
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  }
+}
