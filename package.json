@@ -6,7 +6,8 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "test": "node --test --test-concurrency=1 crew/*.test.mjs crew/behaviour/*.test.mjs"
+    "test": "node --test --test-concurrency=1 crew/coverage.test.mjs crew/report.test.mjs crew/scout-deprecations.test.mjs crew/scout-sonar.test.mjs crew/scout-tsc.test.mjs crew/shift.test.mjs crew/sonar-external.test.mjs crew/sonar-gate.test.mjs crew/behaviour/*.test.mjs && node --test --test-name-pattern=\"killed mid-batch\" crew/night.test.mjs",
+    "test:all": "node --test --test-concurrency=1 crew/*.test.mjs crew/behaviour/*.test.mjs"
   },
   "dependencies": {
     "@future-agi/omega": "1.4.2",

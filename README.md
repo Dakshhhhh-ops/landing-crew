@@ -10,7 +10,7 @@ First target: [seerr-team/seerr#3660](https://github.com/seerr-team/seerr/pull/3
 
 Adding a title that is already blocklisted used to answer "Item already blocklisted" (412). After the upgrade it answers "Something wrong" (409). The code compiles in both cases. The new database driver that TypeORM 1.x requires reports errors in a different shape, so seerr's check for duplicates stops matching.
 
-Landing Crew runs seerr's own routes on both versions and compares the answers: 38 scenarios, 7 differences. Details and limits: [docs/behaviour-findings.md](docs/behaviour-findings.md).
+Landing Crew runs seerr's own routes on both versions and compares the answers: 38 scenarios, 7 differences. The comparison uses fixes we wrote by hand, to prove the cause. Having Tirion fix them is phase 4 of the [shift](#a-whole-shift), and has not finished on the real repo yet. Details and limits: [docs/behaviour-findings.md](docs/behaviour-findings.md).
 
 ## The crew
 
@@ -76,7 +76,8 @@ You need Node 24, git, the [GitHub CLI](https://cli.github.com/) (signed in) and
 ```bash
 git clone https://github.com/Dakshhhhh-ops/landing-crew && cd landing-crew
 npm ci
-npm test        # no keys needed
+npm test             # about a minute, no keys needed
+npm run test:all     # every night scenario, several minutes
 ```
 
 A night on your own fork, checked out at `work/<repo>` with its dependencies installed:
