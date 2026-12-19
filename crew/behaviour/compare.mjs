@@ -22,3 +22,20 @@ export function classify({ production, old, new: next, patched }) {
     sqlSame: isDeepStrictEqual(old.sql, next.sql),
   };
 }
+
+// The places where two outcomes differ, as short text for a prompt and the report.
+export function differences(before, after) {
+  const found = [];
+  const walk = (a, b, path) => {
+    if (isDeepStrictEqual(a, b)) return;
+    if (a && b && typeof a === 'object' && typeof b === 'object' && Array.isArray(a) === Array.isArray(b)) {
+      for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) walk(a[k], b[k], [...path, k]);
+    } else found.push({ path, a, b });
+  };
+  walk(visible(before), visible(after), []);
+  const text = (side) => found.slice(0, 6).map((f) => `${f.path.join('.')} = ${f[side] === undefined ? 'missing' : JSON.stringify(f[side]).slice(0, 200)}`).join('; ')
+    + (found.length > 6 ? `; and ${found.length - 6} more` : '');
+  // Scenarios with the same symptom (same field, same kind of change) most likely share one cause.
+  const group = [...new Set(found.map((f) => `${f.path.slice(-3).filter((k) => !/^\d+$/.test(k)).join('.')}:${typeof f.a}>${typeof f.b}`))].sort().join('|');
+  return { old: text('a'), new: text('b'), group };
+}

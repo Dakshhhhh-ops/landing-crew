@@ -1,0 +1,43 @@
+// Scout for the upgrade phase: every scenario that behaves differently from production is one piece of work.
+// Runs the target repo's working tree on its installed TypeORM and compares it with saved production results.
+// Usage: node crew/behaviour/scout.mjs <repo> <out.json>   (first run crew/behaviour/run.mjs once, for production.json)
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { classify, differences, normalise } from './compare.mjs';
+import { scenarios } from './scenarios.cjs';
+
+const here = fileURLToPath(new URL('.', import.meta.url));
+const [repo, out] = process.argv.slice(2);
+const production = process.env.BEHAVIOUR_BASELINE ?? join(here, '../../work/behaviour/production.json');
+const year = new Date().getUTCFullYear();
+
+const tmp = mkdtempSync(join(tmpdir(), 'landing-crew-behaviour-'));
+mkdirSync(join(tmp, 'config'));
+const file = join(tmp, 'worktree.json');
+const r = spawnSync(process.execPath, ['--no-warnings', join(here, 'child.cjs'), 'worktree', resolve(repo), file], {
+  encoding: 'utf8', env: { ...process.env, NODE_ENV: 'test', CONFIG_DIRECTORY: join(tmp, 'config') },
+});
+if (r.status !== 0) { console.error(`the scenarios could not run: ${r.stderr.slice(-1500)}`); process.exit(1); }
+const before = normalise(JSON.parse(readFileSync(production, 'utf8')), year);
+const after = normalise(JSON.parse(readFileSync(file, 'utf8')), year);
+rmSync(tmp, { recursive: true, force: true, maxRetries: 5 });
+
+const hits = [];
+const needsHuman = [];
+for (const { id, seerrSource, needs, constructed, decision, what } of scenarios) {
+  const c = classify({ production: before[id], old: before[id], new: after[id], patched: after[id] });
+  if (c.same || constructed) continue;
+  const d = differences(before[id], after[id]);
+  const behaviour = { id, kind: c.kind, seerrSource, old: d.old, new: d.new };
+  if (decision) { needsHuman.push({ ...behaviour, decision }); continue; }
+  const [, source, line] = /^(.+?\.ts)(?::(\d+))?/.exec(seerrSource);
+  hits.push({
+    id, file: source, line: Number(line ?? 1), symbol: id, group: d.group, behaviour,
+    problem: `${what ?? 'The call behaves differently after the upgrade.'} Before the upgrade: ${d.old}. Now: ${d.new}. Make it behave as before.${needs ? ` Input: ${needs}.` : ''}`,
+  });
+}
+writeFileSync(out, JSON.stringify({ hits, needsHuman }, null, 2));
+console.log(`${scenarios.length} scenarios, ${hits.length} to fix, ${needsHuman.length} for a human -> ${out}`);

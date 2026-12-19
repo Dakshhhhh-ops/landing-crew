@@ -29,5 +29,7 @@ module.exports = {
   production: { typeorm: '0.3.31', ref: BASE, edits: [] },
   old: { typeorm: '0.3.31', ref: BASE, edits: betterDriver },
   new: { typeorm: '1.1.4', ref: CODEMOD, edits: [...betterDriver, ...leftovers] },
+  // the target repo as it is on disk, for the upgrade phase; run.mjs skips it
+  worktree: { typeorm: '1.', ref: null, edits: [] },
   patched: { typeorm: '1.1.4', ref: CODEMOD, edits: [...betterDriver, ...leftovers, ...patches] },
 };

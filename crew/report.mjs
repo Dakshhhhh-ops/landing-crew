@@ -119,6 +119,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   const notLanded = batches.filter((b) => b.state !== 'committed');
   const uses = (list) => (list.every((b) => b.uses !== undefined) ? count(list.reduce((n, b) => n + b.uses, 0), 'deprecated use') : `uses ${NM}`);
   const scenarios = batches.flatMap((b) => (b.j.behaviour ?? []).map((s) => ({ ...s, batch: b, state: behaviourState(s) })));
+  for (const s of plan?.needsHuman ?? []) scenarios.push({ ...s, batch: { id: 'plan' }, state: 'open' });
   const differences = scenarios.filter((s) => s.state !== 'same');
   const openDifferences = differences.filter((s) => s.state !== 'fixed');
   const time = nightTime(events);
@@ -157,7 +158,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   const uncompared = landed.filter((b) => !b.j.behaviour?.length);
   const decisions = [
     ...openDifferences.map((s) => s.state === 'incomplete' ? `${s.batch.id}: the behaviour check ${code(s.id)} has no full old/new result. Rerun it or accept the risk?`
-      : `${s.batch.id}: is the new behaviour of ${code(s.id)} acceptable?`),
+      : s.decision ? `${code(s.id)} (${code(s.seerrSource)}): ${plain(s.decision)}` : `${s.batch.id}: is the new behaviour of ${code(s.id)} acceptable?`),
     unproven.length && `${ids(unproven)}: committed without a passing verification on record. Verify again or revert?`,
     gateFailed.length && `${ids(gateFailed)}: fix the SonarQube issues or accept them?`,
     gateNotRun.length && `${ids(gateNotRun)}: run the SonarQube gate before review.`,

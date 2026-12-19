@@ -18,6 +18,8 @@
 // --models: free models, tried in order. --config-set: a paid Tirion config set, tried before them, under the
 // project's spend cap; on its own it has no free fallback.
 // If no model is available the batch is deferred: run the same command again later to pick it up.
+// --scout: another scout for the upgrade phase (crew/scout-tsc.mjs, crew/behaviour/scout.mjs); it gets <repo> <out.json>
+// and writes {hits:[{id,file,line,symbol,problem}]}. --edit-under <dir/>: let Tirion follow a cause into other files there.
 // --pr-repo: turns on the SonarQube gate. Each landed batch is pushed and scanned as part of one PR inside that
 // repo, opened by the crew (or given with --pr <number>). Needs SONAR_TOKEN, SONAR_PROJECT_KEY and SONAR_ORGANIZATION.
 // Env: TIRION_CMD (default "tirion"; "|" separates a program from its leading args),
@@ -77,6 +79,8 @@ export function parseArgs(argv) {
     testCmd: a.test,
     coverage: a.coverage,
     lintCmd: a.lint,
+    scoutCmd: a.scout,
+    editUnder: a['edit-under'],
     gate: a['pr-repo'] ? {
       prRepo: a['pr-repo'], prBase: a['pr-base'] ?? 'main', remote: a['push-remote'] ?? 'origin',
       token: process.env.SONAR_TOKEN, projectKey: process.env.SONAR_PROJECT_KEY, organization: process.env.SONAR_ORGANIZATION,
@@ -127,16 +131,22 @@ const readJournal = (cfg, id) => readJson(journalPath(cfg, id), { id, attempts: 
 const saveJournal = (cfg, j) => writeJsonAtomic(journalPath(cfg, j.id), j);
 
 // ---------- Scout: plan the night once, reuse the plan on resume ----------
+const runScout = (cfg, out) => (cfg.scoutCmd
+  ? spawnSync(`${cfg.scoutCmd} "${cfg.repo}" "${out}"`, { shell: true, encoding: 'utf8', env: withoutSecrets() })
+  : spawnSync(process.execPath, [join(HERE, 'scout-deprecations.mjs'), cfg.repo, cfg.tsconfig, cfg.pkg, out], { encoding: 'utf8' }));
+
 export function scout(cfg) {
   const planPath = join(cfg.runDir, 'plan.json');
   if (existsSync(planPath)) return readJson(planPath);
   const out = join(cfg.runDir, 'scout.json');
-  const r = spawnSync(process.execPath, [join(HERE, 'scout-deprecations.mjs'), cfg.repo, cfg.tsconfig, cfg.pkg, out], { encoding: 'utf8' });
+  const r = runScout(cfg, out);
   if (r.status !== 0) throw new Error(`scout failed: ${r.stderr}`);
-  const hits = readJson(out).hits.filter((h) => cfg.guide[h.symbol]);
+  const { hits: all, needsHuman } = readJson(out);
+  const hits = all.filter((h) => h.problem || cfg.guide[h.symbol]);
   // Batches never split a file, so line numbers stay valid for every batch.
   const byFile = new Map();
-  for (const h of hits) byFile.set(h.file, [...(byFile.get(h.file) ?? []), h]);
+  // Scenarios with one shared symptom stay together too, because one fix usually settles them all.
+  for (const h of hits) byFile.set(h.group ?? h.file, [...(byFile.get(h.group ?? h.file) ?? []), h]);
   const batches = [];
   let cur = [];
   for (const fileHits of byFile.values()) {
@@ -148,6 +158,7 @@ export function scout(cfg) {
     createdAt: new Date().toISOString(),
     pkg: cfg.pkg,
     total: hits.length,
+    ...(needsHuman && { needsHuman }),
     batches: batches.map((b, i) => ({ id: `b${String(i + 1).padStart(2, '0')}`, files: [...new Set(b.map((h) => h.file))], hits: b })),
   };
   writeJsonAtomic(planPath, plan);
@@ -158,13 +169,19 @@ export function scout(cfg) {
 const batchOf = (cfg, id) => scout(cfg).batches.find((b) => b.id === id);
 
 // ---------- Migrator: Tirion is the only thing that edits code ----------
+const mayEdit = (cfg, batch, f) => batch.files.includes(f) || (cfg.editUnder && f.startsWith(cfg.editUnder) && !isTest(f));
+const scope = (cfg, batch) => (cfg.editUnder
+  ? `The cause may be in another file. You may edit any file under ${cfg.editUnder} except tests; make the smallest change that fixes the cause, in every place it occurs.`
+  : `Edit only these files: ${batch.files.join(', ')}.`);
+
 function prompt(cfg, batch) {
-  const lines = batch.hits.map((h) => `- ${h.file}:${h.line} \`${h.symbol}\`: ${cfg.guide[h.symbol]}`);
+  const lines = batch.hits.map((h) => `- ${h.file}:${h.line} \`${h.symbol}\`: ${h.problem ?? cfg.guide[h.symbol]}`);
   return [
-    `Landing Crew batch ${batch.id}. Migrate these deprecated ${cfg.pkg} uses to their replacements:`,
+    cfg.scoutCmd ? `Landing Crew batch ${batch.id}. ${cfg.pkg} was just upgraded to a new major version in this repository. Fix what that broke:`
+      : `Landing Crew batch ${batch.id}. Migrate these deprecated ${cfg.pkg} uses to their replacements:`,
     ...lines,
-    `Edit only these files: ${batch.files.join(', ')}.`,
-    'Keep behaviour exactly the same. Never add eslint-disable, @ts-ignore, @ts-expect-error, NOSONAR or `any`; never skip, delete or weaken a test assertion.',
+    scope(cfg, batch),
+    'Keep all other behaviour exactly the same. Never add eslint-disable, @ts-ignore, @ts-expect-error, NOSONAR or `any`; never skip, delete or weaken a test assertion.',
     'Do not run builds, tests or linters; the crew verifies your change itself.',
   ].join('\n');
 }
@@ -374,17 +391,17 @@ export async function verify(cfg, batchId) {
     (j.repairReasons ??= []).push(verified.reasons);
     saveJournal(cfg, j);
     log(cfg, 'verify.repair', { batch: batchId, round: j.repairs, reasons: verified.reasons });
-    if (!await repair(cfg, batch, j, repairPrompt(verified.reasons, batch))) return verified;
+    if (!await repair(cfg, batch, j, repairPrompt(cfg, verified.reasons, batch))) return verified;
     delete j.verified;
     saveJournal(cfg, j);
   }
 }
 
-const repairPrompt = (reasons, batch) => [
+const repairPrompt = (cfg, reasons, batch) => [
   'The crew checked your change and rejected it:',
   ...reasons.map((x) => `- ${x}`),
-  `Edit only these files: ${batch.files.join(', ')}.`,
-  'Undo any change you made to another file. Fix the cause and keep behaviour exactly the same. Never add eslint-disable, @ts-ignore, @ts-expect-error, NOSONAR or `any`; never skip, delete or weaken a test assertion.',
+  scope(cfg, batch),
+  'Undo any change you made outside that scope. Fix the cause and keep behaviour exactly the same. Never add eslint-disable, @ts-ignore, @ts-expect-error, NOSONAR or `any`; never skip, delete or weaken a test assertion.',
   'Do not run builds, tests or linters; the crew verifies your change itself.',
 ].join('\n');
 
@@ -397,7 +414,7 @@ function check(cfg, batchId, { repairing = false } = {}) {
 
   const changed = changedFiles(cfg);
   if (!changed.length) reasons.push('Tirion changed nothing');
-  for (const f of changed) if (!batch.files.includes(f)) reasons.push(`edited a file outside the batch: ${f}`);
+  for (const f of changed) if (!mayEdit(cfg, batch, f)) reasons.push(`edited a file outside the batch: ${f}`);
   for (const f of git(cfg, 'diff --diff-filter=D --name-only').out.split('\n').filter(Boolean)) {
     if (isTest(f)) reasons.push(`deleted a test file: ${f}`);
   }
@@ -420,11 +437,19 @@ function check(cfg, batchId, { repairing = false } = {}) {
   // the batch's deprecated uses must be gone
   const out = join(cfg.runDir, 'batches', `${batchId}.scout.json`);
   rmSync(out, { force: true });
-  const sc = spawnSync(process.execPath, [join(HERE, 'scout-deprecations.mjs'), cfg.repo, cfg.tsconfig, cfg.pkg, out], { encoding: 'utf8' });
+  const sc = runScout(cfg, out);
   let left = null;
-  if (sc.status === 0 && existsSync(out)) left = readJson(out).hits.filter((h) => batch.files.includes(h.file) && cfg.guide[h.symbol]).length;
+  if (sc.status === 0 && existsSync(out) && cfg.scoutCmd) {
+    const now = new Map(readJson(out).hits.map((h) => [h.id, h]));
+    const planned = new Set(scout(cfg).batches.flatMap((b) => b.hits.map((h) => h.id)));
+    const open = [...now.values()].filter((h) => batch.hits.some((x) => x.id === h.id) || !planned.has(h.id));
+    left = open.length;
+    for (const h of open) reasons.push(`${planned.has(h.id) ? 'still broken' : 'newly broken'}: ${h.file}:${h.line} ${h.symbol}: ${h.problem}`);
+    const seen = batch.hits.filter((h) => h.behaviour).map((h) => ({ ...h.behaviour, patched: now.get(h.id)?.behaviour.new ?? h.behaviour.old }));
+    if (seen.length) j.behaviour = seen;
+  } else if (sc.status === 0 && existsSync(out)) left = readJson(out).hits.filter((h) => batch.files.includes(h.file) && cfg.guide[h.symbol]).length;
   else reasons.push(`deprecated-use check could not run (exit ${sc.status}): ${tail(sc)}`);
-  if (left > 0) reasons.push(`${left} deprecated uses still in the batch files`);
+  if (left > 0 && !cfg.scoutCmd) reasons.push(`${left} deprecated uses still in the batch files`);
 
   let tests = null;
   if (cfg.testCmd && !reasons.length) { // an already failed batch is not worth minutes of tests
@@ -459,7 +484,7 @@ export function land(cfg, batchId) {
   if (j.landed) { log(cfg, 'land.skip', { batch: batchId }); return j.landed; }
   const batch = batchOf(cfg, batchId);
   const marker = `Landing-Crew-Batch: ${cfg.night}/${batchId}`;
-  const files = batch.files.map((f) => `"${f}"`).join(' ');
+  const files = changedFiles(cfg).map((f) => `"${f}"`).join(' '); // all inside the batch's scope, or it would not be verified
 
   // a kill between commit and journal write: the commit is already there, don't make another
   if (git(cfg, 'log -1 --format=%B').out.includes(marker)) {
@@ -469,7 +494,7 @@ export function land(cfg, batchId) {
     saveJournal(cfg, j);
     git(cfg, `add -- ${files}`);
     const msg = [
-      `refactor(${cfg.pkg}): migrate ${batch.hits.length} deprecated uses (${batchId})`,
+      cfg.scoutCmd ? `fix(${cfg.pkg}): repair ${batch.hits.length} upgrade breaks (${batchId})` : `refactor(${cfg.pkg}): migrate ${batch.hits.length} deprecated uses (${batchId})`,
       '',
       ...batch.hits.map((h) => `- ${h.file}:${h.line} ${h.symbol}`.slice(0, 100)), // commitlint's usual line limit
       '',
@@ -505,11 +530,11 @@ export async function gate(cfg, batchId) {
     if (push.code !== 0) throw new Error(`push failed for ${batchId}: ${tail(push)}`);
     const pullRequest = pullRequestOf(cfg, branch);
     const external = join(cfg.runDir, 'batches', `${batchId}.sonar.json`);
-    writeFileSync(external, JSON.stringify(toSonar(readJson(join(cfg.runDir, 'batches', `${batchId}.scout.json`)))));
+    writeFileSync(external, JSON.stringify(toSonar({ package: cfg.pkg, ...readJson(join(cfg.runDir, 'batches', `${batchId}.scout.json`)) })));
     const lcov = scout(cfg).batches.map((b) => join(cfg.runDir, 'batches', `${b.id}.lcov`)).filter(existsSync);
     log(cfg, 'gate.started', { batch: batchId, pullRequest, round: j.gateRepairs ?? 0 });
     const { token, projectKey, organization, hostUrl } = cfg.gate;
-    const sonar = { ...await sonarGate({ repo: cfg.repo, projectKey, organization, token, hostUrl, branch, pullRequest, externalIssues: external, changedFiles: batch.files, params: lcov.length ? { 'sonar.javascript.lcov.reportPaths': lcov.join(',') } : {} }), rounds: j.gateRepairs ?? 0 };
+    const sonar = { ...await sonarGate({ repo: cfg.repo, projectKey, organization, token, hostUrl, branch, pullRequest, externalIssues: external, changedFiles: git(cfg, `diff --name-only ${j.baseSha} HEAD`).out.split('\n').map((f) => f.trim()).filter(Boolean), params: lcov.length ? { 'sonar.javascript.lcov.reportPaths': lcov.join(',') } : {} }), rounds: j.gateRepairs ?? 0 };
     (j.gateHistory ??= []).push({ status: sonar.status, reason: sonar.reason, issues: sonar.issues, analysisId: sonar.analysisId });
     saveJournal(cfg, j);
     if (sonar.status === 'OK' && !sonar.issues.length) return save(sonar);
@@ -517,10 +542,10 @@ export async function gate(cfg, batchId) {
       j.gateRepairs = (j.gateRepairs ?? 0) + 1;
       saveJournal(cfg, j);
       log(cfg, 'gate.repair', { batch: batchId, round: j.gateRepairs, issues: sonar.issues.map((i) => `${i.rule} ${i.file}:${i.line}`) });
-      if (await repair(cfg, batch, j, tirionFixPrompt(sonar.issues, batch.files)) && changedFiles(cfg).length) {
+      if (await repair(cfg, batch, j, tirionFixPrompt(sonar.issues, [...new Set([...batch.files, ...sonar.issues.map((i) => i.file)])])) && changedFiles(cfg).length) {
         const again = check(cfg, batchId, { repairing: true });
         if (again.ok) {
-          git(cfg, `add -- ${batch.files.map((f) => `"${f}"`).join(' ')}`);
+          git(cfg, `add -- ${changedFiles(cfg).map((f) => `"${f}"`).join(' ')}`);
           const c = git(cfg, `commit -q -m "refactor(${cfg.pkg}): fix scan findings in ${batchId}, round ${j.gateRepairs}" -m "Landing-Crew-Batch: ${cfg.night}/${batchId}"`);
           if (c.code !== 0) throw new Error(`commit failed for ${batchId}: ${c.all}`);
           j.verified = again;

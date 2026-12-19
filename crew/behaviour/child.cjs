@@ -9,15 +9,16 @@ const [, , name, repoArg, out] = process.argv;
 const repo = path.resolve(repoArg);
 const variant = require('./variants.cjs')[name];
 const pnpm = path.join(repo, 'node_modules', '.pnpm');
-const typeormDir = path.join(pnpm, fs.readdirSync(pnpm).find((d) => d.startsWith(`typeorm@${variant.typeorm}_`)), 'node_modules', 'typeorm');
+const typeormDir = path.join(pnpm, fs.readdirSync(pnpm).find((d) => d.startsWith(`typeorm@${variant.typeorm}${variant.ref ? '_' : ''}`)), 'node_modules', 'typeorm');
 globalThis.__sqliteDriver = require('better-sqlite3');
 
 const git = (...a) => execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8', maxBuffer: 1 << 28 });
-const files = new Set(git('ls-tree', '-r', '--name-only', variant.ref, 'server', 'package.json').split('\n'));
+const show = (rel) => (variant.ref ? git('show', `${variant.ref}:${rel}`) : fs.readFileSync(path.join(repo, rel), 'utf8'));
+const files = new Set(git(...(variant.ref ? ['ls-tree', '-r', '--name-only', variant.ref] : ['ls-files']), 'server', 'package.json').split('\n'));
 const unusedEdits = new Set(variant.edits);
 
 function source(rel) {
-  let text = git('show', `${variant.ref}:${rel}`);
+  let text = show(rel);
   for (const edit of variant.edits) {
     if (edit[0] !== rel) continue;
     const before = text;
@@ -77,7 +78,7 @@ const seerr = Module.createRequire(path.join(repo, 'server', 'index.ts'));
   dataSource.logger = { logQuery: (q) => sql.push(q), logQueryError: noop, logQuerySlow: noop, logSchemaBuild: noop, logMigration: noop, log: noop };
 
   const express = seerr('express');
-  const apiSpec = seerr('js-yaml').load(git('show', `${variant.ref}:seerr-api.yml`));
+  const apiSpec = seerr('js-yaml').load(show('seerr-api.yml'));
   const app = express();
   app.use(express.json());
   app.use(seerr('express-openapi-validator').middleware({ apiSpec, validateRequests: true }));

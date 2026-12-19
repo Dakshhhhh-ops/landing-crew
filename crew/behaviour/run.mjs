@@ -14,7 +14,7 @@ const out = resolve(process.argv[3] ?? join(here, '../../work/behaviour'));
 mkdirSync(join(out, 'config'), { recursive: true });
 
 const runs = {};
-for (const name of Object.keys(variants)) {
+for (const name of Object.keys(variants).filter((v) => variants[v].ref)) {
   const file = join(out, `${name}.json`);
   rmSync(file, { force: true });
   const r = spawnSync(process.execPath, ['--no-warnings', join(here, 'child.cjs'), name, repo, file], {

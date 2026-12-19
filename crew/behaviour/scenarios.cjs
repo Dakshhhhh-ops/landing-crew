@@ -1,4 +1,5 @@
 // Each scenario calls seerr's own route or function. `seerrSource` is the call site on the 0.3.31 base commit.
+// `decision`: the old behaviour was itself wrong, so a person decides what is right.
 // `needs` names input the seerr UI never sends.
 const at = '2024-01-01 00:00:00.000';
 const PENDING = 2, PROCESSING = 3, PARTIAL = 4, AVAILABLE = 5, BLOCKLISTED = 6; // MediaStatus
@@ -35,7 +36,7 @@ async function seed(insert) {
   await insert('user_push_subscription', { id: 1, userId: 2, endpoint: 'e1', p256dh: 'p', auth: 'k', userAgent: 'ua', createdAt: at });
 }
 
-const http = (id, seerrSource, method, url, body, user, needs) => ({ id, seerrSource, needs, run: ({ call }) => call(method, url, body, user) });
+const http = (id, seerrSource, method, url, body, user, needs, more) => ({ id, seerrSource, needs, ...more, what: `${method} ${url} changed.`, run: ({ call }) => call(method, url, body, user) });
 const repo = (seerr, entity) => {
   const m = seerr(`@server/entity/${entity}`);
   return seerr('@server/datasource').getRepository(m[entity] ?? m.default);
@@ -46,10 +47,10 @@ const scenarios = [
   http('slider-create-without-id', 'server/routes/settings/discover.ts:19', 'POST', '/settings/discover',
     [{ type: 3, title: 'mine', data: '1', enabled: true }], 1, 'a slider without an id (documented for creation in seerr-api.yml)'),
   http('issue-create-without-mediaId', 'server/routes/issue.ts:117', 'POST', '/issue',
-    { issueType: 1, message: 'no media' }, 1, 'a body without mediaId (allowed by seerr-api.yml)'),
+    { issueType: 1, message: 'no media' }, 1, 'a body without mediaId (allowed by seerr-api.yml)', { decision: 'Before the upgrade this filed the issue on the first media item, which was already a bug. Should it now be a 400?' }),
   {
     ...http('jellyfin-link-without-username', 'server/routes/user/usersettings.ts:398', 'POST', '/user/3/settings/linked-accounts/jellyfin',
-      { password: 'x' }, 3, 'a body without username (allowed by seerr-api.yml)'),
+      { password: 'x' }, 3, 'a body without username (allowed by seerr-api.yml)', { decision: 'Before the upgrade a missing username matched some other linked user. Should it now be a 400?' }),
     prepare: ({ getSettings }) => { getSettings().main.mediaServerType = 2; },
   },
   http('slider-update', 'server/routes/settings/discover.ts:19', 'POST', '/settings/discover',
@@ -114,7 +115,7 @@ const scenarios = [
     },
   },
   {
-    id: 'constructed-remove-media-with-requests', seerrSource: 'server/entity/Media.ts:143 (entity only)',
+    id: 'constructed-remove-media-with-requests', constructed: true, seerrSource: 'server/entity/Media.ts:143 (entity only)',
     needs: 'CONSTRUCTED: no seerr code removes a Media that was loaded with its requests',
     async run({ seerr }) {
       const media = await repo(seerr, 'Media').findOne({ where: { id: 1 }, relations: { requests: true } });
