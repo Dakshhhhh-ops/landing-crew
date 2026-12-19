@@ -1,0 +1,89 @@
+{
+  "id": "b01",
+  "attempts": 3,
+  "startSha": "89d1e63160c8ae3147bcde615277d279e820e1be",
+  "sessionId": "sess_aedf2281042b314f",
+  "usage": {
+    "input": 1001630,
+    "output": 24877,
+    "requests": 40
+  },
+  "sessionUsage": {
+    "id": "sess_aedf2281042b314f",
+    "input": 1001630,
+    "output": 24877,
+    "requests": 40
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    },
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    },
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_aedf2281042b314f",
+    "changedFiles": [
+      "server/routes/blocklist.ts"
+    ],
+    "usage": {
+      "input": 1001630,
+      "output": 24877,
+      "requests": 40
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "behaviour": [
+    {
+      "id": "blocklist-add-duplicate",
+      "kind": "silent",
+      "seerrSource": "server/routes/blocklist.ts:145",
+      "old": "result.status = 412; result.body.message = \"Item already blocklisted\"",
+      "new": "result.status = 409; result.body.message = \"Something wrong\"",
+      "patched": "result.status = 412; result.body.message = \"Item already blocklisted\""
+    }
+  ],
+  "repairs": 2,
+  "repairReasons": [
+    [
+      "tsc: 2 errors: server/routes/blocklist.ts(18,23): error TS2339: Property 'errno' does not exist on type 'Error'.\r | server/routes/blocklist.ts(19,23): error TS2339: Property 'code' does not exist on type 'Error'.\r",
+      "newly broken: server/routes/settings/discover.ts:19 slider-create-without-id: POST /settings/discover changed. Before the upgrade: result.status = 200; result.body = [{\"type\":3,\"title\":\"mine\",\"data\":\"1\",\"enabled\":true}]; state.discover_slider.2 = {\"id\":3,\"type\":3,\"order\":0,\"isBuiltIn\":0,\"enabled\":1,\"title\":\"mine\",\"data\":\"1\",\"createdAt\":\"<now>\",\"updatedAt\":\"<now>\"}. Now: result.status = 500; result.body = {\"message\":\"Undefined value encountered in property 'DiscoverSlider.id' of a where condition. Set 'invalidWhereValuesBehavior.undefined' to 'ignore' in connection options to skip properties with undef; state.discover_slider.2 = missing. Make it behave as before. Input: a slider without an id (documented for creation in seerr-api.yml).",
+      "newly broken: server/routes/user/index.ts:658 user-delete: DELETE /user/3 changed. Before the upgrade: result.body.requests.0.seasons.0.id = 2. Now: result.body.requests.0.seasons.0.id = missing. Make it behave as before.",
+      "newly broken: server/subscriber/MediaRequestSubscriber.ts:663 request-approve-without-tvdb-id: The call behaves differently after the upgrade. Before the upgrade: result.body.seasons.0.id = 2. Now: result.body.seasons.0.id = missing. Make it behave as before."
+    ],
+    [
+      "newly broken: server/routes/user/index.ts:658 user-delete: DELETE /user/3 changed. Before the upgrade: result.body.requests.0.id = missing; result.body.requests.1.id = missing. Now: result.body.requests.0.id = 3; result.body.requests.1.id = 4. Make it behave as before.",
+      "newly broken: server/subscriber/MediaRequestSubscriber.ts:663 request-approve-without-tvdb-id: The call behaves differently after the upgrade. Before the upgrade: result.body.seasons.0.id = 2. Now: result.body.seasons.0.id = missing. Make it behave as before."
+    ]
+  ],
+  "verified": {
+    "ok": false,
+    "reasons": [
+      "newly broken: server/subscriber/MediaRequestSubscriber.ts:663 request-approve-without-tvdb-id: The call behaves differently after the upgrade. Before the upgrade: result.body.seasons.0.id = 2. Now: result.body.seasons.0.id = missing. Make it behave as before."
+    ],
+    "tscErrors": 0,
+    "deprecatedLeft": 1,
+    "tests": null
+  },
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "newly broken: server/subscriber/MediaRequestSubscriber.ts:663 request-approve-without-tvdb-id: The call behaves differently after the upgrade. Before the upgrade: result.body.seasons.0.id = 2. Now: result.body.seasons.0.id = missing. Make it behave as before."
+    ]
+  }
+}

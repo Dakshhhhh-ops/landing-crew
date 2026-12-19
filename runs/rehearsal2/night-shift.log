@@ -1,0 +1,16 @@
+2026-12-19T23:03:54.483Z shift started: compile-errors
+2026-12-19T23:03:54.488Z compile-errors: started
+2026-12-19T23:04:09.013Z scout.planned deprecatedUses=7 batches=1
+2026-12-19T23:04:09.253Z night.started repo=C:\Users\daksh\OneDrive\Desktop\nightshift\landing-crew\work\seerr-up head=dd1b473
+2026-12-19T23:04:09.912Z migrate.started batch=b01 files=["server/datasource.ts","server/entity/MediaRequest.ts","server/entity/User.ts","server/routes/movie.ts","server/routes/tv.ts","server/routes/user/index.ts","server/utils/nestedTransaction.ts"] uses=7 attempt=1 model=gpt-6-luna resume=null
+2026-12-19T23:04:15.151Z migrate.session batch=b01 session=sess_5161c0f773388f7a
+2026-12-19T23:06:04.402Z migrate.done batch=b01 model=gpt-6-luna exit=0 classification=success session=sess_5161c0f773388f7a changed=["server/datasource.ts","server/entity/MediaRequest.ts","server/entity/User.ts","server/routes/movie.ts","server/routes/tv.ts","server/routes/user/index.ts","server/utils/nestedTransaction.ts"]
+2026-12-19T23:19:01.366Z verify.pass batch=b01 reasons=[]
+2026-12-19T23:19:49.826Z land.committed batch=b01 status=committed sha=89d1e63160c8ae3147bcde615277d279e820e1be
+2026-12-19T23:19:49.874Z gate.done batch=b01 status=SKIPPED reason=no --pr-repo: this batch was NOT scanned by SonarQube issues=undefined rounds=undefined
+2026-12-19T23:19:49.992Z tests.full.started head=89d1e63160c8ae3147bcde615277d279e820e1be
+2026-12-19T23:27:13.411Z tests.full status=passed head=89d1e63160c8ae3147bcde615277d279e820e1be exit=0
+2026-12-19T23:27:13.706Z report.written verdict=NOT READY reasons=["the SonarQube gate did not run for b01"] fixed=7 committed=1 refused=0 deferred=0 unfinished=0 activeMs=1384514
+2026-12-19T23:27:13.753Z night.finished status=succeeded output={"verdict":"NOT READY","reasons":["the SonarQube gate did not run for b01"],"fixed":7,"committed":1,"refused":0,"deferred":0,"unfinished":0,"activeMs":1384514}
+2026-12-19T23:27:13.843Z compile-errors: finished with exit 0
+2026-12-19T23:27:13.850Z shift finished

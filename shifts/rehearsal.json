@@ -1,0 +1,12 @@
+[
+  {
+    "name": "compile-errors",
+    "run": "node crew/night.mjs --repo work/seerr-up --night rehearsal-compile-errors --push-remote origin --pkg typeorm --tsconfig server/tsconfig.json --tsc \"pnpm -s typecheck:server\" --lint \"pnpm -s exec eslint\" --test \"pnpm -s test\" --coverage \"--coverage --test-reporter spec --test-reporter-destination stdout --test-reporter lcov --test-reporter-destination {file}\" --models gemini-3.6-flash,gemini-3.5-flash --tirion-max-requests 16 --repo-url https://github.com/Dakshhhhh-ops/seerr --scout \"node crew/scout-tsc.mjs \\\"pnpm -s typecheck:server\\\"\" --batch-size 100",
+    "goOn": true
+  },
+  {
+    "name": "behaviour",
+    "run": "node crew/night.mjs --repo work/seerr-up --night rehearsal-behaviour --push-remote origin --pkg typeorm --tsconfig server/tsconfig.json --tsc \"pnpm -s typecheck:server\" --lint \"pnpm -s exec eslint\" --test \"pnpm -s test\" --coverage \"--coverage --test-reporter spec --test-reporter-destination stdout --test-reporter lcov --test-reporter-destination {file}\" --models gemini-3.6-flash,gemini-3.5-flash --tirion-max-requests 16 --repo-url https://github.com/Dakshhhhh-ops/seerr --scout \"node crew/behaviour/scout.mjs\" --edit-under server/ --batch-size 1",
+    "goOn": true
+  }
+]

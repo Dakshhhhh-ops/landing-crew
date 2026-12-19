@@ -1,0 +1,72 @@
+{
+  "createdAt": "2026-12-19T22:56:30.065Z",
+  "pkg": "typeorm",
+  "total": 7,
+  "untracked": [],
+  "unit": "TypeScript error",
+  "batches": [
+    {
+      "id": "b01",
+      "files": [
+        "server/datasource.ts",
+        "server/entity/MediaRequest.ts",
+        "server/entity/User.ts",
+        "server/routes/movie.ts",
+        "server/routes/tv.ts",
+        "server/routes/user/index.ts",
+        "server/utils/nestedTransaction.ts"
+      ],
+      "hits": [
+        {
+          "id": "server/datasource.ts TS2322 Type '\"sqlite\"' is not assignable to type '\"postgres\" | \"aurora-mysql\" | \"aurora-postgres\" | \"better-sqlite3\" | \"capacitor\" | \"cockroachdb\" | \"cordova\" | \"expo\" | \"mongodb\" | \"mysql\" | \"mariadb\" | \"nativescript\" | \"oracle\" | ... 4 more ... | \"mssql\"'.",
+          "file": "server/datasource.ts",
+          "line": 94,
+          "symbol": "TS2322",
+          "problem": "Type '\"sqlite\"' is not assignable to type '\"postgres\" | \"aurora-mysql\" | \"aurora-postgres\" | \"better-sqlite3\" | \"capacitor\" | \"cockroachdb\" | \"cordova\" | \"expo\" | \"mongodb\" | \"mysql\" | \"mariadb\" | \"nativescript\" | \"oracle\" | ... 4 more ... | \"mssql\"'. Also on line 105. Also on line 119."
+        },
+        {
+          "id": "server/entity/MediaRequest.ts TS2304 Cannot find name 'RelationCount'.",
+          "file": "server/entity/MediaRequest.ts",
+          "line": 561,
+          "symbol": "TS2304",
+          "problem": "Cannot find name 'RelationCount'."
+        },
+        {
+          "id": "server/entity/User.ts TS2304 Cannot find name 'RelationCount'.",
+          "file": "server/entity/User.ts",
+          "line": 118,
+          "symbol": "TS2304",
+          "problem": "Cannot find name 'RelationCount'."
+        },
+        {
+          "id": "server/routes/movie.ts TS2551 Property 'exist' does not exist on type 'Repository<Watchlist>'. Did you mean 'exists'?",
+          "file": "server/routes/movie.ts",
+          "line": 27,
+          "symbol": "TS2551",
+          "problem": "Property 'exist' does not exist on type 'Repository<Watchlist>'. Did you mean 'exists'?"
+        },
+        {
+          "id": "server/routes/tv.ts TS2551 Property 'exist' does not exist on type 'Repository<Watchlist>'. Did you mean 'exists'?",
+          "file": "server/routes/tv.ts",
+          "line": 35,
+          "symbol": "TS2551",
+          "problem": "Property 'exist' does not exist on type 'Repository<Watchlist>'. Did you mean 'exists'?"
+        },
+        {
+          "id": "server/routes/user/index.ts TS2322 Type 'string[]' is not assignable to type 'FindOptionsSelect<User>'.",
+          "file": "server/routes/user/index.ts",
+          "line": 767,
+          "symbol": "TS2322",
+          "problem": "Type 'string[]' is not assignable to type 'FindOptionsSelect<User>'. Also on line 801. Also on line 987."
+        },
+        {
+          "id": "server/utils/nestedTransaction.ts TS2367 This comparison appears to be unintentional because the types '\"postgres\" | \"aurora-mysql\" | \"aurora-postgres\" | \"better-sqlite3\" | \"capacitor\" | \"cockroachdb\" | \"cordova\" | \"expo\" | \"mongodb\" | \"mysql\" | \"mariadb\" | \"nativescript\" | \"oracle\" | ... 4 more ... | \"mssql\"' and '\"sqlite\"' have no overlap.",
+          "file": "server/utils/nestedTransaction.ts",
+          "line": 10,
+          "symbol": "TS2367",
+          "problem": "This comparison appears to be unintentional because the types '\"postgres\" | \"aurora-mysql\" | \"aurora-postgres\" | \"better-sqlite3\" | \"capacitor\" | \"cockroachdb\" | \"cordova\" | \"expo\" | \"mongodb\" | \"mysql\" | \"mariadb\" | \"nativescript\" | \"oracle\" | ... 4 more ... | \"mssql\"' and '\"sqlite\"' have no overlap."
+        }
+      ]
+    }
+  ]
+}

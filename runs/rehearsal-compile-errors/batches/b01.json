@@ -1,0 +1,58 @@
+{
+  "id": "b01",
+  "attempts": 2,
+  "startSha": "dd1b4733c3f62948a6088cec1b863d2730708d3a",
+  "sessionId": "sess_6f94ba8701a239be",
+  "usage": {
+    "input": 294391,
+    "output": 2962,
+    "requests": 29
+  },
+  "sessionUsage": {
+    "id": "sess_6f94ba8701a239be",
+    "input": 294391,
+    "output": 2962,
+    "requests": 29
+  },
+  "lastExit": {
+    "exit": 1,
+    "classification": "failure"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.6-flash",
+      "outcome": "quota"
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "outcome": "quota"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_6f94ba8701a239be",
+    "changedFiles": [],
+    "usage": {
+      "input": 294391,
+      "output": 2962,
+      "requests": 29
+    },
+    "exit": 1,
+    "classification": "failure",
+    "stop": {
+      "status": "deferred",
+      "reasons": [
+        "gemini-3.6-flash: quota",
+        "gemini-3.5-flash: quota"
+      ],
+      "retryAt": "2026-12-20T07:59:27.313Z"
+    }
+  },
+  "landed": {
+    "status": "deferred",
+    "reasons": [
+      "gemini-3.6-flash: quota",
+      "gemini-3.5-flash: quota"
+    ],
+    "retryAt": "2026-12-20T07:59:27.313Z"
+  }
+}

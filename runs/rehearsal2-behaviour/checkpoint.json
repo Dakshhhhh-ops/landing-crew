@@ -1,0 +1,713 @@
+{
+  "workflowRunId": "workflow_run_dcb50732-80be-4cf6-bad0-c97adb0eceed",
+  "checkpoint": {
+    "id": "workflow_checkpoint_d1f74bee-789c-4099-b3bf-173c9c1ebbda",
+    "phase": "finished",
+    "superstep": 8,
+    "createdAt": "2026-12-19T23:36:18.242Z",
+    "completedNodeIds": [
+      "input",
+      "scout",
+      "migrate_b01",
+      "verify_b01",
+      "land_b01",
+      "gate_b01",
+      "full_tests",
+      "report",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout",
+      "migrate_b01",
+      "verify_b01",
+      "land_b01",
+      "gate_b01",
+      "full_tests",
+      "report",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-scout",
+      "scout-migrate-b01",
+      "migrate-b01-verify-b01",
+      "verify-b01-land-b01",
+      "land-b01-gate-b01",
+      "gate-b01-full-tests",
+      "full-tests-report",
+      "report-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "night": "rehearsal2-behaviour"
+      },
+      "nodes": {
+        "input": {
+          "night": "rehearsal2-behaviour"
+        },
+        "scout": {
+          "id": "tool_call_d5a5d349-6d19-4c0a-bed9-11ca910deab0",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "total": 1,
+            "batches": 1
+          },
+          "metadata": {
+            "durationMs": 3,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "migrate_b01": {
+          "id": "tool_call_263b7917-02c8-47c3-8d54-580a2ad05243",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "sessionId": "sess_aedf2281042b314f",
+            "changedFiles": [
+              "server/routes/blocklist.ts"
+            ],
+            "usage": {
+              "input": 238513,
+              "output": 4810,
+              "requests": 13
+            },
+            "exit": 0,
+            "classification": "success",
+            "outcome": {
+              "status": "completed"
+            }
+          },
+          "metadata": {
+            "durationMs": 111495,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 16340000
+            }
+          }
+        },
+        "verify_b01": {
+          "id": "tool_call_58ee0f83-9270-4d62-a4f2-d777b6ba8565",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "ok": false,
+            "reasons": [
+              "newly broken: server/subscriber/MediaRequestSubscriber.ts:663 request-approve-without-tvdb-id: The call behaves differently after the upgrade. Before the upgrade: result.body.seasons.0.id = 2. Now: result.body.seasons.0.id = missing. Make it behave as before."
+            ],
+            "tscErrors": 0,
+            "deprecatedLeft": 1,
+            "tests": null
+          },
+          "metadata": {
+            "durationMs": 400604,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 14660000
+            }
+          }
+        },
+        "land_b01": {
+          "id": "tool_call_db55a80b-0e32-4ace-81de-4add96048fb1",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "status": "refused",
+            "reasons": [
+              "newly broken: server/subscriber/MediaRequestSubscriber.ts:663 request-approve-without-tvdb-id: The call behaves differently after the upgrade. Before the upgrade: result.body.seasons.0.id = 2. Now: result.body.seasons.0.id = missing. Make it behave as before."
+            ]
+          },
+          "metadata": {
+            "durationMs": 960,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId"
+            }
+          }
+        },
+        "gate_b01": {
+          "id": "tool_call_672ddf8c-d904-426e-afd1-0467aa4abd2c",
+          "name": "gate",
+          "ok": true,
+          "content": null,
+          "metadata": {
+            "durationMs": 3,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 14660000
+            }
+          }
+        },
+        "full_tests": {
+          "id": "tool_call_4375e0fe-31f6-4045-a3da-2ad990581397",
+          "name": "full_tests",
+          "ok": true,
+          "content": {
+            "status": "not run",
+            "head": "89d1e63160c8ae3147bcde615277d279e820e1be",
+            "exit": null,
+            "reason": "nothing landed"
+          },
+          "metadata": {
+            "durationMs": 89,
+            "annotations": {
+              "idempotent": true,
+              "timeoutMs": 3600000
+            }
+          }
+        },
+        "report": {
+          "id": "tool_call_fd46d9f6-c07c-486e-ae8b-af15508f042b",
+          "name": "report",
+          "ok": true,
+          "content": {
+            "verdict": "NOTHING LANDED",
+            "reasons": [
+              "1 batch refused",
+              "2 behaviour differences unresolved"
+            ],
+            "fixed": 0,
+            "committed": 0,
+            "refused": 1,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 513470
+          },
+          "metadata": {
+            "durationMs": 97,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "final": {
+          "verdict": "NOTHING LANDED",
+          "reasons": [
+            "1 batch refused",
+            "2 behaviour differences unresolved"
+          ],
+          "fixed": 0,
+          "committed": 0,
+          "refused": 1,
+          "deferred": 0,
+          "unfinished": 0,
+          "activeMs": 513470
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-19T23:27:44.652Z",
+          "endedAt": "2026-12-19T23:27:44.658Z",
+          "input": {
+            "night": "rehearsal2-behaviour"
+          },
+          "output": {
+            "night": "rehearsal2-behaviour"
+          }
+        },
+        {
+          "nodeId": "scout",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-19T23:27:44.665Z",
+          "endedAt": "2026-12-19T23:27:44.740Z",
+          "input": {
+            "night": "rehearsal2-behaviour"
+          },
+          "output": {
+            "id": "tool_call_d5a5d349-6d19-4c0a-bed9-11ca910deab0",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 1,
+              "batches": 1
+            },
+            "metadata": {
+              "durationMs": 3,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_d5a5d349-6d19-4c0a-bed9-11ca910deab0",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 1,
+              "batches": 1
+            },
+            "metadata": {
+              "durationMs": 3,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-19T23:27:44.745Z",
+          "endedAt": "2026-12-19T23:29:36.279Z",
+          "input": {
+            "id": "tool_call_d5a5d349-6d19-4c0a-bed9-11ca910deab0",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 1,
+              "batches": 1
+            },
+            "metadata": {
+              "durationMs": 3,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_263b7917-02c8-47c3-8d54-580a2ad05243",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_aedf2281042b314f",
+              "changedFiles": [
+                "server/routes/blocklist.ts"
+              ],
+              "usage": {
+                "input": 238513,
+                "output": 4810,
+                "requests": 13
+              },
+              "exit": 0,
+              "classification": "success",
+              "outcome": {
+                "status": "completed"
+              }
+            },
+            "metadata": {
+              "durationMs": 111495,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 16340000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_263b7917-02c8-47c3-8d54-580a2ad05243",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_aedf2281042b314f",
+              "changedFiles": [
+                "server/routes/blocklist.ts"
+              ],
+              "usage": {
+                "input": 238513,
+                "output": 4810,
+                "requests": 13
+              },
+              "exit": 0,
+              "classification": "success",
+              "outcome": {
+                "status": "completed"
+              }
+            },
+            "metadata": {
+              "durationMs": 111495,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 16340000
+              }
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-19T23:29:36.284Z",
+          "endedAt": "2026-12-19T23:36:16.927Z",
+          "input": {
+            "id": "tool_call_263b7917-02c8-47c3-8d54-580a2ad05243",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_aedf2281042b314f",
+              "changedFiles": [
+                "server/routes/blocklist.ts"
+              ],
+              "usage": {
+                "input": 238513,
+                "output": 4810,
+                "requests": 13
+              },
+              "exit": 0,
+              "classification": "success",
+              "outcome": {
+                "status": "completed"
+              }
+            },
+            "metadata": {
+              "durationMs": 111495,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 16340000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_58ee0f83-9270-4d62-a4f2-d777b6ba8565",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "reasons": [
+                "newly broken: server/subscriber/MediaRequestSubscriber.ts:663 request-approve-without-tvdb-id: The call behaves differently after the upgrade. Before the upgrade: result.body.seasons.0.id = 2. Now: result.body.seasons.0.id = missing. Make it behave as before."
+              ],
+              "tscErrors": 0,
+              "deprecatedLeft": 1,
+              "tests": null
+            },
+            "metadata": {
+              "durationMs": 400604,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_58ee0f83-9270-4d62-a4f2-d777b6ba8565",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "reasons": [
+                "newly broken: server/subscriber/MediaRequestSubscriber.ts:663 request-approve-without-tvdb-id: The call behaves differently after the upgrade. Before the upgrade: result.body.seasons.0.id = 2. Now: result.body.seasons.0.id = missing. Make it behave as before."
+              ],
+              "tscErrors": 0,
+              "deprecatedLeft": 1,
+              "tests": null
+            },
+            "metadata": {
+              "durationMs": 400604,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "land_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-19T23:36:16.932Z",
+          "endedAt": "2026-12-19T23:36:17.930Z",
+          "input": {
+            "id": "tool_call_58ee0f83-9270-4d62-a4f2-d777b6ba8565",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": false,
+              "reasons": [
+                "newly broken: server/subscriber/MediaRequestSubscriber.ts:663 request-approve-without-tvdb-id: The call behaves differently after the upgrade. Before the upgrade: result.body.seasons.0.id = 2. Now: result.body.seasons.0.id = missing. Make it behave as before."
+              ],
+              "tscErrors": 0,
+              "deprecatedLeft": 1,
+              "tests": null
+            },
+            "metadata": {
+              "durationMs": 400604,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_db55a80b-0e32-4ace-81de-4add96048fb1",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "refused",
+              "reasons": [
+                "newly broken: server/subscriber/MediaRequestSubscriber.ts:663 request-approve-without-tvdb-id: The call behaves differently after the upgrade. Before the upgrade: result.body.seasons.0.id = 2. Now: result.body.seasons.0.id = missing. Make it behave as before."
+              ]
+            },
+            "metadata": {
+              "durationMs": 960,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_db55a80b-0e32-4ace-81de-4add96048fb1",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "refused",
+              "reasons": [
+                "newly broken: server/subscriber/MediaRequestSubscriber.ts:663 request-approve-without-tvdb-id: The call behaves differently after the upgrade. Before the upgrade: result.body.seasons.0.id = 2. Now: result.body.seasons.0.id = missing. Make it behave as before."
+              ]
+            },
+            "metadata": {
+              "durationMs": 960,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "gate_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-19T23:36:17.934Z",
+          "endedAt": "2026-12-19T23:36:17.975Z",
+          "input": {
+            "id": "tool_call_db55a80b-0e32-4ace-81de-4add96048fb1",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "refused",
+              "reasons": [
+                "newly broken: server/subscriber/MediaRequestSubscriber.ts:663 request-approve-without-tvdb-id: The call behaves differently after the upgrade. Before the upgrade: result.body.seasons.0.id = 2. Now: result.body.seasons.0.id = missing. Make it behave as before."
+              ]
+            },
+            "metadata": {
+              "durationMs": 960,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_672ddf8c-d904-426e-afd1-0467aa4abd2c",
+            "name": "gate",
+            "ok": true,
+            "content": null,
+            "metadata": {
+              "durationMs": 3,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_672ddf8c-d904-426e-afd1-0467aa4abd2c",
+            "name": "gate",
+            "ok": true,
+            "content": null,
+            "metadata": {
+              "durationMs": 3,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "full_tests",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-19T23:36:17.979Z",
+          "endedAt": "2026-12-19T23:36:18.103Z",
+          "input": {
+            "id": "tool_call_672ddf8c-d904-426e-afd1-0467aa4abd2c",
+            "name": "gate",
+            "ok": true,
+            "content": null,
+            "metadata": {
+              "durationMs": 3,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_4375e0fe-31f6-4045-a3da-2ad990581397",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "not run",
+              "head": "89d1e63160c8ae3147bcde615277d279e820e1be",
+              "exit": null,
+              "reason": "nothing landed"
+            },
+            "metadata": {
+              "durationMs": 89,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_4375e0fe-31f6-4045-a3da-2ad990581397",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "not run",
+              "head": "89d1e63160c8ae3147bcde615277d279e820e1be",
+              "exit": null,
+              "reason": "nothing landed"
+            },
+            "metadata": {
+              "durationMs": 89,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "report",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-19T23:36:18.107Z",
+          "endedAt": "2026-12-19T23:36:18.232Z",
+          "input": {
+            "id": "tool_call_4375e0fe-31f6-4045-a3da-2ad990581397",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "not run",
+              "head": "89d1e63160c8ae3147bcde615277d279e820e1be",
+              "exit": null,
+              "reason": "nothing landed"
+            },
+            "metadata": {
+              "durationMs": 89,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_fd46d9f6-c07c-486e-ae8b-af15508f042b",
+            "name": "report",
+            "ok": true,
+            "content": {
+              "verdict": "NOTHING LANDED",
+              "reasons": [
+                "1 batch refused",
+                "2 behaviour differences unresolved"
+              ],
+              "fixed": 0,
+              "committed": 0,
+              "refused": 1,
+              "deferred": 0,
+              "unfinished": 0,
+              "activeMs": 513470
+            },
+            "metadata": {
+              "durationMs": 97,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_fd46d9f6-c07c-486e-ae8b-af15508f042b",
+            "name": "report",
+            "ok": true,
+            "content": {
+              "verdict": "NOTHING LANDED",
+              "reasons": [
+                "1 batch refused",
+                "2 behaviour differences unresolved"
+              ],
+              "fixed": 0,
+              "committed": 0,
+              "refused": 1,
+              "deferred": 0,
+              "unfinished": 0,
+              "activeMs": 513470
+            },
+            "metadata": {
+              "durationMs": 97,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 8,
+          "startedAt": "2026-12-19T23:36:18.237Z",
+          "endedAt": "2026-12-19T23:36:18.238Z",
+          "input": {
+            "verdict": "NOTHING LANDED",
+            "reasons": [
+              "1 batch refused",
+              "2 behaviour differences unresolved"
+            ],
+            "fixed": 0,
+            "committed": 0,
+            "refused": 1,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 513470
+          },
+          "output": {
+            "verdict": "NOTHING LANDED",
+            "reasons": [
+              "1 batch refused",
+              "2 behaviour differences unresolved"
+            ],
+            "fixed": 0,
+            "committed": 0,
+            "refused": 1,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 513470
+          }
+        }
+      ],
+      "toolJournalRunId": "workflow_lineage_b0974954-d80a-44f7-b8fd-63da99c8486a"
+    },
+    "graphFingerprint": "27a0d617106b1b7bca24f015df17f69f9bdec3c390c11f74014ea8b110566af7"
+  }
+}

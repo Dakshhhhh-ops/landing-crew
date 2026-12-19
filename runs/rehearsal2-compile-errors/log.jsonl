@@ -1,0 +1,22 @@
+{"ts":"2026-12-19T23:04:09.013Z","night":"rehearsal2-compile-errors","event":"scout.planned","deprecatedUses":7,"batches":1}
+{"ts":"2026-12-19T23:04:09.253Z","night":"rehearsal2-compile-errors","event":"night.started","repo":"C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\landing-crew\\work\\seerr-up","head":"dd1b473"}
+{"ts":"2026-12-19T23:04:09.276Z","night":"rehearsal2-compile-errors","event":"checkpoint","phase":"after_superstep","superstep":0,"next":["scout"]}
+{"ts":"2026-12-19T23:04:09.333Z","night":"rehearsal2-compile-errors","event":"checkpoint","phase":"after_superstep","superstep":1,"next":["migrate_b01"]}
+{"ts":"2026-12-19T23:04:09.912Z","night":"rehearsal2-compile-errors","event":"migrate.started","batch":"b01","files":["server/datasource.ts","server/entity/MediaRequest.ts","server/entity/User.ts","server/routes/movie.ts","server/routes/tv.ts","server/routes/user/index.ts","server/utils/nestedTransaction.ts"],"uses":7,"attempt":1,"model":"gpt-6-luna","resume":null}
+{"ts":"2026-12-19T23:04:15.151Z","night":"rehearsal2-compile-errors","event":"migrate.session","batch":"b01","session":"sess_5161c0f773388f7a"}
+{"ts":"2026-12-19T23:06:04.402Z","night":"rehearsal2-compile-errors","event":"migrate.done","batch":"b01","model":"gpt-6-luna","exit":0,"classification":"success","session":"sess_5161c0f773388f7a","changed":["server/datasource.ts","server/entity/MediaRequest.ts","server/entity/User.ts","server/routes/movie.ts","server/routes/tv.ts","server/routes/user/index.ts","server/utils/nestedTransaction.ts"]}
+{"ts":"2026-12-19T23:06:04.426Z","night":"rehearsal2-compile-errors","event":"checkpoint","phase":"after_superstep","superstep":2,"next":["verify_b01"]}
+{"ts":"2026-12-19T23:19:01.366Z","night":"rehearsal2-compile-errors","event":"verify.pass","batch":"b01","reasons":[]}
+{"ts":"2026-12-19T23:19:01.453Z","night":"rehearsal2-compile-errors","event":"checkpoint","phase":"after_superstep","superstep":3,"next":["land_b01"]}
+{"ts":"2026-12-19T23:19:49.826Z","night":"rehearsal2-compile-errors","event":"land.committed","batch":"b01","status":"committed","sha":"89d1e63160c8ae3147bcde615277d279e820e1be"}
+{"ts":"2026-12-19T23:19:49.850Z","night":"rehearsal2-compile-errors","event":"checkpoint","phase":"after_superstep","superstep":4,"next":["gate_b01"]}
+{"ts":"2026-12-19T23:19:49.874Z","night":"rehearsal2-compile-errors","event":"gate.done","batch":"b01","status":"SKIPPED","reason":"no --pr-repo: this batch was NOT scanned by SonarQube"}
+{"ts":"2026-12-19T23:19:49.897Z","night":"rehearsal2-compile-errors","event":"checkpoint","phase":"after_superstep","superstep":5,"next":["full_tests"]}
+{"ts":"2026-12-19T23:19:49.992Z","night":"rehearsal2-compile-errors","event":"tests.full.started","head":"89d1e63160c8ae3147bcde615277d279e820e1be"}
+{"ts":"2026-12-19T23:27:13.411Z","night":"rehearsal2-compile-errors","event":"tests.full","status":"passed","head":"89d1e63160c8ae3147bcde615277d279e820e1be","exit":0}
+{"ts":"2026-12-19T23:27:13.527Z","night":"rehearsal2-compile-errors","event":"checkpoint","phase":"after_superstep","superstep":6,"next":["report"]}
+{"ts":"2026-12-19T23:27:13.706Z","night":"rehearsal2-compile-errors","event":"report.written","verdict":"NOT READY","reasons":["the SonarQube gate did not run for b01"],"fixed":7,"committed":1,"refused":0,"deferred":0,"unfinished":0,"activeMs":1384514}
+{"ts":"2026-12-19T23:27:13.732Z","night":"rehearsal2-compile-errors","event":"checkpoint","phase":"after_superstep","superstep":7,"next":["final"]}
+{"ts":"2026-12-19T23:27:13.740Z","night":"rehearsal2-compile-errors","event":"checkpoint","phase":"after_superstep","superstep":8,"next":[]}
+{"ts":"2026-12-19T23:27:13.747Z","night":"rehearsal2-compile-errors","event":"checkpoint","phase":"finished","superstep":8,"next":[]}
+{"ts":"2026-12-19T23:27:13.753Z","night":"rehearsal2-compile-errors","event":"night.finished","status":"succeeded","output":{"verdict":"NOT READY","reasons":["the SonarQube gate did not run for b01"],"fixed":7,"committed":1,"refused":0,"deferred":0,"unfinished":0,"activeMs":1384514}}

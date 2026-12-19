@@ -1,0 +1,95 @@
+{
+  "id": "b01",
+  "attempts": 1,
+  "startSha": "dd1b4733c3f62948a6088cec1b863d2730708d3a",
+  "sessionId": "sess_5161c0f773388f7a",
+  "usage": {
+    "input": 295347,
+    "output": 4905,
+    "requests": 11
+  },
+  "sessionUsage": {
+    "id": "sess_5161c0f773388f7a",
+    "input": 295347,
+    "output": 4905,
+    "requests": 11
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_5161c0f773388f7a",
+    "changedFiles": [
+      "server/datasource.ts",
+      "server/entity/MediaRequest.ts",
+      "server/entity/User.ts",
+      "server/routes/movie.ts",
+      "server/routes/tv.ts",
+      "server/routes/user/index.ts",
+      "server/utils/nestedTransaction.ts"
+    ],
+    "usage": {
+      "input": 295347,
+      "output": 4905,
+      "requests": 11
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/api/jellyfin.test.ts",
+        "server/entity/MediaRequest.test.ts",
+        "server/lib/availabilitySync.test.ts",
+        "server/lib/scanners/baseScanner.test.ts",
+        "server/lib/scanners/jellyfin/jellyfin.test.ts",
+        "server/lib/scanners/plex/plex.test.ts",
+        "server/lib/scanners/radarr/radarr.test.ts",
+        "server/lib/scanners/sonarr/sonarr.test.ts",
+        "server/lib/watchlistsync.test.ts",
+        "server/routes/auth.test.ts",
+        "server/routes/blocklist.test.ts",
+        "server/routes/issue.test.ts",
+        "server/routes/media.test.ts",
+        "server/routes/mediaInfo.test.ts",
+        "server/routes/request.test.ts",
+        "server/routes/user/index.test.ts",
+        "server/routes/user/usersettings.test.ts",
+        "server/subscriber/MediaSubscriber.test.ts",
+        "server/utils/seedTestDb.test.ts"
+      ],
+      "exit": 0,
+      "changedLines": {
+        "total": 19,
+        "uncovered": [
+          "server/routes/user/index.ts:767",
+          "server/routes/user/index.ts:801"
+        ]
+      }
+    }
+  },
+  "baseSha": "dd1b4733c3f62948a6088cec1b863d2730708d3a",
+  "landed": {
+    "status": "committed",
+    "sha": "89d1e63160c8ae3147bcde615277d279e820e1be"
+  },
+  "sonar": {
+    "status": "SKIPPED",
+    "reason": "no --pr-repo: this batch was NOT scanned by SonarQube"
+  }
+}

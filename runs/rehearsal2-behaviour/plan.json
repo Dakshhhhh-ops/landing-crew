@@ -1,0 +1,51 @@
+{
+  "createdAt": "2026-12-19T23:27:33.705Z",
+  "pkg": "typeorm",
+  "total": 1,
+  "untracked": [],
+  "needsHuman": [
+    {
+      "id": "issue-create-without-mediaId",
+      "kind": "loud",
+      "seerrSource": "server/routes/issue.ts:117",
+      "old": "result.status = 201; result.body.createdBy = {\"permissions\":2,\"warnings\":[],\"id\":1,\"email\":\"u1@x.dev\",\"plexUsername\":null,\"jellyfinUsername\":null,\"username\":\"Admin\",\"recoveryLinkExpirationDate\":null,\"userType\":2,\"plexId\":7,\"jellyfinUserId\":null,; result.body.issueType = 1; result.body.problemSeason = 0; result.body.problemEpisode = 0; result.body.media = {\"downloadStatus\":[],\"downloadStatus4k\":[],\"id\":1,\"mediaType\":\"movie\",\"tmdbId\":101,\"tvdbId\":null,\"imdbId\":null,\"status\":2,\"status4k\":1,\"createdAt\":\"2024-01-01T00:00:00.000Z\",\"updatedAt\":\"2024-01-01T00; and 8 more",
+      "new": "result.status = 500; result.body.createdBy = missing; result.body.issueType = missing; result.body.problemSeason = missing; result.body.problemEpisode = missing; result.body.media = missing; and 8 more",
+      "decision": "Before the upgrade this filed the issue on the first media item, which was already a bug. Should it now be a 400?"
+    },
+    {
+      "id": "jellyfin-link-without-username",
+      "kind": "loud",
+      "seerrSource": "server/routes/user/usersettings.ts:398",
+      "old": "result.status = 422; result.body.message = \"The specified account is already linked to a Seerr user\"",
+      "new": "result.status = 500; result.body.message = \"Undefined value encountered in property 'User.jellyfinUsername' of a where condition. Set 'invalidWhereValuesBehavior.undefined' to 'ignore' in connection options to skip properties with undefined va",
+      "decision": "Before the upgrade a missing username matched some other linked user. Should it now be a 400?"
+    }
+  ],
+  "unit": "behaviour change",
+  "note": "rehearsal: only the blocklist bug, out of 4 differences found",
+  "batches": [
+    {
+      "id": "b01",
+      "files": [
+        "server/routes/blocklist.ts"
+      ],
+      "hits": [
+        {
+          "id": "blocklist-add-duplicate",
+          "file": "server/routes/blocklist.ts",
+          "line": 145,
+          "symbol": "blocklist-add-duplicate",
+          "group": "result.body.message:string>string|result.status:number>number",
+          "behaviour": {
+            "id": "blocklist-add-duplicate",
+            "kind": "silent",
+            "seerrSource": "server/routes/blocklist.ts:145",
+            "old": "result.status = 412; result.body.message = \"Item already blocklisted\"",
+            "new": "result.status = 409; result.body.message = \"Something wrong\""
+          },
+          "problem": "POST /blocklist changed. Before the upgrade: result.status = 412; result.body.message = \"Item already blocklisted\". Now: result.status = 409; result.body.message = \"Something wrong\". Make it behave as before."
+        }
+      ]
+    }
+  ]
+}

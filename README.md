@@ -10,7 +10,7 @@ First target: [seerr-team/seerr#3660](https://github.com/seerr-team/seerr/pull/3
 
 Adding a title that is already blocklisted used to answer "Item already blocklisted" (412). After the upgrade it answers "Something wrong" (409). The code compiles in both cases. The new database driver that TypeORM 1.x requires reports errors in a different shape, so seerr's check for duplicates stops matching.
 
-Landing Crew runs seerr's own routes on both versions and compares the answers: 38 scenarios, 7 differences. The comparison uses fixes we wrote by hand, to prove the cause. Having Tirion fix them is phase 4 of the [shift](#a-whole-shift), and has not finished on the real repo yet. Details and limits: [docs/behaviour-findings.md](docs/behaviour-findings.md).
+Landing Crew runs seerr's own routes on both versions and compares the answers: 38 scenarios, 7 differences. The comparison uses fixes we wrote by hand, to prove the cause. Having Tirion fix them is phase 4 of the [shift](#a-whole-shift). In a rehearsal its own fix brought the blocklist answer back to 412, but that batch was refused for another difference, so the fix has not landed yet. Details and limits: [docs/behaviour-findings.md](docs/behaviour-findings.md).
 
 ## The crew
 
@@ -116,6 +116,9 @@ Everything in [runs/](runs/) is raw output, failures included.
 | [night2](runs/night2/) | Full loop with real SonarQube scans, including the force-kill above. |
 | [trial1](runs/trial1/) | One batch landed. One was refused: we told Tirion to add tests and, in the same message, to edit only another file. It pointed out the conflict. Stopped by hand to fix that. |
 | [trial2](runs/trial2/) | The refused batch again. Tirion added the tests, but SonarQube sent it back at 47.8% coverage, partly because we had not uploaded the coverage of the earlier batch. Fixed since. |
+| [shift1](runs/shift1/) | Stopped by hand after 47 minutes: coverage of TypeScript was counted on the wrong lines, so good work was refused. Fixed since. |
+| [rehearsal](runs/rehearsal/) | The later phases on a free model. The daily quota ran out, so the batch was deferred. |
+| [rehearsal2](runs/rehearsal2/), [rehearsal3](runs/rehearsal3/) | A short practice without SonarQube, on a base where a script had already converted most old calls. Tirion fixed the 7 remaining compile errors and seerr's whole test suite passed on TypeORM 1.1.4, with the blocklist bug still in it. Then it tried that bug: see [What it found](#what-it-found). |
 
 ## Limits
 

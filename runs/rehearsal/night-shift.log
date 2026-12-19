@@ -1,0 +1,18 @@
+2026-12-19T22:56:15.250Z shift started: compile-errors, behaviour
+2026-12-19T22:56:15.255Z compile-errors: started
+2026-12-19T22:56:30.265Z scout.planned deprecatedUses=7 batches=1
+2026-12-19T22:56:30.505Z night.started repo=C:\Users\daksh\OneDrive\Desktop\nightshift\landing-crew\work\seerr-up head=dd1b473
+2026-12-19T22:56:31.062Z migrate.started batch=b01 files=["server/datasource.ts","server/entity/MediaRequest.ts","server/entity/User.ts","server/routes/movie.ts","server/routes/tv.ts","server/routes/user/index.ts","server/utils/nestedTransaction.ts"] uses=7 attempt=1 model=gemini-3.6-flash resume=null
+2026-12-19T22:56:39.614Z migrate.session batch=b01 session=sess_6f94ba8701a239be
+2026-12-19T23:03:01.175Z migrate.retryable batch=b01 model=gemini-3.6-flash outcome=quota exit=1 session=sess_6f94ba8701a239be stderr=age.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 8h56m26.276834568s. · wait for Google's daily reset or ask Google for more quota
+2026-12-19T23:03:01.185Z migrate.started batch=b01 files=["server/datasource.ts","server/entity/MediaRequest.ts","server/entity/User.ts","server/routes/movie.ts","server/routes/tv.ts","server/routes/user/index.ts","server/utils/nestedTransaction.ts"] uses=7 attempt=2 model=gemini-3.5-flash resume=sess_6f94ba8701a239be
+2026-12-19T23:03:26.733Z migrate.retryable batch=b01 model=gemini-3.5-flash outcome=quota exit=1 session=sess_6f94ba8701a239be stderr=uage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 8h56m0.579330335s. · wait for Google's daily reset or ask Google for more quota
+2026-12-19T23:03:26.741Z migrate.deferred batch=b01 reasons=["gemini-3.6-flash: quota","gemini-3.5-flash: quota"] retryAt=2026-12-20T07:59:27.313Z
+2026-12-19T23:03:27.864Z land.deferred batch=b01 status=deferred reasons=["gemini-3.6-flash: quota","gemini-3.5-flash: quota"] retryAt=2026-12-20T07:59:27.313Z
+2026-12-19T23:03:27.999Z tests.full status=not run head=dd1b4733c3f62948a6088cec1b863d2730708d3a exit=null reason=nothing landed
+2026-12-19T23:03:28.123Z report.written verdict=NOTHING LANDED reasons=["the model's daily quota ran out (1 of 1 batch)","1 batch deferred"] fixed=0 committed=0 refused=0 deferred=1 unfinished=0 activeMs=417752
+2026-12-19T23:03:28.151Z night.finished status=succeeded output={"verdict":"NOTHING LANDED","reasons":["the model's daily quota ran out (1 of 1 batch)","1 batch deferred"],"fixed":0,"committed":0,"refused":0,"deferred":1,"unfinished":0,"activeMs":417752}
+2026-12-19T23:03:28.191Z compile-errors: finished with exit 0
+2026-12-19T23:03:28.195Z behaviour: started
+2026-12-19T23:03:50.403Z behaviour: finished with exit 1
+2026-12-19T23:03:50.406Z shift finished
