@@ -8,6 +8,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sh } from './night.mjs';
 import { classify, reservationUsd, routesOf } from './providers.mjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
@@ -371,4 +372,12 @@ test('a changed line that no test runs is sent back for a test; the new test fil
   never.run({ more: ['--test', `${test} --`, '--coverage', '{file}'] });
   assert.equal(never.journal('b01').landed.status, 'refused');
   assert.ok(never.clean());
+});
+
+test('a command that hangs is stopped, with the reason in its output', () => {
+  const started = Date.now();
+  const r = sh('node -e "require(\'child_process\').spawnSync(\'node\',[\'-e\',\'setTimeout(()=>{},60000)\'],{stdio:\'inherit\'})"', process.cwd(), 2000);
+  assert.ok(Date.now() - started < 30_000);
+  assert.notEqual(r.code, 0);
+  assert.match(r.all, /still running after 2 s/);
 });

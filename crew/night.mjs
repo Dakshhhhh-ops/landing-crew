@@ -104,10 +104,13 @@ export function parseArgs(argv) {
 // ---------- small helpers ----------
 // the target repo's own scripts never see our keys
 const withoutSecrets = () => Object.fromEntries(Object.entries(process.env).filter(([k]) => !/(_API_KEY|_TOKEN)$/.test(k)));
-const sh = (cmd, cwd) => {
-  const r = spawnSync(cmd, { cwd, shell: true, env: withoutSecrets(), encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
+// A hung test must not hang the night: seerr's whole suite takes minutes, so nothing honest needs this long.
+const COMMAND_LIMIT = 45 * 60_000;
+export const sh = (cmd, cwd, limit = COMMAND_LIMIT) => {
+  const r = spawnSync(cmd, { cwd, shell: true, env: withoutSecrets(), encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, timeout: limit });
+  const stopped = r.error?.code === 'ETIMEDOUT' ? `\nstopped: still running after ${Math.round(limit / 1000)} s` : '';
   // out = stdout only (git file lists); all = stdout + stderr (tool output to scan)
-  return { code: r.status, out: r.stdout ?? '', all: `${r.stdout ?? ''}${r.stderr ?? ''}` };
+  return { code: r.status, out: r.stdout ?? '', all: `${r.stdout ?? ''}${r.stderr ?? ''}${stopped}` };
 };
 const git = (cfg, args) => sh(`git ${args}`, cfg.repo);
 const list = (cfg, args) => git(cfg, args).out.split('\n').map((s) => s.trim()).filter(Boolean);
@@ -141,15 +144,15 @@ const saveJournal = (cfg, j) => writeJsonAtomic(journalPath(cfg, j.id), j);
 
 // ---------- Scout: plan the night once, reuse the plan on resume ----------
 const runScout = (cfg, out) => (cfg.scoutCmd
-  ? spawnSync(`${cfg.scoutCmd} "${cfg.repo}" "${out}"`, { shell: true, encoding: 'utf8', env: withoutSecrets() })
-  : spawnSync(process.execPath, [join(HERE, 'scout-deprecations.mjs'), cfg.repo, cfg.tsconfig, cfg.pkg, out], { encoding: 'utf8' }));
+  ? spawnSync(`${cfg.scoutCmd} "${cfg.repo}" "${out}"`, { shell: true, encoding: 'utf8', env: withoutSecrets(), timeout: COMMAND_LIMIT })
+  : spawnSync(process.execPath, [join(HERE, 'scout-deprecations.mjs'), cfg.repo, cfg.tsconfig, cfg.pkg, out], { encoding: 'utf8', timeout: COMMAND_LIMIT }));
 
 export function scout(cfg) {
   const planPath = join(cfg.runDir, 'plan.json');
   if (existsSync(planPath)) return readJson(planPath);
   const out = join(cfg.runDir, 'scout.json');
   const r = runScout(cfg, out);
-  if (r.status !== 0) throw new Error(`scout failed: ${r.stderr}`);
+  if (r.status !== 0) throw new Error(`scout failed: ${r.error?.message ?? ''} ${r.stderr}`);
   const { hits: all, needsHuman } = readJson(out);
   const hits = all.filter((h) => h.problem || cfg.guide[h.symbol]);
   // Batches never split a file, so line numbers stay valid for every batch.
