@@ -41,6 +41,7 @@ import {
   tool,
   toolStep,
 } from '@future-agi/omega-core';
+import { changedLineCoverage } from './coverage.mjs';
 import { classify, providerState, reserve, routesOf, settle } from './providers.mjs';
 import { renderReport } from './report.mjs';
 import { toSonar } from './sonar-external.mjs';
@@ -109,9 +110,17 @@ const sh = (cmd, cwd) => {
   return { code: r.status, out: r.stdout ?? '', all: `${r.stdout ?? ''}${r.stderr ?? ''}` };
 };
 const git = (cfg, args) => sh(`git ${args}`, cfg.repo);
-const changedFiles = (cfg) => git(cfg, 'diff --name-only').out.split('\n').map((s) => s.trim()).filter(Boolean);
-// Safe because a night only starts on a clean tree: every tracked change is Tirion's.
-const rollback = (cfg) => git(cfg, 'checkout -- .');
+const list = (cfg, args) => git(cfg, args).out.split('\n').map((s) => s.trim()).filter(Boolean);
+const untracked = (cfg) => list(cfg, 'ls-files --others --exclude-standard');
+// Compared with HEAD, because Tirion sometimes stages its work. New files count, except those that were there before the night.
+const newFiles = (cfg) => { const before = new Set(scout(cfg).untracked ?? []); return untracked(cfg).filter((f) => !before.has(f)); };
+const changedFiles = (cfg) => [...list(cfg, 'diff HEAD --name-only'), ...newFiles(cfg)];
+// Safe because a night only starts on a clean tree: every change since then is Tirion's.
+const rollback = (cfg) => {
+  git(cfg, 'reset -q');
+  git(cfg, 'checkout -- .');
+  for (const f of newFiles(cfg)) rmSync(join(cfg.repo, f), { force: true });
+};
 const tail = (r) => `${r.error ?? ''}${r.all ?? `${r.stdout ?? ''}${r.stderr ?? ''}`}`.trim().slice(-300);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const writeJsonAtomic = (path, value) => {
@@ -158,6 +167,7 @@ export function scout(cfg) {
     createdAt: new Date().toISOString(),
     pkg: cfg.pkg,
     total: hits.length,
+    untracked: untracked(cfg),
     ...(needsHuman && { needsHuman }),
     batches: batches.map((b, i) => ({ id: `b${String(i + 1).padStart(2, '0')}`, files: [...new Set(b.map((h) => h.file))], hits: b })),
   };
@@ -169,7 +179,9 @@ export function scout(cfg) {
 const batchOf = (cfg, id) => scout(cfg).batches.find((b) => b.id === id);
 
 // ---------- Migrator: Tirion is the only thing that edits code ----------
-const mayEdit = (cfg, batch, f) => batch.files.includes(f) || (cfg.editUnder && f.startsWith(cfg.editUnder) && !isTest(f));
+// The test next to a batch's file: Tirion may add to it, or create it, to cover a line it changed.
+const besideTests = (batch) => batch.files.filter((f) => !isTest(f)).map((f) => f.replace(/\.ts$/, '.test.ts'));
+const mayEdit = (cfg, batch, f) => batch.files.includes(f) || besideTests(batch).includes(f) || (cfg.editUnder && f.startsWith(cfg.editUnder) && !isTest(f));
 const scope = (cfg, batch) => (cfg.editUnder
   ? `The cause may be in another file. You may edit any file under ${cfg.editUnder} except tests; make the smallest change that fixes the cause, in every place it occurs.`
   : `Edit only these files: ${batch.files.join(', ')}.`);
@@ -182,7 +194,7 @@ function prompt(cfg, batch) {
     ...lines,
     scope(cfg, batch),
     'Keep all other behaviour exactly the same. Never add eslint-disable, @ts-ignore, @ts-expect-error, NOSONAR or `any`; never skip, delete or weaken a test assertion.',
-    'Do not run builds, tests or linters; the crew verifies your change itself.',
+    'Do not run builds, tests or linters, and do not stage or commit; the crew verifies and commits your change itself.',
   ].join('\n');
 }
 
@@ -192,7 +204,7 @@ export async function migrate(cfg, batchId) {
   const j = readJournal(cfg, batchId);
   // Landed as deferred means an earlier pass gave up on it: this pass starts the batch over.
   if (j.landed?.status === 'deferred') {
-    for (const k of ['migrated', 'verified', 'landed', 'sessionId', 'crashes', 'lastExit', 'repairs', 'repairReasons']) delete j[k];
+    for (const k of ['migrated', 'verified', 'landed', 'sessionId', 'crashes', 'lastExit', 'repairs', 'repairReasons', 'startSha']) delete j[k];
     saveJournal(cfg, j);
   }
   if (j.migrated) { log(cfg, 'migrate.skip', { batch: batchId, reason: 'already migrated' }); return j.migrated; }
@@ -262,6 +274,7 @@ async function runBatch(cfg, batch, j, route, maxRequests, providers, repairText
   // mid-call resumes that session (--resume) instead of paying for the batch again.
   const resumed = Boolean(j.sessionId);
   if (!resumed && !repairText) rollback(cfg);
+  j.startSha ??= git(cfg, 'rev-parse HEAD').out.trim();
   j.attempts += 1;
   saveJournal(cfg, j);
   const resultFile = join(cfg.runDir, 'batches', `${batch.id}.tirion.json`);
@@ -402,7 +415,7 @@ const repairPrompt = (cfg, reasons, batch) => [
   ...reasons.map((x) => `- ${x}`),
   scope(cfg, batch),
   'Undo any change you made outside that scope. Fix the cause and keep behaviour exactly the same. Never add eslint-disable, @ts-ignore, @ts-expect-error, NOSONAR or `any`; never skip, delete or weaken a test assertion.',
-  'Do not run builds, tests or linters; the crew verifies your change itself.',
+  'Do not run builds or linters, and do not stage or commit; the crew verifies and commits your change itself.',
 ].join('\n');
 
 function check(cfg, batchId, { repairing = false } = {}) {
@@ -412,13 +425,22 @@ function check(cfg, batchId, { repairing = false } = {}) {
   const batch = batchOf(cfg, batchId);
   const reasons = [];
 
+  // Tirion was told not to commit. If it did, take the commit apart and judge the change like any other.
+  const head = git(cfg, 'rev-parse HEAD').out.trim();
+  if (!repairing && j.startSha && head !== j.startSha) git(cfg, `reset -q --soft ${j.startSha}`);
   const changed = changedFiles(cfg);
+  for (const f of newFiles(cfg)) git(cfg, `add -N -- "${f}"`); // so a new file shows up in the diffs below
+  const diff = git(cfg, 'diff HEAD -U0').out;
+  for (const row of list(cfg, 'diff HEAD --numstat')) {
+    const [, removed, f] = row.split('\t');
+    if (besideTests(batch).includes(f) && !batch.files.includes(f) && Number(removed) > 0) reasons.push(`removed lines from an existing test file: ${f}; only add to it`);
+  }
   if (!changed.length) reasons.push('Tirion changed nothing');
   for (const f of changed) if (!mayEdit(cfg, batch, f)) reasons.push(`edited a file outside the batch: ${f}`);
-  for (const f of git(cfg, 'diff --diff-filter=D --name-only').out.split('\n').filter(Boolean)) {
+  for (const f of list(cfg, 'diff HEAD --diff-filter=D --name-only')) {
     if (isTest(f)) reasons.push(`deleted a test file: ${f}`);
   }
-  for (const line of git(cfg, 'diff -U0').out.split('\n')) {
+  for (const line of diff.split('\n')) {
     if (line.startsWith('+') && !line.startsWith('+++') && GUARD.test(line)) reasons.push(`diff guard: ${line.slice(1).trim().slice(0, 120)}`);
   }
 
@@ -460,6 +482,14 @@ function check(cfg, batchId, { repairing = false } = {}) {
         const coverage = cfg.coverage ? ` ${cfg.coverage.replaceAll('{file}', `"${lcov}"`)}` : '';
         const t = sh(`${cfg.testCmd}${coverage} ${testFiles.map((f) => `"${f}"`).join(' ')}`, cfg.repo);
         tests = { files: testFiles, exit: t.code };
+        if (t.code === 0 && cfg.coverage) {
+          // SonarQube asks for 80% on new code, so find untested changes now and not after they are committed
+          const covered = changedLineCoverage(diff, readFileSync(lcov, 'utf8'));
+          tests.changedLines = covered;
+          if (covered.uncovered.length > covered.total * 0.2) {
+            reasons.push(`no test runs these changed lines: ${covered.uncovered.join(', ')}. Add tests that run them and check the result, in ${besideTests(batch).join(' or ')} (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: ${cfg.testCmd} <test file>`);
+          }
+        }
         if (t.code !== 0) reasons.push(`tests failed (exit ${t.code}): ${testFiles.join(', ')}\n${t.all.trim().slice(-1500)}`.trim());
       } else {
         tests = { files: [], exit: null, reason: 'no related tests' };

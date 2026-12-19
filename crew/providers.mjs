@@ -66,8 +66,8 @@ export const SPEND_CAP_USD = 2;
 // caps output at MAX_OUTPUT; 50k more covers its system prompt and tool list (about 25k measured over a
 // whole small run), so no request gets near the 272k tokens where rates double. Two extra requests
 // cover context compaction, which --max-model-requests does not count.
-const MAX_CONVERSATION = 100_000;
-const MAX_OUTPUT = 16_000;
+const MAX_CONVERSATION = 60_000;
+const MAX_OUTPUT = 8_000;
 const perRequest = (p) => (MAX_CONVERSATION + 50_000) * p.input + MAX_OUTPUT * p.output;
 export const reservationUsd = (model, maxRequests) => (maxRequests + 2) * perRequest(PRICES[model]);
 

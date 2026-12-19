@@ -1,0 +1,21 @@
+[
+  {
+    "name": "deprecations",
+    "run": "node crew/night.mjs --repo work/seerr --night trial1-deprecations --push-remote fork --pkg typeorm --tsconfig server/tsconfig.json --tsc \"pnpm -s typecheck:server\" --lint \"pnpm -s exec eslint\" --test \"pnpm -s test\" --coverage \"--coverage --test-reporter spec --test-reporter-destination stdout --test-reporter lcov --test-reporter-destination {file}\" --config-set luna --models gemini-3.6-flash --tirion-max-requests 16 --pr-repo Dakshhhhh-ops/seerr --pr-base develop --repo-url https://github.com/Dakshhhhh-ops/seerr --batch-size 5",
+    "goOn": true
+  },
+  {
+    "name": "bump",
+    "run": "git -C work/seerr-up fetch -q origin landing-crew/trial1 && git -C work/seerr-up checkout -q -B landing-crew/trial1-upgrade FETCH_HEAD && git -C work/seerr-up cherry-pick landing-crew/upgrade"
+  },
+  {
+    "name": "compile-errors",
+    "run": "node crew/night.mjs --repo work/seerr-up --night trial1-compile-errors --push-remote origin --pkg typeorm --tsconfig server/tsconfig.json --tsc \"pnpm -s typecheck:server\" --lint \"pnpm -s exec eslint\" --test \"pnpm -s test\" --coverage \"--coverage --test-reporter spec --test-reporter-destination stdout --test-reporter lcov --test-reporter-destination {file}\" --config-set luna --models gemini-3.6-flash --tirion-max-requests 16 --pr-repo Dakshhhhh-ops/seerr --pr-base develop --repo-url https://github.com/Dakshhhhh-ops/seerr --scout \"node crew/scout-tsc.mjs \\\"pnpm -s typecheck:server\\\"\" --batch-size 100",
+    "goOn": true
+  },
+  {
+    "name": "behaviour",
+    "run": "node crew/night.mjs --repo work/seerr-up --night trial1-behaviour --push-remote origin --pkg typeorm --tsconfig server/tsconfig.json --tsc \"pnpm -s typecheck:server\" --lint \"pnpm -s exec eslint\" --test \"pnpm -s test\" --coverage \"--coverage --test-reporter spec --test-reporter-destination stdout --test-reporter lcov --test-reporter-destination {file}\" --config-set luna --models gemini-3.6-flash --tirion-max-requests 16 --pr-repo Dakshhhhh-ops/seerr --pr-base develop --repo-url https://github.com/Dakshhhhh-ops/seerr --scout \"node crew/behaviour/scout.mjs\" --edit-under server/ --batch-size 1",
+    "goOn": true
+  }
+]

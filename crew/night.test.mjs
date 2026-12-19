@@ -338,3 +338,37 @@ writeFileSync(d + '/report-task.txt', 'ceTaskId=T\\n');`);
   assert.ok(n.clean());
   assert.doesNotMatch(out, /secret-token/);
 });
+
+test('work that Tirion staged or committed by itself is still checked and landed once', () => {
+  for (const how of ['add', 'commit']) {
+    const n = setup();
+    const r = n.run({ env: { FAKE_TIRION_STAGES: how } });
+    assert.equal(r.status, 0, r.all);
+    assert.equal(n.calls().length, 2, how);
+    assert.equal(n.commits().length, 2, how);
+    assert.equal(n.g(['rev-list', '--count', 'HEAD']).stdout.trim(), '3', `${how}: fixture + two batches`);
+    assert.ok(n.clean());
+  }
+});
+
+test('a changed line that no test runs is sent back for a test; the new test file lands with the batch', () => {
+  const n = setup({ 'package.json': '{}' });
+  // coverage says line 1 is never run, until a test file exists
+  const test = `node -e "const fs=require('fs');const f=process.argv.find(a=>a.endsWith('.lcov'));if(f)fs.writeFileSync(f,['app','other'].map(x=>'SF:src/'+x+'.ts\\nDA:1,'+(fs.existsSync('src/'+x+'.test.ts')?1:0)+'\\nend_of_record\\n').join(''))"`;
+  for (const f of ['app', 'other']) writeFileSync(join(n.repo, 'src', `${f}.spec.ts`), `import './${f}';\n`);
+  n.g(['add', '-A']); n.g(['commit', '-qm', 'specs']);
+  const r = n.run({ more: ['--test', `${test} --`, '--coverage', '{file}'], env: { FAKE_TIRION_WRITES_TESTS: '1' } });
+  assert.equal(r.status, 0, r.all);
+  const j = n.journal('b01');
+  assert.match(j.repairReasons[0].join(), /no test runs these changed lines: src\/app\.ts:1/);
+  assert.equal(j.landed.status, 'committed');
+  assert.match(n.g(['show', '--stat', '--format=', j.landed.sha]).stdout, /src\/app\.test\.ts/);
+  assert.ok(n.clean());
+
+  const never = setup();
+  for (const f of ['app', 'other']) writeFileSync(join(never.repo, 'src', `${f}.spec.ts`), `import './${f}';\n`);
+  never.g(['add', '-A']); never.g(['commit', '-qm', 'specs']);
+  never.run({ more: ['--test', `${test} --`, '--coverage', '{file}'] });
+  assert.equal(never.journal('b01').landed.status, 'refused');
+  assert.ok(never.clean());
+});
