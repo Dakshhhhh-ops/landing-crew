@@ -17,9 +17,12 @@
 //     [--coverage-from <earlier nights on this branch, comma separated>] \
 //     [--models gemini-a-flash,gemini-b-flash] [--config-set luna] [--wait-for-quota] [--max-night-requests N] \
 //     [--pr-repo <you>/<fork> --pr-base develop --push-remote fork] [--lint "<command, gets the changed files>"] [--coverage "<test args with {file}>"] \
-//     [--repo-url https://github.com/<you>/<fork>] [--max-crashes 3] [--retry-backoff 30] [--retry-stall 120]
+//     [--repo-url https://github.com/<you>/<fork>] [--max-crashes 3] [--retry-backoff 30] [--retry-stall 120] \
+//     [--test-files-at-once 4 [--test-private-dir CONFIG_DIRECTORY]]
 // --models: free models, tried in order. --config-set: a paid Tirion config set, tried before them, under the
 // project's spend cap; on its own it has no free fallback.
+// --test-files-at-once: run a node:test repo's test files side by side (crew/fast-tests.cjs); --test-private-dir names the
+// env variable that gives each test file its own data folder, so they share nothing on disk.
 // If no model is available the batch is deferred: run the same command again later to pick it up.
 // --scout: another scout for the upgrade phase (crew/scout-tsc.mjs, crew/behaviour/scout.mjs); it gets <repo> <out.json>
 // and writes {hits:[{id,file,line,symbol,problem}]}. --edit-under <dir/>: let Tirion follow a cause into other files there.
@@ -88,6 +91,8 @@ export function parseArgs(argv) {
     tscCmd: a.tsc,
     testCmd: a.test,
     coverage: a.coverage,
+    testFilesAtOnce: num('test-files-at-once', 1),
+    testPrivateDir: a['test-private-dir'],
     coverageFrom: (a['coverage-from'] ?? '').split(',').filter(Boolean).map((night) => resolve(a.runs ?? join(HERE, '..', 'runs'), night)),
     lintCmd: a.lint,
     scoutCmd: a.scout,
@@ -116,6 +121,12 @@ export function parseArgs(argv) {
 }
 
 // ---------- small helpers ----------
+// env for the target's test command: side by side when asked, otherwise nothing changes
+export const testEnv = (cfg, nodeOptions = process.env.NODE_OPTIONS ?? '') => cfg.testFilesAtOnce > 1 ? {
+  NODE_OPTIONS: `${nodeOptions} --require "${join(HERE, 'fast-tests.cjs').replaceAll('\\', '/')}"`.trim(), // NODE_OPTIONS reads a backslash as an escape
+  TEST_FILES_AT_ONCE: String(cfg.testFilesAtOnce),
+  ...(cfg.testPrivateDir ? { TEST_PRIVATE_DIR: cfg.testPrivateDir } : {}),
+} : {};
 // the target repo's own scripts never see our keys
 const withoutSecrets = () => Object.fromEntries(Object.entries(process.env).filter(([k]) => !/(_API_KEY|_TOKEN)$/.test(k)));
 // A hung test must not hang the night: seerr's whole suite takes minutes, so nothing honest needs this long.
@@ -610,7 +621,7 @@ function check(cfg, batchId, deliveryId, { repairing }) {
         const coverage = cfg.coverage ? ` ${cfg.coverage.replaceAll('{file}', `"${lcov}"`)}` : '';
         // without source maps, Node reports coverage of TypeScript on the line numbers of the compiled JavaScript
         const maps = cfg.coverage ? { NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ''} --enable-source-maps`.trim() } : {};
-        const t = sh(`${cfg.testCmd}${coverage} ${testFiles.map((f) => `"${f}"`).join(' ')}`, cfg.repo, COMMAND_LIMIT, maps);
+        const t = sh(`${cfg.testCmd}${coverage} ${testFiles.map((f) => `"${f}"`).join(' ')}`, cfg.repo, COMMAND_LIMIT, { ...maps, ...testEnv(cfg, maps.NODE_OPTIONS) });
         tests = { files: testFiles, exit: t.code };
         if (t.code === 0 && cfg.coverage) {
           // SonarQube asks for 80% on new code, so find untested changes now and not after they are committed
@@ -805,7 +816,7 @@ export function fullTests(cfg) {
   if (!cfg.testCmd || !landed) result = { status: 'not run', head, exit: null, reason: landed ? 'no --test command' : 'nothing landed' };
   else {
     log(cfg, 'tests.full.started', { head });
-    const t = sh(cfg.testCmd, cfg.repo);
+    const t = sh(cfg.testCmd, cfg.repo, COMMAND_LIMIT, testEnv(cfg));
     result = { status: t.code === 0 ? 'passed' : 'failed', head, exit: t.code, ...(t.code === 0 ? {} : { output: tail(t) }) };
     rollback(cfg); // in case the tests rewrote a tracked file
   }
