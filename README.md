@@ -196,7 +196,7 @@ Everything in [runs/](runs/) is raw output, failures included.
 | [Tirion](https://www.tirioncode.com/) by Sonar | 0.5.0 | The Migrator: the only model-driven role, and the only thing that edits seerr. |
 | [Omega](https://github.com/future-agi/omega) by Future AGI | `@future-agi/omega-core` 1.4.2 | The workflow, checkpoints, tool journal, mailbox, worker supervisor, sandbox that starts Tirion, and trace. |
 | [SonarQube Cloud](https://sonarcloud.io/) | | The Gate: a PR scan after every landed batch; also the source of the bugs phase. |
-| OpenAI gpt-6-luna | | The model Tirion used in the shifts, behind a hard spending cap (`crew/spend.mjs`). |
+| OpenAI gpt-6-luna | | The model Tirion used in the shifts, behind a hard spending cap (`crew/providers.mjs`). |
 | Google Gemini (free tier) | gemini-3.6-flash | Tirion's fallback model. |
 | Node.js, pnpm, TypeScript, ESLint, git, GitHub CLI | Node 24 | The checks the Verifier runs, and the commits and PR. |
 
