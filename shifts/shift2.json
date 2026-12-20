@@ -20,7 +20,7 @@
   },
   {
     "name": "sonar-bugs",
-    "run": "node crew/night.mjs --repo work/seerr-up --night shift2-sonar-bugs --push-remote origin --pkg typeorm --tsconfig server/tsconfig.json --tsc \"pnpm -s typecheck:server\" --lint \"pnpm -s exec eslint\" --test \"pnpm -s test\" --coverage \"--coverage --test-reporter spec --test-reporter-destination stdout --test-reporter lcov --test-reporter-destination {file}\" --config-set luna --models gemini-3.6-flash --tirion-max-requests 16 --pr-repo Dakshhhhh-ops/seerr --pr-base develop --repo-url https://github.com/Dakshhhhh-ops/seerr --scout \"node crew/scout-sonar.mjs Dakshhhhh-ops_seerr server/\" --batch-size 1 --wait-for-quota --coverage-from shift2-deprecations,shift2-compile-errors,shift2-behaviour",
+    "run": "node crew/night.mjs --repo work/seerr-up --night shift2-sonar-bugs --push-remote origin --pkg typeorm --tsconfig server/tsconfig.json --tsc \"pnpm -s typecheck:server\" --lint \"pnpm -s exec eslint\" --test \"pnpm -s test\" --coverage \"--coverage --test-reporter spec --test-reporter-destination stdout --test-reporter lcov --test-reporter-destination {file}\" --config-set luna --models gemini-3.6-flash --tirion-max-requests 16 --pr-repo Dakshhhhh-ops/seerr --pr-base develop --repo-url https://github.com/Dakshhhhh-ops/seerr --scout \"node crew/scout-sonar.mjs Dakshhhhh-ops_seerr server/\" --batch-size 1 --wait-for-quota --coverage-from shift2-deprecations,shift2-compile-errors,shift2-behaviour --test-files-at-once 4 --test-private-dir CONFIG_DIRECTORY",
     "goOn": true
   }
 ]

@@ -2,7 +2,8 @@
 // Finished steps are saved, so the same command after a kill goes straight to the step that was running,
 // and that night then resumes from its own checkpoint.
 // Usage: node crew/shift.mjs <shift.json> <run dir>
-// shift.json: [{"name": "...", "run": "<shell command>", "goOn": true}]  goOn: a failure does not end the shift
+// shift.json: [{"name": "...", "run": "<shell command>", "goOn": true}]  goOn: a failure does not stop the later steps,
+// but the step stays unfinished: the next run tries it again, and the shift ends with exit 1 so the watchdog starts that run
 import { spawn } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -24,6 +25,7 @@ const lastLine = existsSync(join(dir, 'night-shift.log')) ? readFileSync(join(di
 const left = takeLock(join(dir, 'shift.lock'), 'this shift');
 if (left) log(`the run before this one died without an exit line (pid ${left.pid ?? 'unknown'}); its last line was at ${lastLine?.split(' ')[0] ?? 'no time recorded'}`);
 log(lastLine ? `shift resumed, already done: ${Object.keys(done).join(', ') || 'no whole step yet'}` : `shift started: ${steps.map((s) => s.name).join(', ')}`);
+const failed = [];
 for (const { name, run, goOn } of steps) {
   if (done[name]) continue;
   log(`${name}: started`);
@@ -46,8 +48,10 @@ for (const { name, run, goOn } of steps) {
   });
   log(`${name}: finished with exit ${code}${code !== 0 && error ? `: ${(/^\w*Error: .*$/m.exec(error)?.[0] ?? error.slice(-300)).replace(/\s+/g, ' ').trim().slice(0, 300)}` : ''}`);
   if (code !== 0 && !goOn) { log('shift stopped; run the same command to try this step again'); process.exit(1); }
+  if (code !== 0) { failed.push(name); continue; }
   done[name] = { at: new Date().toISOString(), exit: code };
   writeFileSync(`${statePath}.tmp`, JSON.stringify(done, null, 2));
   renameSync(`${statePath}.tmp`, statePath);
 }
+if (failed.length) { log(`shift ended with unfinished steps: ${failed.join(', ')}; run the same command to try them again`); process.exit(1); }
 log('shift finished');

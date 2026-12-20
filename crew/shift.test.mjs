@@ -16,7 +16,7 @@ test('a stopped shift starts again at the step that failed, and never repeats a 
   const node = (code) => `node -e "${code}"`;
   writeFileSync(file, JSON.stringify([
     { name: 'one', run: node(`require('fs').appendFileSync('${mark}','1');console.log('2026-01-01T00:00:00.000Z land.committed batch=b01');console.log('noise')`) },
-    { name: 'shaky', run: node('process.exit(3)'), goOn: true },
+    { name: 'shaky', run: node(`process.exit(require('fs').existsSync('${mark}.ok')?0:3)`), goOn: true },
     { name: 'two', run: node(`const fs=require('fs');fs.appendFileSync('${mark}','2');process.exit(fs.existsSync('${mark}.ok')?0:1)`) },
   ]));
   const run = () => spawnSync(process.execPath, ['crew/shift.mjs', file, join(dir, 'run')], { cwd: root, encoding: 'utf8' });
@@ -26,7 +26,8 @@ test('a stopped shift starts again at the step that failed, and never repeats a 
   assert.equal(readFileSync(mark, 'utf8'), '122');
   const log = readFileSync(join(dir, 'run', 'night-shift.log'), 'utf8');
   assert.match(log, /land\.committed batch=b01/);
-  assert.match(log, /resumed, already done: one, shaky/);
+  assert.match(log, /shaky: finished with exit 3/);
+  assert.match(log, /resumed, already done: one\n/); // the failed step was tried again
   assert.match(log, /shift finished\n$/);
   assert.doesNotMatch(log, /noise/);
 });
