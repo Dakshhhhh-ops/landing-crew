@@ -1,6 +1,7 @@
 // Scout for the last phase: bugs SonarQube already reports on the main branch, under one folder.
 // An issue is still there if the line SonarQube flagged is still in the file, so no new scan is needed to tell.
-// Usage: node crew/scout-sonar.mjs <project key> <dir/> <repo> <out.json>
+// Usage: node crew/scout-sonar.mjs <project key> <dir/> [<issue filter, default types=BUG>] <repo> <out.json>
+// e.g. rules=typescript:S8786,typescript:S2310 for those rules' open issues of any type
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -48,8 +49,9 @@ async function ask(path) {
 }
 
 // shortcut: reads the first 500 bugs, add paging if a project has more
-async function bugs(project, under, repo) {
-  const { issues } = await ask(`issues/search?componentKeys=${encodeURIComponent(project)}&resolved=false&types=BUG&ps=500`);
+async function bugs(project, under, repo, filter = 'types=BUG') {
+  const extra = new URLSearchParams(filter);
+  const { issues } = await ask(`issues/search?componentKeys=${encodeURIComponent(project)}&resolved=false&${extra}&ps=500`);
   const { analyses: [scan] } = await ask(`project_analyses/search?project=${encodeURIComponent(project)}&ps=1`);
   const wanted = issues.filter((i) => i.component.startsWith(`${project}:${under}`));
   const scanned = new Map();
@@ -63,12 +65,13 @@ async function bugs(project, under, repo) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [project, under, ...dirs] = process.argv.slice(2);
-  const [repo, out] = dirs.map(paths.insideProject);
-  const issues = await bugs(project, under, repo);
+  const [project, under, ...rest] = process.argv.slice(2);
+  const filter = rest.length === 3 ? rest.shift() : undefined;
+  const [repo, out] = rest.map(paths.insideProject);
+  const issues = await bugs(project, under, repo, filter);
   const hits = stillOpen(issues, (file) => (existsSync(join(repo, file)) ? readFileSync(join(repo, file), 'utf8') : null));
   writeFileSync(out, JSON.stringify({
-    unit: 'SonarQube bug', intro: 'SonarQube reports these bugs in this repository. Fix each one at its cause:', subject: 'fix(server): repair', hits,
+    unit: filter ? 'SonarQube issue' : 'SonarQube bug', intro: `SonarQube reports these ${filter ? 'issues' : 'bugs'} in this repository. Fix each one at its cause:`, subject: 'fix(server): repair', hits,
   }, null, 2));
-  console.log(`${hits.length} of ${issues.length} bugs still there -> ${out}`);
+  console.log(`${hits.length} of ${issues.length} ${filter ? 'issues' : 'bugs'} still there -> ${out}`);
 }

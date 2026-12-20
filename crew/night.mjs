@@ -91,6 +91,8 @@ export function parseArgs(argv) {
     tscCmd: a.tsc,
     testCmd: a.test,
     coverage: a.coverage,
+    // crew (default): the Verifier refuses changed lines no test runs. sonarqube: the lcov still goes to SonarQube, whose new-code coverage condition is then the only judge
+    coverageJudge: a['coverage-judge'] ?? 'crew',
     testFilesAtOnce: num('test-files-at-once', 1),
     testPrivateDir: a['test-private-dir'],
     coverageFrom: (a['coverage-from'] ?? '').split(',').filter(Boolean).map((night) => resolve(a.runs ?? join(HERE, '..', 'runs'), night)),
@@ -498,7 +500,7 @@ export async function migrator(cfg, batchId, work, d) {
   const sender = d.message.from.id;
   const batch = batchOf(cfg, batchId);
   if (j.repaired?.id !== d.id) {
-    const text = sender === 'gate' ? tirionFixPrompt(work.issues, [...new Set([...batch.files, ...work.issues.map((i) => i.file)])]) : repairPrompt(cfg, work.reasons, batch);
+    const text = sender === 'gate' ? tirionFixPrompt(work.issues, [...new Set([...batch.files, ...work.issues.map((i) => i.file)])], work.conditions, besideTests(batch.files)) : repairPrompt(cfg, work.reasons, batch);
     j.repaired = { id: d.id, ok: await repair(cfg, batch, j, text) };
     saveJournal(cfg, j);
   }
@@ -623,7 +625,7 @@ function check(cfg, batchId, deliveryId, { repairing }) {
         const maps = cfg.coverage ? { NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ''} --enable-source-maps`.trim() } : {};
         const t = sh(`${cfg.testCmd}${coverage} ${testFiles.map((f) => `"${f}"`).join(' ')}`, cfg.repo, COMMAND_LIMIT, { ...maps, ...testEnv(cfg, maps.NODE_OPTIONS) });
         tests = { files: testFiles, exit: t.code };
-        if (t.code === 0 && cfg.coverage) {
+        if (t.code === 0 && cfg.coverage && cfg.coverageJudge !== 'sonarqube') {
           // SonarQube asks for 80% on new code, so find untested changes now and not after they are committed
           const covered = changedLineCoverage(diff, currentRecords(readFileSync(lcov, 'utf8'), (f) => !isTest(f)));
           tests.changedLines = covered;
@@ -742,9 +744,10 @@ export async function gate(cfg, batchId, work, d) {
       saveJournal(cfg, j);
     }
     const { status, issues } = j.scan.sonar;
-    const found = `${issues.length} SonarQube issue${issues.length === 1 ? '' : 's'}`;
+    const conditions = j.scan.sonar.conditions.filter((c) => c.status === 'ERROR');
+    const found = [`${issues.length} SonarQube issue${issues.length === 1 ? '' : 's'}`, ...issues.map((i) => `${i.rule} ${i.file}:${i.line}`), ...conditions.map((c) => `failed condition ${c.metricKey} ${c.actualValue} (limit ${c.errorThreshold})`)].join(', ');
     if (status === 'OK' && !issues.length) return save(j.scan.sonar, 'SonarQube gate passed, 0 issues');
-    if (issues.length && rounds < MAX_REPAIRS) return { to: 'migrator', text: `${found}: ${issues.map((i) => `${i.rule} ${i.file}:${i.line}`).join(', ')}`, job: 'repair', round: rounds + 1, issues, sha: j.landed.sha, session };
+    if ((issues.length || conditions.length) && rounds < MAX_REPAIRS) return { to: 'migrator', text: found, job: 'repair', round: rounds + 1, issues, conditions, sha: j.landed.sha, session };
   } // otherwise the repair did not hold up: judge the batch as it landed
   const sonar = { ...j.scan.sonar, rounds };
   // A scan that never finished says nothing about the batch: keep it, and the report calls the night NOT READY.

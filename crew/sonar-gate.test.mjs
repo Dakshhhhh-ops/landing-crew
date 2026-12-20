@@ -166,6 +166,13 @@ test('the fix prompt lists every finding and forbids hiding them', () => {
   for (const word of ['NOSONAR', 'eslint-disable', '@ts-ignore', '`any`']) assert.ok(p.includes(word));
 });
 
+test('a failed coverage condition with no issues asks for tests in the file beside the change', () => {
+  const p = tirionFixPrompt([], ['a.ts'], [{ status: 'ERROR', metricKey: 'new_coverage', actualValue: '0.0', errorThreshold: '80' }], ['a.test.ts']);
+  assert.doesNotMatch(p, /found these issues/);
+  assert.match(p, /- new_coverage is 0\.0, the limit is 80/);
+  assert.match(p, /Edit only these files: a\.ts, a\.test\.ts\./);
+});
+
 test('measures of main or a pull request; a rule as plain text; null when SonarQube says no', async () => {
   routes['/api/measures/component'] = (q) => [200, { component: { measures: [{ metric: 'bugs', value: q.get('pullRequest') ? '0' : '392' }] } }];
   routes['/api/rules/show'] = () => [200, { rule: { name: 'Loops should iterate', htmlDesc: '<h2>Why is this an issue?</h2>\n<p>A loop with <code>if</code> &amp; one   pass.</p>' } }];
