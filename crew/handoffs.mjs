@@ -101,7 +101,7 @@ export class Mailbox {
   }
 
   async timeline() {
-    return (await this.all()).map((d) => ({ at: d.createdAt, from: d.message.from.id, to: d.message.to.id, batch: d.message.taskId, text: d.message.contentSummary, handled: handled(d) }));
+    return (await this.all()).map((d) => ({ at: d.createdAt, from: d.message.from.id, to: d.message.to.id, batch: d.message.taskId, text: d.message.contentSummary, handled: handled(d), attempts: d.attempts }));
   }
 }
 

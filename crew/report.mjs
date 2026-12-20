@@ -109,6 +109,34 @@ const behaviourState = (s) => {
 };
 
 // ---------- the report ----------
+// What Omega's resume saved, counted from the log and the mailbox rather than claimed. Every handoff to the Migrator
+// asks for one Tirion call. A call started with no new request after one that succeeded is repeated work; a call
+// started while the last one never ended is a cut-off call being resumed (a failed call may be retried).
+export function resumeStats(events, handoffs = []) {
+  const resumes = events.filter((e) => e.event === 'night.resumed');
+  const batch = new Map();
+  let resumedCalls = 0;
+  let repeatedCalls = 0;
+  for (const e of events) {
+    const b = batch.get(e.batch) ?? batch.set(e.batch, {}).get(e.batch);
+    if ((e.event === 'handoff' && e.to === 'migrator') || e.event === 'verify.repair' || e.event === 'gate.repair') b.asked = true; // older nights logged send-backs only as *.repair
+    if (e.event === 'migrate.done' || e.event === 'repair.done') b.call = e.classification === 'success' || e.outcome === 'ok' ? 'succeeded' : 'failed';
+    if (e.event !== 'migrate.started') continue;
+    if (b.call === 'running') resumedCalls++;
+    else if (b.call === 'succeeded' && !b.asked) repeatedCalls++;
+    Object.assign(b, { call: 'running', asked: false });
+  }
+  const commits = Map.groupBy(events.filter((e) => e.event === 'land.committed' && e.status === 'committed'), (e) => e.batch);
+  return {
+    resumes: resumes.length,
+    skippedSteps: resumes.reduce((n, e) => n + (e.skipping ?? []).filter((s) => s !== 'input').length, 0),
+    resumedCalls,
+    repeatedCalls,
+    doubleCommits: [...commits.values()].filter((c) => c.length > 1).length,
+    handoffsTakenAgain: handoffs.filter((h) => h.attempts > 1).length,
+  };
+}
+
 export function renderReport({ night, plan, journals = [], events = [], meta = {}, handoffs = [] }) {
   const byId = new Map(journals.map((j) => [j.id, j]));
   const planned = plan?.batches ?? [];
@@ -242,10 +270,14 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
     `| ${label} | main: ${num(sq.before?.[k])} | main: ${num(sq.after?.main?.[k])}${sq.after?.pullRequest ? `; PR #${sq.after.pullRequest}: ${num(sq.after.pr?.[k])}` : ''} |`);
 
   const base = meta.baseSha ?? events.find((e) => e.event === 'night.started')?.head;
+  const r = resumeStats(events, handoffs);
+  const resumeLine = r.resumes ? `Omega resumed this night ${count(r.resumes, 'time')} and skipped ${count(r.skippedSteps, 'finished step')}. Repeated work: ${count(r.repeatedCalls, 'finished Tirion call')} run again, ${count(r.doubleCommits, 'batch')} committed twice. ${count(r.resumedCalls, 'Tirion call')} cut off by a stop resumed in ${r.resumedCalls === 1 ? 'its' : 'their'} own session; ${count(r.handoffsTakenAgain, 'handoff')} taken up again.` : 'The night ran without a stop.';
   const markdown = [
     `# ${verdict}: ${reasons.slice(0, 2).join('; ')}`,
     '',
     `Landing Crew morning report for ${code(night)}${plan?.pkg ? `, package ${code(plan.pkg)}` : ''}. ${landed.length} of ${count(batches.length, 'batch')} landed. Base ${base ? commit(base) : 'not recorded'}, head ${meta.headSha ? commit(meta.headSha) : 'not recorded'}.`,
+    '',
+    resumeLine,
     '',
     '## Needs your decision',
     ...(decisions.length ? fold(decisions, 6, 'decisions') : ['Nothing beyond normal code review.']),
@@ -291,7 +323,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   ].join('\n');
   return {
     markdown,
-    summary: { verdict, reasons, fixed, committed: landed.length, refused: refused.length, deferred: deferred.length, unfinished: unfinished.length + notStarted.length, activeMs: time.start === undefined ? null : time.activeMs },
+    summary: { verdict, reasons, resume: r, fixed, committed: landed.length, refused: refused.length, deferred: deferred.length, unfinished: unfinished.length + notStarted.length, activeMs: time.start === undefined ? null : time.activeMs },
   };
 }
 

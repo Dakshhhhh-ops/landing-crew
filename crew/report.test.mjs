@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { renderReport } from './report.mjs';
+import { renderReport, resumeStats } from './report.mjs';
 
 const SHA = 'a1b2c3d4e5f60718293a4b5c6d7e8f9012345678';
 const at = (min) => new Date(Date.UTC(2026, 11, 18, 20, min)).toISOString();
@@ -130,4 +130,18 @@ test('SonarQube numbers for the project, before and after, and not measured when
   assert.match(r.markdown, /\| Coverage % \(SonarQube\) \| main: 0\.0 \| main: 0\.0; PR #5: 57\.6 \|/);
   assert.match(r.markdown, /\| SonarQube vulnerabilities \| main: not measured \| main: not measured; PR #5: not measured \|/);
   assert.match(render([good('b01')]).markdown, /\| SonarQube open issues \| main: not measured \| main: not measured \|/);
+});
+
+test('the resume counter tells a resumed cut-off call from repeated work', () => {
+
+  const e = (event, batch, more = {}) => ({ event, batch, ...more });
+  const events = [
+    e('handoff', 'b01', { to: 'migrator' }), e('migrate.started', 'b01'),
+    e('night.resumed', undefined, { skipping: ['input', 'scout'] }),
+    e('migrate.started', 'b01'), e('migrate.done', 'b01', { classification: 'success' }), // the cut-off call, resumed
+    e('handoff', 'b01', { to: 'migrator' }), e('migrate.started', 'b01'), e('repair.done', 'b01', { outcome: 'ok' }), // a send-back
+    e('migrate.started', 'b01'), // nobody asked: repeated
+    e('land.committed', 'b01', { status: 'committed' }), e('land.committed', 'b01', { status: 'committed' }),
+  ];
+  assert.deepEqual(resumeStats(events, [{ attempts: 1 }, { attempts: 2 }]), { resumes: 1, skippedSteps: 1, resumedCalls: 1, repeatedCalls: 1, doubleCommits: 1, handoffsTakenAgain: 1 });
 });
