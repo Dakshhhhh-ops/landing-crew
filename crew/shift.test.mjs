@@ -30,3 +30,38 @@ test('a stopped shift starts again at the step that failed, and never repeats a 
   assert.match(log, /shift finished\n$/);
   assert.doesNotMatch(log, /noise/);
 });
+
+test('plug: the watchdog restarts a killed shift with the reason in the log, never runs two, and gives up in the end', () => {
+  const run = join(dir, 'watched');
+  const file = join(dir, 'watched.json');
+  const mark = join(dir, 'watched-mark').replaceAll('\\', '/');
+  const step = join(dir, 'step.mjs');
+  // first run: kill the shift itself. Second: fail with an error. Third: try to start a second copy, then finish.
+  writeFileSync(step, `import { appendFileSync, readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+appendFileSync('${mark}', 'x');
+const n = readFileSync('${mark}', 'utf8').length;
+if (n === 1) { process.kill(JSON.parse(readFileSync(process.argv[2] + '/shift.lock', 'utf8')).pid, 'SIGKILL'); process.exit(); }
+if (n === 2) throw new Error('out of luck');
+for (const tool of ['shift', 'watchdog']) appendFileSync('${mark}.second', spawnSync(process.execPath, ['crew/' + tool + '.mjs', process.argv[3], process.argv[2]], { encoding: 'utf8' }).stderr);
+`);
+  writeFileSync(file, JSON.stringify([{ name: 'only', run: `node "${step}" "${run}" "${file}"` }]));
+  const watch = (shift, into) => spawnSync(process.execPath, ['crew/watchdog.mjs', shift, into], { cwd: root, encoding: 'utf8', env: { ...process.env, WATCHDOG_WAIT: '0.2', LANDING_CREW_PING: 'data:,online' } });
+  const r = watch(file, run);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  const log = readFileSync(join(run, 'night-shift.log'), 'utf8');
+  assert.equal(log.match(/only: started/g).length, 3, log);
+  assert.match(log, /watchdog: shift ended \((exit \d+|killed by SIGKILL)\); restart 1 of 5/);
+  assert.match(log, /died without an exit line \(pid \d+\); its last line was at 20/);
+  assert.match(log, /only: finished with exit 1: Error: out of luck/);
+  assert.match(log, /restart 2 of 5 in 0\.4 s/);
+  assert.match(log, /shift finished\n$/);
+  const second = readFileSync(`${mark}.second`, 'utf8');
+  assert.match(second, /this shift is already running/);
+  assert.match(second, /the watchdog of this shift is already running/);
+
+  writeFileSync(file, JSON.stringify([{ name: 'never', run: 'node -e "process.exit(4)"' }]));
+  const hopeless = watch(file, join(dir, 'hopeless'));
+  assert.equal(hopeless.status, 1);
+  assert.match(hopeless.stdout, /giving up after 5 restarts in a row/);
+});

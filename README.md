@@ -14,19 +14,19 @@ Landing Crew runs seerr's own routes on both versions and compares the answers: 
 
 ## The crew
 
-Every role is a step in one durable [Omega](https://github.com/future-agi/omega) workflow. [Tirion](https://www.tirioncode.com/) is the only thing that edits the target's code.
+The roles work in one durable [Omega](https://github.com/future-agi/omega) workflow and share one durable Omega mailbox. [Tirion](https://www.tirioncode.com/) is the only model in the crew and the only thing that edits the target's code. The other roles are plain code.
 
 ```mermaid
 flowchart LR
   S[Scout<br/>finds the work] --> M[Migrator<br/>Tirion edits one batch]
   M --> V{Verifier<br/>code, not a model}
   V -- rejected, max 2 repairs --> M
-  V -- passed --> L[Lander<br/>commit and push]
-  L --> Q{SonarQube gate<br/>on the PR}
+  V -- passed --> L[Lander<br/>commits]
+  L --> Q{Gate<br/>SonarQube on the PR}
   Q -- findings, max 2 repairs --> M
-  Q -- still failing --> R[Revert the batch]
-  Q -- passed --> N[Next batch]
-  N --> F[Full test suite] --> H[Morning report]
+  Q -- still failing: revert --> H[Herald<br/>morning report]
+  Q -- passed --> H
+  H --> P([A person])
 ```
 
 | Role | What it does |
@@ -37,6 +37,18 @@ flowchart LR
 | Lander | One commit per batch, with the Tirion session id in the message. |
 | Gate | Scans the PR with SonarQube. Findings go back to the same Tirion session and the result is scanned again. A batch that still fails is reverted. |
 | Herald | Writes the [morning report](#the-morning-report) from the logs. Fixed rules decide the verdict. |
+
+### Handoffs
+
+Work moves between roles as deliveries in the mailbox, including what is sent back for repair and the last handoff to a person. A role has to claim and acknowledge a delivery before it starts, and its answer is the next delivery. Each one carries the batch, the Tirion session, and the evidence: commit, failed checks or SonarQube issue keys. In the log it is one line:
+
+```
+handoff gate -> migrator b03: 2 SonarQube issues: ...
+```
+
+The id of an answer follows from the id it answers, so a restarted night can see which work is already done and never sends, commits or pays for it twice. The morning report ends with the whole chain. To take over a night: `node crew/handoffs.mjs accept runs/<night>`.
+
+Tirion itself runs as a worker of Omega's `SubagentSupervisor`, which records every call in `tirion-workers.json` (encrypted by Omega) and marks the one that was cut off; the log says `tirion.interrupted`. We start the process ourselves under that supervisor, because Omega's own command runner cannot save the session id the moment it is printed or stop a call that only repeats provider retries. The code is in [crew/handoffs.mjs](crew/handoffs.mjs) and [crew/night.mjs](crew/night.mjs).
 
 ## Pull the plug
 
@@ -52,11 +64,17 @@ This happened for real in `night2`: the process tree was force-killed while Tiri
 14:50:47 migrate.done     b02
 ```
 
-`npm test` does the same with a stand-in for Tirion, so you can check it without any key.
+Check it yourself, without any key:
+
+```bash
+npm run plug-test
+```
+
+It uses a stand-in for Tirion and kills the crew 16 times: before a claim, after a claim, around the answers, in the middle of a repair, and in the middle of a batch. It checks that no finished call, commit or handoff is repeated. Then it kills a shift and checks that the watchdog starts it again.
 
 ## What keeps it safe to leave alone
 
-- **Spending:** a hard cap for the whole project ($2 here). The worst case is reserved before each paid call, and a crashed call keeps its reservation.
+- **Spending:** a hard cap for the whole project ($3 here; it was $2 until 20 December). The worst case is reserved before each paid call, and a crashed call keeps its reservation.
 - **Quota:** when a model runs out, the next one takes over. If none is left, the batch is deferred and the same command picks it up later.
 - **Limits:** capped model requests, time, crashes and repairs for each batch.
 - **Scope:** a batch may edit only its own files. Your repo's scripts never see the crew's keys.
@@ -77,6 +95,7 @@ You need Node 24, git, the [GitHub CLI](https://cli.github.com/) (signed in) and
 git clone https://github.com/Dakshhhhh-ops/landing-crew && cd landing-crew
 npm ci
 npm test             # about a minute, no keys needed
+npm run plug-test    # kills the crew again and again, no keys needed
 npm run test:all     # every night scenario, several minutes
 ```
 
@@ -104,6 +123,14 @@ node --env-file=.env crew/night.mjs \
 3. **Compile errors** that are left.
 4. **Behaviour**: scenarios that answer differently than before.
 5. **SonarQube bugs** that were already in the server code: 47, of which 42 are promises whose failure nobody handles.
+
+A watchdog keeps it going:
+
+```bash
+node --env-file=.env crew/watchdog.mjs shifts/<shift>.json runs/<shift>
+```
+
+If the shift ends before it is done, [crew/watchdog.mjs](crew/watchdog.mjs) writes the reason to the log and runs the same command again after 30 seconds, then 60, 120 and so on, at most 5 times in a row. When the internet is down the crew checks every 30 seconds and goes on once it is back; that time is not counted as work. Locks make sure that a shift, or two nights in one checkout, never run twice at once. The watchdog dies with the terminal that started it, so use one that stays open.
 
 ## Logs
 

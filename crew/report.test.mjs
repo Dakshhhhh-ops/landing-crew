@@ -30,7 +30,7 @@ test('a good night is ready, with links, evidence and numbers', () => {
   assert.match(r.markdown, /Planned deprecated uses \| 4 \| 0 \|/);
   assert.match(r.markdown, /Tirion tokens: 2,100,/);
   assert.match(r.markdown, /2 different or incomplete, 0 unresolved/);
-  const order = ['Needs your decision', 'Landed', 'Not landed', 'Behaviour differences', 'Quality gate (SonarQube)', 'Before and after', 'The night', 'How the verdict is decided'];
+  const order = ['Needs your decision', 'Landed', 'Not landed', 'Behaviour differences', 'Quality gate (SonarQube)', 'Before and after', 'The night', 'Handoffs', 'How the verdict is decided'];
   assert.deepEqual(r.markdown.match(/^## .*/gm).map((h) => h.slice(3)), order);
 });
 

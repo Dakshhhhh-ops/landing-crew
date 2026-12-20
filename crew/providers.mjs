@@ -61,7 +61,7 @@ export function routesOf({ configSet, models }) {
 }
 
 // ---------- spend: one ledger for the whole project, whatever the night is called ----------
-export const SPEND_CAP_USD = 2;
+export const SPEND_CAP_USD = 3;
 // Worst case for one attempt. Tirion refuses to send a conversation over MAX_CONVERSATION tokens and
 // caps output at MAX_OUTPUT; 50k more covers its system prompt and tool list (about 25k measured over a
 // whole small run), so no request gets near the 272k tokens where rates double. Two extra requests

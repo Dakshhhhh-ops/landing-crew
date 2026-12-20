@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import paths from './paths.cjs';
+import { Mailbox } from './handoffs.mjs';
 import { isDeepStrictEqual, stripVTControlCharacters } from 'node:util';
 
 const NM = 'not measured';
@@ -79,7 +80,7 @@ function stateOf(j) {
 
 function nightTime(events) {
   const t = { activeMs: 0, gapMs: 0, gaps: 0, resumes: 0, kills: 0, finished: null };
-  let prev; let life;
+  let prev; let life; let idle = false;
   for (const e of events) {
     const at = Date.parse(e.ts);
     if (Number.isNaN(at)) continue;
@@ -87,7 +88,7 @@ function nightTime(events) {
     const restarted = /^night\.(started|resumed|already-finished)$/.test(e.event) && life;
     if (prev !== undefined) {
       const ms = Math.max(0, at - prev);
-      if (restarted || ms > GAP_MS) { t.gapMs += ms; t.gaps += 1; } else t.activeMs += ms;
+      if (restarted || idle || ms > GAP_MS) { t.gapMs += ms; t.gaps += 1; } else t.activeMs += ms;
     }
     if (restarted && e.event !== 'night.already-finished') {
       t.resumes += 1;
@@ -95,6 +96,7 @@ function nightTime(events) {
     }
     if (String(e.event).startsWith('night.')) { life = e.event; t.finished = e.event === 'night.finished' ? e.status ?? 'status not recorded' : null; }
     prev = at;
+    idle = ['network.down', 'night.waiting', 'migrate.waiting'].includes(e.event); // waiting for the internet or a quota is not work
   }
   t.end = prev;
   return t;
@@ -107,7 +109,7 @@ const behaviourState = (s) => {
 };
 
 // ---------- the report ----------
-export function renderReport({ night, plan, journals = [], events = [], meta = {} }) {
+export function renderReport({ night, plan, journals = [], events = [], meta = {}, handoffs = [] }) {
   const byId = new Map(journals.map((j) => [j.id, j]));
   const planned = plan?.batches ?? [];
   const extra = journals.filter((j) => !planned.some((b) => b.id === j.id)).map((j) => ({ id: j.id }));
@@ -267,12 +269,16 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
     `- Tirion tokens: ${counted.length ? `${tokens.toLocaleString('en-US')}${coverage(counted)}, all attempts` : NM}.`,
     ...fold(modelLines, 4, 'model histories'),
     '',
+    '## Handoffs',
+    handoffs.length ? `${count(handoffs.length, 'handoff')} in the Omega mailbox, ${handoffs.filter((h) => !h.handled).length} open. Migrator is Tirion; the other roles are code.` : 'None recorded.',
+    ...(handoffs.length ? ['', ...fold(handoffs.map((h) => `- ${h.at.slice(5, 16).replace('T', ' ')} ${h.from} -> ${h.to}${h.batch === h.to ? '' : ` ${h.batch}`}: ${code(h.text)}${h.handled ? '' : ' (open)'}`), 20, 'handoffs')] : []),
+    '',
     '## How the verdict is decided',
     'Fixed rules in code; no model has a say.',
     '- **NOTHING LANDED**: no batch was committed.',
     '- **READY FOR REVIEW**: every planned batch was committed with a passing verification and a SonarQube gate that ran and passed, the full test suite did not fail, and every recorded behaviour difference is fixed.',
     '- **NOT READY**: anything else, including a skipped gate or an unfinished, deferred or refused batch. Missing tests or behaviour checks do not block; they are listed for your decision.',
-    `- Time between a stop and a resume, and any silence over ${GAP_MS / 60_000} minutes, is a gap and not counted as work.`,
+    `- Time between a stop and a resume, and any silence over ${GAP_MS / 60_000} minutes, is a gap and not counted as work. Neither is waiting for the internet or a model quota.`,
     '',
   ].join('\n');
   return {
@@ -291,6 +297,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     try { return [JSON.parse(line)]; } catch { console.error('skipped an unreadable log line'); return []; }
   }), []);
   const journals = optional(join(dir, 'batches'), (p) => readdirSync(p).filter((f) => /^[^.]+\.json$/.test(f)).sort().map((f) => json(join(p, f))), []);
-  writeFileSync(join(dir, 'morning-report.md'), renderReport({ night: basename(dir), plan: optional(join(dir, 'plan.json'), json, null), journals, events }).markdown);
+  writeFileSync(join(dir, 'morning-report.md'), renderReport({ night: basename(dir), plan: optional(join(dir, 'plan.json'), json, null), journals, events, handoffs: existsSync(join(dir, 'mailbox.json')) ? await new Mailbox(dir, basename(dir)).timeline() : [] }).markdown);
   console.log('wrote morning-report.md');
 }

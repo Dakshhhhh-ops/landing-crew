@@ -3,6 +3,7 @@
 // every call. FAKE_TIRION_HANG=<batch> makes a fresh (non-resumed) call hang.
 // FAKE_TIRION_MODES={"<model>":"<mode>"} makes a model fail: quota, quota-once, stall, crash.
 // FAKE_TIRION_STAGES=add|commit: it stages or commits its work, though told not to.
+// FAKE_TIRION_KILLS_CREW=<marker file>: the first repair kills the crew that started it, then ends.
 // FAKE_TIRION_BAD_FIRST=<batch>: its first edit does not compile; the repair is right.
 import { spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -32,14 +33,20 @@ const finish = (code, more = {}) => {
 const quota = `provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: ${process.env.FAKE_TIRION_QUOTA_MODEL ?? model}, description: Generate content requests per day limit exceeded on Free Tier. Please retry in ${process.env.FAKE_TIRION_RETRY ?? '6h3m23.17s'}.`;
 
 process.stderr.write(`tirion: session ${session}\n`);
-if (process.env.FAKE_TIRION_HANG === batch && !resumed) setInterval(() => {}, 1000);
+const killMark = process.env.FAKE_TIRION_KILLS_CREW;
+// a hanging one ends when the crew that started it is gone, so tests leave nothing running
+const hang = () => setInterval(() => { try { process.kill(process.ppid, 0); } catch { process.exit(1); } }, 200);
+if (killMark && prompt.includes('repair.') && !existsSync(killMark)) {
+  writeFileSync(killMark, '');
+  process.kill(process.ppid, 'SIGKILL');
+} else if (process.env.FAKE_TIRION_HANG === batch && !resumed) hang();
 else if (mode === 'crash') {
   process.stderr.write("thread 'tokio-rt-worker' has overflowed its stack\n");
   process.exitCode = 101;
 } else if (mode === 'quota' || (mode === 'quota-once' && !earlier.some((c) => c.model === model))) finish(1, { error: quota });
 else if (mode === 'stall') {
   process.stderr.write('tirion: provider retry 1, server error, retrying in 0s, The model is overloaded. Please try again later.\n');
-  setInterval(() => {}, 1000);
+  hang();
 } else if (process.env.FAKE_TIRION_BAD_FIRST === batch && !resumed) {
   // a first try that does not compile, so the crew has to send it back
   const f = /Edit only these files: (.+)\.$/m.exec(prompt)[1].split(', ')[0];

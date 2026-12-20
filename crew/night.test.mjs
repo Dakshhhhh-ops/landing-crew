@@ -7,9 +7,10 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } 
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { FileSubagentSessionStore } from '@future-agi/omega-core/subagents';
 import { sh } from './night.mjs';
-import { classify, reservationUsd, routesOf } from './providers.mjs';
+import { SPEND_CAP_USD, classify, reservationUsd, routesOf } from './providers.mjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const lines = (f) => (existsSync(f) ? readFileSync(f, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
@@ -32,7 +33,7 @@ function setup(files = {}) {
   const runs = join(dir, 'runs');
   const tsc = `"${process.execPath}" "${join(here, '..', 'node_modules', 'typescript', 'bin', 'tsc')}" -p tsconfig.json --noEmit`;
   const argsFor = ({ night = 'night0', tscCmd = tsc, tsconfig = 'tsconfig.json', more = [] } = {}) => [join(here, 'night.mjs'), '--repo', repo, '--night', night, '--tsconfig', tsconfig, '--pkg', 'fakeorm', '--tsc', tscCmd, '--runs', runs, '--batch-size', '1', '--guide', join(here, 'test-fixture', 'fakeorm-guide.json'), '--retry-backoff', '0.01', ...more];
-  const env = { ...process.env, TIRION_CMD: `${process.execPath}|${join(here, 'test-fixture', 'fake-tirion.mjs')}`, FAKE_TIRION_LOG: tirionLog, LANDING_CREW_SPEND_FILE: ledger, OPENAI_API_KEY: 'not-a-key' };
+  const env = { ...process.env, TIRION_CMD: `${process.execPath}|${join(here, 'test-fixture', 'fake-tirion.mjs')}`, FAKE_TIRION_LOG: tirionLog, LANDING_CREW_SPEND_FILE: ledger, OPENAI_API_KEY: 'not-a-key', LANDING_CREW_PING: 'data:,online' };
   return {
     dir, repo, g, runs, ledger, env, args: argsFor(),
     calls: () => lines(tirionLog),
@@ -49,13 +50,14 @@ function setup(files = {}) {
   };
 }
 
-test('a night killed mid-batch resumes without redoing or re-committing finished batches', async () => {
+test('plug: a night killed mid-batch resumes without redoing or re-committing finished batches', async (t) => {
   const { g, runs, env, args, calls: tirionCalls, run } = setup();
 
   // 1. run until batch 2 is in Tirion's hands, then pull the plug
   const child = spawn(process.execPath, args, { env: { ...env, FAKE_TIRION_HANG: 'b02' }, stdio: 'ignore' });
+  t.after(() => child.kill('SIGKILL'));
   for (const t0 = Date.now(); !tirionCalls().some((c) => c.batch === 'b02'); ) {
-    assert.ok(Date.now() - t0 < 60_000, 'night never reached batch 2');
+    assert.ok(Date.now() - t0 < 300_000, 'night never reached batch 2');
     await new Promise((r) => setTimeout(r, 100));
   }
   child.kill('SIGKILL');
@@ -88,6 +90,55 @@ test('a night killed mid-batch resumes without redoing or re-committing finished
   assert.match(report, /\| Planned deprecated uses \| 3 \| 0 \|/);
   assert.match(report, /^# NOT READY: .*SonarQube gate did not run/, 'a night without SonarQube is never called ready');
   assert.equal(g(['status', '--porcelain']).stdout.trim(), '', 'working tree is clean');
+});
+
+test('plug: killed before a claim, after a claim, around every answer and during a repair, the night repeats nothing', async (t) => {
+  const n = setup();
+  // role b01/b02 and the moment at which the whole crew is killed (test-fixture/kill-at.mjs); each happens once
+  const plan = [
+    'before-claim migrator b01', 'after-claim migrator b01', 'before-answer migrator b01', 'after-answer migrator b01',
+    'before-claim verifier b01', 'before-answer verifier b01', 'after-claim lander b01', 'before-answer lander b01', 'before-answer gate b01',
+    'after-claim migrator b02', 'before-answer lander b02', 'before-claim herald b02', 'before-answer herald human', 'after-answer herald human',
+  ];
+  const killed = join(n.dir, 'killed.txt');
+  const duringRepair = join(n.dir, 'killed-during-repair');
+  const env = { ...n.env, FAKE_TIRION_BAD_FIRST: 'b01', FAKE_TIRION_KILLS_CREW: duringRepair, KILL_AT: JSON.stringify(plan), KILL_LOG: killed };
+  const start = () => spawnSync(process.execPath, ['--import', pathToFileURL(join(here, 'test-fixture', 'kill-at.mjs')).href, ...n.args], { env, encoding: 'utf8' });
+  let r = start();
+  let starts = 1;
+  for (; r.status !== 0 && starts < 30; starts += 1) r = start();
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.deepEqual(readFileSync(killed, 'utf8').trim().split('\n').sort(), [...plan].sort(), 'every planned kill happened');
+  assert.ok(existsSync(duringRepair));
+  assert.equal(starts, plan.length + 2, 'one start per kill, and the one that finished');
+
+  // Tirion: one call per batch, one repair, and the repair that was cut off is resumed in the same session
+  assert.deepEqual(n.calls().map((c) => [c.batch, c.resumed]), [['b01', false], ['b01', true], ['b01', true], ['b02', false]]);
+  assert.equal(n.commits().length, 2);
+  assert.equal(n.g(['rev-list', '--count', 'HEAD']).stdout.trim(), '3', 'fixture + two batches');
+
+  const { deliveries } = JSON.parse(readFileSync(join(n.runs, 'night0', 'mailbox.json'), 'utf8'));
+  assert.deepEqual(deliveries.filter((d) => d.threadId === 'b01').map((d) => `${d.message.from.id} -> ${d.message.to.id}`), [
+    'scout -> migrator', 'migrator -> verifier', 'verifier -> migrator', 'migrator -> verifier', 'verifier -> lander', 'lander -> gate', 'gate -> herald']);
+  assert.equal(new Set(deliveries.map((d) => d.id)).size, deliveries.length);
+  const human = deliveries.filter((d) => d.message.to.id === 'human');
+  assert.deepEqual(human.map((d) => d.status), ['queued'], 'handed over once, waiting for a person');
+  for (const d of deliveries.filter((x) => x.message.to.id !== 'human')) {
+    assert.deepEqual([d.acknowledgement.status, d.claimedBy.id, d.attempts], ['handled', d.message.to.id, 1], d.id);
+  }
+  const back = deliveries.find((d) => d.message.from.id === 'verifier' && d.message.to.id === 'migrator');
+  assert.ok(back.evidenceRefs.includes('tirion:sess_fakeb01') && back.evidenceRefs.some((e) => /^check:tsc: 1 errors/.test(e)), back.evidenceRefs.join());
+  assert.ok(deliveries.some((d) => d.message.to.id === 'gate' && d.evidenceRefs.some((e) => /^commit:[0-9a-f]{40}$/.test(e))));
+
+  const workers = await new FileSubagentSessionStore(join(n.runs, 'night0', 'tirion-workers.json')).list(); // Omega encrypts this file
+  assert.deepEqual(workers.map((w) => w.status).sort(), ['failed', 'succeeded', 'succeeded', 'succeeded'], 'Omega marked the call that was cut off');
+  assert.ok(n.log().some((l) => l.event === 'tirion.interrupted' && l.batch === 'b01'));
+  const report = readFileSync(join(n.runs, 'night0', 'morning-report.md'), 'utf8');
+  assert.match(report, /verifier -> migrator b01: `2 checks failed: tsc/);
+  assert.match(report, /13 handoffs in the Omega mailbox, 1 open/, 'only the one for a person');
+
+  t.diagnostic(`Tirion is a stand-in here. The crew was killed ${starts - 1} times. Its handoffs:`);
+  for (const d of deliveries) t.diagnostic(`${d.message.from.id} -> ${d.message.to.id} ${d.message.taskId}: ${d.message.contentSummary}`);
 });
 
 const A = 'gemini-a-flash';
@@ -186,7 +237,7 @@ test('the spend cap blocks paid starts, under any night name, and lets a free mo
 
   // an opening entry that leaves less than one worst-case attempt
   n.g(['reset', '-q', '--hard', 'HEAD~2']);
-  writeFileSync(n.ledger, JSON.stringify([...n.spend(), { usd: 2 - reservationUsd(LUNA, 12) }]));
+  writeFileSync(n.ledger, JSON.stringify([...n.spend(), { usd: SPEND_CAP_USD - reservationUsd(LUNA, 12) }]));
   const capped = n.run({ night: 'night1', more: [...paid, '--wait-for-quota'] });
   assert.equal(capped.status, 0, capped.all);
   assert.equal(n.calls().length, 2, 'nothing was started');

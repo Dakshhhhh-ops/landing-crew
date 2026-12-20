@@ -6,6 +6,7 @@
 import { spawn } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { takeLock } from './lock.mjs';
 import paths from './paths.cjs';
 
 const [file, dir] = process.argv.slice(2).map(paths.insideProject);
@@ -19,10 +20,14 @@ const log = (text) => {
   console.log(line);
 };
 
-log(Object.keys(done).length ? `shift resumed, already done: ${Object.keys(done).join(', ')}` : `shift started: ${steps.map((s) => s.name).join(', ')}`);
+const lastLine = existsSync(join(dir, 'night-shift.log')) ? readFileSync(join(dir, 'night-shift.log'), 'utf8').trim().split('\n').findLast((l) => !l.includes(' watchdog: ')) : undefined;
+const left = takeLock(join(dir, 'shift.lock'), 'this shift');
+if (left) log(`the run before this one died without an exit line (pid ${left.pid ?? 'unknown'}); its last line was at ${lastLine?.split(' ')[0] ?? 'no time recorded'}`);
+log(lastLine ? `shift resumed, already done: ${Object.keys(done).join(', ') || 'no whole step yet'}` : `shift started: ${steps.map((s) => s.name).join(', ')}`);
 for (const { name, run, goOn } of steps) {
   if (done[name]) continue;
   log(`${name}: started`);
+  let error = '';
   const code = await new Promise((finish) => {
     const child = spawn(run, { shell: true, stdio: ['ignore', 'pipe', 'pipe'] });
     for (const out of [child.stdout, child.stderr]) {
@@ -35,10 +40,11 @@ for (const { name, run, goOn } of steps) {
         for (const l of lines) if (/^\d{4}-\d\d-\d\dT\S+ (?!checkpoint)/.test(l)) appendFileSync(join(dir, 'night-shift.log'), `${l.slice(0, 600)}\n`);
       });
     }
+    child.stderr.on('data', (text) => { error = (error + text).slice(-4000); });
     child.on('error', () => finish(1));
     child.on('close', finish);
   });
-  log(`${name}: finished with exit ${code}`);
+  log(`${name}: finished with exit ${code}${code !== 0 && error ? `: ${(/^\w*Error: .*$/m.exec(error)?.[0] ?? error.slice(-300)).replace(/\s+/g, ' ').trim().slice(0, 300)}` : ''}`);
   if (code !== 0 && !goOn) { log('shift stopped; run the same command to try this step again'); process.exit(1); }
   done[name] = { at: new Date().toISOString(), exit: code };
   writeFileSync(`${statePath}.tmp`, JSON.stringify(done, null, 2));
