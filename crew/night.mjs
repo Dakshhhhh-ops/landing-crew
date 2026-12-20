@@ -18,11 +18,13 @@
 //     [--models gemini-a-flash,gemini-b-flash] [--config-set luna] [--wait-for-quota] [--max-night-requests N] \
 //     [--pr-repo <you>/<fork> --pr-base develop --push-remote fork] [--lint "<command, gets the changed files>"] [--coverage "<test args with {file}>"] \
 //     [--repo-url https://github.com/<you>/<fork>] [--max-crashes 3] [--retry-backoff 30] [--retry-stall 120] \
-//     [--test-files-at-once 4 [--test-private-dir CONFIG_DIRECTORY]]
+//     [--test-files-at-once 4 [--test-private-dir CONFIG_DIRECTORY]] [--parallel 2]
 // --models: free models, tried in order. --config-set: a paid Tirion config set, tried before them, under the
 // project's spend cap; on its own it has no free fallback.
 // --test-files-at-once: run a node:test repo's test files side by side (crew/fast-tests.cjs); --test-private-dir names the
 // env variable that gives each test file its own data folder, so they share nothing on disk.
+// --parallel 2: Tirion edits the next batch in a second worktree (<repo>.landing-crew-lane) while this one is checked; batches
+// still land one by one, each checked on top of everything landed before it. Batches that may touch the same files never overlap.
 // If no model is available the batch is deferred: run the same command again later to pick it up.
 // --scout: another scout for the upgrade phase (crew/scout-tsc.mjs, crew/behaviour/scout.mjs); it gets <repo> <out.json>
 // and writes {hits:[{id,file,line,symbol,problem}]}. --edit-under <dir/>: let Tirion follow a cause into other files there.
@@ -31,7 +33,7 @@
 // Env: TIRION_CMD (default "tirion"; "|" separates a program from its leading args),
 //      LANDING_CREW_SPEND_FILE (default ~/.landing-crew-spend.json)
 import { spawn, spawnSync } from 'node:child_process';
-import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -49,6 +51,7 @@ import {
   outputStep,
   tool,
   toolStep,
+  workflowEdge,
 } from '@future-agi/omega-core';
 import { addedLines, changedLineCoverage, currentRecords } from './coverage.mjs';
 import { Mailbox } from './handoffs.mjs';
@@ -81,6 +84,7 @@ export function parseArgs(argv) {
   if (a['pr-repo'] && !(process.env.SONAR_TOKEN && process.env.SONAR_PROJECT_KEY && process.env.SONAR_ORGANIZATION)) {
     throw new Error('--pr-repo needs SONAR_TOKEN, SONAR_PROJECT_KEY and SONAR_ORGANIZATION');
   }
+  if (![undefined, '1', '2'].includes(a.parallel)) throw new Error('--parallel must be 1 or 2');
   const runDir = resolve(a.runs ?? join(HERE, '..', 'runs'), a.night);
   return {
     repo: resolve(a.repo),
@@ -94,6 +98,7 @@ export function parseArgs(argv) {
     // crew (default): the Verifier refuses changed lines no test runs. sonarqube: the lcov still goes to SonarQube, whose new-code coverage condition is then the only judge
     coverageJudge: a['coverage-judge'] ?? 'crew',
     testFilesAtOnce: num('test-files-at-once', 1),
+    parallel: num('parallel', 1),
     testPrivateDir: a['test-private-dir'],
     coverageFrom: (a['coverage-from'] ?? '').split(',').filter(Boolean).map((night) => resolve(a.runs ?? join(HERE, '..', 'runs'), night)),
     lintCmd: a.lint,
@@ -139,6 +144,23 @@ export const sh = (cmd, cwd, limit = COMMAND_LIMIT, env = {}) => {
   // out = stdout only (git file lists); all = stdout + stderr (tool output to scan)
   return { code: r.status, out: r.stdout ?? '', all: `${r.stdout ?? ''}${r.stderr ?? ''}${stopped}` };
 };
+// The same as sh, without blocking: with --parallel, Tirion's lane must keep running while the tests do.
+export const shAsync = (cmd, cwd, limit = COMMAND_LIMIT, env = {}) => new Promise((done) => {
+  const child = spawn(cmd, { cwd, shell: true, env: { ...withoutSecrets(), ...env } });
+  let out = '';
+  let err = '';
+  child.stdout.setEncoding('utf8').on('data', (d) => { out += d; });
+  child.stderr.setEncoding('utf8').on('data', (d) => { err += d; });
+  const finish = (code, stopped = '') => { clearTimeout(timer); done({ code, out, all: `${out}${err}${stopped}` }); };
+  const timer = setTimeout(() => {
+    if (process.platform === 'win32') spawnSync(join(process.env.SystemRoot, 'System32', 'taskkill.exe'), ['/pid', String(child.pid), '/T', '/F']);
+    else child.kill('SIGKILL');
+    finish(null, `\nstopped: still running after ${Math.round(limit / 1000)} s`);
+  }, limit);
+  child.on('error', () => finish(null));
+  child.on('close', (code) => finish(code));
+});
+const shFor = (cfg) => (cfg.parallel > 1 ? shAsync : sh);
 const git = (cfg, args) => sh(`git ${args}`, cfg.repo);
 const list = (cfg, args) => git(cfg, args).out.split('\n').map((s) => s.trim()).filter(Boolean);
 const untracked = (cfg) => list(cfg, 'ls-files --others --exclude-standard');
@@ -276,7 +298,7 @@ export async function migrate(cfg, batchId) {
   const j = readJournal(cfg, batchId);
   // Landed as deferred means an earlier pass gave up on it: this pass starts the batch over.
   if (j.landed?.status === 'deferred') {
-    for (const k of ['migrated', 'verified', 'landed', 'sessionId', 'crashes', 'lastExit', 'repairReasons', 'startSha', 'checked']) delete j[k];
+    for (const k of ['migrated', 'verified', 'landed', 'sessionId', 'crashes', 'lastExit', 'repairReasons', 'startSha', 'checked', 'patch', 'adopted']) delete j[k];
     saveJournal(cfg, j);
   }
   if (j.migrated) { log(cfg, 'migrate.skip', { batch: batchId, reason: 'already migrated' }); return j.migrated; }
@@ -534,8 +556,10 @@ export function relatedTests(cfg, changed) {
 
 export async function verifier(cfg, batchId, work, d) {
   const repairing = readJournal(cfg, batchId).landed?.status === 'committed'; // a repair for the Gate, on top of the landed commit
-  const { ok, reasons, tests } = check(cfg, batchId, d.id, { repairing });
   const { session } = work;
+  const adopted = cfg.parallel > 1 && !repairing ? adopt(cfg, batchId) : null;
+  if (adopted?.reasons) return { to: 'lander', text: `refused, ${adopted.reasons.join('; ')}`, reasons: adopted.reasons, session };
+  const { ok, reasons, tests } = await check(cfg, batchId, d.id, { repairing });
   if (ok) return { to: 'lander', text: `checks passed${tests?.files.length ? `, ${tests.files.length} test file${tests.files.length === 1 ? '' : 's'} run` : ', no related tests'}`, ok, repair: repairing, session };
   const what = `${reasons.length} check${reasons.length === 1 ? '' : 's'} failed: ${reasons.join('; ')}`;
   if (repairing) return { to: 'gate', text: `repair rejected, ${what}`, reasons, session };
@@ -555,7 +579,7 @@ const repairPrompt = (cfg, reasons, batch) => [
   'Do not run builds or linters, and do not stage or commit; the crew verifies and commits your change itself.',
 ].join('\n');
 
-function check(cfg, batchId, deliveryId, { repairing }) {
+async function check(cfg, batchId, deliveryId, { repairing }) {
   const j = readJournal(cfg, batchId);
   if (j.checked?.id === deliveryId) { log(cfg, 'verify.skip', { batch: batchId }); return j.checked.result; }
   const batch = batchOf(cfg, batchId);
@@ -582,7 +606,7 @@ function check(cfg, batchId, deliveryId, { repairing }) {
     if (line.startsWith('+') && !line.startsWith('+++') && GUARD.test(line)) reasons.push(`diff guard: ${line.slice(1).trim().slice(0, 120)}`);
   }
 
-  const tsc = sh(cfg.tscCmd, cfg.repo);
+  const tsc = await shFor(cfg)(cfg.tscCmd, cfg.repo);
   let tscErrors = (tsc.all.match(/error TS\d+/g) ?? []).length;
   if (tscErrors === 0 && tsc.code !== 0) {
     tscErrors = null;
@@ -590,7 +614,7 @@ function check(cfg, batchId, deliveryId, { repairing }) {
   } else if (tscErrors > 0) reasons.push(`tsc: ${tscErrors} errors: ${tsc.all.split('\n').filter((l) => /error TS\d+/.test(l)).slice(0, 8).join(' | ').slice(0, 1500)}`);
 
   if (cfg.lintCmd && changed.length) {
-    const lint = sh(`${cfg.lintCmd} ${changed.map((f) => `"${f}"`).join(' ')}`, cfg.repo);
+    const lint = await shFor(cfg)(`${cfg.lintCmd} ${changed.map((f) => `"${f}"`).join(' ')}`, cfg.repo);
     if (lint.code !== 0) reasons.push(`lint failed (exit ${lint.code}): ${lint.all.trim().slice(-1500)}`);
   }
 
@@ -623,7 +647,7 @@ function check(cfg, batchId, deliveryId, { repairing }) {
         const coverage = cfg.coverage ? ` ${cfg.coverage.replaceAll('{file}', `"${lcov}"`)}` : '';
         // without source maps, Node reports coverage of TypeScript on the line numbers of the compiled JavaScript
         const maps = cfg.coverage ? { NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ''} --enable-source-maps`.trim() } : {};
-        const t = sh(`${cfg.testCmd}${coverage} ${testFiles.map((f) => `"${f}"`).join(' ')}`, cfg.repo, COMMAND_LIMIT, { ...maps, ...testEnv(cfg, maps.NODE_OPTIONS) });
+        const t = await shFor(cfg)(`${cfg.testCmd}${coverage} ${testFiles.map((f) => `"${f}"`).join(' ')}`, cfg.repo, COMMAND_LIMIT, { ...maps, ...testEnv(cfg, maps.NODE_OPTIONS) });
         tests = { files: testFiles, exit: t.code };
         if (t.code === 0 && cfg.coverage && cfg.coverageJudge !== 'sonarqube') {
           // SonarQube asks for 80% on new code, so find untested changes now and not after they are committed
@@ -868,9 +892,64 @@ export async function report(cfg) {
   return summary;
 }
 
+// ---------- --parallel 2: Tirion works on the next batch in a second worktree, the lane ----------
+// The lane is the same night with another checkout: everything but the repo is shared, and what Tirion sets (supervisor) lands on the night.
+const laneOf = (cfg) => (cfg.lane ??= new Proxy(cfg, { get: (night, key) => (key === 'repo' ? `${night.repo}.landing-crew-lane` : night[key]) }));
+
+// Put the lane on a commit of the real branch, with nothing of an earlier batch left in it.
+function laneAt(cfg, sha) {
+  const lane = laneOf(cfg);
+  if (!existsSync(join(lane.repo, '.git'))) {
+    git(cfg, 'worktree prune');
+    const r = git(cfg, `worktree add -q --detach "${lane.repo}" ${sha}`);
+    if (r.code !== 0) throw new Error(`could not make the lane worktree: ${tail(r)}`);
+    // the lane shares the repo's installed packages; only if git ignores them there, so a rollback can never delete them
+    const modules = join(cfg.repo, 'node_modules');
+    if (existsSync(modules) && !existsSync(join(lane.repo, 'node_modules')) && git(lane, 'check-ignore -q node_modules').code === 0) symlinkSync(modules, join(lane.repo, 'node_modules'), 'junction');
+  } else {
+    const r = git(lane, `checkout -q -f --detach ${sha}`);
+    if (r.code !== 0) throw new Error(`could not move the lane to ${sha}: ${tail(r)}`);
+  }
+  rollback(lane);
+}
+
+// Tirion's change in the lane, kept as a patch: the lane is free for the next batch, and the real branch takes it in turn.
+function savePatch(cfg, batchId) {
+  const j = readJournal(cfg, batchId);
+  if (!j.migrated || j.migrated.stop || j.patch) return;
+  const lane = laneOf(cfg);
+  for (const f of newFiles(lane)) git(lane, `add -N -- "${f}"`);
+  const patch = join(cfg.runDir, 'batches', `${batchId}.patch`);
+  writeFileSync(patch, git(lane, `diff --binary ${j.startSha}`).out);
+  j.patch = patch;
+  saveJournal(cfg, j);
+}
+
+// The Verifier's first move with --parallel: put the lane's change on the real branch, on top of every batch landed before it.
+function adopt(cfg, batchId) {
+  const j = readJournal(cfg, batchId);
+  if (j.adopted || !j.patch) return j.adopted;
+  rollback(cfg); // a kill between applying and saving must not leave the change in twice
+  const r = readFileSync(j.patch, 'utf8') ? sh(`git apply --whitespace=nowarn "${j.patch}"`, cfg.repo) : { code: 0 };
+  j.adopted = { onto: headSha(cfg), ...(r.code !== 0 && { reasons: [`the change does not apply on top of the batches landed before it: ${tail(r)}`] }) };
+  j.startSha = j.adopted.onto; // so the check does not take the landed batches apart as if Tirion had committed them
+  if (j.adopted.reasons) j.verified = { ok: false, reasons: j.adopted.reasons };
+  saveJournal(cfg, j);
+  log(cfg, 'verify.adopted', { batch: batchId, onto: j.adopted.onto, ...(j.adopted.reasons && { reasons: j.adopted.reasons }) });
+  return j.adopted;
+}
+
+// Files a batch may write: its own, the tests beside them, and with --edit-under anything there.
+const footprint = (cfg, b) => (cfg.editUnder ? null : new Set([...b.files, ...besideTests(b.files)]));
+const overlaps = (cfg, a, b) => { const fa = footprint(cfg, a); const fb = footprint(cfg, b); return !fa || !fb || [...fb].some((f) => fa.has(f)); };
+
+// One Tirion at a time: it keeps one worker file and one spend reservation at a time, and providers.json is read then written.
+const oneTirion = (cfg, fn) => { const run = (cfg.tirionTurn ?? Promise.resolve()).then(fn); cfg.tirionTurn = run.catch(() => {}); return run; };
+
 // ---------- the Omega workflow ----------
 export function nightWorkflow(cfg) {
   const plan = scout(cfg);
+  if (cfg.parallel > 1) return pipelineWorkflow(cfg, plan);
   const steps = [inputStep(), toolStep('scout', 'scout', { arguments: {} })];
   for (const { id } of plan.batches) {
     steps.push(
@@ -884,6 +963,27 @@ export function nightWorkflow(cfg) {
   return defineWorkflow({ id: `landing-crew-${cfg.night}`, name: `Landing Crew ${cfg.night}`, steps }).workflow;
 }
 
+// --parallel 2 as an Omega graph: a step runs once every step with an edge to it has finished, and the steps of one superstep
+// run side by side. So batch N+1's Tirion step (in the lane) runs beside batch N's turn on the real branch (verify, land,
+// gate), and turns follow each other in batch order. A batch that may touch the previous one's files waits for its turn to end.
+function pipelineWorkflow(cfg, plan) {
+  const retry = { maxAttempts: cfg.maxCrashes, backoffMs: cfg.retryBackoff * 1000 };
+  const steps = [inputStep(), toolStep('scout', 'scout', { arguments: {} })];
+  const edges = [workflowEdge('input', 'scout')];
+  let last = 'scout';
+  plan.batches.forEach((b, i) => {
+    const prev = plan.batches[i - 1];
+    steps.push(toolStep(`migrate_${b.id}`, 'migrate_in_lane', { arguments: { batchId: b.id }, retry }), toolStep(`land_${b.id}`, 'land_in_turn', { arguments: { batchId: b.id } }));
+    edges.push(workflowEdge(prev ? `migrate_${prev.id}` : 'scout', `migrate_${b.id}`), workflowEdge(`migrate_${b.id}`, `land_${b.id}`));
+    if (prev) edges.push(workflowEdge(`land_${prev.id}`, `land_${b.id}`));
+    if (prev && overlaps(cfg, prev, b)) edges.push(workflowEdge(`land_${prev.id}`, `migrate_${b.id}`));
+    last = `land_${b.id}`;
+  });
+  steps.push(toolStep('full_tests', 'full_tests', { arguments: {} }), toolStep('report', 'report', { arguments: {} }), outputStep('final', { inputFrom: 'nodes.report.content' }));
+  edges.push(workflowEdge(last, 'full_tests'), workflowEdge('full_tests', 'report'), workflowEdge('report', 'final'));
+  return defineWorkflow({ id: `landing-crew-${cfg.night}`, name: `Landing Crew ${cfg.night}`, steps, edges }).workflow;
+}
+
 function createRunner(cfg) {
   const tools = new ToolRegistry();
   // Every tool is idempotent per batch (each keeps its own journal under runs/<night>/batches),
@@ -891,18 +991,30 @@ function createRunner(cfg) {
   const reg = (name, description, inputSchema, fn, annotations = {}) =>
     tools.register(tool({ name, description, inputSchema, execute: fn, annotations: { idempotent: true, ...annotations } }));
   const long = (sec) => ({ timeoutMs: sec * 1000 });
-  const crew = { migrator, verifier, lander, gate };
+  const crew = { migrator: cfg.parallel > 1 ? (...a) => oneTirion(cfg, () => migrator(...a)) : migrator, verifier, lander, gate };
   // One step of the night: these roles answer the batch's deliveries until the next one belongs to a later step.
-  const turn = (...names) => async ({ batchId }) => {
-    await mailbox(cfg).work(batchId, Object.fromEntries(names.map((n) => [n, (work, d) => crew[n](cfg, batchId, work, d)])));
+  const turnIn = (where, ...names) => async ({ batchId }) => {
+    await mailbox(cfg).work(batchId, Object.fromEntries(names.map((n) => [n, (work, d) => crew[n](where, batchId, work, d)])));
     const j = readJournal(cfg, batchId);
     return { landed: j.landed ?? null, sonar: j.sonar?.status ?? null, handoffs: (await mailbox(cfg).chain(batchId)).length };
   };
+  const turn = (...names) => turnIn(cfg, ...names);
   reg('scout', 'Plan the night from the deprecated call sites.', {}, () => { const p = scout(cfg); return { total: p.total, batches: p.batches.length }; });
   reg('migrate', 'Have Tirion migrate one batch.', { batchId: 'string' }, turn('migrator'), { idempotencyKeyArgument: 'batchId', ...long((cfg.tirionTimeout + 130) * (cfg.routes.length + 1) * (SHORT_WAITS + 1) + SHORT_WAITS * 300) });
   reg('verify', 'Verify one batch with code.', { batchId: 'string' }, turn('verifier', 'migrator'), { idempotencyKeyArgument: 'batchId', ...long((MAX_REPAIRS + 1) * 3 * 3600 + MAX_REPAIRS * (cfg.tirionTimeout + 130)) });
   reg('land', 'Commit or refuse one batch.', { batchId: 'string' }, turn('lander'), { idempotencyKeyArgument: 'batchId' });
   reg('gate', 'Scan one landed batch with SonarQube and have Tirion fix what it finds.', { batchId: 'string' }, turn('gate', 'migrator', 'verifier', 'lander'), { idempotencyKeyArgument: 'batchId', ...long((MAX_REPAIRS + 1) * 3 * 3600 + MAX_REPAIRS * (cfg.tirionTimeout + 130)) });
+  if (cfg.parallel > 1) {
+    const migrateTimeout = (cfg.tirionTimeout + 130) * (cfg.routes.length + 1) * (SHORT_WAITS + 1) + SHORT_WAITS * 300;
+    reg('migrate_in_lane', 'Have Tirion migrate one batch in the lane worktree, beside the batch before it.', { batchId: 'string' }, async ({ batchId }) => {
+      const j = readJournal(cfg, batchId);
+      if (j.landed?.status === 'deferred' || (!j.migrated && !j.sessionId)) laneAt(cfg, headSha(cfg)); // a fresh start; a cut-off session resumes in the lane as it was
+      const done = await turnIn(laneOf(cfg), 'migrator')({ batchId });
+      savePatch(cfg, batchId);
+      return done;
+    }, { idempotencyKeyArgument: 'batchId', ...long(migrateTimeout * 2) }); // it may wait for the other lane's Tirion first
+    reg('land_in_turn', 'Verify, land and gate one batch on the real branch, after every batch before it.', { batchId: 'string' }, turn('verifier', 'migrator', 'lander', 'gate'), { idempotencyKeyArgument: 'batchId', ...long(2 * ((MAX_REPAIRS + 1) * 3 * 3600 + MAX_REPAIRS * (cfg.tirionTimeout + 130)) + migrateTimeout) });
+  }
   reg('full_tests', 'Run the whole test suite on the final commit.', {}, () => fullTests(cfg), long(3600));
   reg('report', 'Write the morning report.', {}, () => report(cfg));
 

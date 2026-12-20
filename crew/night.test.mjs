@@ -447,3 +447,76 @@ test('a SonarQube-bug batch gets the rule text in its prompt; other prompts do n
   assert.equal(prompt(cfg, batch), plain.replace('\nEdit only', '\nWhat these SonarQube rules mean:\n- typescript:S1751 (Loops should iterate): A loop that runs once is an if.\nEdit only'));
   assert.equal(prompt(cfg, { ...batch, hits: [{ ...batch.hits[0], symbol: 'typescript:S2' }] }), plain.replaceAll('S1751', 'S2'));
 });
+
+// --parallel 2: batch N+1's Tirion works in the lane worktree while batch N is checked on the real branch
+const parallelNight = (files = {}) => {
+  const n = setup(files);
+  const runner = join(n.dir, 'slow-tests.mjs');
+  writeFileSync(runner, 'setTimeout(() => {}, process.argv.length > 2 ? 3000 : 0);\n'); // related tests take 3 s
+  return { ...n, more: ['--parallel', '2', '--test', `"${process.execPath}" "${runner}"`] };
+};
+const at = (n, event, batch) => Date.parse(n.log().find((l) => l.event === event && l.batch === batch)?.ts ?? NaN);
+
+test('parallel: the next batch is edited in the lane while this one is tested, and batches land in order', () => {
+  const n = parallelNight({ 'app.test.ts': "import './app';\n", 'other.test.ts': "import './other';\n" });
+  const r = n.run({ more: n.more });
+  assert.equal(r.status, 0, r.all);
+  assert.ok(at(n, 'migrate.started', 'b02') < at(n, 'verify.pass', 'b01') && at(n, 'migrate.done', 'b02') < at(n, 'verify.pass', 'b01'), 'b02 was edited while b01 was tested');
+  assert.ok(at(n, 'land.committed', 'b01') < at(n, 'verify.adopted', 'b02'), 'b02 is checked only after b01 landed');
+  const shas = n.g(['log', '--format=%H %s']).stdout.trim().split('\n');
+  assert.match(shas[0], /\(b02\)$/);
+  assert.match(shas[1], /\(b01\)$/);
+  assert.equal(n.journal('b02').adopted.onto, shas[1].split(' ')[0], 'b02 was checked on top of b01');
+  assert.deepEqual(n.calls().map((c) => c.batch), ['b01', 'b02']);
+  assert.match(readFileSync(join(n.runs, 'night0', 'morning-report.md'), 'utf8'), /2 of 2 batches landed/);
+  assert.ok(n.clean());
+});
+
+test('parallel: killed while both lanes work, the night resumes without repeating a call or a commit', async (t) => {
+  const n = parallelNight({ 'app.test.ts': "import './app';\n" });
+  const child = spawn(process.execPath, n.argsFor({ more: n.more }), { env: { ...n.env, FAKE_TIRION_HANG: 'b02' }, stdio: 'ignore' });
+  t.after(() => child.kill('SIGKILL'));
+  const session = () => { try { return n.journal('b02').sessionId; } catch { return undefined; } };
+  for (const t0 = Date.now(); !session();) {
+    assert.ok(Date.now() - t0 < 300_000, 'b02 never reached Tirion');
+    await new Promise((r) => setTimeout(r, 50));
+  }
+  child.kill('SIGKILL');
+  await new Promise((r) => child.once('exit', r));
+  assert.ok(!n.log().some((l) => l.event === 'land.committed' && l.batch === 'b02'));
+
+  const resumed = n.run({ more: n.more });
+  assert.equal(resumed.status, 0, resumed.all);
+  assert.deepEqual(n.calls().map((c) => [c.batch, c.resumed]), [['b01', false], ['b02', false], ['b02', true]], 'b02 resumes its session in the lane');
+  assert.deepEqual(n.commits(), ['Landing-Crew-Batch: night0/b02', 'Landing-Crew-Batch: night0/b01']);
+  assert.equal(n.log().filter((l) => l.event === 'night.resumed').length, 1);
+  assert.match(readFileSync(join(n.runs, 'night0', 'morning-report.md'), 'utf8'), /2 of 2 batches landed/);
+  assert.ok(n.clean());
+});
+
+test('parallel: batches that may touch the same files do not overlap', () => {
+  // b01 is app.test.ts, which b02 (app.ts) may add tests to; b03 (other.ts) shares nothing with b02
+  const n = parallelNight({ 'app.test.ts': "import { exist } from 'fakeorm';\nexist();\n" });
+  const r = n.run({ more: n.more });
+  assert.equal(r.status, 0, r.all);
+  assert.deepEqual(JSON.parse(readFileSync(join(n.runs, 'night0', 'plan.json'), 'utf8')).batches.map((b) => b.files), [['src/app.test.ts'], ['src/app.ts'], ['src/other.ts']]);
+  assert.ok(at(n, 'gate.done', 'b01') < at(n, 'migrate.started', 'b02'), 'b02 started only once b01 was through');
+  assert.ok(at(n, 'migrate.done', 'b03') < at(n, 'verify.pass', 'b02'), 'b03 was edited while b02 was checked');
+  assert.equal(n.commits().length, 3);
+  assert.ok(n.clean());
+});
+
+test('parallel: a later batch made beside a refused one is checked only after it, on the branch without it', () => {
+  // b02 imports b01's file; every change to app.ts fails the type check, so b01 is refused after two repairs
+  const n = parallelNight({ 'other.ts': "import { exist } from 'fakeorm';\nimport './app';\nexport const ok = exist();\n" });
+  const r = n.run({ more: n.more, tscCmd: `node -e "if(!require('fs').readFileSync('src/app.ts','utf8').includes('exist()')){console.log('src/app.ts(1,1): error TS1: no');process.exit(1)}"` });
+  assert.equal(r.status, 0, r.all);
+  assert.equal(n.journal('b01').landed.status, 'refused');
+  assert.ok(at(n, 'migrate.done', 'b02') < at(n, 'land.refused', 'b01'), 'b02 was edited beside b01');
+  assert.ok(at(n, 'land.refused', 'b01') < at(n, 'verify.adopted', 'b02'), 'and checked only after b01 was refused');
+  assert.equal(n.journal('b02').adopted.onto, n.g(['rev-parse', 'HEAD~1']).stdout.trim(), 'on the branch without b01');
+  assert.equal(n.journal('b02').landed.status, 'committed');
+  assert.deepEqual(n.calls().map((c) => c.batch), ['b01', 'b02', 'b01', 'b01']);
+  assert.deepEqual(n.commits(), ['Landing-Crew-Batch: night0/b02']);
+  assert.ok(n.clean());
+});
