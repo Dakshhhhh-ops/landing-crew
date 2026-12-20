@@ -35,7 +35,9 @@ const quota = `provider request failed: Google rejected request (RESOURCE_EXHAUS
 process.stderr.write(`tirion: session ${session}\n`);
 const killMark = process.env.FAKE_TIRION_KILLS_CREW;
 // a hanging one ends when the crew that started it is gone, so tests leave nothing running
-const hang = () => setInterval(() => { try { process.kill(process.ppid, 0); } catch { process.exit(1); } }, 200);
+// the pid is kept: on Linux process.ppid turns into the new (living) parent once the crew dies
+const crew = process.ppid;
+const hang = () => setInterval(() => { try { process.kill(crew, 0); } catch { process.exit(1); } }, 200);
 if (killMark && prompt.includes('repair.') && !existsSync(killMark)) {
   writeFileSync(killMark, '');
   process.kill(process.ppid, 'SIGKILL');

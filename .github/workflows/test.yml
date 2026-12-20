@@ -1,0 +1,26 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # the tests commit to throwaway fixture repos; a fresh runner has no git identity
+      - run: |
+          git config --global user.name "landing-crew test"
+          git config --global user.email "test@landing-crew.invalid"
+      - run: npm test
+      - run: npm run plug-test
