@@ -6,6 +6,10 @@ A bot such as Renovate opens a major-version PR and, where an admin allows it, c
 
 First target: [seerr-team/seerr#3660](https://github.com/seerr-team/seerr/pull/3660), TypeORM 0.3.31 to 1.1.4. On that upgrade seerr has 76 TypeScript errors in 18 files. All work happens in a fork, never upstream.
 
+![The morning comic of the deprecations night: nine batches, each one a panel of real handoffs from Scout to Tirion, the Verifier, the Lander and the Gate](runs/shift2-deprecations/morning-comic.svg)
+
+Every morning report comes with a comic of the night, drawn by code from the real handoffs: one panel per batch, and a stamp for what happened to it. This is the deprecations night of the 6-hour shift. Two batches were sent back to Tirion for missing tests and landed after one repair. The [behaviour night](runs/shift2-behaviour/morning-comic.svg) shows a refused batch.
+
 ## What it found
 
 Adding a title that is already blocklisted used to answer "Item already blocklisted" (412). After the upgrade it answers "Something wrong" (409). The code compiles in both cases. The new database driver that TypeORM 1.x requires reports errors in a different shape, so seerr's check for duplicates stops matching.
