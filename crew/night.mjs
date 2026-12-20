@@ -54,6 +54,7 @@ import {
   workflowEdge,
 } from '@future-agi/omega-core';
 import { addedLines, changedLineCoverage, currentRecords } from './coverage.mjs';
+import { renderComic } from './comic.mjs';
 import { Mailbox } from './handoffs.mjs';
 import { alive, takeLock } from './lock.mjs';
 import { waitForNetwork } from './network.mjs';
@@ -890,6 +891,7 @@ export async function report(cfg) {
   await box.send('herald', 'human', 'human', `${summary.verdict}: ${summary.committed} of ${plan.batches.length} batches landed, ${summary.refused} refused, ${summary.deferred} deferred; read morning-report.md`, { verdict: summary.verdict, sha: meta.headSha }, undefined, step);
   for (const d of inbox) await box.finish(d, 'in the morning report');
   writeFileSync(join(cfg.runDir, 'morning-report.md'), (await render()).markdown);
+  writeFileSync(join(cfg.runDir, 'morning-comic.svg'), renderComic({ night: cfg.night, plan, journals, events, meta, handoffs: await box.timeline() }));
   log(cfg, 'report.written', summary);
   return summary;
 }

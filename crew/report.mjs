@@ -1,5 +1,5 @@
 // The morning report: pure rendering from one night's plan, journals and events.
-// Usage: node crew/report.mjs <runDir>   (writes <runDir>/morning-report.md)
+// Usage: node crew/report.mjs <runDir>   (writes <runDir>/morning-report.md and morning-comic.svg)
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -73,7 +73,7 @@ function why(b) {
   return [b.failure?.text, ...reasons.map(inWords)].filter(Boolean).join('; ') || 'no reason recorded';
 }
 
-function stateOf(j) {
+export function stateOf(j) {
   if (['committed', 'refused', 'deferred'].includes(j.landed?.status)) return j.landed.status;
   return j.attempts > 0 || j.migrated ? 'unfinished' : 'not started';
 }
@@ -279,6 +279,8 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
     '',
     resumeLine,
     '',
+    '![Morning comic](morning-comic.svg)',
+    '',
     '## Needs your decision',
     ...(decisions.length ? fold(decisions, 6, 'decisions') : ['Nothing beyond normal code review.']),
     '',
@@ -338,6 +340,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   }), []);
   const journals = optional(join(dir, 'batches'), (p) => readdirSync(p).filter((f) => /^[^.]+\.json$/.test(f)).sort().map((f) => json(join(p, f))), []);
   const meta = { sonar: optional(join(dir, 'sonar-measures.json'), json, undefined) };
-  writeFileSync(join(dir, 'morning-report.md'), renderReport({ night: basename(dir), plan: optional(join(dir, 'plan.json'), json, null), journals, events, meta, handoffs: existsSync(join(dir, 'mailbox.json')) ? await new Mailbox(dir, basename(dir)).timeline() : [] }).markdown);
-  console.log('wrote morning-report.md');
+  const run = { night: basename(dir), plan: optional(join(dir, 'plan.json'), json, null), journals, events, meta, handoffs: existsSync(join(dir, 'mailbox.json')) ? await new Mailbox(dir, basename(dir)).timeline() : [] };
+  writeFileSync(join(dir, 'morning-report.md'), renderReport(run).markdown);
+  // imported here so comic.mjs, which reads this module, is not part of an import cycle
+  const { renderComic } = await import('./comic.mjs');
+  writeFileSync(join(dir, 'morning-comic.svg'), renderComic(run));
+  console.log('wrote morning-report.md and morning-comic.svg');
 }
