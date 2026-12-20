@@ -1,0 +1,151 @@
+{
+  "id": "b01",
+  "attempts": 1,
+  "startSha": "a60e1da63d94d28c417141ce49eeb25faaaf4b5a",
+  "sessionId": "sess_fad9139780a9cac1",
+  "usage": {
+    "input": 366463,
+    "output": 6706,
+    "requests": 15
+  },
+  "sessionUsage": {
+    "id": "sess_fad9139780a9cac1",
+    "input": 366463,
+    "output": 6706,
+    "requests": 15
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_fad9139780a9cac1",
+    "changedFiles": [
+      "server/entity/MediaRequest.ts",
+      "server/entity/User.ts",
+      "server/routes/movie.ts",
+      "server/routes/tv.ts"
+    ],
+    "usage": {
+      "input": 366463,
+      "output": 6706,
+      "requests": 15
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/api/jellyfin.test.ts",
+        "server/entity/MediaRequest.test.ts",
+        "server/lib/availabilitySync.test.ts",
+        "server/lib/scanners/baseScanner.test.ts",
+        "server/lib/scanners/jellyfin/jellyfin.test.ts",
+        "server/lib/scanners/plex/plex.test.ts",
+        "server/lib/scanners/radarr/radarr.test.ts",
+        "server/lib/scanners/sonarr/sonarr.test.ts",
+        "server/lib/watchlistsync.test.ts",
+        "server/routes/auth.test.ts",
+        "server/routes/blocklist.test.ts",
+        "server/routes/issue.test.ts",
+        "server/routes/media.test.ts",
+        "server/routes/mediaInfo.test.ts",
+        "server/routes/request.test.ts",
+        "server/routes/user/index.test.ts",
+        "server/routes/user/usersettings.test.ts",
+        "server/subscriber/MediaSubscriber.test.ts",
+        "server/utils/seedTestDb.test.ts"
+      ],
+      "exit": 0,
+      "changedLines": {
+        "total": 13,
+        "uncovered": []
+      }
+    }
+  },
+  "baseSha": "a60e1da63d94d28c417141ce49eeb25faaaf4b5a",
+  "landed": {
+    "status": "committed",
+    "sha": "9c4bae98e261ddf5dfea3c94de10252b5d5106dc"
+  },
+  "gateHistory": [
+    {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "issues": [],
+      "analysisId": "0f8f664b-88f1-4d66-8117-295c50481463"
+    }
+  ],
+  "sonar": {
+    "status": "OK",
+    "reason": "quality gate passed",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "100.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "0f8f664b-88f1-4d66-8117-295c50481463",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=4",
+    "rounds": 0
+  }
+}

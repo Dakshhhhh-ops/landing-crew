@@ -1,0 +1,141 @@
+{
+  "id": "b02",
+  "attempts": 2,
+  "startSha": "9c4bae98e261ddf5dfea3c94de10252b5d5106dc",
+  "sessionId": "sess_17401261c4b1decc",
+  "usage": {
+    "input": 495089,
+    "output": 5687,
+    "requests": 21
+  },
+  "sessionUsage": {
+    "id": "sess_17401261c4b1decc",
+    "input": 495089,
+    "output": 5687,
+    "requests": 21
+  },
+  "lastExit": {
+    "exit": 1,
+    "classification": "incomplete"
+  },
+  "modelsTried": [
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    },
+    {
+      "model": "gpt-6-luna",
+      "outcome": "incomplete"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_17401261c4b1decc",
+    "changedFiles": [
+      "server/routes/user/usersettings.ts"
+    ],
+    "usage": {
+      "input": 495089,
+      "output": 5687,
+      "requests": 21
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "repairs": 1,
+  "repairReasons": [
+    [
+      "no test runs these changed lines: server/routes/user/usersettings.ts:180, server/routes/user/usersettings.ts:292, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:433. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+    ]
+  ],
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/routes/user/index.test.ts",
+        "server/routes/user/usersettings.test.ts"
+      ],
+      "exit": 0,
+      "changedLines": {
+        "total": 6,
+        "uncovered": []
+      }
+    }
+  },
+  "baseSha": "9c4bae98e261ddf5dfea3c94de10252b5d5106dc",
+  "landed": {
+    "status": "committed",
+    "sha": "e4f8b67a8800abb3a77c67080886c233467fe984"
+  },
+  "gateHistory": [
+    {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "issues": [],
+      "analysisId": "aeb2be9f-97d1-422b-a591-561f982085cf"
+    }
+  ],
+  "sonar": {
+    "status": "OK",
+    "reason": "quality gate passed",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "100.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "aeb2be9f-97d1-422b-a591-561f982085cf",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=4",
+    "rounds": 0
+  }
+}

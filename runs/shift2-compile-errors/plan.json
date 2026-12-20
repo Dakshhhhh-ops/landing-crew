@@ -1,0 +1,32 @@
+{
+  "createdAt": "2026-12-20T14:02:49.400Z",
+  "pkg": "typeorm",
+  "total": 2,
+  "untracked": [],
+  "unit": "TypeScript error",
+  "batches": [
+    {
+      "id": "b01",
+      "files": [
+        "server/datasource.ts",
+        "server/utils/nestedTransaction.ts"
+      ],
+      "hits": [
+        {
+          "id": "server/datasource.ts TS2322 Type '\"sqlite\"' is not assignable to type '\"aurora-mysql\" | \"aurora-postgres\" | \"better-sqlite3\" | \"capacitor\" | \"cockroachdb\" | \"cordova\" | \"expo\" | \"mongodb\" | \"mysql\" | \"mariadb\" | \"nativescript\" | \"oracle\" | \"postgres\" | ... 4 more ... | \"mssql\"'.",
+          "file": "server/datasource.ts",
+          "line": 94,
+          "symbol": "TS2322",
+          "problem": "Type '\"sqlite\"' is not assignable to type '\"aurora-mysql\" | \"aurora-postgres\" | \"better-sqlite3\" | \"capacitor\" | \"cockroachdb\" | \"cordova\" | \"expo\" | \"mongodb\" | \"mysql\" | \"mariadb\" | \"nativescript\" | \"oracle\" | \"postgres\" | ... 4 more ... | \"mssql\"'. Also on line 105. Also on line 119."
+        },
+        {
+          "id": "server/utils/nestedTransaction.ts TS2367 This comparison appears to be unintentional because the types '\"aurora-mysql\" | \"aurora-postgres\" | \"better-sqlite3\" | \"capacitor\" | \"cockroachdb\" | \"cordova\" | \"expo\" | \"mongodb\" | \"mysql\" | \"mariadb\" | \"nativescript\" | \"oracle\" | \"postgres\" | ... 4 more ... | \"mssql\"' and '\"sqlite\"' have no overlap.",
+          "file": "server/utils/nestedTransaction.ts",
+          "line": 10,
+          "symbol": "TS2367",
+          "problem": "This comparison appears to be unintentional because the types '\"aurora-mysql\" | \"aurora-postgres\" | \"better-sqlite3\" | \"capacitor\" | \"cockroachdb\" | \"cordova\" | \"expo\" | \"mongodb\" | \"mysql\" | \"mariadb\" | \"nativescript\" | \"oracle\" | \"postgres\" | ... 4 more ... | \"mssql\"' and '\"sqlite\"' have no overlap."
+        }
+      ]
+    }
+  ]
+}

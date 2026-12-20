@@ -1,0 +1,486 @@
+{
+  "schema_version": 1,
+  "session_id": "sess_c68cef62549818e3",
+  "outcome": {
+    "status": "completed"
+  },
+  "exit_code": 0,
+  "exit_classification": "success",
+  "turn_ids": [
+    "turn-2"
+  ],
+  "final_text": "The requested migration is already applied: all 28 `relations: ['seasons']` entries in `server/lib/availabilitySync.test.ts` are now `relations: { seasons: true }`. No tests, builds, or linters were run, and nothing was staged or committed.",
+  "stop_reason": "end_turn",
+  "tools": {
+    "calls": 0,
+    "successes": 0,
+    "errors": 0,
+    "denials": 0
+  },
+  "permissions": {
+    "mode": "auto-approve-ask",
+    "auto_approved": 0,
+    "denied": 0
+  },
+  "usage": {
+    "pricing_status": [
+      {
+        "provider": "openai",
+        "provider_profile": "openai",
+        "model": "gpt-6-luna",
+        "pricing": {
+          "origin": "models_dev_reference",
+          "estimate_only": false,
+          "accounting_unavailable": false
+        },
+        "reference_input_usd_micros_per_mtok": 100000,
+        "reference_output_usd_micros_per_mtok": 500000,
+        "usd_origin": "local_estimate",
+        "service_tier": "default",
+        "accounting_available": true,
+        "pin_rate_config_path": [
+          "base_model_facts",
+          "openai:gpt-6-luna"
+        ]
+      }
+    ],
+    "turn": {
+      "input_tokens": 16950,
+      "output_tokens": 109,
+      "reasoning_output_tokens": 45,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 16947,
+      "estimated_usd_micros": 2172,
+      "usd_origin": "local_estimate",
+      "pricing": [
+        {
+          "origin": "models_dev_reference",
+          "estimate_only": false,
+          "accounting_unavailable": false
+        }
+      ],
+      "applied_pricing": [
+        {
+          "provider": "openai",
+          "model": "gpt-6-luna",
+          "metadata": {
+            "reference_source": {
+              "store": "disk_cache",
+              "url": "https://models.dev/api.json",
+              "captured_at": 1797631571
+            },
+            "rates": {
+              "input": 100000,
+              "output": 500000,
+              "cache_read": 10000,
+              "cache_write": 125000,
+              "cache_write_1h": null,
+              "context_overflow": [
+                {
+                  "over_tokens": 272000,
+                  "input_usd_micros_per_mtok": 200000,
+                  "output_usd_micros_per_mtok": 750000,
+                  "cache_read_usd_micros_per_mtok": 20000,
+                  "cache_write_usd_micros_per_mtok": 250000,
+                  "cache_write_1h_usd_micros_per_mtok": null
+                }
+              ]
+            },
+            "field_sources": {
+              "cache_read": "models_dev",
+              "cache_write": "models_dev",
+              "context_overflow": "models_dev",
+              "context_overflow.272000.cache_read_usd_micros_per_mtok": "models_dev",
+              "context_overflow.272000.cache_write_1h_usd_micros_per_mtok": "bundled",
+              "context_overflow.272000.cache_write_usd_micros_per_mtok": "models_dev",
+              "context_overflow.272000.input": "models_dev",
+              "context_overflow.272000.output": "models_dev",
+              "context_overflow.272000.threshold": "models_dev",
+              "input": "models_dev",
+              "output": "models_dev"
+            },
+            "source_models": {
+              "models_dev": {
+                "provider": "openai",
+                "model": "gpt-6-luna"
+              },
+              "bundled": {
+                "provider": "openai",
+                "model": "gpt-6-luna"
+              }
+            },
+            "legacy_replacement": false,
+            "adjustments": [],
+            "accounting_unavailable": false,
+            "estimate_only": false
+          }
+        }
+      ],
+      "priced_provider_calls": 1,
+      "provider_request_attempts": 1,
+      "provider_requests": [
+        {
+          "process_scope_id": "e4db286e7efe0431f73811e47f4f3699",
+          "sequence": 1,
+          "logical_request_sequence": 1,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai",
+          "provider_profile": "openai",
+          "requested_model": "gpt-6-luna",
+          "wire_protocol": "open_ai_responses",
+          "reasoning_effort": "medium",
+          "requested_service_tier": "standard",
+          "served_model": "gpt-6-luna",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 16950,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 16947,
+          "output_tokens": 109,
+          "reasoning_output_tokens": 45,
+          "estimated_input_tokens": 19748,
+          "gate_input_tokens": 13594,
+          "raw_context_window_tokens": 1050000,
+          "effective_input_window_tokens": 985500,
+          "context_limit_source": "models.dev",
+          "context_limit_confidence": "medium",
+          "requested_output_tokens": 8000,
+          "estimated_context_utilization_millionths": 26426,
+          "actual_context_utilization_millionths": 16246,
+          "estimated_usd_micros": 2172,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": false,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "served"
+        }
+      ],
+      "provider_server_ms": 1370
+    },
+    "session": {
+      "input_tokens": 66990,
+      "output_tokens": 670,
+      "reasoning_output_tokens": 288,
+      "cached_input_tokens": 42446,
+      "cache_write_input_tokens": 24529,
+      "estimated_usd_micros": 3819,
+      "usd_origin": "local_estimate",
+      "pricing": [
+        {
+          "origin": "models_dev_reference",
+          "estimate_only": false,
+          "accounting_unavailable": false
+        }
+      ],
+      "applied_pricing": [
+        {
+          "provider": "openai",
+          "model": "gpt-6-luna",
+          "metadata": {
+            "reference_source": {
+              "store": "disk_cache",
+              "url": "https://models.dev/api.json",
+              "captured_at": 1797631571
+            },
+            "rates": {
+              "input": 100000,
+              "output": 500000,
+              "cache_read": 10000,
+              "cache_write": 125000,
+              "cache_write_1h": null,
+              "context_overflow": [
+                {
+                  "over_tokens": 272000,
+                  "input_usd_micros_per_mtok": 200000,
+                  "output_usd_micros_per_mtok": 750000,
+                  "cache_read_usd_micros_per_mtok": 20000,
+                  "cache_write_usd_micros_per_mtok": 250000,
+                  "cache_write_1h_usd_micros_per_mtok": null
+                }
+              ]
+            },
+            "field_sources": {
+              "cache_read": "models_dev",
+              "cache_write": "models_dev",
+              "context_overflow": "models_dev",
+              "context_overflow.272000.cache_read_usd_micros_per_mtok": "models_dev",
+              "context_overflow.272000.cache_write_1h_usd_micros_per_mtok": "bundled",
+              "context_overflow.272000.cache_write_usd_micros_per_mtok": "models_dev",
+              "context_overflow.272000.input": "models_dev",
+              "context_overflow.272000.output": "models_dev",
+              "context_overflow.272000.threshold": "models_dev",
+              "input": "models_dev",
+              "output": "models_dev"
+            },
+            "source_models": {
+              "models_dev": {
+                "provider": "openai",
+                "model": "gpt-6-luna"
+              },
+              "bundled": {
+                "provider": "openai",
+                "model": "gpt-6-luna"
+              }
+            },
+            "legacy_replacement": false,
+            "adjustments": [],
+            "accounting_unavailable": false,
+            "estimate_only": false
+          }
+        }
+      ],
+      "priced_provider_calls": 5,
+      "provider_request_attempts": 5,
+      "provider_tool_items_raw": 8,
+      "provider_tool_calls_effective": 4,
+      "provider_tool_aliases_reconciled": 4,
+      "provider_requests": [
+        {
+          "process_scope_id": "181ff63c7f451a3ce6e8eefd23d0cb11",
+          "sequence": 1,
+          "logical_request_sequence": 1,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai",
+          "provider_profile": "openai",
+          "requested_model": "gpt-6-luna",
+          "wire_protocol": "open_ai_responses",
+          "reasoning_effort": "medium",
+          "requested_service_tier": "standard",
+          "served_model": "gpt-6-luna",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 10695,
+          "cached_input_tokens": 7383,
+          "cache_write_input_tokens": 3309,
+          "output_tokens": 108,
+          "reasoning_output_tokens": 51,
+          "estimated_input_tokens": 11072,
+          "gate_input_tokens": 6217,
+          "raw_context_window_tokens": 1050000,
+          "effective_input_window_tokens": 985500,
+          "context_limit_source": "models.dev",
+          "context_limit_confidence": "medium",
+          "requested_output_tokens": 8000,
+          "estimated_context_utilization_millionths": 18163,
+          "actual_context_utilization_millionths": 10288,
+          "estimated_usd_micros": 540,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": false,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "served",
+          "provider_tool_items_raw": 2,
+          "provider_tool_calls_effective": 1,
+          "provider_tool_aliases_reconciled": 1
+        },
+        {
+          "process_scope_id": "181ff63c7f451a3ce6e8eefd23d0cb11",
+          "sequence": 2,
+          "logical_request_sequence": 2,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai",
+          "provider_profile": "openai",
+          "requested_model": "gpt-6-luna",
+          "wire_protocol": "open_ai_responses",
+          "reasoning_effort": "medium",
+          "requested_service_tier": "standard",
+          "served_model": "gpt-6-luna",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 11994,
+          "cached_input_tokens": 10692,
+          "cache_write_input_tokens": 1299,
+          "output_tokens": 228,
+          "reasoning_output_tokens": 159,
+          "estimated_input_tokens": 12681,
+          "gate_input_tokens": 12761,
+          "raw_context_window_tokens": 1050000,
+          "effective_input_window_tokens": 985500,
+          "context_limit_source": "models.dev",
+          "context_limit_confidence": "medium",
+          "requested_output_tokens": 8000,
+          "estimated_context_utilization_millionths": 19696,
+          "actual_context_utilization_millionths": 11640,
+          "estimated_usd_micros": 382,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": false,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "served",
+          "provider_tool_items_raw": 2,
+          "provider_tool_calls_effective": 1,
+          "provider_tool_aliases_reconciled": 1
+        },
+        {
+          "process_scope_id": "181ff63c7f451a3ce6e8eefd23d0cb11",
+          "sequence": 3,
+          "logical_request_sequence": 3,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai",
+          "provider_profile": "openai",
+          "requested_model": "gpt-6-luna",
+          "wire_protocol": "open_ai_responses",
+          "reasoning_effort": "medium",
+          "requested_service_tier": "standard",
+          "served_model": "gpt-6-luna",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 12383,
+          "cached_input_tokens": 11991,
+          "cache_write_input_tokens": 389,
+          "output_tokens": 155,
+          "reasoning_output_tokens": 33,
+          "estimated_input_tokens": 13234,
+          "gate_input_tokens": 13542,
+          "raw_context_window_tokens": 1050000,
+          "effective_input_window_tokens": 985500,
+          "context_limit_source": "models.dev",
+          "context_limit_confidence": "medium",
+          "requested_output_tokens": 8000,
+          "estimated_context_utilization_millionths": 20222,
+          "actual_context_utilization_millionths": 11940,
+          "estimated_usd_micros": 244,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": false,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "served",
+          "provider_tool_items_raw": 4,
+          "provider_tool_calls_effective": 2,
+          "provider_tool_aliases_reconciled": 2
+        },
+        {
+          "process_scope_id": "181ff63c7f451a3ce6e8eefd23d0cb11",
+          "sequence": 4,
+          "logical_request_sequence": 4,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai",
+          "provider_profile": "openai",
+          "requested_model": "gpt-6-luna",
+          "wire_protocol": "open_ai_responses",
+          "reasoning_effort": "medium",
+          "requested_service_tier": "standard",
+          "served_model": "gpt-6-luna",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 14968,
+          "cached_input_tokens": 12380,
+          "cache_write_input_tokens": 2585,
+          "output_tokens": 70,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 15803,
+          "gate_input_tokens": 15775,
+          "raw_context_window_tokens": 1050000,
+          "effective_input_window_tokens": 985500,
+          "context_limit_source": "models.dev",
+          "context_limit_confidence": "medium",
+          "requested_output_tokens": 8000,
+          "estimated_context_utilization_millionths": 22669,
+          "actual_context_utilization_millionths": 14321,
+          "estimated_usd_micros": 481,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": false,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "served"
+        },
+        {
+          "process_scope_id": "e4db286e7efe0431f73811e47f4f3699",
+          "sequence": 1,
+          "logical_request_sequence": 1,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai",
+          "provider_profile": "openai",
+          "requested_model": "gpt-6-luna",
+          "wire_protocol": "open_ai_responses",
+          "reasoning_effort": "medium",
+          "requested_service_tier": "standard",
+          "served_model": "gpt-6-luna",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 16950,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 16947,
+          "output_tokens": 109,
+          "reasoning_output_tokens": 45,
+          "estimated_input_tokens": 19748,
+          "gate_input_tokens": 13594,
+          "raw_context_window_tokens": 1050000,
+          "effective_input_window_tokens": 985500,
+          "context_limit_source": "models.dev",
+          "context_limit_confidence": "medium",
+          "requested_output_tokens": 8000,
+          "estimated_context_utilization_millionths": 26426,
+          "actual_context_utilization_millionths": 16246,
+          "estimated_usd_micros": 2172,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "models_dev_reference",
+              "estimate_only": false,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "served"
+        }
+      ],
+      "provider_server_ms": 4712
+    }
+  },
+  "provider": "openai",
+  "configured_model": "gpt-6-luna",
+  "effective_model": "gpt-6-luna",
+  "model_steps": 1,
+  "sandbox_degraded": false,
+  "approval_bypass": true,
+  "effective_restrictions": {
+    "max_model_requests": 16,
+    "max_output_tokens": 8000,
+    "no_subagents": true,
+    "no_memory_auto_save": true
+  }
+}

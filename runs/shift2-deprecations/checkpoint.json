@@ -1,0 +1,3651 @@
+{
+  "workflowRunId": "workflow_run_d3656977-509b-4118-a2bb-7e5eade4bd5f",
+  "checkpoint": {
+    "id": "workflow_checkpoint_41bd1ddf-7c6c-43a6-9bed-edf07488d43c",
+    "phase": "finished",
+    "superstep": 40,
+    "createdAt": "2026-12-20T14:01:59.896Z",
+    "completedNodeIds": [
+      "input",
+      "scout",
+      "migrate_b01",
+      "verify_b01",
+      "land_b01",
+      "gate_b01",
+      "migrate_b02",
+      "verify_b02",
+      "land_b02",
+      "gate_b02",
+      "migrate_b03",
+      "verify_b03",
+      "land_b03",
+      "gate_b03",
+      "migrate_b04",
+      "verify_b04",
+      "land_b04",
+      "gate_b04",
+      "migrate_b05",
+      "verify_b05",
+      "land_b05",
+      "gate_b05",
+      "migrate_b06",
+      "verify_b06",
+      "land_b06",
+      "gate_b06",
+      "migrate_b07",
+      "verify_b07",
+      "land_b07",
+      "gate_b07",
+      "migrate_b08",
+      "verify_b08",
+      "land_b08",
+      "gate_b08",
+      "migrate_b09",
+      "verify_b09",
+      "land_b09",
+      "gate_b09",
+      "full_tests",
+      "report",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout",
+      "migrate_b01",
+      "verify_b01",
+      "land_b01",
+      "gate_b01",
+      "migrate_b02",
+      "verify_b02",
+      "land_b02",
+      "gate_b02",
+      "migrate_b03",
+      "verify_b03",
+      "land_b03",
+      "gate_b03",
+      "migrate_b04",
+      "verify_b04",
+      "land_b04",
+      "gate_b04",
+      "migrate_b05",
+      "verify_b05",
+      "land_b05",
+      "gate_b05",
+      "migrate_b06",
+      "verify_b06",
+      "land_b06",
+      "gate_b06",
+      "migrate_b07",
+      "verify_b07",
+      "land_b07",
+      "gate_b07",
+      "migrate_b08",
+      "verify_b08",
+      "land_b08",
+      "gate_b08",
+      "migrate_b09",
+      "verify_b09",
+      "land_b09",
+      "gate_b09",
+      "full_tests",
+      "report",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-scout",
+      "scout-migrate-b01",
+      "migrate-b01-verify-b01",
+      "verify-b01-land-b01",
+      "land-b01-gate-b01",
+      "gate-b01-migrate-b02",
+      "migrate-b02-verify-b02",
+      "verify-b02-land-b02",
+      "land-b02-gate-b02",
+      "gate-b02-migrate-b03",
+      "migrate-b03-verify-b03",
+      "verify-b03-land-b03",
+      "land-b03-gate-b03",
+      "gate-b03-migrate-b04",
+      "migrate-b04-verify-b04",
+      "verify-b04-land-b04",
+      "land-b04-gate-b04",
+      "gate-b04-migrate-b05",
+      "migrate-b05-verify-b05",
+      "verify-b05-land-b05",
+      "land-b05-gate-b05",
+      "gate-b05-migrate-b06",
+      "migrate-b06-verify-b06",
+      "verify-b06-land-b06",
+      "land-b06-gate-b06",
+      "gate-b06-migrate-b07",
+      "migrate-b07-verify-b07",
+      "verify-b07-land-b07",
+      "land-b07-gate-b07",
+      "gate-b07-migrate-b08",
+      "migrate-b08-verify-b08",
+      "verify-b08-land-b08",
+      "land-b08-gate-b08",
+      "gate-b08-migrate-b09",
+      "migrate-b09-verify-b09",
+      "verify-b09-land-b09",
+      "land-b09-gate-b09",
+      "gate-b09-full-tests",
+      "full-tests-report",
+      "report-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "night": "shift2-deprecations"
+      },
+      "nodes": {
+        "input": {
+          "night": "shift2-deprecations"
+        },
+        "scout": {
+          "id": "tool_call_9e5a7e40-4fa0-413b-a37f-0f042affa509",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "total": 72,
+            "batches": 9
+          },
+          "metadata": {
+            "durationMs": 2,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "migrate_b01": {
+          "id": "tool_call_7330d64c-4a25-4aa2-a774-e11146c166d3",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "sessionId": "sess_fad9139780a9cac1",
+            "changedFiles": [
+              "server/entity/MediaRequest.ts",
+              "server/entity/User.ts",
+              "server/routes/movie.ts",
+              "server/routes/tv.ts"
+            ],
+            "usage": {
+              "input": 366463,
+              "output": 6706,
+              "requests": 15
+            },
+            "exit": 0,
+            "classification": "success",
+            "outcome": {
+              "status": "completed"
+            }
+          },
+          "metadata": {
+            "durationMs": 144507,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 24060000
+            }
+          }
+        },
+        "verify_b01": {
+          "id": "tool_call_5b24d67e-75f3-4544-89a5-53651703eef6",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "reasons": [],
+            "tscErrors": 0,
+            "deprecatedLeft": 0,
+            "tests": {
+              "files": [
+                "server/api/jellyfin.test.ts",
+                "server/entity/MediaRequest.test.ts",
+                "server/lib/availabilitySync.test.ts",
+                "server/lib/scanners/baseScanner.test.ts",
+                "server/lib/scanners/jellyfin/jellyfin.test.ts",
+                "server/lib/scanners/plex/plex.test.ts",
+                "server/lib/scanners/radarr/radarr.test.ts",
+                "server/lib/scanners/sonarr/sonarr.test.ts",
+                "server/lib/watchlistsync.test.ts",
+                "server/routes/auth.test.ts",
+                "server/routes/blocklist.test.ts",
+                "server/routes/issue.test.ts",
+                "server/routes/media.test.ts",
+                "server/routes/mediaInfo.test.ts",
+                "server/routes/request.test.ts",
+                "server/routes/user/index.test.ts",
+                "server/routes/user/usersettings.test.ts",
+                "server/subscriber/MediaSubscriber.test.ts",
+                "server/utils/seedTestDb.test.ts"
+              ],
+              "exit": 0,
+              "changedLines": {
+                "total": 13,
+                "uncovered": []
+              }
+            }
+          },
+          "metadata": {
+            "durationMs": 639077,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 14660000
+            }
+          }
+        },
+        "land_b01": {
+          "id": "tool_call_71705b68-2a6b-4e82-a017-3c6e5b1e29c1",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "status": "committed",
+            "sha": "9c4bae98e261ddf5dfea3c94de10252b5d5106dc"
+          },
+          "metadata": {
+            "durationMs": 34329,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId"
+            }
+          }
+        },
+        "gate_b01": {
+          "id": "tool_call_0e14fc1c-5637-4028-9065-63315811c282",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "status": "OK",
+            "reason": "quality gate passed",
+            "conditions": [
+              {
+                "status": "OK",
+                "metricKey": "new_reliability_rating",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "1",
+                "actualValue": "1"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_security_rating",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "1",
+                "actualValue": "1"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_maintainability_rating",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "1",
+                "actualValue": "1"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_coverage",
+                "comparator": "LT",
+                "periodIndex": 1,
+                "errorThreshold": "80",
+                "actualValue": "100.0"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_duplicated_lines_density",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "3",
+                "actualValue": "0.0"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_security_hotspots_reviewed",
+                "comparator": "LT",
+                "periodIndex": 1,
+                "errorThreshold": "100",
+                "actualValue": "100.0"
+              }
+            ],
+            "issues": [],
+            "analysisId": "0f8f664b-88f1-4d66-8117-295c50481463",
+            "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=4",
+            "rounds": 0
+          },
+          "metadata": {
+            "durationMs": 165159,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 14660000
+            }
+          }
+        },
+        "migrate_b02": {
+          "id": "tool_call_65f849ba-f563-4b3e-a106-799815f3345d",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "sessionId": "sess_17401261c4b1decc",
+            "changedFiles": [
+              "server/routes/user/usersettings.ts"
+            ],
+            "usage": {
+              "input": 54027,
+              "output": 498,
+              "requests": 5
+            },
+            "exit": 0,
+            "classification": "success",
+            "outcome": {
+              "status": "completed"
+            }
+          },
+          "metadata": {
+            "durationMs": 31561,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 24060000
+            }
+          }
+        },
+        "verify_b02": {
+          "id": "tool_call_9da5635d-5a93-47c7-b7bf-0184df48ccea",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "reasons": [],
+            "tscErrors": 0,
+            "deprecatedLeft": 0,
+            "tests": {
+              "files": [
+                "server/routes/user/index.test.ts",
+                "server/routes/user/usersettings.test.ts"
+              ],
+              "exit": 0,
+              "changedLines": {
+                "total": 6,
+                "uncovered": []
+              }
+            }
+          },
+          "metadata": {
+            "durationMs": 367903,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 14660000
+            }
+          }
+        },
+        "land_b02": {
+          "id": "tool_call_e4e66b71-9ac8-4b03-b744-3ad6bddd475c",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "status": "committed",
+            "sha": "e4f8b67a8800abb3a77c67080886c233467fe984"
+          },
+          "metadata": {
+            "durationMs": 86098,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId"
+            }
+          }
+        },
+        "gate_b02": {
+          "id": "tool_call_432c5826-861d-42a9-a44a-5b617fcfb707",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "status": "OK",
+            "reason": "quality gate passed",
+            "conditions": [
+              {
+                "status": "OK",
+                "metricKey": "new_reliability_rating",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "1",
+                "actualValue": "1"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_security_rating",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "1",
+                "actualValue": "1"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_maintainability_rating",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "1",
+                "actualValue": "1"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_coverage",
+                "comparator": "LT",
+                "periodIndex": 1,
+                "errorThreshold": "80",
+                "actualValue": "100.0"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_duplicated_lines_density",
+                "comparator": "GT",
+                "periodIndex": 1,
+                "errorThreshold": "3",
+                "actualValue": "0.0"
+              },
+              {
+                "status": "OK",
+                "metricKey": "new_security_hotspots_reviewed",
+                "comparator": "LT",
+                "periodIndex": 1,
+                "errorThreshold": "100",
+                "actualValue": "100.0"
+              }
+            ],
+            "issues": [],
+            "analysisId": "aeb2be9f-97d1-422b-a591-561f982085cf",
+            "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=4",
+            "rounds": 0
+          },
+          "metadata": {
+            "durationMs": 334145,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 14660000
+            }
+          }
+        },
+        "migrate_b03": {
+          "id": "tool_call_dabc603e-3fe8-4a44-a112-b92eda24b18d",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "sessionId": "sess_c68cef62549818e3",
+            "changedFiles": [
+              "server/lib/availabilitySync.test.ts"
+            ],
+            "usage": {
+              "input": 66990,
+              "output": 670,
+              "requests": 5
+            },
+            "exit": 0,
+            "classification": "success",
+            "outcome": {
+              "status": "completed"
+            }
+          },
+          "metadata": {
+            "durationMs": 48043,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 24060000
+            }
+          }
+        },
+        "verify_b03": {
+          "id": "tool_call_4ed69ef9-8107-4e98-a2fa-eb4fe560b094",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 3
+          },
+          "metadata": {
+            "durationMs": 433194,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 36260000
+            }
+          }
+        },
+        "land_b03": {
+          "id": "tool_call_3cdb22b8-b996-42c1-9a25-73e774dc5f61",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "committed",
+              "sha": "10ce26df2b1d4a57dbc6f707943e25411a96c03d"
+            },
+            "sonar": null,
+            "handoffs": 4
+          },
+          "metadata": {
+            "durationMs": 87038,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId"
+            }
+          }
+        },
+        "gate_b03": {
+          "id": "tool_call_be7c7277-2b23-440d-aad7-6a1eed521d33",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "committed",
+              "sha": "10ce26df2b1d4a57dbc6f707943e25411a96c03d"
+            },
+            "sonar": "OK",
+            "handoffs": 5
+          },
+          "metadata": {
+            "durationMs": 302214,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 36260000
+            }
+          }
+        },
+        "migrate_b04": {
+          "id": "tool_call_21dc1e23-0487-4972-98a4-36a05b38135e",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 2
+          },
+          "metadata": {
+            "durationMs": 37285,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 24060000
+            }
+          }
+        },
+        "verify_b04": {
+          "id": "tool_call_2c0cd52b-955b-4c18-b8b7-7dcc3beea6ab",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 3
+          },
+          "metadata": {
+            "durationMs": 1747613,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 36260000
+            }
+          }
+        },
+        "land_b04": {
+          "id": "tool_call_d1b080c5-7628-4664-9a6d-24fdc18194e4",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "committed",
+              "sha": "3028f05d2f775cd4d7bbb4040b48c610a7ef47e7"
+            },
+            "sonar": null,
+            "handoffs": 4
+          },
+          "metadata": {
+            "durationMs": 85245,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId"
+            }
+          }
+        },
+        "gate_b04": {
+          "id": "tool_call_80630b00-fd7a-408b-89e3-d10fd3b1dde2",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "committed",
+              "sha": "3028f05d2f775cd4d7bbb4040b48c610a7ef47e7"
+            },
+            "sonar": "OK",
+            "handoffs": 5
+          },
+          "metadata": {
+            "durationMs": 425673,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 36260000
+            }
+          }
+        },
+        "migrate_b05": {
+          "id": "tool_call_da583b99-ab07-4d77-9bc9-970272dcc828",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 2
+          },
+          "metadata": {
+            "durationMs": 117813,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 24060000
+            }
+          }
+        },
+        "verify_b05": {
+          "id": "tool_call_0a484e79-ebf9-433c-8f5e-879ab3f690d6",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 3
+          },
+          "metadata": {
+            "durationMs": 549019,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 36260000
+            }
+          }
+        },
+        "land_b05": {
+          "id": "tool_call_a4c542a4-ca1b-4cda-9b1f-47c307102adc",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "committed",
+              "sha": "dd341b196a78173bdde358e398fb03bd78432e00"
+            },
+            "sonar": null,
+            "handoffs": 4
+          },
+          "metadata": {
+            "durationMs": 58124,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId"
+            }
+          }
+        },
+        "gate_b05": {
+          "id": "tool_call_55f4b0d9-d7bc-4a4f-9a8c-c30b3a368c1c",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "committed",
+              "sha": "dd341b196a78173bdde358e398fb03bd78432e00"
+            },
+            "sonar": "OK",
+            "handoffs": 5
+          },
+          "metadata": {
+            "durationMs": 376356,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 36260000
+            }
+          }
+        },
+        "migrate_b06": {
+          "id": "tool_call_0e285cfb-61b5-423e-ade2-be6d4c68d39e",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 2
+          },
+          "metadata": {
+            "durationMs": 57708,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 24060000
+            }
+          }
+        },
+        "verify_b06": {
+          "id": "tool_call_cd4765c3-dd62-468b-a1aa-92be034b4989",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 3
+          },
+          "metadata": {
+            "durationMs": 169575,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 36260000
+            }
+          }
+        },
+        "land_b06": {
+          "id": "tool_call_541b0f24-b41e-4550-b1c7-cd78dff9161a",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "committed",
+              "sha": "65a1e26c80f734ce52b788316cca7c2cfbdca41c"
+            },
+            "sonar": null,
+            "handoffs": 4
+          },
+          "metadata": {
+            "durationMs": 39772,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId"
+            }
+          }
+        },
+        "gate_b06": {
+          "id": "tool_call_d09cc6d2-1df5-4ee8-ae2b-5e5fc1607458",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "committed",
+              "sha": "65a1e26c80f734ce52b788316cca7c2cfbdca41c"
+            },
+            "sonar": "OK",
+            "handoffs": 5
+          },
+          "metadata": {
+            "durationMs": 303338,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 36260000
+            }
+          }
+        },
+        "migrate_b07": {
+          "id": "tool_call_7c09f686-a156-4a76-bd20-416afe24e1c3",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 2
+          },
+          "metadata": {
+            "durationMs": 45874,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 24060000
+            }
+          }
+        },
+        "verify_b07": {
+          "id": "tool_call_32935c96-2dd1-4cd8-ae8d-b49d2c4466de",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 5
+          },
+          "metadata": {
+            "durationMs": 1508264,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 36260000
+            }
+          }
+        },
+        "land_b07": {
+          "id": "tool_call_d520d475-1556-4207-9614-e3b206b532ee",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "committed",
+              "sha": "2b5a05d26f1246b901a1b9f97b0200050d7716e4"
+            },
+            "sonar": null,
+            "handoffs": 6
+          },
+          "metadata": {
+            "durationMs": 59312,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId"
+            }
+          }
+        },
+        "gate_b07": {
+          "id": "tool_call_681feb0d-aa56-4b08-b83e-64cdcbe23e44",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "committed",
+              "sha": "2b5a05d26f1246b901a1b9f97b0200050d7716e4"
+            },
+            "sonar": "OK",
+            "handoffs": 7
+          },
+          "metadata": {
+            "durationMs": 230812,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 36260000
+            }
+          }
+        },
+        "migrate_b08": {
+          "id": "tool_call_b7a5edda-7311-4135-ad9e-f569b614a798",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 2
+          },
+          "metadata": {
+            "durationMs": 37214,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 24060000
+            }
+          }
+        },
+        "verify_b08": {
+          "id": "tool_call_73806f42-d7b4-4e47-b063-fb02a3abf8d5",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 5
+          },
+          "metadata": {
+            "durationMs": 597511,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 36260000
+            }
+          }
+        },
+        "land_b08": {
+          "id": "tool_call_2bc895ec-2d1e-486f-8bc7-496d3d48c736",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "committed",
+              "sha": "0a08d277801baadbf603bd2203eadb119ce8bd45"
+            },
+            "sonar": null,
+            "handoffs": 6
+          },
+          "metadata": {
+            "durationMs": 35649,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId"
+            }
+          }
+        },
+        "gate_b08": {
+          "id": "tool_call_389f1609-3f13-4ad3-99c4-dd791edf68b2",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "committed",
+              "sha": "0a08d277801baadbf603bd2203eadb119ce8bd45"
+            },
+            "sonar": "OK",
+            "handoffs": 7
+          },
+          "metadata": {
+            "durationMs": 236366,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 36260000
+            }
+          }
+        },
+        "migrate_b09": {
+          "id": "tool_call_1a874e6a-9656-46b1-9e9d-96aca8cd2e8e",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 2
+          },
+          "metadata": {
+            "durationMs": 48611,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 24060000
+            }
+          }
+        },
+        "verify_b09": {
+          "id": "tool_call_0c7465ed-e872-42d1-9ed8-082aa459e4c0",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 3
+          },
+          "metadata": {
+            "durationMs": 109176,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 36260000
+            }
+          }
+        },
+        "land_b09": {
+          "id": "tool_call_dc4eb789-6947-41c9-843d-ebb93fef8dc4",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "committed",
+              "sha": "f37a6874a880f6faeee43590b0ec31e8b4d2e7da"
+            },
+            "sonar": null,
+            "handoffs": 4
+          },
+          "metadata": {
+            "durationMs": 40498,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId"
+            }
+          }
+        },
+        "gate_b09": {
+          "id": "tool_call_3f808591-9c4e-427a-b984-91703cf264f7",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "committed",
+              "sha": "f37a6874a880f6faeee43590b0ec31e8b4d2e7da"
+            },
+            "sonar": "OK",
+            "handoffs": 5
+          },
+          "metadata": {
+            "durationMs": 235662,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 36260000
+            }
+          }
+        },
+        "full_tests": {
+          "id": "tool_call_91f7ce41-fceb-4d55-9c7f-d26f94928107",
+          "name": "full_tests",
+          "ok": true,
+          "content": {
+            "status": "passed",
+            "head": "f37a6874a880f6faeee43590b0ec31e8b4d2e7da",
+            "exit": 0
+          },
+          "metadata": {
+            "durationMs": 709232,
+            "annotations": {
+              "idempotent": true,
+              "timeoutMs": 3600000
+            }
+          }
+        },
+        "report": {
+          "id": "tool_call_cce8ad37-d4a2-4aac-a848-20004bf97edd",
+          "name": "report",
+          "ok": true,
+          "content": {
+            "verdict": "READY FOR REVIEW",
+            "reasons": [
+              "all 9 batches landed, verified and passed the SonarQube gate"
+            ],
+            "fixed": 72,
+            "committed": 9,
+            "refused": 0,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 10565535
+          },
+          "metadata": {
+            "durationMs": 1468,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "final": {
+          "verdict": "READY FOR REVIEW",
+          "reasons": [
+            "all 9 batches landed, verified and passed the SonarQube gate"
+          ],
+          "fixed": 72,
+          "committed": 9,
+          "refused": 0,
+          "deferred": 0,
+          "unfinished": 0,
+          "activeMs": 10565535
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-19T18:01:42.531Z",
+          "endedAt": "2026-12-19T18:01:42.535Z",
+          "input": {
+            "night": "shift2-deprecations"
+          },
+          "output": {
+            "night": "shift2-deprecations"
+          }
+        },
+        {
+          "nodeId": "scout",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-19T18:01:42.540Z",
+          "endedAt": "2026-12-19T18:01:42.593Z",
+          "input": {
+            "night": "shift2-deprecations"
+          },
+          "output": {
+            "id": "tool_call_9e5a7e40-4fa0-413b-a37f-0f042affa509",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 72,
+              "batches": 9
+            },
+            "metadata": {
+              "durationMs": 2,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-19T18:01:42.597Z",
+          "endedAt": "2026-12-19T18:04:07.129Z",
+          "input": {
+            "id": "tool_call_9e5a7e40-4fa0-413b-a37f-0f042affa509",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 72,
+              "batches": 9
+            },
+            "metadata": {
+              "durationMs": 2,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_7330d64c-4a25-4aa2-a774-e11146c166d3",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_fad9139780a9cac1",
+              "changedFiles": [
+                "server/entity/MediaRequest.ts",
+                "server/entity/User.ts",
+                "server/routes/movie.ts",
+                "server/routes/tv.ts"
+              ],
+              "usage": {
+                "input": 366463,
+                "output": 6706,
+                "requests": 15
+              },
+              "exit": 0,
+              "classification": "success",
+              "outcome": {
+                "status": "completed"
+              }
+            },
+            "metadata": {
+              "durationMs": 144507,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-19T18:04:07.133Z",
+          "endedAt": "2026-12-19T18:14:46.248Z",
+          "input": {
+            "id": "tool_call_7330d64c-4a25-4aa2-a774-e11146c166d3",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_fad9139780a9cac1",
+              "changedFiles": [
+                "server/entity/MediaRequest.ts",
+                "server/entity/User.ts",
+                "server/routes/movie.ts",
+                "server/routes/tv.ts"
+              ],
+              "usage": {
+                "input": 366463,
+                "output": 6706,
+                "requests": 15
+              },
+              "exit": 0,
+              "classification": "success",
+              "outcome": {
+                "status": "completed"
+              }
+            },
+            "metadata": {
+              "durationMs": 144507,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_5b24d67e-75f3-4544-89a5-53651703eef6",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "reasons": [],
+              "tscErrors": 0,
+              "deprecatedLeft": 0,
+              "tests": {
+                "files": [
+                  "server/api/jellyfin.test.ts",
+                  "server/entity/MediaRequest.test.ts",
+                  "server/lib/availabilitySync.test.ts",
+                  "server/lib/scanners/baseScanner.test.ts",
+                  "server/lib/scanners/jellyfin/jellyfin.test.ts",
+                  "server/lib/scanners/plex/plex.test.ts",
+                  "server/lib/scanners/radarr/radarr.test.ts",
+                  "server/lib/scanners/sonarr/sonarr.test.ts",
+                  "server/lib/watchlistsync.test.ts",
+                  "server/routes/auth.test.ts",
+                  "server/routes/blocklist.test.ts",
+                  "server/routes/issue.test.ts",
+                  "server/routes/media.test.ts",
+                  "server/routes/mediaInfo.test.ts",
+                  "server/routes/request.test.ts",
+                  "server/routes/user/index.test.ts",
+                  "server/routes/user/usersettings.test.ts",
+                  "server/subscriber/MediaSubscriber.test.ts",
+                  "server/utils/seedTestDb.test.ts"
+                ],
+                "exit": 0,
+                "changedLines": {
+                  "total": 13,
+                  "uncovered": []
+                }
+              }
+            },
+            "metadata": {
+              "durationMs": 639077,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "land_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-19T18:14:46.253Z",
+          "endedAt": "2026-12-19T18:15:20.616Z",
+          "input": {
+            "id": "tool_call_5b24d67e-75f3-4544-89a5-53651703eef6",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "reasons": [],
+              "tscErrors": 0,
+              "deprecatedLeft": 0,
+              "tests": {
+                "files": [
+                  "server/api/jellyfin.test.ts",
+                  "server/entity/MediaRequest.test.ts",
+                  "server/lib/availabilitySync.test.ts",
+                  "server/lib/scanners/baseScanner.test.ts",
+                  "server/lib/scanners/jellyfin/jellyfin.test.ts",
+                  "server/lib/scanners/plex/plex.test.ts",
+                  "server/lib/scanners/radarr/radarr.test.ts",
+                  "server/lib/scanners/sonarr/sonarr.test.ts",
+                  "server/lib/watchlistsync.test.ts",
+                  "server/routes/auth.test.ts",
+                  "server/routes/blocklist.test.ts",
+                  "server/routes/issue.test.ts",
+                  "server/routes/media.test.ts",
+                  "server/routes/mediaInfo.test.ts",
+                  "server/routes/request.test.ts",
+                  "server/routes/user/index.test.ts",
+                  "server/routes/user/usersettings.test.ts",
+                  "server/subscriber/MediaSubscriber.test.ts",
+                  "server/utils/seedTestDb.test.ts"
+                ],
+                "exit": 0,
+                "changedLines": {
+                  "total": 13,
+                  "uncovered": []
+                }
+              }
+            },
+            "metadata": {
+              "durationMs": 639077,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_71705b68-2a6b-4e82-a017-3c6e5b1e29c1",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "committed",
+              "sha": "9c4bae98e261ddf5dfea3c94de10252b5d5106dc"
+            },
+            "metadata": {
+              "durationMs": 34329,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "gate_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-19T18:15:20.619Z",
+          "endedAt": "2026-12-19T18:18:05.802Z",
+          "input": {
+            "id": "tool_call_71705b68-2a6b-4e82-a017-3c6e5b1e29c1",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "committed",
+              "sha": "9c4bae98e261ddf5dfea3c94de10252b5d5106dc"
+            },
+            "metadata": {
+              "durationMs": 34329,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_0e14fc1c-5637-4028-9065-63315811c282",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "status": "OK",
+              "reason": "quality gate passed",
+              "conditions": [
+                {
+                  "status": "OK",
+                  "metricKey": "new_reliability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_maintainability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_coverage",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "80",
+                  "actualValue": "100.0"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_duplicated_lines_density",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "3",
+                  "actualValue": "0.0"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_hotspots_reviewed",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "100",
+                  "actualValue": "100.0"
+                }
+              ],
+              "issues": [],
+              "analysisId": "0f8f664b-88f1-4d66-8117-295c50481463",
+              "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=4",
+              "rounds": 0
+            },
+            "metadata": {
+              "durationMs": 165159,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b02",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-19T18:18:05.805Z",
+          "endedAt": "2026-12-19T18:18:37.392Z",
+          "input": {
+            "id": "tool_call_0e14fc1c-5637-4028-9065-63315811c282",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "status": "OK",
+              "reason": "quality gate passed",
+              "conditions": [
+                {
+                  "status": "OK",
+                  "metricKey": "new_reliability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_maintainability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_coverage",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "80",
+                  "actualValue": "100.0"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_duplicated_lines_density",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "3",
+                  "actualValue": "0.0"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_hotspots_reviewed",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "100",
+                  "actualValue": "100.0"
+                }
+              ],
+              "issues": [],
+              "analysisId": "0f8f664b-88f1-4d66-8117-295c50481463",
+              "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=4",
+              "rounds": 0
+            },
+            "metadata": {
+              "durationMs": 165159,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_65f849ba-f563-4b3e-a106-799815f3345d",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_17401261c4b1decc",
+              "changedFiles": [
+                "server/routes/user/usersettings.ts"
+              ],
+              "usage": {
+                "input": 54027,
+                "output": 498,
+                "requests": 5
+              },
+              "exit": 0,
+              "classification": "success",
+              "outcome": {
+                "status": "completed"
+              }
+            },
+            "metadata": {
+              "durationMs": 31561,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b02",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-19T18:18:37.395Z",
+          "endedAt": "2026-12-19T18:24:45.335Z",
+          "input": {
+            "id": "tool_call_65f849ba-f563-4b3e-a106-799815f3345d",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_17401261c4b1decc",
+              "changedFiles": [
+                "server/routes/user/usersettings.ts"
+              ],
+              "usage": {
+                "input": 54027,
+                "output": 498,
+                "requests": 5
+              },
+              "exit": 0,
+              "classification": "success",
+              "outcome": {
+                "status": "completed"
+              }
+            },
+            "metadata": {
+              "durationMs": 31561,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_9da5635d-5a93-47c7-b7bf-0184df48ccea",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "reasons": [],
+              "tscErrors": 0,
+              "deprecatedLeft": 0,
+              "tests": {
+                "files": [
+                  "server/routes/user/index.test.ts",
+                  "server/routes/user/usersettings.test.ts"
+                ],
+                "exit": 0,
+                "changedLines": {
+                  "total": 6,
+                  "uncovered": []
+                }
+              }
+            },
+            "metadata": {
+              "durationMs": 367903,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "land_b02",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 8,
+          "startedAt": "2026-12-19T18:24:45.339Z",
+          "endedAt": "2026-12-19T18:26:11.512Z",
+          "input": {
+            "id": "tool_call_9da5635d-5a93-47c7-b7bf-0184df48ccea",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "reasons": [],
+              "tscErrors": 0,
+              "deprecatedLeft": 0,
+              "tests": {
+                "files": [
+                  "server/routes/user/index.test.ts",
+                  "server/routes/user/usersettings.test.ts"
+                ],
+                "exit": 0,
+                "changedLines": {
+                  "total": 6,
+                  "uncovered": []
+                }
+              }
+            },
+            "metadata": {
+              "durationMs": 367903,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_e4e66b71-9ac8-4b03-b744-3ad6bddd475c",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "committed",
+              "sha": "e4f8b67a8800abb3a77c67080886c233467fe984"
+            },
+            "metadata": {
+              "durationMs": 86098,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "gate_b02",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 9,
+          "startedAt": "2026-12-19T18:26:11.524Z",
+          "endedAt": "2026-12-19T18:31:45.755Z",
+          "input": {
+            "id": "tool_call_e4e66b71-9ac8-4b03-b744-3ad6bddd475c",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "status": "committed",
+              "sha": "e4f8b67a8800abb3a77c67080886c233467fe984"
+            },
+            "metadata": {
+              "durationMs": 86098,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_432c5826-861d-42a9-a44a-5b617fcfb707",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "status": "OK",
+              "reason": "quality gate passed",
+              "conditions": [
+                {
+                  "status": "OK",
+                  "metricKey": "new_reliability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_maintainability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_coverage",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "80",
+                  "actualValue": "100.0"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_duplicated_lines_density",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "3",
+                  "actualValue": "0.0"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_hotspots_reviewed",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "100",
+                  "actualValue": "100.0"
+                }
+              ],
+              "issues": [],
+              "analysisId": "aeb2be9f-97d1-422b-a591-561f982085cf",
+              "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=4",
+              "rounds": 0
+            },
+            "metadata": {
+              "durationMs": 334145,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b03",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 10,
+          "startedAt": "2026-12-19T22:32:31.564Z",
+          "endedAt": "2026-12-19T22:33:19.663Z",
+          "input": {
+            "id": "tool_call_432c5826-861d-42a9-a44a-5b617fcfb707",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "status": "OK",
+              "reason": "quality gate passed",
+              "conditions": [
+                {
+                  "status": "OK",
+                  "metricKey": "new_reliability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_maintainability_rating",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "1",
+                  "actualValue": "1"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_coverage",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "80",
+                  "actualValue": "100.0"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_duplicated_lines_density",
+                  "comparator": "GT",
+                  "periodIndex": 1,
+                  "errorThreshold": "3",
+                  "actualValue": "0.0"
+                },
+                {
+                  "status": "OK",
+                  "metricKey": "new_security_hotspots_reviewed",
+                  "comparator": "LT",
+                  "periodIndex": 1,
+                  "errorThreshold": "100",
+                  "actualValue": "100.0"
+                }
+              ],
+              "issues": [],
+              "analysisId": "aeb2be9f-97d1-422b-a591-561f982085cf",
+              "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=4",
+              "rounds": 0
+            },
+            "metadata": {
+              "durationMs": 334145,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 14660000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_dabc603e-3fe8-4a44-a112-b92eda24b18d",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_c68cef62549818e3",
+              "changedFiles": [
+                "server/lib/availabilitySync.test.ts"
+              ],
+              "usage": {
+                "input": 66990,
+                "output": 670,
+                "requests": 5
+              },
+              "exit": 0,
+              "classification": "success",
+              "outcome": {
+                "status": "completed"
+              }
+            },
+            "metadata": {
+              "durationMs": 48043,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b03",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 11,
+          "startedAt": "2026-12-20T11:25:24.470Z",
+          "endedAt": "2026-12-20T11:32:37.702Z",
+          "input": {
+            "id": "tool_call_dabc603e-3fe8-4a44-a112-b92eda24b18d",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "sessionId": "sess_c68cef62549818e3",
+              "changedFiles": [
+                "server/lib/availabilitySync.test.ts"
+              ],
+              "usage": {
+                "input": 66990,
+                "output": 670,
+                "requests": 5
+              },
+              "exit": 0,
+              "classification": "success",
+              "outcome": {
+                "status": "completed"
+              }
+            },
+            "metadata": {
+              "durationMs": 48043,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_4ed69ef9-8107-4e98-a2fa-eb4fe560b094",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 3
+            },
+            "metadata": {
+              "durationMs": 433194,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "land_b03",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 12,
+          "startedAt": "2026-12-20T11:32:37.723Z",
+          "endedAt": "2026-12-20T11:34:04.903Z",
+          "input": {
+            "id": "tool_call_4ed69ef9-8107-4e98-a2fa-eb4fe560b094",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 3
+            },
+            "metadata": {
+              "durationMs": 433194,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_3cdb22b8-b996-42c1-9a25-73e774dc5f61",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "10ce26df2b1d4a57dbc6f707943e25411a96c03d"
+              },
+              "sonar": null,
+              "handoffs": 4
+            },
+            "metadata": {
+              "durationMs": 87038,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "gate_b03",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 13,
+          "startedAt": "2026-12-20T11:34:04.912Z",
+          "endedAt": "2026-12-20T11:39:07.179Z",
+          "input": {
+            "id": "tool_call_3cdb22b8-b996-42c1-9a25-73e774dc5f61",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "10ce26df2b1d4a57dbc6f707943e25411a96c03d"
+              },
+              "sonar": null,
+              "handoffs": 4
+            },
+            "metadata": {
+              "durationMs": 87038,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_be7c7277-2b23-440d-aad7-6a1eed521d33",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "10ce26df2b1d4a57dbc6f707943e25411a96c03d"
+              },
+              "sonar": "OK",
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 302214,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b04",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 14,
+          "startedAt": "2026-12-20T11:40:14.461Z",
+          "endedAt": "2026-12-20T11:40:51.771Z",
+          "input": {
+            "id": "tool_call_be7c7277-2b23-440d-aad7-6a1eed521d33",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "10ce26df2b1d4a57dbc6f707943e25411a96c03d"
+              },
+              "sonar": "OK",
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 302214,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_21dc1e23-0487-4972-98a4-36a05b38135e",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 37285,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b04",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 15,
+          "startedAt": "2026-12-20T11:40:51.797Z",
+          "endedAt": "2026-12-20T12:09:59.504Z",
+          "input": {
+            "id": "tool_call_21dc1e23-0487-4972-98a4-36a05b38135e",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 37285,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_2c0cd52b-955b-4c18-b8b7-7dcc3beea6ab",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 3
+            },
+            "metadata": {
+              "durationMs": 1747613,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "land_b04",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 16,
+          "startedAt": "2026-12-20T12:09:59.523Z",
+          "endedAt": "2026-12-20T12:11:24.857Z",
+          "input": {
+            "id": "tool_call_2c0cd52b-955b-4c18-b8b7-7dcc3beea6ab",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 3
+            },
+            "metadata": {
+              "durationMs": 1747613,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_d1b080c5-7628-4664-9a6d-24fdc18194e4",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "3028f05d2f775cd4d7bbb4040b48c610a7ef47e7"
+              },
+              "sonar": null,
+              "handoffs": 4
+            },
+            "metadata": {
+              "durationMs": 85245,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "gate_b04",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 17,
+          "startedAt": "2026-12-20T12:11:24.865Z",
+          "endedAt": "2026-12-20T12:18:30.587Z",
+          "input": {
+            "id": "tool_call_d1b080c5-7628-4664-9a6d-24fdc18194e4",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "3028f05d2f775cd4d7bbb4040b48c610a7ef47e7"
+              },
+              "sonar": null,
+              "handoffs": 4
+            },
+            "metadata": {
+              "durationMs": 85245,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_80630b00-fd7a-408b-89e3-d10fd3b1dde2",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "3028f05d2f775cd4d7bbb4040b48c610a7ef47e7"
+              },
+              "sonar": "OK",
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 425673,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b05",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 18,
+          "startedAt": "2026-12-20T12:18:30.595Z",
+          "endedAt": "2026-12-20T12:20:30.054Z",
+          "input": {
+            "id": "tool_call_80630b00-fd7a-408b-89e3-d10fd3b1dde2",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "3028f05d2f775cd4d7bbb4040b48c610a7ef47e7"
+              },
+              "sonar": "OK",
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 425673,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_da583b99-ab07-4d77-9bc9-970272dcc828",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 117813,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b05",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 19,
+          "startedAt": "2026-12-20T12:20:30.285Z",
+          "endedAt": "2026-12-20T12:29:40.903Z",
+          "input": {
+            "id": "tool_call_da583b99-ab07-4d77-9bc9-970272dcc828",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 117813,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_0a484e79-ebf9-433c-8f5e-879ab3f690d6",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 3
+            },
+            "metadata": {
+              "durationMs": 549019,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "land_b05",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 20,
+          "startedAt": "2026-12-20T12:40:18.001Z",
+          "endedAt": "2026-12-20T12:41:16.159Z",
+          "input": {
+            "id": "tool_call_0a484e79-ebf9-433c-8f5e-879ab3f690d6",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 3
+            },
+            "metadata": {
+              "durationMs": 549019,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_a4c542a4-ca1b-4cda-9b1f-47c307102adc",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "dd341b196a78173bdde358e398fb03bd78432e00"
+              },
+              "sonar": null,
+              "handoffs": 4
+            },
+            "metadata": {
+              "durationMs": 58124,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_a4c542a4-ca1b-4cda-9b1f-47c307102adc",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "dd341b196a78173bdde358e398fb03bd78432e00"
+              },
+              "sonar": null,
+              "handoffs": 4
+            },
+            "metadata": {
+              "durationMs": 58124,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "gate_b05",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 21,
+          "startedAt": "2026-12-20T12:41:16.171Z",
+          "endedAt": "2026-12-20T12:47:32.613Z",
+          "input": {
+            "id": "tool_call_a4c542a4-ca1b-4cda-9b1f-47c307102adc",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "dd341b196a78173bdde358e398fb03bd78432e00"
+              },
+              "sonar": null,
+              "handoffs": 4
+            },
+            "metadata": {
+              "durationMs": 58124,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_55f4b0d9-d7bc-4a4f-9a8c-c30b3a368c1c",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "dd341b196a78173bdde358e398fb03bd78432e00"
+              },
+              "sonar": "OK",
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 376356,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_55f4b0d9-d7bc-4a4f-9a8c-c30b3a368c1c",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "dd341b196a78173bdde358e398fb03bd78432e00"
+              },
+              "sonar": "OK",
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 376356,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b06",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 22,
+          "startedAt": "2026-12-20T12:47:32.637Z",
+          "endedAt": "2026-12-20T12:48:30.455Z",
+          "input": {
+            "id": "tool_call_55f4b0d9-d7bc-4a4f-9a8c-c30b3a368c1c",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "dd341b196a78173bdde358e398fb03bd78432e00"
+              },
+              "sonar": "OK",
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 376356,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_0e285cfb-61b5-423e-ade2-be6d4c68d39e",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 57708,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_0e285cfb-61b5-423e-ade2-be6d4c68d39e",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 57708,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b06",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 23,
+          "startedAt": "2026-12-20T12:48:30.463Z",
+          "endedAt": "2026-12-20T12:51:20.086Z",
+          "input": {
+            "id": "tool_call_0e285cfb-61b5-423e-ade2-be6d4c68d39e",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 57708,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_cd4765c3-dd62-468b-a1aa-92be034b4989",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 3
+            },
+            "metadata": {
+              "durationMs": 169575,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_cd4765c3-dd62-468b-a1aa-92be034b4989",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 3
+            },
+            "metadata": {
+              "durationMs": 169575,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "land_b06",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 24,
+          "startedAt": "2026-12-20T12:51:20.095Z",
+          "endedAt": "2026-12-20T12:51:59.943Z",
+          "input": {
+            "id": "tool_call_cd4765c3-dd62-468b-a1aa-92be034b4989",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 3
+            },
+            "metadata": {
+              "durationMs": 169575,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_541b0f24-b41e-4550-b1c7-cd78dff9161a",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "65a1e26c80f734ce52b788316cca7c2cfbdca41c"
+              },
+              "sonar": null,
+              "handoffs": 4
+            },
+            "metadata": {
+              "durationMs": 39772,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_541b0f24-b41e-4550-b1c7-cd78dff9161a",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "65a1e26c80f734ce52b788316cca7c2cfbdca41c"
+              },
+              "sonar": null,
+              "handoffs": 4
+            },
+            "metadata": {
+              "durationMs": 39772,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "gate_b06",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 25,
+          "startedAt": "2026-12-20T12:51:59.953Z",
+          "endedAt": "2026-12-20T12:57:03.395Z",
+          "input": {
+            "id": "tool_call_541b0f24-b41e-4550-b1c7-cd78dff9161a",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "65a1e26c80f734ce52b788316cca7c2cfbdca41c"
+              },
+              "sonar": null,
+              "handoffs": 4
+            },
+            "metadata": {
+              "durationMs": 39772,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_d09cc6d2-1df5-4ee8-ae2b-5e5fc1607458",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "65a1e26c80f734ce52b788316cca7c2cfbdca41c"
+              },
+              "sonar": "OK",
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 303338,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_d09cc6d2-1df5-4ee8-ae2b-5e5fc1607458",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "65a1e26c80f734ce52b788316cca7c2cfbdca41c"
+              },
+              "sonar": "OK",
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 303338,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b07",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 26,
+          "startedAt": "2026-12-20T12:57:03.403Z",
+          "endedAt": "2026-12-20T12:57:49.321Z",
+          "input": {
+            "id": "tool_call_d09cc6d2-1df5-4ee8-ae2b-5e5fc1607458",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "65a1e26c80f734ce52b788316cca7c2cfbdca41c"
+              },
+              "sonar": "OK",
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 303338,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_7c09f686-a156-4a76-bd20-416afe24e1c3",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 45874,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_7c09f686-a156-4a76-bd20-416afe24e1c3",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 45874,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b07",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 27,
+          "startedAt": "2026-12-20T12:57:49.329Z",
+          "endedAt": "2026-12-20T13:22:57.654Z",
+          "input": {
+            "id": "tool_call_7c09f686-a156-4a76-bd20-416afe24e1c3",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 45874,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_32935c96-2dd1-4cd8-ae8d-b49d2c4466de",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 1508264,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_32935c96-2dd1-4cd8-ae8d-b49d2c4466de",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 1508264,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "land_b07",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 28,
+          "startedAt": "2026-12-20T13:22:57.665Z",
+          "endedAt": "2026-12-20T13:23:57.033Z",
+          "input": {
+            "id": "tool_call_32935c96-2dd1-4cd8-ae8d-b49d2c4466de",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 1508264,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_d520d475-1556-4207-9614-e3b206b532ee",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "2b5a05d26f1246b901a1b9f97b0200050d7716e4"
+              },
+              "sonar": null,
+              "handoffs": 6
+            },
+            "metadata": {
+              "durationMs": 59312,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_d520d475-1556-4207-9614-e3b206b532ee",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "2b5a05d26f1246b901a1b9f97b0200050d7716e4"
+              },
+              "sonar": null,
+              "handoffs": 6
+            },
+            "metadata": {
+              "durationMs": 59312,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "gate_b07",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 29,
+          "startedAt": "2026-12-20T13:23:57.042Z",
+          "endedAt": "2026-12-20T13:27:47.904Z",
+          "input": {
+            "id": "tool_call_d520d475-1556-4207-9614-e3b206b532ee",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "2b5a05d26f1246b901a1b9f97b0200050d7716e4"
+              },
+              "sonar": null,
+              "handoffs": 6
+            },
+            "metadata": {
+              "durationMs": 59312,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_681feb0d-aa56-4b08-b83e-64cdcbe23e44",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "2b5a05d26f1246b901a1b9f97b0200050d7716e4"
+              },
+              "sonar": "OK",
+              "handoffs": 7
+            },
+            "metadata": {
+              "durationMs": 230812,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_681feb0d-aa56-4b08-b83e-64cdcbe23e44",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "2b5a05d26f1246b901a1b9f97b0200050d7716e4"
+              },
+              "sonar": "OK",
+              "handoffs": 7
+            },
+            "metadata": {
+              "durationMs": 230812,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b08",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 30,
+          "startedAt": "2026-12-20T13:27:47.912Z",
+          "endedAt": "2026-12-20T13:28:25.176Z",
+          "input": {
+            "id": "tool_call_681feb0d-aa56-4b08-b83e-64cdcbe23e44",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "2b5a05d26f1246b901a1b9f97b0200050d7716e4"
+              },
+              "sonar": "OK",
+              "handoffs": 7
+            },
+            "metadata": {
+              "durationMs": 230812,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_b7a5edda-7311-4135-ad9e-f569b614a798",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 37214,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_b7a5edda-7311-4135-ad9e-f569b614a798",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 37214,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b08",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 31,
+          "startedAt": "2026-12-20T13:28:25.184Z",
+          "endedAt": "2026-12-20T13:38:22.743Z",
+          "input": {
+            "id": "tool_call_b7a5edda-7311-4135-ad9e-f569b614a798",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 37214,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_73806f42-d7b4-4e47-b063-fb02a3abf8d5",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 597511,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_73806f42-d7b4-4e47-b063-fb02a3abf8d5",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 597511,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "land_b08",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 32,
+          "startedAt": "2026-12-20T13:38:22.751Z",
+          "endedAt": "2026-12-20T13:38:58.452Z",
+          "input": {
+            "id": "tool_call_73806f42-d7b4-4e47-b063-fb02a3abf8d5",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 597511,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_2bc895ec-2d1e-486f-8bc7-496d3d48c736",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "0a08d277801baadbf603bd2203eadb119ce8bd45"
+              },
+              "sonar": null,
+              "handoffs": 6
+            },
+            "metadata": {
+              "durationMs": 35649,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_2bc895ec-2d1e-486f-8bc7-496d3d48c736",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "0a08d277801baadbf603bd2203eadb119ce8bd45"
+              },
+              "sonar": null,
+              "handoffs": 6
+            },
+            "metadata": {
+              "durationMs": 35649,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "gate_b08",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 33,
+          "startedAt": "2026-12-20T13:38:58.461Z",
+          "endedAt": "2026-12-20T13:42:54.876Z",
+          "input": {
+            "id": "tool_call_2bc895ec-2d1e-486f-8bc7-496d3d48c736",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "0a08d277801baadbf603bd2203eadb119ce8bd45"
+              },
+              "sonar": null,
+              "handoffs": 6
+            },
+            "metadata": {
+              "durationMs": 35649,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_389f1609-3f13-4ad3-99c4-dd791edf68b2",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "0a08d277801baadbf603bd2203eadb119ce8bd45"
+              },
+              "sonar": "OK",
+              "handoffs": 7
+            },
+            "metadata": {
+              "durationMs": 236366,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_389f1609-3f13-4ad3-99c4-dd791edf68b2",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "0a08d277801baadbf603bd2203eadb119ce8bd45"
+              },
+              "sonar": "OK",
+              "handoffs": 7
+            },
+            "metadata": {
+              "durationMs": 236366,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b09",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 34,
+          "startedAt": "2026-12-20T13:42:54.884Z",
+          "endedAt": "2026-12-20T13:43:43.546Z",
+          "input": {
+            "id": "tool_call_389f1609-3f13-4ad3-99c4-dd791edf68b2",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "0a08d277801baadbf603bd2203eadb119ce8bd45"
+              },
+              "sonar": "OK",
+              "handoffs": 7
+            },
+            "metadata": {
+              "durationMs": 236366,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_1a874e6a-9656-46b1-9e9d-96aca8cd2e8e",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 48611,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_1a874e6a-9656-46b1-9e9d-96aca8cd2e8e",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 48611,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b09",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 35,
+          "startedAt": "2026-12-20T13:43:43.554Z",
+          "endedAt": "2026-12-20T13:45:32.776Z",
+          "input": {
+            "id": "tool_call_1a874e6a-9656-46b1-9e9d-96aca8cd2e8e",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 48611,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_0c7465ed-e872-42d1-9ed8-082aa459e4c0",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 3
+            },
+            "metadata": {
+              "durationMs": 109176,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_0c7465ed-e872-42d1-9ed8-082aa459e4c0",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 3
+            },
+            "metadata": {
+              "durationMs": 109176,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "land_b09",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 36,
+          "startedAt": "2026-12-20T13:45:32.784Z",
+          "endedAt": "2026-12-20T13:46:13.336Z",
+          "input": {
+            "id": "tool_call_0c7465ed-e872-42d1-9ed8-082aa459e4c0",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 3
+            },
+            "metadata": {
+              "durationMs": 109176,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_dc4eb789-6947-41c9-843d-ebb93fef8dc4",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "f37a6874a880f6faeee43590b0ec31e8b4d2e7da"
+              },
+              "sonar": null,
+              "handoffs": 4
+            },
+            "metadata": {
+              "durationMs": 40498,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_dc4eb789-6947-41c9-843d-ebb93fef8dc4",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "f37a6874a880f6faeee43590b0ec31e8b4d2e7da"
+              },
+              "sonar": null,
+              "handoffs": 4
+            },
+            "metadata": {
+              "durationMs": 40498,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "gate_b09",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 37,
+          "startedAt": "2026-12-20T13:46:13.344Z",
+          "endedAt": "2026-12-20T13:50:09.054Z",
+          "input": {
+            "id": "tool_call_dc4eb789-6947-41c9-843d-ebb93fef8dc4",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "f37a6874a880f6faeee43590b0ec31e8b4d2e7da"
+              },
+              "sonar": null,
+              "handoffs": 4
+            },
+            "metadata": {
+              "durationMs": 40498,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_3f808591-9c4e-427a-b984-91703cf264f7",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "f37a6874a880f6faeee43590b0ec31e8b4d2e7da"
+              },
+              "sonar": "OK",
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 235662,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_3f808591-9c4e-427a-b984-91703cf264f7",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "f37a6874a880f6faeee43590b0ec31e8b4d2e7da"
+              },
+              "sonar": "OK",
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 235662,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "full_tests",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 38,
+          "startedAt": "2026-12-20T13:50:09.062Z",
+          "endedAt": "2026-12-20T14:01:58.345Z",
+          "input": {
+            "id": "tool_call_3f808591-9c4e-427a-b984-91703cf264f7",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "committed",
+                "sha": "f37a6874a880f6faeee43590b0ec31e8b4d2e7da"
+              },
+              "sonar": "OK",
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 235662,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_91f7ce41-fceb-4d55-9c7f-d26f94928107",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "passed",
+              "head": "f37a6874a880f6faeee43590b0ec31e8b4d2e7da",
+              "exit": 0
+            },
+            "metadata": {
+              "durationMs": 709232,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_91f7ce41-fceb-4d55-9c7f-d26f94928107",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "passed",
+              "head": "f37a6874a880f6faeee43590b0ec31e8b4d2e7da",
+              "exit": 0
+            },
+            "metadata": {
+              "durationMs": 709232,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "report",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 39,
+          "startedAt": "2026-12-20T14:01:58.353Z",
+          "endedAt": "2026-12-20T14:01:59.871Z",
+          "input": {
+            "id": "tool_call_91f7ce41-fceb-4d55-9c7f-d26f94928107",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "passed",
+              "head": "f37a6874a880f6faeee43590b0ec31e8b4d2e7da",
+              "exit": 0
+            },
+            "metadata": {
+              "durationMs": 709232,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_cce8ad37-d4a2-4aac-a848-20004bf97edd",
+            "name": "report",
+            "ok": true,
+            "content": {
+              "verdict": "READY FOR REVIEW",
+              "reasons": [
+                "all 9 batches landed, verified and passed the SonarQube gate"
+              ],
+              "fixed": 72,
+              "committed": 9,
+              "refused": 0,
+              "deferred": 0,
+              "unfinished": 0,
+              "activeMs": 10565535
+            },
+            "metadata": {
+              "durationMs": 1468,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_cce8ad37-d4a2-4aac-a848-20004bf97edd",
+            "name": "report",
+            "ok": true,
+            "content": {
+              "verdict": "READY FOR REVIEW",
+              "reasons": [
+                "all 9 batches landed, verified and passed the SonarQube gate"
+              ],
+              "fixed": 72,
+              "committed": 9,
+              "refused": 0,
+              "deferred": 0,
+              "unfinished": 0,
+              "activeMs": 10565535
+            },
+            "metadata": {
+              "durationMs": 1468,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 40,
+          "startedAt": "2026-12-20T14:01:59.880Z",
+          "endedAt": "2026-12-20T14:01:59.886Z",
+          "input": {
+            "verdict": "READY FOR REVIEW",
+            "reasons": [
+              "all 9 batches landed, verified and passed the SonarQube gate"
+            ],
+            "fixed": 72,
+            "committed": 9,
+            "refused": 0,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 10565535
+          },
+          "output": {
+            "verdict": "READY FOR REVIEW",
+            "reasons": [
+              "all 9 batches landed, verified and passed the SonarQube gate"
+            ],
+            "fixed": 72,
+            "committed": 9,
+            "refused": 0,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 10565535
+          }
+        }
+      ],
+      "toolJournalRunId": "workflow_lineage_f591eeb6-0e43-4822-a447-0f13fc830ff2"
+    },
+    "graphFingerprint": "cb5c8baec656786e72f096c21827ccdd2077c335a75c4fe9efe57dd2fd98dd10"
+  }
+}

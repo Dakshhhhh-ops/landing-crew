@@ -1,0 +1,112 @@
+{
+  "id": "b03",
+  "attempts": 3,
+  "startSha": "cfc93f287533e13ea1570110e466fff1f24ccd8d",
+  "sessionId": "sess_8cc4e5741d920819",
+  "usage": {
+    "input": 913288,
+    "output": 19023,
+    "requests": 37
+  },
+  "sessionUsage": {
+    "id": "sess_8cc4e5741d920819",
+    "input": 913288,
+    "output": 19023,
+    "requests": 37
+  },
+  "lastExit": {
+    "exit": 1,
+    "classification": "incomplete"
+  },
+  "modelsTried": [
+    {
+      "model": "gpt-6-luna",
+      "outcome": "incomplete"
+    },
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    },
+    {
+      "model": "gpt-6-luna",
+      "outcome": "incomplete"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_8cc4e5741d920819",
+    "changedFiles": [
+      "server/routes/user/index.ts",
+      "server/subscriber/MediaRequestSubscriber.ts"
+    ],
+    "usage": {
+      "input": 913288,
+      "output": 19023,
+      "requests": 37
+    },
+    "exit": 1,
+    "classification": "incomplete",
+    "outcome": {
+      "status": "incomplete",
+      "reason": "step_limit"
+    }
+  },
+  "behaviour": [
+    {
+      "id": "user-delete",
+      "kind": "silent",
+      "seerrSource": "server/routes/user/index.ts:658",
+      "old": "result.body.requests.0.seasons.0.id = 2",
+      "new": "result.body.requests.0.seasons.0.id = missing",
+      "patched": "result.body.requests.0.seasons.0.id = 2"
+    },
+    {
+      "id": "request-approve-without-tvdb-id",
+      "kind": "silent",
+      "seerrSource": "server/subscriber/MediaRequestSubscriber.ts:663",
+      "old": "result.body.seasons.0.id = 2",
+      "new": "result.body.seasons.0.id = missing",
+      "patched": "result.body.seasons.0.id = missing"
+    }
+  ],
+  "checked": {
+    "id": "shift2-behaviour/b03/6",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "still broken: server/subscriber/MediaRequestSubscriber.ts:663 request-approve-without-tvdb-id: The call behaves differently after the upgrade. Before the upgrade: result.body.seasons.0.id = 2. Now: result.body.seasons.0.id = missing. Make it behave as before."
+      ],
+      "tscErrors": 0,
+      "deprecatedLeft": 1,
+      "tests": null
+    }
+  },
+  "verified": {
+    "ok": false,
+    "reasons": [
+      "still broken: server/subscriber/MediaRequestSubscriber.ts:663 request-approve-without-tvdb-id: The call behaves differently after the upgrade. Before the upgrade: result.body.seasons.0.id = 2. Now: result.body.seasons.0.id = missing. Make it behave as before."
+    ],
+    "tscErrors": 0,
+    "deprecatedLeft": 1,
+    "tests": null
+  },
+  "repairReasons": [
+    [
+      "tsc: 2 errors: server/routes/user/index.ts(659,9): error TS2769: No overload matches this call.\r | server/subscriber/MediaRequestSubscriber.ts(664,35): error TS2769: No overload matches this call.\r",
+      "still broken: server/routes/user/index.ts:658 user-delete: DELETE /user/3 changed. Before the upgrade: result.body.requests.0.id = missing; result.body.requests.1.id = missing. Now: result.body.requests.0.id = 3; result.body.requests.1.id = 4. Make it behave as before.",
+      "still broken: server/subscriber/MediaRequestSubscriber.ts:663 request-approve-without-tvdb-id: The call behaves differently after the upgrade. Before the upgrade: result.body.id = missing. Now: result.body.id = 3. Make it behave as before."
+    ],
+    [
+      "still broken: server/subscriber/MediaRequestSubscriber.ts:663 request-approve-without-tvdb-id: The call behaves differently after the upgrade. Before the upgrade: result.body.seasons.0.id = 2. Now: result.body.seasons.0.id = missing. Make it behave as before."
+    ]
+  ],
+  "repaired": {
+    "id": "shift2-behaviour/b03/5",
+    "ok": true
+  },
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "still broken: server/subscriber/MediaRequestSubscriber.ts:663 request-approve-without-tvdb-id: The call behaves differently after the upgrade. Before the upgrade: result.body.seasons.0.id = 2. Now: result.body.seasons.0.id = missing. Make it behave as before."
+    ]
+  }
+}

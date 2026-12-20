@@ -1,0 +1,240 @@
+{
+  "id": "b02",
+  "attempts": 3,
+  "startSha": "587f85e1abbb7383e368410ac32c9a2a13c8857a",
+  "sessionId": "sess_1c07d4adfe63b6ae",
+  "usage": {
+    "input": 579937,
+    "output": 14440,
+    "requests": 26
+  },
+  "sessionUsage": {
+    "id": "sess_1c07d4adfe63b6ae",
+    "input": 579937,
+    "output": 14440,
+    "requests": 26
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    },
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    },
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_1c07d4adfe63b6ae",
+    "changedFiles": [
+      "server/routes/blocklist.ts"
+    ],
+    "usage": {
+      "input": 579937,
+      "output": 14440,
+      "requests": 26
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "behaviour": [
+    {
+      "id": "blocklist-add-duplicate",
+      "kind": "silent",
+      "seerrSource": "server/routes/blocklist.ts:145",
+      "old": "result.status = 412; result.body.message = \"Item already blocklisted\"",
+      "new": "result.status = 409; result.body.message = \"Something wrong\"",
+      "patched": "result.status = 412; result.body.message = \"Item already blocklisted\""
+    }
+  ],
+  "checked": {
+    "id": "shift2-behaviour/b02/6",
+    "result": {
+      "ok": true,
+      "reasons": [],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": {
+        "files": [
+          "server/routes/blocklist.test.ts"
+        ],
+        "exit": 0,
+        "changedLines": {
+          "total": 18,
+          "uncovered": []
+        }
+      }
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/routes/blocklist.test.ts"
+      ],
+      "exit": 0,
+      "changedLines": {
+        "total": 18,
+        "uncovered": []
+      }
+    }
+  },
+  "repairReasons": [
+    [
+      "no test runs these changed lines: server/routes/blocklist.ts:31, server/routes/blocklist.ts:32, server/routes/blocklist.ts:33, server/routes/blocklist.ts:34, server/routes/blocklist.ts:35, server/routes/blocklist.ts:36, server/routes/blocklist.ts:37, server/routes/blocklist.ts:153, server/routes/blocklist.ts:154, server/routes/blocklist.ts:156, server/routes/blocklist.ts:157, server/routes/blocklist.ts:158, server/routes/blocklist.ts:159, server/routes/blocklist.ts:160, server/routes/blocklist.ts:161, server/routes/blocklist.ts:162, server/routes/blocklist.ts:226. Add tests that run them and check the result, in server/routes/blocklist.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+    ],
+    [
+      "no test runs these changed lines: server/routes/blocklist.ts:156, server/routes/blocklist.ts:157, server/routes/blocklist.ts:158, server/routes/blocklist.ts:159, server/routes/blocklist.ts:160, server/routes/blocklist.ts:161, server/routes/blocklist.ts:162. Add tests that run them and check the result, in server/routes/blocklist.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+    ]
+  ],
+  "repaired": {
+    "id": "shift2-behaviour/b02/5",
+    "ok": true
+  },
+  "baseSha": "587f85e1abbb7383e368410ac32c9a2a13c8857a",
+  "landed": {
+    "status": "committed",
+    "sha": "cfc93f287533e13ea1570110e466fff1f24ccd8d"
+  },
+  "scan": {
+    "id": "shift2-behaviour/b02/8",
+    "sonar": {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "98.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "issues": [],
+      "analysisId": "855e5e1d-5818-4c0b-be8b-e3ad7dd832d3",
+      "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=5",
+      "rounds": 0
+    }
+  },
+  "gateHistory": [
+    {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "issues": [],
+      "analysisId": "855e5e1d-5818-4c0b-be8b-e3ad7dd832d3"
+    }
+  ],
+  "sonar": {
+    "status": "OK",
+    "reason": "quality gate passed",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "98.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "855e5e1d-5818-4c0b-be8b-e3ad7dd832d3",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=5",
+    "rounds": 0
+  }
+}

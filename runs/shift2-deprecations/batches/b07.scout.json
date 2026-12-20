@@ -1,0 +1,52 @@
+{
+  "package": "typeorm",
+  "total": 6,
+  "inTests": 3,
+  "bySymbol": {
+    "FindOptionsSelectByString (type alias)": 6
+  },
+  "hits": [
+    {
+      "file": "server/routes/user/index.ts",
+      "line": 767,
+      "col": 17,
+      "symbol": "FindOptionsSelectByString (type alias)",
+      "test": false
+    },
+    {
+      "file": "server/routes/user/index.ts",
+      "line": 801,
+      "col": 19,
+      "symbol": "FindOptionsSelectByString (type alias)",
+      "test": false
+    },
+    {
+      "file": "server/routes/user/index.ts",
+      "line": 987,
+      "col": 15,
+      "symbol": "FindOptionsSelectByString (type alias)",
+      "test": false
+    },
+    {
+      "file": "server/routes/user/usersettings.test.ts",
+      "line": 317,
+      "col": 15,
+      "symbol": "FindOptionsSelectByString (type alias)",
+      "test": true
+    },
+    {
+      "file": "server/routes/user/usersettings.test.ts",
+      "line": 359,
+      "col": 15,
+      "symbol": "FindOptionsSelectByString (type alias)",
+      "test": true
+    },
+    {
+      "file": "server/routes/user/usersettings.test.ts",
+      "line": 379,
+      "col": 15,
+      "symbol": "FindOptionsSelectByString (type alias)",
+      "test": true
+    }
+  ]
+}

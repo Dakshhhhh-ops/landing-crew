@@ -1,0 +1,30 @@
+{"ts":"2026-12-20T14:02:49.643Z","night":"shift2-compile-errors","event":"scout.planned","deprecatedUses":2,"batches":1}
+{"ts":"2026-12-20T14:02:50.154Z","night":"shift2-compile-errors","event":"night.started","repo":"C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\landing-crew\\work\\seerr-up","head":"96fa704"}
+{"ts":"2026-12-20T14:02:50.290Z","night":"shift2-compile-errors","event":"handoff","from":"scout","to":"migrator","batch":"b01","text":"2 TypeScript errors in 2 files","id":"shift2-compile-errors/b01/1","evidence":[]}
+{"ts":"2026-12-20T14:02:50.322Z","night":"shift2-compile-errors","event":"checkpoint","phase":"after_superstep","superstep":0,"next":["scout"]}
+{"ts":"2026-12-20T14:02:50.398Z","night":"shift2-compile-errors","event":"checkpoint","phase":"after_superstep","superstep":1,"next":["migrate_b01"]}
+{"ts":"2026-12-20T14:02:51.562Z","night":"shift2-compile-errors","event":"migrate.started","batch":"b01","files":["server/datasource.ts","server/utils/nestedTransaction.ts"],"uses":2,"attempt":1,"model":"gpt-6-luna","resume":null}
+{"ts":"2026-12-20T14:03:05.507Z","night":"shift2-compile-errors","event":"migrate.session","batch":"b01","session":"sess_ece1cca3068e5e1f"}
+{"ts":"2026-12-20T14:03:41.518Z","night":"shift2-compile-errors","event":"migrate.done","batch":"b01","model":"gpt-6-luna","exit":0,"classification":"success","session":"sess_ece1cca3068e5e1f","changed":["server/datasource.ts","server/utils/nestedTransaction.ts"]}
+{"ts":"2026-12-20T14:03:41.556Z","night":"shift2-compile-errors","event":"handoff","from":"migrator","to":"verifier","batch":"b01","text":"2 files changed","id":"shift2-compile-errors/b01/2","evidence":["tirion:sess_ece1cca3068e5e1f"]}
+{"ts":"2026-12-20T14:03:41.633Z","night":"shift2-compile-errors","event":"checkpoint","phase":"after_superstep","superstep":2,"next":["verify_b01"]}
+{"ts":"2026-12-20T14:22:09.670Z","night":"shift2-compile-errors","event":"verify.pass","batch":"b01","reasons":[]}
+{"ts":"2026-12-20T14:22:09.750Z","night":"shift2-compile-errors","event":"handoff","from":"verifier","to":"lander","batch":"b01","text":"checks passed, 20 test files run","id":"shift2-compile-errors/b01/3","evidence":["tirion:sess_ece1cca3068e5e1f"]}
+{"ts":"2026-12-20T14:22:09.821Z","night":"shift2-compile-errors","event":"checkpoint","phase":"after_superstep","superstep":3,"next":["land_b01"]}
+{"ts":"2026-12-20T14:22:47.796Z","night":"shift2-compile-errors","event":"land.committed","batch":"b01","status":"committed","sha":"2cdbfcd48a0d3974843cfec90e64d07c0794b1a6"}
+{"ts":"2026-12-20T14:22:47.836Z","night":"shift2-compile-errors","event":"handoff","from":"lander","to":"gate","batch":"b01","text":"commit 2cdbfcd4","id":"shift2-compile-errors/b01/4","evidence":["commit:2cdbfcd48a0d3974843cfec90e64d07c0794b1a6","tirion:sess_ece1cca3068e5e1f"]}
+{"ts":"2026-12-20T14:22:47.915Z","night":"shift2-compile-errors","event":"checkpoint","phase":"after_superstep","superstep":4,"next":["gate_b01"]}
+{"ts":"2026-12-20T14:22:57.139Z","night":"shift2-compile-errors","event":"gate.pull-request","number":5,"repo":"Dakshhhhh-ops/seerr"}
+{"ts":"2026-12-20T14:22:59.606Z","night":"shift2-compile-errors","event":"gate.started","batch":"b01","pullRequest":5,"round":0}
+{"ts":"2026-12-20T14:28:14.400Z","night":"shift2-compile-errors","event":"gate.done","batch":"b01","status":"OK","reason":"quality gate passed","issues":0,"rounds":0}
+{"ts":"2026-12-20T14:28:14.442Z","night":"shift2-compile-errors","event":"handoff","from":"gate","to":"herald","batch":"b01","text":"SonarQube gate passed, 0 issues","id":"shift2-compile-errors/b01/5","evidence":["commit:2cdbfcd48a0d3974843cfec90e64d07c0794b1a6","tirion:sess_ece1cca3068e5e1f"]}
+{"ts":"2026-12-20T14:28:14.515Z","night":"shift2-compile-errors","event":"checkpoint","phase":"after_superstep","superstep":5,"next":["full_tests"]}
+{"ts":"2026-12-20T14:28:14.670Z","night":"shift2-compile-errors","event":"tests.full.started","head":"2cdbfcd48a0d3974843cfec90e64d07c0794b1a6"}
+{"ts":"2026-12-20T14:41:03.322Z","night":"shift2-compile-errors","event":"tests.full","status":"passed","head":"2cdbfcd48a0d3974843cfec90e64d07c0794b1a6","exit":0}
+{"ts":"2026-12-20T14:41:03.367Z","night":"shift2-compile-errors","event":"checkpoint","phase":"after_superstep","superstep":6,"next":["report"]}
+{"ts":"2026-12-20T14:41:03.671Z","night":"shift2-compile-errors","event":"handoff","from":"herald","to":"human","batch":"human","text":"READY FOR REVIEW: 1 of 1 batches landed, 0 refused, 0 deferred; read morning-report.md","id":"shift2-compile-errors/human/5","evidence":["commit:2cdbfcd48a0d3974843cfec90e64d07c0794b1a6"]}
+{"ts":"2026-12-20T14:41:03.716Z","night":"shift2-compile-errors","event":"report.written","verdict":"READY FOR REVIEW","reasons":["all 1 batch landed, verified and passed the SonarQube gate"],"fixed":2,"committed":1,"refused":0,"deferred":0,"unfinished":0,"activeMs":2293724}
+{"ts":"2026-12-20T14:41:03.748Z","night":"shift2-compile-errors","event":"checkpoint","phase":"after_superstep","superstep":7,"next":["final"]}
+{"ts":"2026-12-20T14:41:03.757Z","night":"shift2-compile-errors","event":"checkpoint","phase":"after_superstep","superstep":8,"next":[]}
+{"ts":"2026-12-20T14:41:03.763Z","night":"shift2-compile-errors","event":"checkpoint","phase":"finished","superstep":8,"next":[]}
+{"ts":"2026-12-20T14:41:03.768Z","night":"shift2-compile-errors","event":"night.finished","status":"succeeded","output":{"verdict":"READY FOR REVIEW","reasons":["all 1 batch landed, verified and passed the SonarQube gate"],"fixed":2,"committed":1,"refused":0,"deferred":0,"unfinished":0,"activeMs":2293724}}

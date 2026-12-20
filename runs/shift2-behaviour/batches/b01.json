@@ -1,0 +1,210 @@
+{
+  "id": "b01",
+  "attempts": 1,
+  "startSha": "2cdbfcd48a0d3974843cfec90e64d07c0794b1a6",
+  "sessionId": "sess_f692b7401c6eded6",
+  "usage": {
+    "input": 166172,
+    "output": 2226,
+    "requests": 10
+  },
+  "sessionUsage": {
+    "id": "sess_f692b7401c6eded6",
+    "input": 166172,
+    "output": 2226,
+    "requests": 10
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_f692b7401c6eded6",
+    "changedFiles": [
+      "server/routes/settings/discover.ts"
+    ],
+    "usage": {
+      "input": 166172,
+      "output": 2226,
+      "requests": 10
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "behaviour": [
+    {
+      "id": "slider-create-without-id",
+      "kind": "loud",
+      "seerrSource": "server/routes/settings/discover.ts:19",
+      "old": "result.status = 200; result.body = [{\"type\":3,\"title\":\"mine\",\"data\":\"1\",\"enabled\":true}]; state.discover_slider.2 = {\"id\":3,\"type\":3,\"order\":0,\"isBuiltIn\":0,\"enabled\":1,\"title\":\"mine\",\"data\":\"1\",\"createdAt\":\"<now>\",\"updatedAt\":\"<now>\"}",
+      "new": "result.status = 500; result.body = {\"message\":\"Undefined value encountered in property 'DiscoverSlider.id' of a where condition. Set 'invalidWhereValuesBehavior.undefined' to 'ignore' in connection options to skip properties with undef; state.discover_slider.2 = missing",
+      "patched": "result.status = 200; result.body = [{\"type\":3,\"title\":\"mine\",\"data\":\"1\",\"enabled\":true}]; state.discover_slider.2 = {\"id\":3,\"type\":3,\"order\":0,\"isBuiltIn\":0,\"enabled\":1,\"title\":\"mine\",\"data\":\"1\",\"createdAt\":\"<now>\",\"updatedAt\":\"<now>\"}"
+    }
+  ],
+  "checked": {
+    "id": "shift2-behaviour/b01/2",
+    "result": {
+      "ok": true,
+      "reasons": [],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": {
+        "files": [],
+        "exit": null,
+        "reason": "no related tests"
+      }
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [],
+      "exit": null,
+      "reason": "no related tests"
+    }
+  },
+  "baseSha": "2cdbfcd48a0d3974843cfec90e64d07c0794b1a6",
+  "landed": {
+    "status": "committed",
+    "sha": "587f85e1abbb7383e368410ac32c9a2a13c8857a"
+  },
+  "scan": {
+    "id": "shift2-behaviour/b01/4",
+    "sonar": {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "97.2"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "issues": [],
+      "analysisId": "47c1783d-17c6-459b-8cb8-09c761806ffb",
+      "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=5",
+      "rounds": 0
+    }
+  },
+  "gateHistory": [
+    {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "issues": [],
+      "analysisId": "47c1783d-17c6-459b-8cb8-09c761806ffb"
+    }
+  ],
+  "sonar": {
+    "status": "OK",
+    "reason": "quality gate passed",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "97.2"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "47c1783d-17c6-459b-8cb8-09c761806ffb",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=5",
+    "rounds": 0
+  }
+}

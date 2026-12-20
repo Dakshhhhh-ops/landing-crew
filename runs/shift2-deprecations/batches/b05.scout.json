@@ -1,0 +1,193 @@
+{
+  "package": "typeorm",
+  "total": 26,
+  "inTests": 18,
+  "bySymbol": {
+    "FindOptionsRelationByString (type alias)": 15,
+    "FindOptionsSelectByString (type alias)": 11
+  },
+  "hits": [
+    {
+      "file": "server/lib/scanners/sonarr/sonarr.test.ts",
+      "line": 340,
+      "col": 20,
+      "symbol": "FindOptionsRelationByString (type alias)",
+      "test": true
+    },
+    {
+      "file": "server/lib/scanners/sonarr/sonarr.test.ts",
+      "line": 370,
+      "col": 20,
+      "symbol": "FindOptionsRelationByString (type alias)",
+      "test": true
+    },
+    {
+      "file": "server/lib/scanners/sonarr/sonarr.test.ts",
+      "line": 400,
+      "col": 20,
+      "symbol": "FindOptionsRelationByString (type alias)",
+      "test": true
+    },
+    {
+      "file": "server/lib/scanners/sonarr/sonarr.test.ts",
+      "line": 450,
+      "col": 20,
+      "symbol": "FindOptionsRelationByString (type alias)",
+      "test": true
+    },
+    {
+      "file": "server/lib/scanners/sonarr/sonarr.test.ts",
+      "line": 484,
+      "col": 20,
+      "symbol": "FindOptionsRelationByString (type alias)",
+      "test": true
+    },
+    {
+      "file": "server/lib/scanners/sonarr/sonarr.test.ts",
+      "line": 559,
+      "col": 20,
+      "symbol": "FindOptionsRelationByString (type alias)",
+      "test": true
+    },
+    {
+      "file": "server/lib/scanners/sonarr/sonarr.test.ts",
+      "line": 565,
+      "col": 20,
+      "symbol": "FindOptionsRelationByString (type alias)",
+      "test": true
+    },
+    {
+      "file": "server/lib/scanners/sonarr/sonarr.test.ts",
+      "line": 691,
+      "col": 20,
+      "symbol": "FindOptionsRelationByString (type alias)",
+      "test": true
+    },
+    {
+      "file": "server/lib/scanners/sonarr/sonarr.test.ts",
+      "line": 727,
+      "col": 20,
+      "symbol": "FindOptionsRelationByString (type alias)",
+      "test": true
+    },
+    {
+      "file": "server/lib/scanners/sonarr/sonarr.test.ts",
+      "line": 1143,
+      "col": 20,
+      "symbol": "FindOptionsRelationByString (type alias)",
+      "test": true
+    },
+    {
+      "file": "server/lib/scanners/sonarr/sonarr.test.ts",
+      "line": 1171,
+      "col": 20,
+      "symbol": "FindOptionsRelationByString (type alias)",
+      "test": true
+    },
+    {
+      "file": "server/lib/scanners/sonarr/sonarr.test.ts",
+      "line": 1216,
+      "col": 22,
+      "symbol": "FindOptionsRelationByString (type alias)",
+      "test": true
+    },
+    {
+      "file": "server/lib/scanners/sonarr/sonarr.test.ts",
+      "line": 1302,
+      "col": 20,
+      "symbol": "FindOptionsRelationByString (type alias)",
+      "test": true
+    },
+    {
+      "file": "server/lib/scanners/sonarr/sonarr.test.ts",
+      "line": 1371,
+      "col": 20,
+      "symbol": "FindOptionsRelationByString (type alias)",
+      "test": true
+    },
+    {
+      "file": "server/lib/scanners/sonarr/sonarr.test.ts",
+      "line": 1409,
+      "col": 20,
+      "symbol": "FindOptionsRelationByString (type alias)",
+      "test": true
+    },
+    {
+      "file": "server/lib/settings/migrations/0002_migrate_apitokens.ts",
+      "line": 18,
+      "col": 15,
+      "symbol": "FindOptionsSelectByString (type alias)",
+      "test": false
+    },
+    {
+      "file": "server/routes/discover.ts",
+      "line": 952,
+      "col": 15,
+      "symbol": "FindOptionsSelectByString (type alias)",
+      "test": false
+    },
+    {
+      "file": "server/routes/settings/index.ts",
+      "line": 314,
+      "col": 15,
+      "symbol": "FindOptionsSelectByString (type alias)",
+      "test": false
+    },
+    {
+      "file": "server/routes/settings/index.ts",
+      "line": 398,
+      "col": 13,
+      "symbol": "FindOptionsSelectByString (type alias)",
+      "test": false
+    },
+    {
+      "file": "server/routes/settings/index.ts",
+      "line": 462,
+      "col": 13,
+      "symbol": "FindOptionsSelectByString (type alias)",
+      "test": false
+    },
+    {
+      "file": "server/routes/user/index.ts",
+      "line": 767,
+      "col": 17,
+      "symbol": "FindOptionsSelectByString (type alias)",
+      "test": false
+    },
+    {
+      "file": "server/routes/user/index.ts",
+      "line": 801,
+      "col": 19,
+      "symbol": "FindOptionsSelectByString (type alias)",
+      "test": false
+    },
+    {
+      "file": "server/routes/user/index.ts",
+      "line": 987,
+      "col": 15,
+      "symbol": "FindOptionsSelectByString (type alias)",
+      "test": false
+    },
+    {
+      "file": "server/routes/user/usersettings.test.ts",
+      "line": 317,
+      "col": 15,
+      "symbol": "FindOptionsSelectByString (type alias)",
+      "test": true
+    },
+    {
+      "file": "server/routes/user/usersettings.test.ts",
+      "line": 359,
+      "col": 15,
+      "symbol": "FindOptionsSelectByString (type alias)",
+      "test": true
+    },
+    {
+      "file": "server/routes/user/usersettings.test.ts",
+      "line": 379,
+      "col": 15,
+      "symbol": "FindOptionsSelectByString (type alias)",
+      "test": true
+    }
+  ]
+}
