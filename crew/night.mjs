@@ -30,7 +30,7 @@
 // repo, opened by the crew (or given with --pr <number>). Needs SONAR_TOKEN, SONAR_PROJECT_KEY and SONAR_ORGANIZATION.
 // Env: TIRION_CMD (default "tirion"; "|" separates a program from its leading args),
 //      LANDING_CREW_SPEND_FILE (default ~/.landing-crew-spend.json)
-import { spawn, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -39,7 +39,7 @@ import {
   AgentWorkflowRunner,
   FileOmegaDurableTaskJournalStore,
   FileSubagentSessionStore,
-  NoopSandbox,
+  LocalSandbox,
   OmegaRuntime,
   ProviderRegistry,
   SubagentSupervisor,
@@ -57,6 +57,7 @@ import { waitForNetwork } from './network.mjs';
 import { classify, providerState, reserve, routesOf, settle } from './providers.mjs';
 import { renderReport } from './report.mjs';
 import { toSonar } from './sonar-external.mjs';
+import { nightTrace } from './trace.mjs';
 import { sonarGate, sonarMeasures, sonarRule, tirionFixPrompt } from './sonar-gate.mjs';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
@@ -422,62 +423,63 @@ function addUsage(j, res) {
 }
 
 // Tirion runs as a worker of Omega's SubagentSupervisor, which keeps a record of every call in tirion-workers.json
-// and marks the one that was running when the night died. The process itself is started by us, because the crew needs
-// three things Omega's own command runner does not do: save the session id the moment it is printed, stop a call that
-// only repeats provider retries, and keep the SonarQube token out of it.
-class TirionHost extends NoopSandbox {
-  constructor(cfg, env, onSession) { super(); Object.assign(this, { cfg, env, onSession }); }
+// and marks the one that was running when the night died. Omega's CommandSubagentRunner starts it in a LocalSandbox:
+// stderr streams to us chunk by chunk (the session id is saved the moment it is printed), our signal stops a call that
+// only repeats provider retries, and the sandbox passes only the env we hand it (Tirion's keys in, SONAR_TOKEN out).
+const SPAWNED = Symbol.for('omega.sandbox.spawn-observer'); // Omega tells this callback the pid it started (sandbox.js:6227-6239)
+class TirionSandbox extends LocalSandbox {
+  constructor(cfg) {
+    // shared: Tirion keeps the host's TMP/TEMP; timeoutMs: the local sandbox otherwise caps every command at 30 s
+    super({ mode: 'local', root: cfg.repo, tempDirectory: 'shared', timeoutMs: (cfg.tirionTimeout + 120) * 1000 });
+    this.cfg = cfg;
+  }
 
-  async run({ command, args, env, signal }) {
-    const { status, error, stderr, stalled, timedOut } = await runTirion(this.cfg, command, args, { ...this.env, ...env }, this.onSession, signal);
-    this.r = { status, error, stderr, stalled };
-    return { exitCode: status ?? -1, stdout: '', stderr: error ? `${error.message}\n${stderr}` : stderr, timedOut };
+  run(command) {
+    return super.run({ ...command, [SPAWNED]: ({ pid }) => { this.pid = pid; writeFileSync(workerFile(this.cfg), JSON.stringify({ pid, at: new Date().toISOString() })); } });
   }
 }
 
+const workerFile = (cfg) => join(cfg.runDir, 'tirion-process.json');
 async function superviseTirion(cfg, batch, cmd, args, env, onSession, sessionId) {
   const supervisorId = `landing-crew-${cfg.night}`;
   if (!cfg.supervisor) {
     cfg.supervisor = new SubagentSupervisor({ supervisorId, store: new FileSubagentSessionStore(join(cfg.runDir, 'tirion-workers.json')) });
     for (const w of await cfg.supervisor.sweepStaleSessions('the night stopped while this call was running')) log(cfg, 'tirion.interrupted', { batch: w.metadata.batch, worker: w.id });
   }
-  const host = new TirionHost(cfg, env, onSession);
+  const sandbox = new TirionSandbox(cfg);
+  const stop = new AbortController();
+  let stderr = '';
+  let stalled = false;
+  let stall;
   const worker = await cfg.supervisor.start({
     task: `${batch.id}: ${sessionId ? 'resume' : 'start'}`,
     stdin: '',
-    sandbox: host,
+    sandbox,
+    // Tirion ends itself at --timeout; this one is for a Tirion that hangs.
     timeoutMs: (cfg.tirionTimeout + 120) * 1000,
+    env,
+    signal: stop.signal,
+    traceValueFree: true, // the trace names the program only, never the prompt in its args
+    trace: cfg.trace?.sink,
     metadata: { batch: batch.id, resumed: sessionId ?? null },
     profile: { id: 'tirion', name: 'Tirion', runtime: 'code-agent', command: cmd, args, cwd: cfg.repo },
-  });
-  const done = await cfg.supervisor.wait(worker.id);
-  if (!host.r) throw new Error(`Omega did not start Tirion for ${batch.id}: ${done.message ?? done.error}`);
-  return host.r;
-}
-
-// Run Tirion, streaming stderr so the session id is captured the moment it is printed.
-const workerFile = (cfg) => join(cfg.runDir, 'tirion-process.json');
-function runTirion(cfg, cmd, args, env, onSession, signal) {
-  return new Promise((resolveRun) => {
-    // Tirion ends itself at --timeout; the timeout here is for one that hangs.
-    const child = spawn(cmd, args, { cwd: cfg.repo, env, stdio: ['ignore', 'ignore', 'pipe'], timeout: (cfg.tirionTimeout + 120) * 1000, signal });
-    if (child.pid) writeFileSync(workerFile(cfg), JSON.stringify({ pid: child.pid, at: new Date().toISOString() }));
-    const done = (r) => { clearTimeout(stall); rmSync(workerFile(cfg), { force: true }); resolveRun({ ...r, timedOut: child.killed && !stalled }); };
-    let stderr = '';
-    let stalled = false;
-    let stall;
-    child.stderr.setEncoding('utf8');
-    child.stderr.on('data', (chunk) => {
+    onStderrChunk: (chunk) => {
       stderr += chunk;
       // Tirion announces a provider retry once, then keeps asking (58 times in 2 minutes) until --timeout.
       clearTimeout(stall);
-      if (/provider retry \d+/.test(chunk)) stall = setTimeout(() => { stalled = true; child.kill(); }, cfg.retryStall * 1000);
+      if (/provider retry \d+/.test(chunk)) stall = setTimeout(() => { stalled = true; stop.abort('only provider retries'); }, cfg.retryStall * 1000);
       const m = /tirion: session (sess_[A-Za-z0-9]+)/.exec(stderr);
       if (m) onSession(m[1]);
-    });
-    child.on('error', (error) => done({ status: null, error, stderr }));
-    child.on('close', (status) => done({ status, stderr, stalled }));
+    },
   });
+  const done = await cfg.supervisor.wait(worker.id);
+  clearTimeout(stall);
+  rmSync(workerFile(cfg), { force: true });
+  const r = done.result;
+  if (!r) throw new Error(`Omega did not start Tirion for ${batch.id}: ${done.error}`);
+  // a killed Tirion has no exit status; one that never started has no pid and Omega's spawn error in its stderr
+  if (!sandbox.pid && !r.cancelled) return { status: null, error: Object.assign(new Error(r.stderr), { syscall: `spawn ${cmd}` }), stderr, timedOut: false };
+  return { status: r.cancelled || r.timedOut ? null : r.exitCode, stderr, stalled, timedOut: r.timedOut };
 }
 
 // A killed night can leave its Tirion running. It still holds the session and may still write files, so wait for it to end.
@@ -882,6 +884,7 @@ export function nightWorkflow(cfg) {
 }
 
 function createRunner(cfg) {
+  cfg.trace ??= nightTrace(cfg.runDir);
   const tools = new ToolRegistry();
   // Every tool is idempotent per batch (each keeps its own journal under runs/<night>/batches),
   // so Omega may safely re-run one that was in flight when the night was killed.
@@ -904,7 +907,7 @@ function createRunner(cfg) {
   reg('report', 'Write the morning report.', {}, () => report(cfg));
 
   const ckpt = join(cfg.runDir, 'checkpoint.json');
-  const onEvent = (event) => {
+  const onEvent = async (event) => {
     if (event.kind !== 'workflow.checkpointed') return;
     writeJsonAtomic(ckpt, { workflowRunId: event.workflowRunId, checkpoint: event.checkpoint });
     log(cfg, 'checkpoint', { phase: event.checkpoint.phase, superstep: event.checkpoint.superstep, next: event.checkpoint.nextNodeIds });
@@ -912,7 +915,7 @@ function createRunner(cfg) {
   // Omega's own durable tool journal: a restarted night replays succeeded tool steps
   // instead of re-running them (same runId across restarts).
   const journal = { runId: `landing-crew-${cfg.night}`, store: new FileOmegaDurableTaskJournalStore(join(cfg.runDir, 'tool-journal.json')) };
-  const runtime = new OmegaRuntime({ tools, providers: new ProviderRegistry(), journal });
+  const runtime = new OmegaRuntime({ tools, providers: new ProviderRegistry(), journal, trace: cfg.trace.sink });
   return new AgentWorkflowRunner({ runtime, journal, agents: [], onEvent });
 }
 

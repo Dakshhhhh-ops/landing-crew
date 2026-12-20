@@ -2,7 +2,7 @@
 
 Landing Crew uses `@future-agi/omega-core` 1.4.2, pinned in `package.json`. Omega makes a night durable. A night can be killed at any moment, and the same command picks it up again. Nothing that already finished runs twice, and no handoff between roles is lost or repeated.
 
-Line numbers in our code are those of commit `ccc61ec`. Omega's are in `node_modules/@future-agi/omega-core/dist/`.
+Line numbers in our code are those of commit `ccc61ec`, except where a function is named instead. Omega's are in `node_modules/@future-agi/omega-core/dist/`.
 
 ## What we use, and what it gives us
 
@@ -39,7 +39,7 @@ The `runId` stays the same across restarts, and that same id resumes the run (`t
 | `SubagentSupervisor` with `FileSubagentSessionStore` | `crew/night.mjs:407-424` | **Supervision.** Every Tirion call is an Omega worker session, recorded in `tirion-workers.json`. That file is encrypted at rest, AES-256-GCM, with the key in `~/.omega/store.key` or `OMEGA_STORE_KEY`. It is written to a tmp file, then renamed (`subagents.js:298-302`). |
 | `SubagentSupervisor.start` and `wait` | `crew/night.mjs:414-422` | Starts one Tirion call with its metadata (batch, resumed session) and a total time limit, then waits for it. |
 | `SubagentSupervisor.sweepStaleSessions` | `crew/night.mjs:411` | When a night restarts, any worker that was still running when the last night died is marked `failed` (`subagents.js:529`, `canSweepRecord` at `:573-584`). We log that as `tirion.interrupted`. |
-| `NoopSandbox` | `crew/night.mjs:397` | The base class of `TirionHost`. Our `run()` replaces the one that refuses to run anything (`sandbox.js:188-194`). See the next section for why. |
+| `LocalSandbox`, run by Omega's `CommandSubagentRunner` | `TirionSandbox` and `superviseTirion` in `crew/night.mjs` | **Omega starts Tirion.** Omega spawns the process, streams its stderr to us, enforces the total time limit and kills it when we abort. See "How Tirion is started" below. |
 
 ### Roles hand work over through a mailbox
 
@@ -81,39 +81,23 @@ The test uses a stand-in for Tirion and needs no keys.
 - A second copy refuses to start.
 - After 5 failed restarts in a row, the watchdog gives up.
 
-## Why our code starts the Tirion process
+## How Tirion is started
 
-`crew/night.mjs:393-396` says Omega's own command runner cannot do three things. I read the Omega source to check each one. **Two of the three are wrong, and the third is only half right.**
+In the 6-hour shifts, our own `TirionHost` (a `NoopSandbox` with its own `spawn`) started Tirion, and Omega only recorded each call. The comment over it said Omega's runner could not do three things. Reading the Omega source showed that was wrong, so Tirion now runs in Omega's `LocalSandbox`, started by `CommandSubagentRunner` through `SubagentSupervisor.start`:
 
-**1. "Save the session id the moment it is printed": wrong.**
+| What we need | How Omega does it |
+|---|---|
+| Save Tirion's session id the moment it is printed | `onStderrChunk` is "called with each chunk of standard error as it arrives, before the command finishes" (`types.d.ts:2020-2021`). We match `tirion: session sess_...` in it. |
+| Stop a call that only repeats provider retries | Our `onStderrChunk` starts a timer after a `provider retry N` line. If nothing else comes within `--retry-stall` seconds, it aborts the run's `signal`. Omega kills the child (`sandbox.js:5013-5020`) and records the worker as `cancelled` (`subagents.js:687-688`). The rule itself is ours: Omega has no idle timer for commands. |
+| Stop a Tirion that hangs | `timeoutMs` on the policy and on the call: SIGTERM, then SIGKILL 1.5 s later (`sandbox.js:5004-5012`). Without it the local sandbox stops every command after 30 s (`types.d.ts:2002-2005`). |
+| Keep the SonarQube token away from Tirion | `LocalSandbox` does not inherit the host environment. It starts from `PATH`, `HOME`, `TMPDIR`, `TMP`, `TEMP`, `SystemRoot` and `WINDIR` (`sandbox.js:534-537`) and adds only the `env` we pass: Tirion's model keys, never `SONAR_TOKEN`. |
 
-Omega streams a command's output while it runs:
+Two small things stay ours:
 
-- `SubagentRunInput` has `onStdoutChunk` and `onStderrChunk` (`subagents.d.ts:58-59`).
-- `CommandSubagentRunner` hands both to the sandbox command (`subagents.js:680-681`), then calls `input.sandbox.run(command)` (`:683`).
-- The command type says: "Called with each chunk of standard error as it arrives, before the command finishes" (`types.d.ts:2020-2021`).
-- `LocalSandbox` wires them to the running child (`sandbox.js:485-486`, `:4973-4974`).
+- `tempDirectory: 'shared'`, so Tirion keeps the host's temp folder.
+- Omega's spawn observer (`sandbox.js:6227-6239`) gives us the pid, which we save in `runs/<night>/tirion-process.json`. A restarted night reads that file and waits for a Tirion left over from the killed one before it resumes the same session.
 
-**2. "Stop a call that only repeats provider retries": half right.**
-
-Omega has no timer for "no useful output for N seconds". A command has only a total `timeoutMs`, which sends SIGTERM and then SIGKILL 1.5 s later (`sandbox.js:5004-5012`). The `idleTimeoutMs` options elsewhere in Omega are for HTTP and queue workers.
-
-But the stall rule does not need its own spawn. A stderr callback that aborts the run's `signal` would do the same job: Omega kills the child on abort (`sandbox.js:5013-5020`) and records the worker as `cancelled` (`subagents.js:687-688`). `SubagentSupervisor.cancel` also exists (`subagents.js:507`). The rule itself is ours either way: after a `provider retry N` line, stop the call if nothing else comes within `--retry-stall` seconds (`crew/night.mjs:441-443`).
-
-**3. "Keep the SonarQube token out of it": wrong.**
-
-`LocalSandbox` does not inherit the host environment:
-
-- It starts from `PATH`, `HOME`, `TMPDIR`, `TMP`, `TEMP`, `SystemRoot` and `WINDIR` only (`sandbox.js:534-537`, `:5600-5608`).
-- It adds only what the policy's `env` or `secretEnv`, or the command's own `env`, names (`types.d.ts:1278-1288`).
-- Even with `inheritEnv: true`, it removes provider and server credentials (`child-env-scrub.js:70-82`).
-
-So Omega keeps tokens out by default. If we switched, Tirion's own model keys would have to be listed in `secretEnv`.
-
-**Why we really start it ourselves.** `TirionHost` came first, and it is what ran the 6-hour shifts. Omega still records every call, sweeps stale ones and limits each one's total time. Moving to `LocalSandbox` with `onStderrChunk`, an `AbortController` and `secretEnv` looks like a small change. It has not been tried, and these points need checking first:
-
-- `LocalSandbox` starts a program directly, never through a shell (`types.d.ts:1998`), and checks it against a command allow-list (`types.d.ts:1290-1295`). Our own spawn has the same no-shell limit.
-- Its default timeout, when none is given, is 30 s (`types.d.ts:2002-2005`).
+`npm run test:all` runs these paths with the stand-in Tirion: a kill in the middle of a batch, the stall rule, the hang timeout and a Tirion that cannot start.
 
 ## Tracing
 
@@ -125,11 +109,10 @@ Omega 1.4.2 has tracing built in:
 - **A `trace` option** on `OmegaRuntime` (`runtime.d.ts:641-645`) and on `SubagentSupervisor.start` (`subagents.d.ts:40`).
 - **Workflow event kinds** in its trace type: `workflow.step.started`, `workflow.step.retrying`, `workflow.step.finished`, `workflow.step.failed` and `workflow.checkpointed` (`types.d.ts:2263`).
 
-`crew/trace.mjs` sends all three sources to one `FileTraceSink` in `runs/<night>/trace.json`:
+`crew/trace.mjs` makes one `FileTraceSink` in `runs/<night>/trace.json` and hands it to both:
 
-- the runtime's tool events;
-- the supervisor's events for each Tirion worker;
-- the workflow runner's step events.
+- `OmegaRuntime`, which records the tool events and the workflow runner's step events;
+- `SubagentSupervisor.start`, which records each Tirion worker. `traceValueFree: true` keeps the prompt out of the trace; only the program name is recorded.
 
 ## Limits we have seen
 
