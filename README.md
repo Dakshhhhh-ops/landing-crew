@@ -10,7 +10,7 @@ First target: [seerr-team/seerr#3660](https://github.com/seerr-team/seerr/pull/3
 
 Adding a title that is already blocklisted used to answer "Item already blocklisted" (412). After the upgrade it answers "Something wrong" (409). The code compiles in both cases. The new database driver that TypeORM 1.x requires reports errors in a different shape, so seerr's check for duplicates stops matching.
 
-Landing Crew runs seerr's own routes on both versions and compares the answers: 38 scenarios, 7 differences. The comparison uses fixes we wrote by hand, to prove the cause. Having Tirion fix them is phase 4 of the [shift](#a-whole-shift). In a rehearsal its own fix brought the blocklist answer back to 412, but that batch was refused for another difference, so the fix has not landed yet. Details and limits: [docs/behaviour-findings.md](docs/behaviour-findings.md).
+Landing Crew runs seerr's own routes on both versions and compares the answers: 38 scenarios, 7 differences. The comparison uses fixes we wrote by hand, to prove the cause. Having Tirion fix them is phase 4 of the [shift](#a-whole-shift). In the [6-hour run](#the-6-hour-run) its own fix brought the blocklist answer back to 412 and landed. Details and limits: [docs/behaviour-findings.md](docs/behaviour-findings.md).
 
 ## The crew
 
@@ -116,7 +116,7 @@ node --env-file=.env crew/night.mjs \
 
 ## A whole shift
 
-[crew/shift.mjs](crew/shift.mjs) runs these phases one after another. The seerr shift is [shifts/shift1.json](shifts/shift1.json).
+[crew/shift.mjs](crew/shift.mjs) runs these phases one after another. The seerr shift is [shifts/shift2.json](shifts/shift2.json).
 
 1. **Deprecations**, on the old TypeORM version, where the app still works.
 2. **Bump** to TypeORM 1.1.4 and the new driver.
@@ -132,6 +132,27 @@ node --env-file=.env crew/watchdog.mjs shifts/<shift>.json runs/<shift>
 
 If the shift ends before it is done, [crew/watchdog.mjs](crew/watchdog.mjs) writes the reason to the log and runs the same command again after 30 seconds, then 60, 120 and so on, at most 5 times in a row. When the internet is down the crew checks every 30 seconds and goes on once it is back; that time is not counted as work. Locks make sure that a shift, or two nights in one checkout, never run twice at once. The watchdog dies with the terminal that started it, so use one that stays open.
 
+## The 6-hour run
+
+`shift2` worked on seerr without a stop from 18:10 to past 00:10 IST on 20 December 2026 (12:40 to 18:40 UTC). Nobody touched the crew in that time and the watchdog had nothing to restart. The proof is [the log](runs/shift2/night-shift.log), from line 76 on. The longest silence in it is 21.5 minutes, while seerr's tests ran.
+
+| Phase | Result | Report |
+|---|---|---|
+| Deprecations | 9 of 9 batches landed, all 72 deprecated uses gone | [READY FOR REVIEW](runs/shift2-deprecations/morning-report.md) |
+| Compile errors | 1 of 1 landed; 2 errors were left after the bump, 76 without phase 1 | [READY FOR REVIEW](runs/shift2-compile-errors/morning-report.md) |
+| Behaviour | 2 of 3 landed, 1 refused | [NOT READY](runs/shift2-behaviour/morning-report.md) |
+| SonarQube bugs | 5 of 16 batches through the gate at the 6-hour mark, 13 of 47 bugs fixed; the run went on after that | |
+
+Every batch that landed passed SonarQube with 0 open issues, and seerr's whole test suite passed after each of the first three phases. Four of the deprecation batches had landed before these 6 hours began, so 13 landed inside them.
+
+What did not work:
+
+- **The upgrade is not finished.** The behaviour phase recorded 6 differences and 3 are unresolved. Approving a request for a show without a TVDB id still loses the season id after two repairs, so the Lander refused that batch. The fix for deleting a user was in the same batch and did not land either. Two others were bugs before the upgrade, so a person has to decide what is right.
+- One landed fix, in `settings/discover.ts`, has no test. The report asks a person to read it.
+- 11 of the 19 batches tried so far were sent back at least once, mostly because no test ran the changed lines. Once Tirion deleted lines from an existing test file; the Verifier sent it back.
+
+The same shift had stopped four times before those 6 hours, and none of that time is counted: it died with the terminal that had started it (20 December, about 00:02 IST), we stopped it by hand (04:05), we force-killed it in the middle of a Tirion call to test the watchdog (17:09, running again after 31 seconds), and the whole process tree ended without an error at 17:59, most likely because its console window was closed. It resumed at the next unfinished step each time.
+
 ## Logs
 
 Everything in [runs/](runs/) is raw output, failures included.
@@ -146,6 +167,7 @@ Everything in [runs/](runs/) is raw output, failures included.
 | [shift1](runs/shift1/) | Stopped by hand after 47 minutes: coverage of TypeScript was counted on the wrong lines, so good work was refused. Fixed since. |
 | [rehearsal](runs/rehearsal/) | The later phases on a free model. The daily quota ran out, so the batch was deferred. |
 | [rehearsal2](runs/rehearsal2/), [rehearsal3](runs/rehearsal3/) | A short practice without SonarQube, on a base where a script had already converted most old calls. Tirion fixed the 7 remaining compile errors and seerr's whole test suite passed on TypeORM 1.1.4, with the blocklist bug still in it. Then it tried that bug: see [What it found](#what-it-found). |
+| [shift2](runs/shift2/) | [The 6-hour run](#the-6-hour-run), with the stops before it. One folder for each phase: `runs/shift2-*`. |
 
 ## Limits
 
