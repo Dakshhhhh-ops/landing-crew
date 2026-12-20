@@ -48,7 +48,21 @@ handoff gate -> migrator b03: 2 SonarQube issues: ...
 
 The id of an answer follows from the id it answers, so a restarted night can see which work is already done and never sends, commits or pays for it twice. The morning report ends with the whole chain. To take over a night: `node crew/handoffs.mjs accept runs/<night>`.
 
-Tirion itself runs as a worker of Omega's `SubagentSupervisor`, which records every call in `tirion-workers.json` (encrypted by Omega) and marks the one that was cut off; the log says `tirion.interrupted`. We start the process ourselves under that supervisor, because Omega's own command runner cannot save the session id the moment it is printed or stop a call that only repeats provider retries. The code is in [crew/handoffs.mjs](crew/handoffs.mjs) and [crew/night.mjs](crew/night.mjs).
+### What Omega does here
+
+| Job | Done by |
+|---|---|
+| The night's steps, and resuming after a kill | Omega workflow runner: `defineWorkflow`, checkpoints, `runner.resume` |
+| Never running or paying for a finished step twice | Omega durable task journal |
+| Handoffs between roles | Omega agent mailbox |
+| Starting Tirion, streaming its output, time limits, stopping it | Omega `SubagentSupervisor` with its `LocalSandbox` command runner |
+| Knowing which Tirion call a kill cut off | Omega worker store (`tirion-workers.json`, encrypted by Omega); the log says `tirion.interrupted` |
+| A trace of the whole night | Omega `FileTraceSink`, in `runs/<night>/trace.json` |
+| Our own code | The roles' rules, the stall rule for Tirion's provider retries, the spend cap, the locks |
+
+Every morning report counts what resuming saved: how many times Omega resumed the night, how many finished steps it skipped, and how many Tirion calls or commits were repeated. So far in shift2, Omega resumed the nights 7 times and skipped 163 finished steps; 2 Tirion calls cut off by a kill were resumed in their own sessions, and 0 calls or commits were repeated. Details, with line numbers: [docs/omega.md](docs/omega.md).
+
+One limit we found: a step that was running at a kill keeps only its `started` record in Omega's journal, even after the resumed night finishes it. Our per-batch journal covers that.
 
 ## Pull the plug
 
