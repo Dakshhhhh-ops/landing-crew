@@ -1,0 +1,85 @@
+# Example only: it lives in docs/examples, so GitHub never runs it. Copy it to .github/workflows/ to use it.
+# NOT TESTED. See docs/run-overnight.md for what it assumes and what it does not do.
+name: landing-crew night
+
+on:
+  schedule:
+    - cron: '30 16 * * *' # 22:00 IST; GitHub may start a scheduled run late
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# never two nights at once: they would share the spend ledger
+concurrency:
+  group: landing-crew-night
+  cancel-in-progress: false
+
+jobs:
+  night:
+    runs-on: ubuntu-latest # hosted runners end a job after 6 hours; use a self-hosted runner for longer shifts
+    timeout-minutes: 350
+    env:
+      SHIFT: shifts/my-shift.json
+      RUN: runs/my-shift
+      LANDING_CREW_SPEND_FILE: ${{ github.workspace }}/state/spend.json
+      TIRION_CMD: tirion
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }} # only for --config-set luna
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      SONAR_PROJECT_KEY: ${{ secrets.SONAR_PROJECT_KEY }}
+      SONAR_ORGANIZATION: ${{ secrets.SONAR_ORGANIZATION }}
+      GH_TOKEN: ${{ secrets.CREW_GH_TOKEN }} # fine-grained token: contents + pull requests on the fork only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      # The spend cap only holds if the ledger outlives the runner.
+      - uses: actions/cache/restore@v4
+        with:
+          path: state
+          key: landing-crew-state-${{ github.run_id }}
+          restore-keys: landing-crew-state-
+
+      - name: Git identity and push access
+        # the crew drops *_TOKEN variables from the commands it runs, so git push needs a stored credential
+        run: |
+          git config --global user.name "landing-crew"
+          git config --global user.email "landing-crew@users.noreply.github.com"
+          git config --global credential.helper store
+          printf 'https://x-access-token:%s@github.com\n' "$GH_TOKEN" > ~/.git-credentials
+
+      - name: Tirion
+        run: command -v tirion || { echo "::error::install the Tirion CLI in this step"; exit 1; }
+
+      - name: The repo to upgrade
+        # match the --repo and --push-remote of every step in $SHIFT
+        run: |
+          git clone -q -o fork https://github.com/<you>/<fork> work/<repo>
+          cd work/<repo> && corepack enable && pnpm install --frozen-lockfile
+
+      - name: Shift
+        timeout-minutes: 320 # a kill here is safe: the next start resumes from the checkpoint
+        run: node crew/watchdog.mjs "$SHIFT" "$RUN"
+
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: state
+          key: landing-crew-state-${{ github.run_id }}
+
+      - name: Costs so far
+        if: always()
+        # add the night run folders (runs/<night>) after it to see landed batches next to the money
+        run: node crew/costs.mjs >> "$GITHUB_STEP_SUMMARY" || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: runs
+          path: runs/
+          retention-days: 30
