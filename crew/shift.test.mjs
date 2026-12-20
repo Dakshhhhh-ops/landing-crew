@@ -52,6 +52,7 @@ for (const tool of ['shift', 'watchdog']) appendFileSync('${mark}.second', spawn
   assert.equal(r.status, 0, r.stdout + r.stderr);
   const log = readFileSync(join(run, 'night-shift.log'), 'utf8');
   assert.equal(log.match(/only: started/g).length, 3, log);
+  assert.match(log, /watchdog: started \(pid \d+\)/);
   assert.match(log, /watchdog: shift ended \((exit \d+|killed by SIGKILL)\); restart 1 of 5/);
   assert.match(log, /died without an exit line \(pid \d+\); its last line was at 20/);
   assert.match(log, /only: finished with exit 1: Error: out of luck/);

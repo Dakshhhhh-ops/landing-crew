@@ -22,6 +22,7 @@ const log = (text) => {
   console.log(line);
 };
 takeLock(join(dir, 'watchdog.lock'), 'the watchdog of this shift');
+log(`started (pid ${process.pid})`); // every start is logged, so a restart made by hand shows up as a start with no restart line before it
 
 let stopping = false;
 process.on('SIGINT', () => { stopping = true; }); // Ctrl-C reaches the shift too
