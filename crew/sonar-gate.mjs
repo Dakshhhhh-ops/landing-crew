@@ -108,6 +108,34 @@ export function tirionFixPrompt(issues, files) {
   ].join('\n');
 }
 
+const METRICS = 'bugs,vulnerabilities,code_smells,coverage,duplicated_lines_density,violations';
+
+// The project's numbers on the main branch, or on one pull request. null if SonarQube could not be read within a minute.
+export async function sonarMeasures({ token, projectKey, hostUrl = 'https://sonarcloud.io', pullRequest }) {
+  const query = new URLSearchParams({ component: projectKey, metricKeys: METRICS, ...(pullRequest && { pullRequest: String(pullRequest) }) });
+  try {
+    const { component } = await getJson(`${hostUrl.replace(/\/$/, '')}/api/measures/component?${query}`, token, Date.now() + 60_000);
+    return Object.fromEntries(component.measures.map((m) => [m.metric, m.value]));
+  } catch {
+    return null;
+  }
+}
+
+// A rule's name and the start of its description as plain text, for a prompt. null if it could not be read.
+export async function sonarRule({ token, organization, hostUrl = 'https://sonarcloud.io', key }) {
+  const query = new URLSearchParams({ key, ...(organization && { organization }) });
+  try {
+    const { rule } = await getJson(`${hostUrl.replace(/\/$/, '')}/api/rules/show?${query}`, token, Date.now() + 60_000);
+    const html = rule.htmlDesc ?? rule.descriptionSections?.[0]?.content ?? '';
+    const text = html.replace(/<h\d>Why is this an issue\?<\/h\d>/i, '').replace(/<[^>]*>/g, ' ')
+      .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')
+      .replace(/\s+/g, ' ').trim();
+    return { name: rule.name, text: text.length > 400 ? `${text.slice(0, 400).replace(/\s\S*$/, '')}...` : text };
+  } catch {
+    return null;
+  }
+}
+
 // Parameters travel in the environment: no shell quoting, and the token is never on a command line.
 // It runs outside the repo so npx ignores the project's own package manager settings.
 function runScanner(cwd, timeoutMs, token, params) {

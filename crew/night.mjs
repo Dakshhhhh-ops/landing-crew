@@ -54,7 +54,7 @@ import { waitForNetwork } from './network.mjs';
 import { classify, providerState, reserve, routesOf, settle } from './providers.mjs';
 import { renderReport } from './report.mjs';
 import { toSonar } from './sonar-external.mjs';
-import { sonarGate, tirionFixPrompt } from './sonar-gate.mjs';
+import { sonarGate, sonarMeasures, sonarRule, tirionFixPrompt } from './sonar-gate.mjs';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
 const GUARD = /eslint-disable|@ts-ignore|@ts-expect-error|NOSONAR|:\s*any\b|\bas any\b|\.skip\(|\.only\(/;
@@ -96,6 +96,10 @@ export function parseArgs(argv) {
       prRepo: a['pr-repo'], prBase: a['pr-base'] ?? 'main', remote: a['push-remote'] ?? 'origin',
       token: process.env.SONAR_TOKEN, projectKey: process.env.SONAR_PROJECT_KEY, organization: process.env.SONAR_ORGANIZATION,
       hostUrl: process.env.SONAR_HOST_URL, pr: Number(a.pr) || null,
+    } : null,
+    // read-only SonarQube calls: before/after numbers for the report, rule texts for the prompt
+    sonar: process.env.SONAR_TOKEN && process.env.SONAR_PROJECT_KEY ? {
+      token: process.env.SONAR_TOKEN, projectKey: process.env.SONAR_PROJECT_KEY, organization: process.env.SONAR_ORGANIZATION, hostUrl: process.env.SONAR_HOST_URL,
     } : null,
     batchSize: num('batch-size', 5),
     tirionTimeout: num('tirion-timeout', 1800),
@@ -226,12 +230,27 @@ const scope = (cfg, batch) => (cfg.editUnder
   ? `The cause may be in another file. You may edit any file under ${cfg.editUnder}, but only add to test files; make the smallest change that fixes the cause, in every place it occurs.`
   : [`Edit only these files: ${batch.files.join(', ')}.`, ...(besideTests(batch.files).length ? [`You may also add tests, without removing any, in: ${besideTests(batch.files).join(', ')}.`] : [])].join('\n'));
 
-function prompt(cfg, batch) {
+// SonarQube's own text for the rules a batch breaks, fetched once per night (sonar-rules.json) so a resume asks again only for what failed.
+const RULE_KEY = /^\w+:S\d+$/;
+const rulesPath = (cfg) => join(cfg.runDir, 'sonar-rules.json');
+async function fetchRules(cfg, batch) {
+  if (!cfg.sonar) return;
+  const rules = readJson(rulesPath(cfg), {});
+  const missing = [...new Set(batch.hits.map((h) => h.symbol))].filter((k) => RULE_KEY.test(k) && !rules[k]);
+  if (!missing.length) return;
+  for (const key of missing) rules[key] = await sonarRule({ ...cfg.sonar, key });
+  writeJsonAtomic(rulesPath(cfg), rules);
+}
+
+export function prompt(cfg, batch) {
   const lines = batch.hits.map((h) => `- ${h.file}:${h.line} \`${h.symbol}\`: ${h.problem ?? cfg.guide[h.symbol]}`);
+  const rules = readJson(rulesPath(cfg), {});
+  const known = [...new Set(batch.hits.map((h) => h.symbol))].filter((k) => rules[k]);
   return [
     cfg.scoutCmd ? `Landing Crew batch ${batch.id}. ${scout(cfg).intro ?? `${cfg.pkg} was just upgraded to a new major version in this repository. Fix what that broke:`}`
       : `Landing Crew batch ${batch.id}. Migrate these deprecated ${cfg.pkg} uses to their replacements:`,
     ...lines,
+    ...(known.length ? ['What these SonarQube rules mean:', ...known.map((k) => `- ${k} (${rules[k].name}): ${rules[k].text}`)] : []),
     scope(cfg, batch),
     'Keep all other behaviour exactly the same. Never add eslint-disable, @ts-ignore, @ts-expect-error, NOSONAR or `any`; never skip, delete or weaken a test assertion.',
     'Do not run builds, tests or linters, and do not stage or commit; the crew verifies and commits your change itself.',
@@ -249,6 +268,7 @@ export async function migrate(cfg, batchId) {
   }
   if (j.migrated) { log(cfg, 'migrate.skip', { batch: batchId, reason: 'already migrated' }); return j.migrated; }
   const batch = batchOf(cfg, batchId);
+  await fetchRules(cfg, batch);
   const providers = providerState(cfg.runDir);
   const finish = (migrated) => {
     j.migrated = { sessionId: j.sessionId ?? null, changedFiles: changedFiles(cfg), usage: j.usage ?? null, ...migrated };
@@ -794,6 +814,25 @@ export function fullTests(cfg) {
   return result;
 }
 
+// ---------- SonarQube's numbers for the whole project: once when the night starts, again for the report ----------
+const measuresPath = (cfg) => join(cfg.runDir, 'sonar-measures.json');
+async function measureBefore(cfg) {
+  // never measured again: on a resume the "before" would already include the night's work
+  if (!cfg.sonar || existsSync(measuresPath(cfg))) return;
+  const before = await sonarMeasures(cfg.sonar);
+  writeJsonAtomic(measuresPath(cfg), { before });
+  log(cfg, 'sonar.measured', { when: 'before', ok: Boolean(before) });
+}
+async function measureAfter(cfg, events) {
+  const saved = readJson(measuresPath(cfg), {});
+  if (!cfg.sonar) return saved;
+  const pullRequest = cfg.gate?.pr ?? events.findLast((e) => e.pullRequest)?.pullRequest ?? null;
+  saved.after = { main: await sonarMeasures(cfg.sonar), pullRequest, pr: pullRequest ? await sonarMeasures({ ...cfg.sonar, pullRequest }) : null };
+  writeJsonAtomic(measuresPath(cfg), saved);
+  log(cfg, 'sonar.measured', { when: 'after', ok: Boolean(saved.after.main), pullRequest });
+  return saved;
+}
+
 // ---------- Herald: the morning report, from journals only ----------
 export async function report(cfg) {
   const box = mailbox(cfg);
@@ -803,7 +842,7 @@ export async function report(cfg) {
   const journals = plan.batches.map((b) => readJournal(cfg, b.id));
   const events = readFileSync(join(cfg.runDir, 'log.jsonl'), 'utf8').split('\n').filter(Boolean)
     .flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } }); // a kill can leave a half-written line
-  const meta = { repoUrl: cfg.repoUrl, headSha: headSha(cfg) };
+  const meta = { repoUrl: cfg.repoUrl, headSha: headSha(cfg), sonar: await measureAfter(cfg, events) };
   const render = async () => renderReport({ night: cfg.night, plan, journals, events, meta, handoffs: await box.timeline() });
   const { summary } = await render();
   // The step is the number of handoffs so far, so a repeated report does not hand the same night over twice.
@@ -880,6 +919,7 @@ export async function runNight(cfg) {
     return { status: 'succeeded', output: readJson(join(cfg.runDir, 'checkpoint.json')).checkpoint.state?.output };
   }
   providerState(cfg.runDir).forgetRejected();
+  await measureBefore(cfg);
   if (saved && !finished) {
     log(cfg, 'night.resumed', { skipping: saved.checkpoint.completedNodeIds, next: saved.checkpoint.nextNodeIds });
     await waitForOldTirion(cfg);

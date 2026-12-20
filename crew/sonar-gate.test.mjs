@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, afterEach, before, beforeEach, test } from 'node:test';
-import { sonarGate, tirionFixPrompt } from './sonar-gate.mjs';
+import { sonarGate, sonarMeasures, sonarRule, tirionFixPrompt } from './sonar-gate.mjs';
 
 const dir = mkdtempSync(join(tmpdir(), 'sonar gate test '));
 const TOKEN = 'test-token-123';
@@ -164,4 +164,15 @@ test('the fix prompt lists every finding and forbids hiding them', () => {
   assert.match(p, /- a\.ts:3 \[typescript:S1874, LOW\] deprecated/);
   assert.match(p, /- b\.ts \[r2, HIGH\] m2/);
   for (const word of ['NOSONAR', 'eslint-disable', '@ts-ignore', '`any`']) assert.ok(p.includes(word));
+});
+
+test('measures of main or a pull request; a rule as plain text; null when SonarQube says no', async () => {
+  routes['/api/measures/component'] = (q) => [200, { component: { measures: [{ metric: 'bugs', value: q.get('pullRequest') ? '0' : '392' }] } }];
+  routes['/api/rules/show'] = () => [200, { rule: { name: 'Loops should iterate', htmlDesc: '<h2>Why is this an issue?</h2>\n<p>A loop with <code>if</code> &amp; one   pass.</p>' } }];
+  assert.deepEqual(await sonarMeasures({ token: TOKEN, projectKey: 'k', hostUrl }), { bugs: '392' });
+  assert.deepEqual(await sonarMeasures({ token: TOKEN, projectKey: 'k', hostUrl, pullRequest: 5 }), { bugs: '0' });
+  assert.deepEqual(await sonarRule({ token: TOKEN, organization: 'o', hostUrl, key: 'typescript:S1751' }), { name: 'Loops should iterate', text: 'A loop with if & one pass.' });
+  assert.deepEqual([seen.at(-1).query, seen.at(-1).auth], [{ key: 'typescript:S1751', organization: 'o' }, `Bearer ${TOKEN}`]);
+  routes['/api/measures/component'] = () => [403, {}];
+  assert.equal(await sonarMeasures({ token: TOKEN, projectKey: 'k', hostUrl }), null);
 });

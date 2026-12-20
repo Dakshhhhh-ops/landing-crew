@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { FileSubagentSessionStore } from '@future-agi/omega-core/subagents';
-import { sh } from './night.mjs';
+import { prompt, sh } from './night.mjs';
 import { SPEND_CAP_USD, classify, reservationUsd, routesOf } from './providers.mjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
@@ -366,6 +366,7 @@ writeFileSync(d + '/report-task.txt', 'ceTaskId=T\\n');`);
       '/api/ce/task': { task: { status: 'SUCCESS', analysisId: `A${scans}` } },
       '/api/qualitygates/project_status': { projectStatus: bad() ? { status: 'ERROR', conditions: [{ status: 'ERROR', metricKey: 'new_violations', actualValue: '1', errorThreshold: '0' }] } : { status: 'OK', conditions: [] } },
       '/api/issues/search': { issues: bad() ? [{ key: 'I', rule: 'ts:S1', severity: 'MINOR', component: `k:${file}`, line: 1, message: 'tidy this' }] : [], paging: { total: bad() ? 1 : 0 } },
+      '/api/measures/component': { component: { measures: [{ metric: 'bugs', value: scans ? '1' : '3' }] } },
     }[pathname];
     res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(body));
   });
@@ -384,6 +385,8 @@ writeFileSync(d + '/report-task.txt', 'ceTaskId=T\\n');`);
   assert.deepEqual([b02.landed.status, b02.sonar.status, b02.sonar.rounds], ['refused', 'ERROR', 2]);
   assert.match(b02.landed.reasons[0], /new_violations 1/);
   assert.match(readFileSync(join(n.repo, 'src', 'app.ts'), 'utf8'), /tidied/);
+  assert.deepEqual(n.calls().filter((c) => c.batch === 'b01').map((c) => c.resumed), [false, true], 'the gate finding went back to the same Tirion session');
+  assert.match(readFileSync(join(n.runs, 'night0', 'morning-report.md'), 'utf8'), /\| SonarQube bugs \| main: 3 \| main: 1; PR #7: 1 \|/);
   assert.match(readFileSync(join(n.repo, 'src', 'other.ts'), 'utf8'), /\bexist\b/, 'b02 is back as it was');
   const branch = n.g(['branch', '--show-current']).stdout.trim();
   assert.equal(n.g(['--git-dir', remote, 'rev-parse', branch]).stdout, n.g(['rev-parse', 'HEAD']).stdout, 'the revert was pushed');
@@ -431,4 +434,16 @@ test('a command that hangs is stopped, with the reason in its output', () => {
   assert.ok(Date.now() - started < 30_000);
   assert.notEqual(r.code, 0);
   assert.match(r.all, /still running after 2 s/);
+});
+
+test('a SonarQube-bug batch gets the rule text in its prompt; other prompts do not change', () => {
+  const runDir = mkdtempSync(join(tmpdir(), 'landing-crew-prompt-'));
+  dirs.push(runDir);
+  writeFileSync(join(runDir, 'plan.json'), JSON.stringify({ intro: 'Fix these bugs:' }));
+  const cfg = { runDir, scoutCmd: 'scout', guide: {}, pkg: 'typeorm' };
+  const batch = { id: 'b01', files: ['a.ts'], hits: [{ file: 'a.ts', line: 3, symbol: 'typescript:S1751', problem: 'one pass' }] };
+  const plain = prompt(cfg, batch);
+  writeFileSync(join(runDir, 'sonar-rules.json'), JSON.stringify({ 'typescript:S1751': { name: 'Loops should iterate', text: 'A loop that runs once is an if.' }, 'typescript:S2': null }));
+  assert.equal(prompt(cfg, batch), plain.replace('\nEdit only', '\nWhat these SonarQube rules mean:\n- typescript:S1751 (Loops should iterate): A loop that runs once is an if.\nEdit only'));
+  assert.equal(prompt(cfg, { ...batch, hits: [{ ...batch.hits[0], symbol: 'typescript:S2' }] }), plain.replaceAll('S1751', 'S2'));
 });

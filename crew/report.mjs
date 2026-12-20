@@ -234,6 +234,13 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
     `- Resumes: ${time.resumes}${time.resumes ? ` (${time.kills} after a kill or crash, with no finish event before it)` : ''}. Failed Tirion calls retried: ${events.filter((e) => e.event === 'migrate.retryable').length}.`,
   ];
 
+  // SonarQube on the whole project: main when the night started, then main and the night's PR at report time
+  const sq = meta.sonar ?? {};
+  const num = (v) => (/^-?\d+(\.\d+)?$/.test(v ?? '') ? v : NM);
+  const sonarRows = [['violations', 'SonarQube open issues'], ['bugs', 'SonarQube bugs'], ['vulnerabilities', 'SonarQube vulnerabilities'], ['code_smells', 'SonarQube code smells'],
+    ['coverage', 'Coverage % (SonarQube)'], ['duplicated_lines_density', 'Duplicated lines % (SonarQube)']].map(([k, label]) =>
+    `| ${label} | main: ${num(sq.before?.[k])} | main: ${num(sq.after?.main?.[k])}${sq.after?.pullRequest ? `; PR #${sq.after.pullRequest}: ${num(sq.after.pr?.[k])}` : ''} |`);
+
   const base = meta.baseSha ?? events.find((e) => e.event === 'night.started')?.head;
   const markdown = [
     `# ${verdict}: ${reasons.slice(0, 2).join('; ')}`,
@@ -262,6 +269,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
     `| Planned ${unit}s | ${plan?.total ?? NM} | ${usesKnown ? plan.total - fixed : NM} |`,
     `| TypeScript errors | ${NM} | ${lastLanded?.j.verified?.tscErrors ?? NM}${lastLanded ? ` (at ${lastLanded.id}, the last commit)` : ''} |`,
     `| Full test suite | ${NM} | ${{ passed: 'passed', failed: '**failed**' }[suite.status] ?? `not run (${code(suite.reason ?? 'no reason recorded')})`} |`,
+    ...sonarRows,
     '',
     '## The night',
     ...nightLines,
@@ -297,6 +305,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     try { return [JSON.parse(line)]; } catch { console.error('skipped an unreadable log line'); return []; }
   }), []);
   const journals = optional(join(dir, 'batches'), (p) => readdirSync(p).filter((f) => /^[^.]+\.json$/.test(f)).sort().map((f) => json(join(p, f))), []);
-  writeFileSync(join(dir, 'morning-report.md'), renderReport({ night: basename(dir), plan: optional(join(dir, 'plan.json'), json, null), journals, events, handoffs: existsSync(join(dir, 'mailbox.json')) ? await new Mailbox(dir, basename(dir)).timeline() : [] }).markdown);
+  const meta = { sonar: optional(join(dir, 'sonar-measures.json'), json, undefined) };
+  writeFileSync(join(dir, 'morning-report.md'), renderReport({ night: basename(dir), plan: optional(join(dir, 'plan.json'), json, null), journals, events, meta, handoffs: existsSync(join(dir, 'mailbox.json')) ? await new Mailbox(dir, basename(dir)).timeline() : [] }).markdown);
   console.log('wrote morning-report.md');
 }

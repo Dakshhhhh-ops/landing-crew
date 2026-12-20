@@ -122,3 +122,12 @@ test('a batch with no related tests reads as not tested, and the full suite deci
   const stale = render([good('b01'), b02], { events: [...events, ev(60, 'land.committed', { batch: 'b02' })] });
   assert.match(stale.markdown, /the full test suite was not run/, 'a run from before the last commit does not count');
 });
+
+test('SonarQube numbers for the project, before and after, and not measured when missing', () => {
+  const sonar = { before: { bugs: '392', coverage: '0.0' }, after: { main: { bugs: '392', coverage: '0.0' }, pullRequest: 5, pr: { bugs: '0', coverage: '57.6' } } };
+  const r = render([good('b01'), good('b02')], { meta: { sonar } });
+  assert.match(r.markdown, /\| SonarQube bugs \| main: 392 \| main: 392; PR #5: 0 \|/);
+  assert.match(r.markdown, /\| Coverage % \(SonarQube\) \| main: 0\.0 \| main: 0\.0; PR #5: 57\.6 \|/);
+  assert.match(r.markdown, /\| SonarQube vulnerabilities \| main: not measured \| main: not measured; PR #5: not measured \|/);
+  assert.match(render([good('b01')]).markdown, /\| SonarQube open issues \| main: not measured \| main: not measured \|/);
+});
