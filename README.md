@@ -153,6 +153,19 @@ What did not work:
 
 The same shift had stopped four times before those 6 hours, and none of that time is counted: it died with the terminal that had started it (20 December, about 00:02 IST), we stopped it by hand (04:05), we force-killed it in the middle of a Tirion call to test the watchdog (17:09, running again after 31 seconds), and the whole process tree ended without an error at 17:59, most likely because its console window was closed. It resumed at the next unfinished step each time.
 
+After the 6 hours the crew kept going with the SonarQube-bugs phase, and it stopped four more times. The watchdog writes a `watchdog:` line for every restart it makes. These restarts have none, because we made them by hand with the same command. The watchdog had died together with the crew. [The log](runs/shift2/night-shift.log) shows each one as "the run before this one died without an exit line":
+
+| Log line | Stopped (UTC, 20 Dec) | What happened | Started again |
+|---|---|---|---|
+| 404 | 20:44, silently | The whole process tree, watchdog included, ended without an error. | 20:57, by hand |
+| 421-425 | 21:56, by us | We stopped it on purpose to switch on side-by-side test files (below). The restart came too soon: Windows was still ending the old night, so the new one refused to start ("already running"). The old `goOn` rule then saved the step as done, and the shift logged "shift finished". We fixed `crew/shift.mjs` so a failed step stays unfinished, added a test, and removed the wrong entry from `shift-state.json` by hand. | 21:56, by hand, and it ended at 21:57 |
+| 426 | | The real restart. | 21:58, by hand |
+| 430 | 21:58, silently | Same as line 404. | 22:08, by hand |
+
+We do not know why the tree died twice. Both times the crew's own night test was running at the same moment in another checkout on the same machine. Our main suspect is Omega's clean-up of left-over sandbox processes, but that is not proven. Each time the crew resumed from its checkpoint and repeated nothing.
+
+**Side-by-side test files.** seerr's suite took 2,018 s with one test file at a time. With `--test-files-at-once 4` it took 455 s. Each file got its own config folder (`--test-private-dir CONFIG_DIRECTORY`), so files could not share `settings.json`. Both runs passed 351 of 351 tests, and a test-by-test comparison found no difference. See `crew/fast-tests.cjs`.
+
 ## Logs
 
 Everything in [runs/](runs/) is raw output, failures included.
@@ -175,6 +188,17 @@ Everything in [runs/](runs/) is raw output, failures included.
 - The behaviour scenarios were written for seerr by hand. Another repo needs its own.
 - Behaviour was compared on SQLite, not Postgres.
 - AI tools that fix breaking upgrades already exist. In the docs we read (GitLab Duo, GitHub's agents, AWS Transform, bumpgen), we did not find one that compares old and new behaviour.
+
+## Tools used
+
+| Tool | Version | What it does here |
+|---|---|---|
+| [Tirion](https://www.tirioncode.com/) by Sonar | 0.5.0 | The Migrator: the only model-driven role, and the only thing that edits seerr. |
+| [Omega](https://github.com/future-agi/omega) by Future AGI | `@future-agi/omega-core` 1.4.2 | The workflow, checkpoints, tool journal, mailbox, worker supervisor, sandbox that starts Tirion, and trace. |
+| [SonarQube Cloud](https://sonarcloud.io/) | | The Gate: a PR scan after every landed batch; also the source of the bugs phase. |
+| OpenAI gpt-6-luna | | The model Tirion used in the shifts, behind a hard spending cap (`crew/spend.mjs`). |
+| Google Gemini (free tier) | gemini-3.6-flash | Tirion's fallback model. |
+| Node.js, pnpm, TypeScript, ESLint, git, GitHub CLI | Node 24 | The checks the Verifier runs, and the commits and PR. |
 
 ## License
 
