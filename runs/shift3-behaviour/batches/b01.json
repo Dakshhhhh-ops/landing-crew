@@ -1,0 +1,229 @@
+{
+  "id": "b01",
+  "attempts": 6,
+  "startSha": "2daf5d8658018eb158e5ef0bb89eda6cb081c9dd",
+  "sessionId": "sess_65384493b817985a",
+  "sessionUsage": {
+    "id": "sess_65384493b817985a",
+    "input": 227265,
+    "output": 1719,
+    "requests": 14
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.8-flash",
+      "outcome": "connection"
+    },
+    {
+      "model": "gemini-3.7-flash",
+      "outcome": "connection"
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "outcome": "connection"
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "outcome": "quota"
+    },
+    {
+      "model": "gemini-2.5-flash",
+      "outcome": "ok"
+    }
+  ],
+  "usage": {
+    "input": 227265,
+    "output": 1719,
+    "requests": 14
+  },
+  "migrated": {
+    "sessionId": "sess_65384493b817985a",
+    "changedFiles": [
+      "server/routes/issue.test.ts",
+      "server/routes/issue.ts"
+    ],
+    "usage": {
+      "input": 227265,
+      "output": 1719,
+      "requests": 14
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "behaviour": [
+    {
+      "id": "issue-create-without-mediaId",
+      "kind": "loud",
+      "seerrSource": "server/routes/issue.ts:117",
+      "old": "a person decided: answer 400 (before the upgrade: result.status = 201; result.body.createdBy = {\"permissions\":2,\"warnings\":[],\"id\":1,\"email\":\"u1@x.dev\",\"plexUsername\":null,\"jellyfinUsername\":null,\"username\":\"Admin\",\"recoveryLinkExpirationDate\":null,\"userType\":2,\"plexId\":7,\"jellyfinUserId\":null,; result.body.issueType = 1; result.body.problemSeason = 0; result.body.problemEpisode = 0; result.body.media = {\"downloadStatus\":[],\"downloadStatus4k\":[],\"id\":1,\"mediaType\":\"movie\",\"tmdbId\":101,\"tvdbId\":null,\"imdbId\":null,\"status\":2,\"status4k\":1,\"createdAt\":\"2024-01-01T00:00:00.000Z\",\"updatedAt\":\"2024-01-01T00; and 8 more)",
+      "new": "result.status = 500; result.body.createdBy = missing; result.body.issueType = missing; result.body.problemSeason = missing; result.body.problemEpisode = missing; result.body.media = missing; and 8 more",
+      "patched": "a person decided: answer 400 (before the upgrade: result.status = 201; result.body.createdBy = {\"permissions\":2,\"warnings\":[],\"id\":1,\"email\":\"u1@x.dev\",\"plexUsername\":null,\"jellyfinUsername\":null,\"username\":\"Admin\",\"recoveryLinkExpirationDate\":null,\"userType\":2,\"plexId\":7,\"jellyfinUserId\":null,; result.body.issueType = 1; result.body.problemSeason = 0; result.body.problemEpisode = 0; result.body.media = {\"downloadStatus\":[],\"downloadStatus4k\":[],\"id\":1,\"mediaType\":\"movie\",\"tmdbId\":101,\"tvdbId\":null,\"imdbId\":null,\"status\":2,\"status4k\":1,\"createdAt\":\"2024-01-01T00:00:00.000Z\",\"updatedAt\":\"2024-01-01T00; and 8 more)"
+    }
+  ],
+  "checked": {
+    "id": "shift3-behaviour/b01/2",
+    "result": {
+      "ok": true,
+      "reasons": [],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": {
+        "files": [
+          "server/routes/issue.test.ts"
+        ],
+        "exit": 0
+      }
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/routes/issue.test.ts"
+      ],
+      "exit": 0
+    }
+  },
+  "baseSha": "2daf5d8658018eb158e5ef0bb89eda6cb081c9dd",
+  "landed": {
+    "status": "committed",
+    "sha": "684f3acf80b834a81b4b4c4728837e519ee7144a"
+  },
+  "scan": {
+    "id": "shift3-behaviour/b01/4",
+    "sonar": {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "96.3"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "issues": [],
+      "analysisId": "99d2a212-e852-451c-80f3-c4d62bb18e1d",
+      "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=5",
+      "rounds": 0
+    }
+  },
+  "gateHistory": [
+    {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "issues": [],
+      "analysisId": "99d2a212-e852-451c-80f3-c4d62bb18e1d"
+    }
+  ],
+  "sonar": {
+    "status": "OK",
+    "reason": "quality gate passed",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "96.3"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "99d2a212-e852-451c-80f3-c4d62bb18e1d",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=5",
+    "rounds": 0
+  }
+}

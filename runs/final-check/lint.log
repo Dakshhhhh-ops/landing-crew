@@ -1,0 +1,9 @@
+
+C:\Users\daksh\OneDrive\Desktop\nightshift\landing-crew\work\clean\server\lib\settings\migrations\0002_migrate_apitokens.ts
+  8:43  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\daksh\OneDrive\Desktop\nightshift\landing-crew\work\clean\server\routes\discover.ts
+  752:26  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+✖ 2 problems (0 errors, 2 warnings)
+

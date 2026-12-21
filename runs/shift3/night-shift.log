@@ -1,0 +1,117 @@
+2026-12-21T10:50:27.946Z watchdog: started (pid 26648)
+2026-12-21T10:50:28.036Z shift started: behaviour, sonar-bugs
+2026-12-21T10:50:28.039Z behaviour: started
+2026-12-21T10:50:48.107Z scout.planned deprecatedUses=4 batches=3
+2026-12-21T10:50:48.981Z sonar.measured when=before ok=true
+2026-12-21T10:50:49.155Z night.started repo=C:\Users\daksh\OneDrive\Desktop\nightshift\landing-crew\work\seerr-up head=2daf5d8
+2026-12-21T10:50:49.201Z handoff scout -> migrator b01: 1 behaviour change in 1 file
+2026-12-21T10:50:49.221Z handoff scout -> migrator b02: 1 behaviour change in 1 file
+2026-12-21T10:50:49.241Z handoff scout -> migrator b03: 2 behaviour changes in 2 files
+2026-12-21T10:50:49.864Z migrate.started batch=b01 files=["server/routes/issue.ts"] uses=1 attempt=1 model=gemini-3.8-flash resume=null
+2026-12-21T10:50:56.364Z migrate.session batch=b01 session=sess_65384493b817985a
+2026-12-21T10:57:57.038Z migrate.retryable batch=b01 model=gemini-3.8-flash outcome=connection exit=null session=sess_65384493b817985a stderr=tirion: session sess_65384493b817985a
+2026-12-21T10:57:57.499Z migrate.started batch=b01 files=["server/routes/issue.ts"] uses=1 attempt=2 model=gemini-3.7-flash resume=sess_65384493b817985a
+2026-12-21T11:00:07.214Z migrate.retryable batch=b01 model=gemini-3.7-flash outcome=connection exit=null session=sess_65384493b817985a stderr=tirion: resuming a session recorded under google/gemini-3.8-flash with google/gemini-3.7-flash; provider-specific continuation state may not apply
+2026-12-21T11:00:07.655Z migrate.started batch=b01 files=["server/routes/issue.ts"] uses=1 attempt=3 model=gemini-3.8-flash resume=sess_65384493b817985a
+2026-12-21T11:05:29.031Z migrate.retryable batch=b01 model=gemini-3.8-flash outcome=connection exit=null session=sess_65384493b817985a stderr=tirion: resuming a session recorded under google/gemini-3.7-flash with google/gemini-3.8-flash; provider-specific continuation state may not apply
+2026-12-21T11:05:29.759Z migrate.started batch=b01 files=["server/routes/issue.ts"] uses=1 attempt=4 model=gemini-3.7-flash resume=sess_65384493b817985a
+2026-12-21T11:06:59.651Z watchdog: started (pid 25216)
+2026-12-21T11:06:59.790Z the run before this one died without an exit line (pid 30132); its last line was at 2026-12-21T11:05:29.759Z
+2026-12-21T11:06:59.793Z shift resumed, already done: no whole step yet
+2026-12-21T11:06:59.793Z behaviour: started
+2026-12-21T11:07:10.409Z night.resumed skipping=["input","scout"] next=["migrate_b01"]
+2026-12-21T11:07:10.521Z handoff.resumed role=migrator batch=b01 id=shift3-behaviour/b01/1
+2026-12-21T11:07:10.554Z migrate.started batch=b01 files=["server/routes/issue.ts"] uses=1 attempt=5 model=gemini-3-flash-preview resume=sess_65384493b817985a
+2026-12-21T11:07:10.596Z tirion.interrupted batch=b01 worker=subagent_session_ae2cc775-1691-433e-866d-197c1d160f41
+2026-12-21T11:09:29.992Z migrate.retryable batch=b01 model=gemini-3-flash-preview outcome=quota exit=1 session=sess_65384493b817985a stderr=uage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 20h49m53.911650336s. · wait for Google's daily reset or ask Google for more quota
+2026-12-21T11:09:30.000Z migrate.started batch=b01 files=["server/routes/issue.ts"] uses=1 attempt=6 model=gemini-2.5-flash resume=sess_65384493b817985a
+2026-12-21T11:12:07.879Z migrate.done batch=b01 model=gemini-2.5-flash exit=0 classification=success session=sess_65384493b817985a changed=["server/routes/issue.test.ts","server/routes/issue.ts"]
+2026-12-21T11:12:07.904Z handoff migrator -> verifier b01: 2 files changed
+2026-12-21T11:14:29.379Z verify.pass batch=b01 reasons=[]
+2026-12-21T11:14:29.402Z handoff verifier -> lander b01: checks passed, 1 test file run
+2026-12-21T11:15:03.000Z land.committed batch=b01 status=committed sha=684f3acf80b834a81b4b4c4728837e519ee7144a
+2026-12-21T11:15:03.022Z handoff lander -> gate b01: commit 684f3acf
+2026-12-21T11:15:10.062Z gate.started batch=b01 pullRequest=5 round=0
+2026-12-21T11:17:57.586Z gate.done batch=b01 status=OK reason=quality gate passed issues=0 rounds=0
+2026-12-21T11:17:57.607Z handoff gate -> herald b01: SonarQube gate passed, 0 issues
+2026-12-21T11:17:58.108Z migrate.started batch=b02 files=["server/routes/user/usersettings.ts"] uses=1 attempt=1 model=gemini-2.5-flash resume=null
+2026-12-21T11:18:03.263Z migrate.session batch=b02 session=sess_b473359a196310af
+2026-12-21T11:28:11.357Z migrate.done batch=b02 model=gemini-2.5-flash exit=1 classification=incomplete session=sess_b473359a196310af changed=["server/datasource.ts"] stderr=ll, git -c user.name="Landing Crew" -c user.email="landing-crew@local" commit -m "fix(datasource): set invalidWhereValuesBehavior.undefined to ignore for typeorm upgrade", failed: exit 1
+2026-12-21T11:28:11.379Z handoff migrator -> verifier b02: 1 file changed
+2026-12-21T11:28:38.124Z verify.fail batch=b02 reasons=["still broken: server/routes/user/usersettings.ts:398 jellyfin-link-without-username: Before the upgrade, a missing username matched another linked user. A person decided that this must answer 400. Now: . Check the input before the database call and answer 400 with a short message, in the same way the neighbouring routes answer a bad request. Input: a body without username (allowed by seerr-api.yml)."]
+2026-12-21T11:28:38.151Z handoff verifier -> migrator b02: 1 check failed: still broken: server/routes/user/usersettings.ts:398 jellyfin-link-without-username: Before the upgrade, a missing username matched another link...
+2026-12-21T11:28:38.208Z migrate.started batch=b02 files=["server/routes/user/usersettings.ts"] uses=1 attempt=2 model=gemini-2.5-flash resume=sess_b473359a196310af
+2026-12-21T11:39:24.627Z repair.done batch=b02 model=gemini-2.5-flash outcome=incomplete exit=1
+2026-12-21T11:39:24.656Z handoff migrator -> verifier b02: repair 1 done
+2026-12-21T11:51:17.833Z watchdog: started (pid 5532)
+2026-12-21T11:51:18.817Z the run before this one died without an exit line (pid 24680); its last line was at 2026-12-21T11:39:24.656Z
+2026-12-21T11:51:18.827Z shift resumed, already done: no whole step yet
+2026-12-21T11:51:18.834Z behaviour: started
+2026-12-21T11:52:10.708Z night.resumed skipping=["input","scout","migrate_b01","verify_b01","land_b01","gate_b01","migrate_b02"] next=["verify_b02"]
+2026-12-21T11:52:12.380Z handoff.resumed role=verifier batch=b02 id=shift3-behaviour/b02/4
+2026-12-21T11:55:48.909Z verify.fail batch=b02 reasons=["diff guard: undefined: 'ignore',","diff guard: undefined: 'ignore',","diff guard: undefined: 'ignore',","diff guard: undefined: 'ignore',","diff guard: undefined: 'ignore',"]
+2026-12-21T11:55:49.223Z handoff verifier -> migrator b02: 5 checks failed: diff guard: undefined: 'ignore',; diff guard: undefined: 'ignore',; diff guard: undefined: 'ignore',; diff guard: undefined: 'ignore',; diff gu...
+2026-12-21T11:55:49.683Z migrate.started batch=b02 files=["server/routes/user/usersettings.ts"] uses=1 attempt=3 model=gemini-2.5-flash resume=sess_b473359a196310af
+2026-12-21T11:57:23.656Z repair.done batch=b02 model=gemini-2.5-flash outcome=ok exit=0
+2026-12-21T11:57:23.734Z handoff migrator -> verifier b02: repair 2 done
+2026-12-21T12:00:35.061Z verify.pass batch=b02 reasons=[]
+2026-12-21T12:00:35.278Z handoff verifier -> lander b02: checks passed, 2 test files run
+2026-12-21T12:03:16.370Z land.committed batch=b02 status=committed sha=3ac11dd395e0613879336cac1ad8fd67c1c5f9b3
+2026-12-21T12:03:16.548Z handoff lander -> gate b02: commit 3ac11dd3
+2026-12-21T12:03:38.515Z gate.started batch=b02 pullRequest=5 round=0
+2026-12-21T12:11:17.160Z gate.done batch=b02 status=OK reason=quality gate passed issues=0 rounds=0
+2026-12-21T12:11:17.262Z handoff gate -> herald b02: SonarQube gate passed, 0 issues
+2026-12-21T12:11:19.788Z migrate.started batch=b03 files=["server/routes/user/index.ts","server/subscriber/MediaRequestSubscriber.ts"] uses=2 attempt=1 model=gemini-2.5-flash resume=null
+2026-12-21T12:11:39.065Z migrate.session batch=b03 session=sess_350885c9d1991ec3
+2026-12-21T12:17:50.809Z migrate.done batch=b03 model=gemini-2.5-flash exit=1 classification=incomplete session=sess_350885c9d1991ec3 changed=[] stderr=is best_effort. `tirion doctor` reports the sandbox install status.
+2026-12-21T12:17:50.874Z handoff migrator -> verifier b03: 0 files changed
+2026-12-21T12:35:47.800Z verify.pass batch=b03 reasons=[]
+2026-12-21T12:35:48.011Z handoff verifier -> lander b03: checks passed, 25 test files run
+2026-12-21T12:37:15.304Z land.committed batch=b03 status=committed sha=6eb03a561f373ac4977ff0a4256d882c010f85a3
+2026-12-21T12:37:15.394Z handoff lander -> gate b03: commit 6eb03a56
+2026-12-21T12:37:29.684Z gate.started batch=b03 pullRequest=5 round=0
+2026-12-21T12:41:37.515Z gate.done batch=b03 status=OK reason=quality gate passed issues=0 rounds=0
+2026-12-21T12:41:37.540Z handoff gate -> herald b03: SonarQube gate passed, 0 issues
+2026-12-21T12:41:37.749Z tests.full.started head=6eb03a561f373ac4977ff0a4256d882c010f85a3
+2026-12-21T12:45:45.992Z tests.full status=passed head=6eb03a561f373ac4977ff0a4256d882c010f85a3 exit=0
+2026-12-21T12:45:48.014Z sonar.measured when=after ok=true pullRequest=5
+2026-12-21T12:45:48.065Z handoff herald -> human human: READY FOR REVIEW: 3 of 3 batches landed, 0 refused, 0 deferred; read morning-report.md
+2026-12-21T12:45:48.137Z report.written verdict=READY FOR REVIEW reasons=["all 3 batches landed, verified and passed the SonarQube gate"] resume={"resumes":2,"skippedSteps":7,"resumedCalls":5,"repeatedCalls":0,"doubleCommits":0,"handoffsTakenAgain":0} fixed=4 committed=3 refused=0 deferred=0 unfinished=0 activeMs=6031247
+2026-12-21T12:45:48.292Z night.finished status=succeeded output={"verdict":"READY FOR REVIEW","reasons":["all 3 batches landed, verified and passed the SonarQube gate"],"resume":{"resumes":2,"skippedSteps":7,"resumedCalls":5,"repeatedCalls":0,"doubleCommits":0,"handoffsTakenAgain":0},"fixed":4,"committed":3,"refused":0,"deferred":0,"unfinished":0,"activeMs":6031247}
+2026-12-21T12:45:48.342Z behaviour: finished with exit 0
+2026-12-21T12:45:48.345Z sonar-bugs: started
+2026-12-21T12:45:59.660Z scout.planned deprecatedUses=3 batches=1
+2026-12-21T12:46:00.226Z sonar.measured when=before ok=true
+2026-12-21T12:46:00.434Z night.started repo=C:\Users\daksh\OneDrive\Desktop\nightshift\landing-crew\work\seerr-up head=6eb03a5
+2026-12-21T12:46:00.490Z handoff scout -> migrator b01: 3 SonarQube bugs in 1 file
+2026-12-21T12:46:01.478Z migrate.started batch=b01 files=["server/subscriber/IssueSubscriber.ts"] uses=3 attempt=1 model=gemini-3-flash-preview resume=null
+2026-12-21T12:46:09.411Z migrate.session batch=b01 session=sess_81d4f925e1ff5223
+2026-12-21T12:46:12.238Z migrate.retryable batch=b01 model=gemini-3-flash-preview outcome=quota exit=1 session=sess_81d4f925e1ff5223 stderr=uage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 19h13m11.070916629s. · wait for Google's daily reset or ask Google for more quota
+2026-12-21T12:46:12.247Z migrate.started batch=b01 files=["server/subscriber/IssueSubscriber.ts"] uses=3 attempt=2 model=gemini-2.5-flash resume=sess_81d4f925e1ff5223
+2026-12-21T12:48:14.973Z migrate.done batch=b01 model=gemini-2.5-flash exit=0 classification=success session=sess_81d4f925e1ff5223 changed=["server/subscriber/IssueSubscriber.ts","server/subscriber/IssueSubscriber.test.ts"]
+2026-12-21T12:48:15.010Z handoff migrator -> verifier b01: 2 files changed
+2026-12-21T12:49:33.656Z verify.fail batch=b01 reasons=["diff guard: subscriber as any,","diff guard: subscriber as any,","diff guard: subscriber as any,","lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\landing-crew\\work\\seerr-up\\server\\subscriber\\IssueSubscriber.test.ts\n    8:10  error    'Notification' is defined but never used  @typescript-eslint/no-unused-vars\n   18:21  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any\n   61:21  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any\n  111:21
+2026-12-21T12:49:33.686Z handoff verifier -> migrator b01: 4 checks failed: diff guard: subscriber as any,; diff guard: subscriber as any,; diff guard: subscriber as any,; lint failed (exit 1): C:\Users\daksh\OneDrive\D...
+2026-12-21T12:49:33.754Z migrate.started batch=b01 files=["server/subscriber/IssueSubscriber.ts"] uses=3 attempt=3 model=gemini-2.5-flash resume=sess_81d4f925e1ff5223
+2026-12-21T12:49:54.912Z repair.done batch=b01 model=gemini-2.5-flash outcome=ok exit=0
+2026-12-21T12:49:54.935Z handoff migrator -> verifier b01: repair 1 done
+2026-12-21T12:50:10.108Z verify.fail batch=b01 reasons=["tsc: 6 errors: server/subscriber/IssueSubscriber.test.ts(16,41): error TS2769: No overload matches this call.\r | server/subscriber/IssueSubscriber.test.ts(46,45): error TS2339: Property 'mock' does not exist on type 'never'.\r | server/subscriber/IssueSubscriber.test.ts(61,41): error TS2769: No overload matches this call.\r | server/subscriber/IssueSubscriber.test.ts(98,45): error TS2339: Property 'mock' does not exist on type 'never'.\r | server/subscriber/IssueSubscriber.test.ts(113,41): error TS2769: No overload matches this call.\r 
+2026-12-21T12:50:10.140Z handoff verifier -> migrator b01: 1 check failed: tsc: 6 errors: server/subscriber/IssueSubscriber.test.ts(16,41): error TS2769: No overload matches this call. | server/subscriber/IssueSubscribe...
+2026-12-21T12:50:10.214Z migrate.started batch=b01 files=["server/subscriber/IssueSubscriber.ts"] uses=3 attempt=4 model=gemini-2.5-flash resume=sess_81d4f925e1ff5223
+2026-12-21T12:50:27.163Z repair.done batch=b01 model=gemini-2.5-flash outcome=ok exit=0
+2026-12-21T12:50:27.184Z handoff migrator -> verifier b01: repair 2 done
+2026-12-21T12:55:51.503Z verify.pass batch=b01 reasons=[]
+2026-12-21T12:55:51.560Z handoff verifier -> lander b01: checks passed, 26 test files run
+2026-12-21T12:56:48.514Z land.committed batch=b01 status=committed sha=9abb8de210c1ac5b2cd73aec5787a2b4112cb282
+2026-12-21T12:56:48.557Z handoff lander -> gate b01: commit 9abb8de2
+2026-12-21T12:57:03.039Z gate.started batch=b01 pullRequest=5 round=0
+2026-12-21T13:01:44.800Z gate.done batch=b01 status=OK reason=quality gate passed issues=0 rounds=0
+2026-12-21T13:01:44.851Z handoff gate -> herald b01: SonarQube gate passed, 0 issues
+2026-12-21T13:01:45.361Z tests.full.started head=9abb8de210c1ac5b2cd73aec5787a2b4112cb282
+2026-12-21T13:10:16.200Z tests.full status=passed head=9abb8de210c1ac5b2cd73aec5787a2b4112cb282 exit=0
+2026-12-21T13:10:18.236Z sonar.measured when=after ok=true pullRequest=5
+2026-12-21T13:10:18.292Z handoff herald -> human human: READY FOR REVIEW: 1 of 1 batches landed, 0 refused, 0 deferred; read morning-report.md
+2026-12-21T13:10:18.329Z report.written verdict=READY FOR REVIEW reasons=["all 1 batch landed, verified and passed the SonarQube gate"] resume={"resumes":0,"skippedSteps":0,"resumedCalls":1,"repeatedCalls":0,"doubleCommits":0,"handoffsTakenAgain":0} fixed=3 committed=1 refused=0 deferred=0 unfinished=0 activeMs=1456644
+2026-12-21T13:10:18.479Z night.finished status=succeeded output={"verdict":"READY FOR REVIEW","reasons":["all 1 batch landed, verified and passed the SonarQube gate"],"resume":{"resumes":0,"skippedSteps":0,"resumedCalls":1,"repeatedCalls":0,"doubleCommits":0,"handoffsTakenAgain":0},"fixed":3,"committed":1,"refused":0,"deferred":0,"unfinished":0,"activeMs":1456644}
+2026-12-21T13:10:18.518Z sonar-bugs: finished with exit 0
+2026-12-21T13:10:18.521Z shift finished

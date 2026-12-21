@@ -1,0 +1,123 @@
+{
+  "tables": [
+    "blocklist",
+    "discover_slider",
+    "issue",
+    "issue_comment",
+    "media",
+    "media_request",
+    "override_rule",
+    "season",
+    "season_request",
+    "session",
+    "user",
+    "user_push_subscription",
+    "user_settings",
+    "watchlist"
+  ],
+  "rowsPerTable": {
+    "blocklist": {
+      "production": 1,
+      "worktree": 1
+    },
+    "discover_slider": {
+      "production": 2,
+      "worktree": 2
+    },
+    "issue": {
+      "production": 1,
+      "worktree": 1
+    },
+    "issue_comment": {
+      "production": 2,
+      "worktree": 2
+    },
+    "media": {
+      "production": 205,
+      "worktree": 205
+    },
+    "media_request": {
+      "production": 204,
+      "worktree": 204
+    },
+    "override_rule": {
+      "production": 0,
+      "worktree": 0
+    },
+    "season": {
+      "production": 4,
+      "worktree": 4
+    },
+    "season_request": {
+      "production": 2,
+      "worktree": 2
+    },
+    "session": {
+      "production": 0,
+      "worktree": 0
+    },
+    "user": {
+      "production": 3,
+      "worktree": 3
+    },
+    "user_push_subscription": {
+      "production": 1,
+      "worktree": 1
+    },
+    "user_settings": {
+      "production": 1,
+      "worktree": 1
+    },
+    "watchlist": {
+      "production": 1,
+      "worktree": 1
+    }
+  },
+  "pendingMigrationsRunBy11": 0,
+  "integrityResults": {
+    "production": {
+      "integrityCheck": [
+        {
+          "integrity_check": "ok"
+        }
+      ],
+      "foreignKeyCheck": []
+    },
+    "worktree": {
+      "integrityCheck": [
+        {
+          "integrity_check": "ok"
+        }
+      ],
+      "foreignKeyCheck": []
+    }
+  },
+  "comparisons": {
+    "tables": {
+      "blocklist": "same",
+      "discover_slider": "same",
+      "issue": "same",
+      "issue_comment": "same",
+      "media": "same",
+      "media_request": "same",
+      "override_rule": "same",
+      "season": "same",
+      "season_request": "same",
+      "session": "same",
+      "user": "same",
+      "user_push_subscription": "same",
+      "user_settings": "same",
+      "watchlist": "same"
+    },
+    "queries": {
+      "blocklistWithNullUser": "same",
+      "issuesWithComments": "same",
+      "mediaCountsByStatus": "same",
+      "mediaWithRequestsAndSeasons": "same",
+      "requestCountsByStatus": "same",
+      "requestsModifiedPage": "same",
+      "usersWithSettings": "same",
+      "watchlistWithRelations": "same"
+    }
+  }
+}

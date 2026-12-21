@@ -1,0 +1,51 @@
+{
+  "unit": "behaviour change",
+  "hits": [
+    {
+      "id": "jellyfin-link-without-username",
+      "file": "server/routes/user/usersettings.ts",
+      "line": 398,
+      "symbol": "jellyfin-link-without-username",
+      "group": "decided:jellyfin-link-without-username",
+      "behaviour": {
+        "id": "jellyfin-link-without-username",
+        "kind": "loud",
+        "seerrSource": "server/routes/user/usersettings.ts:398",
+        "old": "a person decided: answer 400 (before the upgrade: result.status = 422; result.body.message = \"The specified account is already linked to a Seerr user\")",
+        "new": "result.status = 500; result.body.message = \"Undefined value encountered in property 'User.jellyfinUsername' of a where condition. Set 'invalidWhereValuesBehavior.undefined' to 'ignore' in connection options to skip properties with undefined va"
+      },
+      "problem": "Before the upgrade, a missing username matched another linked user. A person decided that this must answer 400. Now: result.status = 500; result.body.message = \"Undefined value encountered in property 'User.jellyfinUsername' of a where condition. Set 'invalidWhereValuesBehavior.undefined' to 'ignore' in connection options to skip properties with undefined va. Check the input before the database call and answer 400 with a short message, in the same way the neighbouring routes answer a bad request. Input: a body without username (allowed by seerr-api.yml)."
+    },
+    {
+      "id": "user-delete",
+      "file": "server/routes/user/index.ts",
+      "line": 658,
+      "symbol": "user-delete",
+      "group": "seasons.id:number>undefined",
+      "behaviour": {
+        "id": "user-delete",
+        "kind": "silent",
+        "seerrSource": "server/routes/user/index.ts:658",
+        "old": "result.body.requests.0.seasons.0.id = 2",
+        "new": "result.body.requests.0.seasons.0.id = missing"
+      },
+      "problem": "TypeORM 1.x changed what `cascade: true` on a relation means: it now also includes remove. 0.3 did not cascade remove() to children. So removing the parent now removes loaded children one by one and clears their id, where before the database's ON DELETE CASCADE did it. Before the upgrade: result.body.requests.0.seasons.0.id = 2. Now: result.body.requests.0.seasons.0.id = missing. Make it behave as before."
+    },
+    {
+      "id": "request-approve-without-tvdb-id",
+      "file": "server/subscriber/MediaRequestSubscriber.ts",
+      "line": 663,
+      "symbol": "request-approve-without-tvdb-id",
+      "group": "seasons.id:number>undefined",
+      "behaviour": {
+        "id": "request-approve-without-tvdb-id",
+        "kind": "silent",
+        "seerrSource": "server/subscriber/MediaRequestSubscriber.ts:663",
+        "old": "result.body.seasons.0.id = 2",
+        "new": "result.body.seasons.0.id = missing"
+      },
+      "problem": "TypeORM 1.x changed what `cascade: true` on a relation means: it now also includes remove. 0.3 did not cascade remove() to children. So removing the parent now removes loaded children one by one and clears their id, where before the database's ON DELETE CASCADE did it. Before the upgrade: result.body.seasons.0.id = 2. Now: result.body.seasons.0.id = missing. Make it behave as before."
+    }
+  ],
+  "needsHuman": []
+}
