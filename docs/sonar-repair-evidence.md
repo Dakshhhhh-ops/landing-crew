@@ -46,6 +46,15 @@ Our own time limit stopped Tirion after the edit and before it wrote its result 
 
 This was an interactive session, stopped by hand, and its record says so. Its test run inside Tirion's sandbox failed because taskkill cannot end a child process there; the same tests passed outside it before the commit.
 
+### PR #33: Security B
+
+| Step | Time (UTC, 21 Dec) | Proof |
+|---|---|---|
+| SonarQube fails the PR: Security B, must be A. Finding S4036: Tirion's new receipt check started git through `PATH` | 23:02:16 | [check on `da0780d`](https://github.com/Dakshhhhh-ops/landing-crew/runs/157188331460) |
+| The same Tirion session that wrote the code gets the finding | 23:02:18 | [session `sess_b5609e789af12299`](../runs/tirion-build/receipts-sonar.json), prompt included |
+| The fix: git is started through `GIT_EXE`, as elsewhere in the crew | 23:03 | [`dd1416a`](https://github.com/Dakshhhhh-ops/landing-crew/commit/dd1416a) |
+| SonarQube passes the PR | 23:05:13 | [check on `76c3598`](https://github.com/Dakshhhhh-ops/landing-crew/runs/157190115889) |
+
 ## Rejections inside a night
 
 None has ended in a pass yet. Each of these batches was taken out again, so rejected code never stayed on the branch.
