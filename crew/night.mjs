@@ -4,7 +4,8 @@
 //
 // The roles hand work to each other through a durable Omega mailbox (crew/handoffs.mjs): each one acts only on a delivery
 // it claimed, and its answer is the next delivery. A failed check (Verifier -> Migrator) or a SonarQube finding
-// (Gate -> Migrator) goes back to the same Tirion session, at most MAX_REPAIRS times each.
+// (Gate -> Migrator) goes back to the same Tirion session, at most MAX_REPAIRS times each
+// (the Gate up to MAX_COVERAGE_REPAIRS while tests are all that is missing and coverage rises).
 //
 // Every finished step is checkpointed to disk (tmp + rename) before the next one
 // starts. Run the same command again after a crash or kill -9 and it resumes from
@@ -64,12 +65,11 @@ import { renderReport } from './report.mjs';
 import { discordMessage, sendToDiscord } from './discord.mjs';
 import { toSonar } from './sonar-external.mjs';
 import { nightTrace } from './trace.mjs';
-import { sonarGate, sonarMeasures, sonarRule, tirionFixPrompt } from './sonar-gate.mjs';
+import { MAX_COVERAGE_REPAIRS, MAX_REPAIRS, coverageOf, mayRepairAgain, sonarGate, sonarMeasures, sonarRule, tirionFixPrompt } from './sonar-gate.mjs';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
 // TypeORM 1 refuses missing search values; 'ignore' turns that off for the whole database.
 export const GUARD = /eslint-disable|@ts-ignore|@ts-expect-error|NOSONAR|:\s*any\b|\bas any\b|\.skip\(|\.only\(|\b(undefined|null):\s*['"]ignore['"]/;
-const MAX_REPAIRS = 2;
 const isTest = (f) => /\.(test|spec)\.ts$|\/test\//.test(f);
 
 export function parseArgs(argv) {
@@ -807,14 +807,14 @@ export async function gate(cfg, batchId, work, d) {
         await new Promise((resolve) => setTimeout(resolve, cfg.scanRetryWait * 1000));
       }
       j.scan = { id: d.id, sonar };
-      (j.gateHistory ??= []).push({ status: j.scan.sonar.status, reason: j.scan.sonar.reason, issues: j.scan.sonar.issues, analysisId: j.scan.sonar.analysisId });
+      (j.gateHistory ??= []).push({ status: j.scan.sonar.status, reason: j.scan.sonar.reason, issues: j.scan.sonar.issues, analysisId: j.scan.sonar.analysisId, ...coverageOf(j.scan.sonar) });
       saveJournal(cfg, j);
     }
     const { status, issues } = j.scan.sonar;
     const conditions = j.scan.sonar.conditions.filter((c) => c.status === 'ERROR');
     const found = [`${issues.length} SonarQube issue${issues.length === 1 ? '' : 's'}`, ...issues.map((i) => `${i.rule} ${i.file}:${i.line}`), ...conditions.map((c) => `failed condition ${c.metricKey} ${c.actualValue} (limit ${c.errorThreshold})`)].join(', ');
     if (status === 'OK' && !issues.length) return save(j.scan.sonar, 'SonarQube gate passed, 0 issues');
-    if ((issues.length || conditions.length) && rounds < MAX_REPAIRS) return { to: 'migrator', text: found, job: 'repair', round: rounds + 1, issues, conditions, sha: j.landed.sha, session };
+    if ((issues.length || conditions.length) && mayRepairAgain(rounds, j.gateHistory)) return { to: 'migrator', text: found, job: 'repair', round: rounds + 1, issues, conditions, sha: j.landed.sha, session };
   } // otherwise the repair did not hold up: judge the batch as it landed
   const sonar = { ...j.scan.sonar, rounds };
   if (!sonar.conditions.some((c) => c.status === 'ERROR')) return save(sonar, `landed, but SonarQube says: ${sonar.reason}, ${sonar.issues.length} issues`);
@@ -1059,7 +1059,7 @@ function createRunner(cfg) {
   reg('migrate', 'Have Tirion migrate one batch.', { batchId: 'string' }, turn('migrator'), { idempotencyKeyArgument: 'batchId', ...long((cfg.tirionTimeout + 130) * (cfg.routes.length + 1) * (SHORT_WAITS + 1) + SHORT_WAITS * 300) });
   reg('verify', 'Verify one batch with code.', { batchId: 'string' }, turn('verifier', 'migrator'), { idempotencyKeyArgument: 'batchId', ...long((MAX_REPAIRS + 1) * 3 * 3600 + MAX_REPAIRS * (cfg.tirionTimeout + 130)) });
   reg('land', 'Commit or refuse one batch.', { batchId: 'string' }, turn('lander'), { idempotencyKeyArgument: 'batchId' });
-  reg('gate', 'Scan one landed batch with SonarQube and have Tirion fix what it finds.', { batchId: 'string' }, turn('gate', 'migrator', 'verifier', 'lander'), { idempotencyKeyArgument: 'batchId', ...long((MAX_REPAIRS + 1) * 3 * 3600 + MAX_REPAIRS * (cfg.tirionTimeout + 130)) });
+  reg('gate', 'Scan one landed batch with SonarQube and have Tirion fix what it finds.', { batchId: 'string' }, turn('gate', 'migrator', 'verifier', 'lander'), { idempotencyKeyArgument: 'batchId', ...long((MAX_COVERAGE_REPAIRS + 1) * 3 * 3600 + MAX_COVERAGE_REPAIRS * (cfg.tirionTimeout + 130)) });
   if (cfg.parallel > 1) {
     const migrateTimeout = (cfg.tirionTimeout + 130) * (cfg.routes.length + 1) * (SHORT_WAITS + 1) + SHORT_WAITS * 300;
     reg('migrate_in_lane', 'Have Tirion migrate one batch in the lane worktree, beside the batch before it.', { batchId: 'string' }, async ({ batchId }) => {
@@ -1069,7 +1069,7 @@ function createRunner(cfg) {
       savePatch(cfg, batchId);
       return done;
     }, { idempotencyKeyArgument: 'batchId', ...long(migrateTimeout * 2) }); // it may wait for the other lane's Tirion first
-    reg('land_in_turn', 'Verify, land and gate one batch on the real branch, after every batch before it.', { batchId: 'string' }, turn('verifier', 'migrator', 'lander', 'gate'), { idempotencyKeyArgument: 'batchId', ...long(2 * ((MAX_REPAIRS + 1) * 3 * 3600 + MAX_REPAIRS * (cfg.tirionTimeout + 130)) + migrateTimeout) });
+    reg('land_in_turn', 'Verify, land and gate one batch on the real branch, after every batch before it.', { batchId: 'string' }, turn('verifier', 'migrator', 'lander', 'gate'), { idempotencyKeyArgument: 'batchId', ...long(2 * ((MAX_COVERAGE_REPAIRS + 1) * 3 * 3600 + MAX_COVERAGE_REPAIRS * (cfg.tirionTimeout + 130)) + migrateTimeout) });
   }
   reg('full_tests', 'Run the whole test suite on the final commit.', {}, () => fullTests(cfg), long(3600));
   reg('report', 'Write the morning report.', {}, () => report(cfg));

@@ -1,0 +1,67 @@
+$ git show --format=commit %H%nparent %P%ndate   %cI%n%n%B 8a3286334b66d1ed7c02c471488b76670cd5c898
+commit 8a3286334b66d1ed7c02c471488b76670cd5c898
+parent 9abb8de210c1ac5b2cd73aec5787a2b4112cb282
+date   2026-12-21T18:40:58+05:30
+
+fix(typeorm): keep the check for missing search values on
+
+Commit 3ac11dd3 set invalidWhereValuesBehavior to 'ignore' for every
+database, so a missing value matched any row again. The Verifier had
+refused that setting, but it was still staged when the batch was
+committed. Found by reading the final diff and removed by hand.
+
+
+diff --git a/server/datasource.ts b/server/datasource.ts
+index 33c7dd6e..e8c28fe4 100644
+--- a/server/datasource.ts
++++ b/server/datasource.ts
+@@ -99,9 +99,6 @@ const testConfig: DataSourceOptions = {
+   entities,
+   migrations: ['server/migration/sqlite/**/*.ts'],
+   subscribers,
+-  invalidWhereValuesBehavior: {
+-    undefined: 'ignore',
+-  },
+ };
+ 
+ const devConfig: DataSourceOptions = {
+@@ -116,9 +113,6 @@ const devConfig: DataSourceOptions = {
+   entities,
+   migrations: ['server/migration/sqlite/**/*.ts'],
+   subscribers,
+-  invalidWhereValuesBehavior: {
+-    undefined: 'ignore',
+-  },
+ };
+ 
+ const prodConfig: DataSourceOptions = {
+@@ -133,9 +127,6 @@ const prodConfig: DataSourceOptions = {
+   entities,
+   migrations: ['dist/migration/sqlite/**/*.js'],
+   subscribers,
+-  invalidWhereValuesBehavior: {
+-    undefined: 'ignore',
+-  },
+ };
+ 
+ const postgresDevConfig: DataSourceOptions = {
+@@ -157,9 +148,6 @@ const postgresDevConfig: DataSourceOptions = {
+   entities,
+   migrations: ['server/migration/postgres/**/*.ts'],
+   subscribers,
+-  invalidWhereValuesBehavior: {
+-    undefined: 'ignore',
+-  },
+ };
+ 
+ const postgresProdConfig: DataSourceOptions = {
+@@ -181,9 +169,6 @@ const postgresProdConfig: DataSourceOptions = {
+   entities,
+   migrations: ['dist/migration/postgres/**/*.js'],
+   subscribers,
+-  invalidWhereValuesBehavior: {
+-    undefined: 'ignore',
+-  },
+ };
+ 
+ function getDataSource(): DataSourceOptions {

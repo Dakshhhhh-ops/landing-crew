@@ -98,6 +98,24 @@ export async function sonarGate({ repo, projectKey, organization, token, hostUrl
 }
 
 // conditions: the quality gate's failed conditions; a failed new_coverage is fixed with tests in testFiles; uncovered: the changed lines no test runs, as file:line
+export const MAX_REPAIRS = 2;
+export const MAX_COVERAGE_REPAIRS = 4;
+
+// May the Gate send a batch back once more? Two repairs for anything. When untested code is all that is left and the last
+// repair raised the coverage, up to four: a model often writes one test at a time. The limit itself never moves.
+export function mayRepairAgain(rounds, scans) {
+  if (rounds < MAX_REPAIRS) return true;
+  const [before, now] = scans.slice(-2);
+  return rounds < MAX_COVERAGE_REPAIRS && Boolean(now?.onlyCoverage) && now.coverage > before.coverage;
+}
+
+// What mayRepairAgain needs to know about one scan.
+export function coverageOf({ issues, conditions }) {
+  const failed = conditions.filter((c) => c.status === 'ERROR');
+  const coverage = Number(conditions.find((c) => c.metricKey === 'new_coverage')?.actualValue ?? NaN);
+  return { coverage: Number.isNaN(coverage) ? null : coverage, onlyCoverage: !issues.length && failed.length > 0 && failed.every((c) => c.metricKey === 'new_coverage') };
+}
+
 export function tirionFixPrompt(issues, files, conditions = [], testFiles = [], uncovered = []) {
   const coverage = conditions.some((c) => c.metricKey === 'new_coverage') && testFiles.length;
   return [
@@ -106,7 +124,7 @@ export function tirionFixPrompt(issues, files, conditions = [], testFiles = [], 
     ...(conditions.length ? ['SonarQube\'s quality gate failed on the change you just made:',
       ...conditions.map((c) => `- ${c.metricKey} is ${c.actualValue}, the limit is ${c.errorThreshold}`)] : []),
     ...(coverage ? [`new_coverage is the share of your new lines that tests run. Add tests that run every line you added or changed and check its result, in ${testFiles.join(', ')} (create it if it does not exist, follow the style of the tests near it, remove nothing).`] : []),
-    ...(coverage && uncovered.length ? [`No test runs these lines of your change yet: ${uncovered.join(', ')}.`] : []),
+    ...(coverage && uncovered.length ? [`No test runs these lines of your change yet: ${uncovered.join(', ')}. Cover all of them now, with as many tests as that takes, not just the first one.`] : []),
     `Edit only these files: ${[...new Set([...files, ...(coverage ? testFiles : [])])].join(', ')}.`,
     'Fix the cause and keep behaviour exactly the same. Never hide a finding: no NOSONAR, eslint-disable, @ts-ignore, @ts-expect-error or `any`, and never skip, delete or weaken a test.',
     'If a finding cannot be fixed without changing behaviour, leave that code alone and say why.',

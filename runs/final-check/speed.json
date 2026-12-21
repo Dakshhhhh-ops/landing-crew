@@ -1,0 +1,297 @@
+{
+  "machine": "13th Gen Intel(R) Core(TM) i5-13420H, Node v24.14.0",
+  "queries": {
+    "before": 442,
+    "after": 337,
+    "scenarios": [
+      {
+        "id": "slider-create-without-id",
+        "before": 6,
+        "after": 4
+      },
+      {
+        "id": "issue-create-without-mediaId",
+        "before": 18,
+        "after": 2
+      },
+      {
+        "id": "jellyfin-link-without-username",
+        "before": 4,
+        "after": 2
+      },
+      {
+        "id": "slider-update",
+        "before": 11,
+        "after": 10
+      },
+      {
+        "id": "blocklist-add-duplicate",
+        "before": 6,
+        "after": 5
+      },
+      {
+        "id": "blocklist-add",
+        "before": 14,
+        "after": 13
+      },
+      {
+        "id": "non-nullable-owning-relations",
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "blocklist-list",
+        "before": 4,
+        "after": 3
+      },
+      {
+        "id": "blocklist-get-null-user",
+        "before": 5,
+        "after": 4
+      },
+      {
+        "id": "request-get",
+        "before": 8,
+        "after": 4
+      },
+      {
+        "id": "issue-get",
+        "before": 6,
+        "after": 3
+      },
+      {
+        "id": "user-list-requests",
+        "before": 6,
+        "after": 4
+      },
+      {
+        "id": "user-list-displayname",
+        "before": 6,
+        "after": 4
+      },
+      {
+        "id": "user-list-role",
+        "before": 6,
+        "after": 4
+      },
+      {
+        "id": "user-list-created",
+        "before": 6,
+        "after": 4
+      },
+      {
+        "id": "request-list",
+        "before": 9,
+        "after": 5
+      },
+      {
+        "id": "issue-list",
+        "before": 6,
+        "after": 4
+      },
+      {
+        "id": "media-list",
+        "before": 5,
+        "after": 4
+      },
+      {
+        "id": "user-watchlist",
+        "before": 9,
+        "after": 6
+      },
+      {
+        "id": "user-quota",
+        "before": 9,
+        "after": 6
+      },
+      {
+        "id": "availability-sync-pages",
+        "before": 5,
+        "after": 5
+      },
+      {
+        "id": "related-media",
+        "before": 4,
+        "after": 3
+      },
+      {
+        "id": "media-delete",
+        "before": 8,
+        "after": 8
+      },
+      {
+        "id": "request-delete",
+        "before": 25,
+        "after": 17
+      },
+      {
+        "id": "issue-delete",
+        "before": 10,
+        "after": 8
+      },
+      {
+        "id": "user-delete",
+        "before": 36,
+        "after": 26
+      },
+      {
+        "id": "blocklist-delete",
+        "before": 11,
+        "after": 10
+      },
+      {
+        "id": "blocklist-tag-cleanup",
+        "before": 3,
+        "after": 3
+      },
+      {
+        "id": "request-approve-without-tvdb-id",
+        "before": 27,
+        "after": 22
+      },
+      {
+        "id": "constructed-remove-media-with-requests",
+        "before": 8,
+        "after": 7
+      },
+      {
+        "id": "request-decline",
+        "before": 27,
+        "after": 22
+      },
+      {
+        "id": "media-available-completes-requests",
+        "before": 27,
+        "after": 20
+      },
+      {
+        "id": "season-available-completes-requests",
+        "before": 29,
+        "after": 24
+      },
+      {
+        "id": "push-subscription-rotate",
+        "before": 10,
+        "after": 8
+      },
+      {
+        "id": "user-settings-save",
+        "before": 15,
+        "after": 11
+      },
+      {
+        "id": "slider-reset",
+        "before": 40,
+        "after": 39
+      },
+      {
+        "id": "session-store",
+        "before": 13,
+        "after": 13
+      },
+      {
+        "id": "sqlite-migrations",
+        "before": 0,
+        "after": 0
+      }
+    ]
+  },
+  "milliseconds": [
+    {
+      "name": "usersWithSettings",
+      "runs": 300,
+      "before": {
+        "p50": 2.26,
+        "p95": 5.28
+      },
+      "after": {
+        "p50": 0.72,
+        "p95": 1.2
+      }
+    },
+    {
+      "name": "mediaWithRequestsAndSeasons",
+      "runs": 300,
+      "before": {
+        "p50": 9.1,
+        "p95": 12.8
+      },
+      "after": {
+        "p50": 3.77,
+        "p95": 5.47
+      }
+    },
+    {
+      "name": "requestsModifiedPage",
+      "runs": 300,
+      "before": {
+        "p50": 6.23,
+        "p95": 9.31
+      },
+      "after": {
+        "p50": 2.89,
+        "p95": 4.02
+      }
+    },
+    {
+      "name": "issuesWithComments",
+      "runs": 300,
+      "before": {
+        "p50": 3.8,
+        "p95": 6.74
+      },
+      "after": {
+        "p50": 1.37,
+        "p95": 1.93
+      }
+    },
+    {
+      "name": "blocklistWithNullUser",
+      "runs": 300,
+      "before": {
+        "p50": 1.81,
+        "p95": 4.12
+      },
+      "after": {
+        "p50": 0.41,
+        "p95": 0.85
+      }
+    },
+    {
+      "name": "mediaCountsByStatus",
+      "runs": 300,
+      "before": {
+        "p50": 0.45,
+        "p95": 1.16
+      },
+      "after": {
+        "p50": 0.1,
+        "p95": 0.15
+      }
+    },
+    {
+      "name": "requestCountsByStatus",
+      "runs": 300,
+      "before": {
+        "p50": 0.6,
+        "p95": 8.7
+      },
+      "after": {
+        "p50": 0.09,
+        "p95": 0.18
+      }
+    },
+    {
+      "name": "watchlistWithRelations",
+      "runs": 300,
+      "before": {
+        "p50": 4.03,
+        "p95": 9.1
+      },
+      "after": {
+        "p50": 1.47,
+        "p95": 2.27
+      }
+    }
+  ]
+}

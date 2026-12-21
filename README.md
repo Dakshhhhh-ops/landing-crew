@@ -1,6 +1,8 @@
 # Landing Crew
 
-Dependency bots open upgrade PRs. Landing Crew finishes them overnight: it migrates the code, catches behaviour that changed without a compile error, checks every change before it lands, and leaves one PR and a report to read in the morning.
+**Landing Crew finishes the breaking upgrades that survive the codemod, the compiler and the tests.** Dependency bots open upgrade PRs and leave them red. This crew migrates the code overnight, compares the app's answers before and after, checks every change before it lands, and leaves one PR and a report to read in the morning.
+
+Evidence: [built with Tirion](docs/built-with-tirion.md) · [SonarQube rejections and repairs](docs/sonar-repair-evidence.md) · [recovery after a kill](docs/recovery-evidence.md) · [the same upgrade, three ways](docs/migration-verification.md) · [migration certificate with a replay of the nights](https://dakshhhhh-ops.github.io/landing-crew/certificate/)
 
 **In five lines**
 
@@ -46,7 +48,7 @@ flowchart LR
   V -- rejected, max 2 repairs --> M
   V -- passed --> L[Lander<br/>commits]
   L --> Q{Gate<br/>SonarQube on the PR}
-  Q -- findings, max 2 repairs --> M
+  Q -- findings, max 2 repairs,<br/>4 while coverage rises --> M
   Q -- still failing: revert --> H[Herald<br/>morning report]
   Q -- passed --> H
   H --> P([A person])
@@ -58,7 +60,7 @@ flowchart LR
 | Migrator | Sends one small batch to `tirion --prompt`. Its session id is saved as soon as Tirion prints it. |
 | Verifier | Checks that only allowed files changed and that nothing was silenced (`eslint-disable`, `@ts-ignore`, `NOSONAR`, `any`, skipped tests, TypeORM's check for missing search values). Then it runs `tsc`, ESLint, the Scout again, and every test that imports a changed file. If more than 20% of the changed lines are not run by any test, Tirion has to add one. |
 | Lander | One commit per batch, with the Tirion session id in the message. |
-| Gate | Scans the PR with SonarQube. Findings go back to the same Tirion session and the result is scanned again. A batch that still fails is reverted. A scan that does not finish is repeated, 3 scans at most; then the night stops instead of counting it as passed. |
+| Gate | Scans the PR with SonarQube. Findings go back to the same Tirion session and the result is scanned again, at most twice; up to four times when untested code is all that is left and the last repair raised the coverage. A batch that still fails is reverted. A scan that does not finish is repeated, 3 scans at most; then the night stops instead of counting it as passed. |
 | Herald | Writes the [morning report](#the-morning-report) from the logs. Fixed rules decide the verdict. |
 
 ### Handoffs
@@ -246,7 +248,7 @@ Because the shift had checked some work with that setting on, everything ran aga
 | TypeScript | 0 errors |
 | ESLint on the changed files | 0 errors, 2 warnings |
 | seerr's whole test suite | 378 of 378 passed |
-| Behaviour, before and after the upgrade | 38 of 38 scenarios as expected; 2 of them are the decided 400s |
+| Behaviour, before and after the upgrade | 35 of 38 scenarios the same; 2 answer 400 because a person decided it; 1 still differs, a constructed case that no seerr code does |
 | A filled 0.3 database opened with 1.1 | 14 of 14 tables the same, 8 of 8 queries the same, no migration needed |
 | SonarQube, the whole PR | passed: 0 issues, 96.7% coverage on new code |
 
@@ -268,10 +270,11 @@ In the upgrade, the Verifier caught problems before SonarQube saw them. To see S
 | [sonar-judge2](runs/sonar-judge2/morning-report.md) | 1 of 6 batches landed. SonarQube rejected four others for untested code, and every one was taken out again. |
 | [sonar-judge3](runs/sonar-judge3/morning-report.md) | One of those four again, alone. Nothing landed: Tirion ran `git reset HEAD~1`, which undid an unrelated seerr commit, and the Verifier refused the result. SonarQube never judged it. |
 | [sonar-judge4](runs/sonar-judge4/morning-report.md) | The same bug once more, after [a rule against that](https://github.com/Dakshhhhh-ops/landing-crew/pull/10). It landed, and SonarQube passed it at the first scan. |
+| [sonar-judge5](runs/sonar-judge5/morning-report.md) | Six bugs in `MediaRequest.ts`. SonarQube rejected the fix at 26% coverage and both repairs, at 37.3% and 38.8%, so it was taken out again. |
 
-**So inside a night, no SonarQube rejection has ended in a pass yet.** It did happen while building the crew: SonarQube failed our own [PR #1](https://github.com/Dakshhhhh-ops/landing-crew/pull/1), Tirion fixed the findings in a [separate session](runs/tirion-build/own-gate.json) started by hand, and the next scan passed.
+**So inside a night, no SonarQube rejection has ended in a pass yet.** It did happen while building the crew: SonarQube failed our own [PR #1](https://github.com/Dakshhhhh-ops/landing-crew/pull/1), Tirion fixed the findings in a [separate session](runs/tirion-build/own-gate.json) started by hand, and the next scan passed. The same happened in [PR #14](https://github.com/Dakshhhhh-ops/landing-crew/pull/14) ([session](runs/tirion-build/cheats-s4036.json)).
 
-The closest inside a night was b05 of sonar-judge2. The same Tirion session repaired it twice and coverage went from 4.5% to 37.5%, still under the limit of 80%. That night also showed three gaps in our own code, [fixed since](https://github.com/Dakshhhhh-ops/landing-crew/pull/7): a repair the Verifier refused was the last one, the repair request did not name the untested lines, and the report counts b05's repairs as "committed twice". We stopped the night by hand twice to load [another fix](https://github.com/Dakshhhhh-ops/landing-crew/pull/6): the first restart still ran the old code, so b02 was judged without it. We also restarted sonar-judge3 by hand once, on other free models, when the daily quota ran out; its report does not count that as a stop.
+Both times that a batch got its two repairs, coverage rose but stayed under the limit of 80%: b05 of sonar-judge2 went from 4.5% to 37.5%, and sonar-judge5 from 26% to 38.8%. In sonar-judge5 Tirion was told exactly which lines had no test. It wrote one test, for one of six error handlers, and its second repair added none. Both nights ran with at most two repairs; [since then](https://github.com/Dakshhhhh-ops/landing-crew/pull/21) the crew allows up to four while coverage keeps rising. The 80% limit did not change. Sonar-judge2 also showed three gaps in our own code, [fixed since](https://github.com/Dakshhhhh-ops/landing-crew/pull/7): a repair the Verifier refused was the last one, the repair request did not name the untested lines, and the report counts b05's repairs as "committed twice". We stopped the night by hand twice to load [another fix](https://github.com/Dakshhhhh-ops/landing-crew/pull/6): the first restart still ran the old code, so b02 was judged without it. We also restarted sonar-judge3 by hand once, on other free models, when the daily quota ran out; its report does not count that as a stop. Sonar-judge5 was stopped and resumed by hand once too: free OpenRouter models had made no edit in 81 minutes, and Gemini took over in the same session.
 
 **The pass of sonar-judge4 is weaker than it looks.** SonarQube shows 100% coverage on the new code, but no test runs it. Node counts the functions inside a class as covered even when no test ever creates that class. The crew does not catch this yet. In the upgrade PR it concerns 5 of 343 changed lines, all in the same class.
 
@@ -288,7 +291,7 @@ Everything in [runs/](runs/) is raw output, failures included.
 | [rehearsal](runs/rehearsal/), [2](runs/rehearsal2/), [3](runs/rehearsal3/) | Practice for the later phases, without SonarQube. |
 | [shift2](runs/shift2/) | [The 6-hour run](#the-6-hour-run), with the stops before it. One folder for each phase: `runs/shift2-*`. |
 | [shift3](runs/shift3/) | [Finishing the upgrade](#shift-3-finishing-the-upgrade). Watched, and restarted by hand twice. |
-| [sonar-judge](runs/sonar-judge/), [2](runs/sonar-judge2/), [3](runs/sonar-judge3/), [4](runs/sonar-judge4/) | [Small nights](#when-sonarqube-says-no) to see SonarQube reject real work. |
+| [sonar-judge](runs/sonar-judge/), [2](runs/sonar-judge2/), [3](runs/sonar-judge3/), [4](runs/sonar-judge4/), [5](runs/sonar-judge5/) | [Small nights](#when-sonarqube-says-no) to see SonarQube reject real work. |
 | [planted-bugs](runs/planted-bugs/) | Not a night: [ten bugs planted on purpose](#ten-planted-bugs-7-caught). |
 | [final-check](runs/final-check/) | Not a night: every check again on the final commit, in a fresh clone. |
 | [tirion-build](runs/tirion-build/) | The Tirion sessions that changed Landing Crew itself, from 21 December. |
@@ -310,6 +313,7 @@ Everything in [runs/](runs/) is raw output, failures included.
 | OpenAI gpt-6-luna | | The model Tirion used in shift2, behind a hard spending cap (`crew/providers.mjs`). |
 | Google Gemini (free tier) | gemini-3.6-flash in shift2; mostly gemini-3.5-flash-lite in shift3 | Tirion's fallback model in shift2, its only one in shift3. Google often answered with gemini-3.5-flash-lite when another model was asked for; `served_model` in each `*.tirion.json` says which one answered. |
 | Claude Code | | Wrote most of Landing Crew's own code until 21 December 2026. Since then it writes the prompts for Tirion, reviews and tests what comes back, makes small edits and writes the docs. It wrote `crew/cheats.test.mjs`, because [Tirion's version](runs/tirion-build/cheats.json) never ran the Verifier. It also wrote `evaluation/check-claims.mjs`, because [Tirion's version](runs/tirion-build/check-claims.json) compared nothing. It also watched shift 3 and the small SonarQube nights, stopped and restarted them, and found and removed the [unsafe setting](#shift-3-finishing-the-upgrade). |
+| OpenRouter (free models) | flint-v1.1, glm-5.3 | Tried as Tirion's model at the start of sonar-judge5. No change came out of it. |
 | Node.js, pnpm, TypeScript, ESLint, git, GitHub CLI | Node 24 | The checks the Verifier runs, and the commits and PR. |
 
 ## License

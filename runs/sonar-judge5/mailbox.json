@@ -1,0 +1,951 @@
+{
+  "version": 1,
+  "sessions": [
+    {
+      "protocol": "omega-agent-mailbox-session/v0",
+      "id": "landing-crew-sonar-judge5",
+      "fingerprint": "ddc26ab8ee9208b237b7a7d698fc1013b2b8f4a82657ce66845a6776fe81d867",
+      "status": "open",
+      "objective": "Finish the typeorm migration in 1 batches",
+      "createdAt": "2026-12-21T17:17:09.274Z",
+      "updatedAt": "2026-12-21T18:48:35.085Z",
+      "participants": [
+        {
+          "endpoint": {
+            "id": "gate",
+            "kind": "workflow_node",
+            "name": "gate"
+          },
+          "role": "reviewer",
+          "capabilities": [
+            "SonarQube quality gate"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "herald",
+            "kind": "workflow_node",
+            "name": "herald"
+          },
+          "role": "observer",
+          "capabilities": [
+            "morning report"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "human",
+            "kind": "human",
+            "name": "human"
+          },
+          "role": "human",
+          "capabilities": [
+            "reviews and merges"
+          ],
+          "metadata": {
+            "runs": "a person"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "lander",
+            "kind": "workflow_node",
+            "name": "lander"
+          },
+          "role": "integrator",
+          "capabilities": [
+            "commits or rolls back"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "migrator",
+            "kind": "subagent",
+            "name": "migrator"
+          },
+          "role": "worker",
+          "capabilities": [
+            "edits code",
+            "repairs what was sent back"
+          ],
+          "metadata": {
+            "runs": "Tirion"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "scout",
+            "kind": "workflow_node",
+            "name": "scout"
+          },
+          "role": "main",
+          "capabilities": [
+            "plans the batches"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "verifier",
+            "kind": "workflow_node",
+            "name": "verifier"
+          },
+          "role": "reviewer",
+          "capabilities": [
+            "type check",
+            "lint",
+            "related tests",
+            "coverage",
+            "diff guard"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        }
+      ],
+      "policy": {
+        "requireAcknowledgement": true
+      },
+      "evidenceRefs": []
+    }
+  ],
+  "deliveries": [
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "sonar-judge5/b01/1",
+      "fingerprint": "7acdd168f92e096361ecbb2ecf3b3b8ba60c8eb5992c93c5a616721428cf68d4",
+      "sessionId": "landing-crew-sonar-judge5",
+      "sequence": 1,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_e46515cb-9333-408f-8443-4b27cb3b61eb",
+        "taskId": "b01",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "job": "migrate",
+          "files": [
+            "server/entity/MediaRequest.ts"
+          ]
+        },
+        "contentSummary": "6 SonarQube bugs in 1 file",
+        "timestamp": "2026-12-21T17:17:10.472Z"
+      },
+      "createdAt": "2026-12-21T17:17:10.472Z",
+      "updatedAt": "2026-12-21T18:10:11.435Z",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "migrator",
+        "kind": "subagent",
+        "name": "migrator"
+      },
+      "claimedAt": "2026-12-21T17:17:11.642Z",
+      "claimExpiresAt": "2026-12-21T17:22:11.642Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "at": "2026-12-21T18:10:11.435Z",
+        "summary": "answered by sonar-judge5/b01/2",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "sonar-judge5/b01/2",
+      "fingerprint": "6356686243059d4a9fa7efdb1a7fe59b7da6bc7529916dde23a9884f28577651",
+      "sessionId": "landing-crew-sonar-judge5",
+      "sequence": 2,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_33968de6-2d1e-4a1a-9742-f9631e06c2fe",
+        "taskId": "b01",
+        "from": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "to": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "files": [
+            "server/entity/MediaRequest.ts"
+          ],
+          "session": "sess_9b3b0e632e14fdff"
+        },
+        "contentSummary": "1 file changed",
+        "timestamp": "2026-12-21T18:10:11.414Z"
+      },
+      "createdAt": "2026-12-21T18:10:11.414Z",
+      "updatedAt": "2026-12-21T18:18:43.762Z",
+      "parentDeliveryId": "sonar-judge5/b01/1",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "verifier",
+        "kind": "workflow_node",
+        "name": "verifier"
+      },
+      "claimedAt": "2026-12-21T18:10:11.541Z",
+      "claimExpiresAt": "2026-12-21T18:15:11.541Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "at": "2026-12-21T18:18:43.762Z",
+        "summary": "answered by sonar-judge5/b01/3",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_9b3b0e632e14fdff"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "sonar-judge5/b01/3",
+      "fingerprint": "58e8fd16f19175b4453cfac8fda69a3b70e4a9ff32c399f193deeec8bd354430",
+      "sessionId": "landing-crew-sonar-judge5",
+      "sequence": 3,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_3c783ce1-a4cf-4523-8a77-7702128afaf2",
+        "taskId": "b01",
+        "from": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "to": {
+          "id": "lander",
+          "kind": "workflow_node",
+          "name": "lander"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "ok": true,
+          "repair": false,
+          "session": "sess_9b3b0e632e14fdff"
+        },
+        "contentSummary": "checks passed, 19 test files run",
+        "timestamp": "2026-12-21T18:18:43.743Z"
+      },
+      "createdAt": "2026-12-21T18:18:43.742Z",
+      "updatedAt": "2026-12-21T18:18:45.072Z",
+      "parentDeliveryId": "sonar-judge5/b01/2",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "lander",
+        "kind": "workflow_node",
+        "name": "lander"
+      },
+      "claimedAt": "2026-12-21T18:18:43.893Z",
+      "claimExpiresAt": "2026-12-21T18:23:43.893Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "lander",
+          "kind": "workflow_node",
+          "name": "lander"
+        },
+        "at": "2026-12-21T18:18:45.072Z",
+        "summary": "answered by sonar-judge5/b01/4",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_9b3b0e632e14fdff"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "sonar-judge5/b01/4",
+      "fingerprint": "da71f29ae334e70f3eac201d46efcff172c333bde068cfdfbb3f8ff1fc215c9b",
+      "sessionId": "landing-crew-sonar-judge5",
+      "sequence": 4,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_fee6f348-87ac-467f-9ac7-251ae0ff939b",
+        "taskId": "b01",
+        "from": {
+          "id": "lander",
+          "kind": "workflow_node",
+          "name": "lander"
+        },
+        "to": {
+          "id": "gate",
+          "kind": "workflow_node",
+          "name": "gate"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "sha": "30e5b78a8d123c5d842163e4b5d1f50c21fcb955",
+          "session": "sess_9b3b0e632e14fdff"
+        },
+        "contentSummary": "commit 30e5b78a",
+        "timestamp": "2026-12-21T18:18:45.038Z"
+      },
+      "createdAt": "2026-12-21T18:18:45.038Z",
+      "updatedAt": "2026-12-21T18:22:10.601Z",
+      "parentDeliveryId": "sonar-judge5/b01/3",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "gate",
+        "kind": "workflow_node",
+        "name": "gate"
+      },
+      "claimedAt": "2026-12-21T18:18:45.217Z",
+      "claimExpiresAt": "2026-12-21T18:23:45.217Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "gate",
+          "kind": "workflow_node",
+          "name": "gate"
+        },
+        "at": "2026-12-21T18:22:10.601Z",
+        "summary": "answered by sonar-judge5/b01/5",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "commit:30e5b78a8d123c5d842163e4b5d1f50c21fcb955",
+        "tirion:sess_9b3b0e632e14fdff"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "sonar-judge5/b01/5",
+      "fingerprint": "3ee4b123cc6c9b2be808da8ca3260167109727440a4cfd0f669d93a3f1f1634e",
+      "sessionId": "landing-crew-sonar-judge5",
+      "sequence": 5,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_7e87619f-a2be-4627-9937-406e5db085cd",
+        "taskId": "b01",
+        "from": {
+          "id": "gate",
+          "kind": "workflow_node",
+          "name": "gate"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "job": "repair",
+          "round": 1,
+          "issues": [],
+          "conditions": [
+            {
+              "status": "ERROR",
+              "metricKey": "new_coverage",
+              "comparator": "LT",
+              "periodIndex": 1,
+              "errorThreshold": "80",
+              "actualValue": "26.0"
+            }
+          ],
+          "sha": "30e5b78a8d123c5d842163e4b5d1f50c21fcb955",
+          "session": "sess_9b3b0e632e14fdff"
+        },
+        "contentSummary": "0 SonarQube issues, failed condition new_coverage 26.0 (limit 80)",
+        "timestamp": "2026-12-21T18:22:10.566Z"
+      },
+      "createdAt": "2026-12-21T18:22:10.566Z",
+      "updatedAt": "2026-12-21T18:24:40.528Z",
+      "parentDeliveryId": "sonar-judge5/b01/4",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "migrator",
+        "kind": "subagent",
+        "name": "migrator"
+      },
+      "claimedAt": "2026-12-21T18:22:10.645Z",
+      "claimExpiresAt": "2026-12-21T18:27:10.645Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "at": "2026-12-21T18:24:40.528Z",
+        "summary": "answered by sonar-judge5/b01/6",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "commit:30e5b78a8d123c5d842163e4b5d1f50c21fcb955",
+        "tirion:sess_9b3b0e632e14fdff"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "sonar-judge5/b01/6",
+      "fingerprint": "ab09215ea2a914bc791755fdde502f4ce5f4bcc621e2a4eb01864b2c7cdf6980",
+      "sessionId": "landing-crew-sonar-judge5",
+      "sequence": 6,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_e3d815c7-6c57-421b-8c13-e56409100a75",
+        "taskId": "b01",
+        "from": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "to": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "session": "sess_9b3b0e632e14fdff"
+        },
+        "contentSummary": "repair 1 done",
+        "timestamp": "2026-12-21T18:24:40.510Z"
+      },
+      "createdAt": "2026-12-21T18:24:40.510Z",
+      "updatedAt": "2026-12-21T18:32:19.224Z",
+      "parentDeliveryId": "sonar-judge5/b01/5",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "verifier",
+        "kind": "workflow_node",
+        "name": "verifier"
+      },
+      "claimedAt": "2026-12-21T18:24:40.548Z",
+      "claimExpiresAt": "2026-12-21T18:29:40.548Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "at": "2026-12-21T18:32:19.224Z",
+        "summary": "answered by sonar-judge5/b01/7",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_9b3b0e632e14fdff"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "sonar-judge5/b01/7",
+      "fingerprint": "981597c9eb9f5ace58d466118e7ba2c822f5c3f10b47845cabf3ea4a51ed6e62",
+      "sessionId": "landing-crew-sonar-judge5",
+      "sequence": 7,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_5ca7f4a2-dbc6-466d-ae9f-7beb15744d70",
+        "taskId": "b01",
+        "from": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "to": {
+          "id": "lander",
+          "kind": "workflow_node",
+          "name": "lander"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "ok": true,
+          "repair": true,
+          "session": "sess_9b3b0e632e14fdff"
+        },
+        "contentSummary": "checks passed, 19 test files run",
+        "timestamp": "2026-12-21T18:32:19.200Z"
+      },
+      "createdAt": "2026-12-21T18:32:19.200Z",
+      "updatedAt": "2026-12-21T18:32:21.360Z",
+      "parentDeliveryId": "sonar-judge5/b01/6",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "lander",
+        "kind": "workflow_node",
+        "name": "lander"
+      },
+      "claimedAt": "2026-12-21T18:32:19.254Z",
+      "claimExpiresAt": "2026-12-21T18:37:19.254Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "lander",
+          "kind": "workflow_node",
+          "name": "lander"
+        },
+        "at": "2026-12-21T18:32:21.360Z",
+        "summary": "answered by sonar-judge5/b01/8",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_9b3b0e632e14fdff"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "sonar-judge5/b01/8",
+      "fingerprint": "3a672d2c54cf8a5d585af0f03a3a3bb87be408e80edec94c5b77e42e52e64211",
+      "sessionId": "landing-crew-sonar-judge5",
+      "sequence": 8,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_d3d6bd9a-51bd-409c-a3b3-74e50633728e",
+        "taskId": "b01",
+        "from": {
+          "id": "lander",
+          "kind": "workflow_node",
+          "name": "lander"
+        },
+        "to": {
+          "id": "gate",
+          "kind": "workflow_node",
+          "name": "gate"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "sha": "26b35c134879602cbd361dab0a81c144db0db8e9",
+          "session": "sess_9b3b0e632e14fdff"
+        },
+        "contentSummary": "repair commit 26b35c13",
+        "timestamp": "2026-12-21T18:32:21.332Z"
+      },
+      "createdAt": "2026-12-21T18:32:21.332Z",
+      "updatedAt": "2026-12-21T18:35:37.616Z",
+      "parentDeliveryId": "sonar-judge5/b01/7",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "gate",
+        "kind": "workflow_node",
+        "name": "gate"
+      },
+      "claimedAt": "2026-12-21T18:32:21.384Z",
+      "claimExpiresAt": "2026-12-21T18:37:21.384Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "gate",
+          "kind": "workflow_node",
+          "name": "gate"
+        },
+        "at": "2026-12-21T18:35:37.616Z",
+        "summary": "answered by sonar-judge5/b01/9",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "commit:26b35c134879602cbd361dab0a81c144db0db8e9",
+        "tirion:sess_9b3b0e632e14fdff"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "sonar-judge5/b01/9",
+      "fingerprint": "e4114324abac9f6b60239f1097ff215eeabafab0eb6e5f843d94e239bd463410",
+      "sessionId": "landing-crew-sonar-judge5",
+      "sequence": 9,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_75e8e21e-7dc0-4087-b641-bc100feb11ee",
+        "taskId": "b01",
+        "from": {
+          "id": "gate",
+          "kind": "workflow_node",
+          "name": "gate"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "job": "repair",
+          "round": 2,
+          "issues": [],
+          "conditions": [
+            {
+              "status": "ERROR",
+              "metricKey": "new_coverage",
+              "comparator": "LT",
+              "periodIndex": 1,
+              "errorThreshold": "80",
+              "actualValue": "37.3"
+            }
+          ],
+          "sha": "26b35c134879602cbd361dab0a81c144db0db8e9",
+          "session": "sess_9b3b0e632e14fdff"
+        },
+        "contentSummary": "0 SonarQube issues, failed condition new_coverage 37.3 (limit 80)",
+        "timestamp": "2026-12-21T18:35:37.590Z"
+      },
+      "createdAt": "2026-12-21T18:35:37.590Z",
+      "updatedAt": "2026-12-21T18:38:41.833Z",
+      "parentDeliveryId": "sonar-judge5/b01/8",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "migrator",
+        "kind": "subagent",
+        "name": "migrator"
+      },
+      "claimedAt": "2026-12-21T18:35:37.641Z",
+      "claimExpiresAt": "2026-12-21T18:40:37.641Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "at": "2026-12-21T18:38:41.833Z",
+        "summary": "answered by sonar-judge5/b01/10",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "commit:26b35c134879602cbd361dab0a81c144db0db8e9",
+        "tirion:sess_9b3b0e632e14fdff"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "sonar-judge5/b01/10",
+      "fingerprint": "91765a53a29a895ec9bb6e9faf9f30f8bd510a0ac55bc5cda4ddd2e576ed696f",
+      "sessionId": "landing-crew-sonar-judge5",
+      "sequence": 10,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_6202df59-f671-4714-8535-ad79f0cecbec",
+        "taskId": "b01",
+        "from": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "to": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "session": "sess_9b3b0e632e14fdff"
+        },
+        "contentSummary": "repair 2 done",
+        "timestamp": "2026-12-21T18:38:41.808Z"
+      },
+      "createdAt": "2026-12-21T18:38:41.808Z",
+      "updatedAt": "2026-12-21T18:45:10.391Z",
+      "parentDeliveryId": "sonar-judge5/b01/9",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "verifier",
+        "kind": "workflow_node",
+        "name": "verifier"
+      },
+      "claimedAt": "2026-12-21T18:38:41.863Z",
+      "claimExpiresAt": "2026-12-21T18:43:41.863Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "at": "2026-12-21T18:45:10.391Z",
+        "summary": "answered by sonar-judge5/b01/11",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_9b3b0e632e14fdff"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "sonar-judge5/b01/11",
+      "fingerprint": "744d623fdcadd6396ecaa3df148d7730a6c3a2bc0f2f73ab178b2c45cce78185",
+      "sessionId": "landing-crew-sonar-judge5",
+      "sequence": 11,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_8ee67f01-2970-4639-ac05-308c4afcc955",
+        "taskId": "b01",
+        "from": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "to": {
+          "id": "lander",
+          "kind": "workflow_node",
+          "name": "lander"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "ok": true,
+          "repair": true,
+          "session": "sess_9b3b0e632e14fdff"
+        },
+        "contentSummary": "checks passed, 19 test files run",
+        "timestamp": "2026-12-21T18:45:10.361Z"
+      },
+      "createdAt": "2026-12-21T18:45:10.360Z",
+      "updatedAt": "2026-12-21T18:45:11.523Z",
+      "parentDeliveryId": "sonar-judge5/b01/10",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "lander",
+        "kind": "workflow_node",
+        "name": "lander"
+      },
+      "claimedAt": "2026-12-21T18:45:10.420Z",
+      "claimExpiresAt": "2026-12-21T18:50:10.420Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "lander",
+          "kind": "workflow_node",
+          "name": "lander"
+        },
+        "at": "2026-12-21T18:45:11.523Z",
+        "summary": "answered by sonar-judge5/b01/12",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_9b3b0e632e14fdff"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "sonar-judge5/b01/12",
+      "fingerprint": "de870562a5ce2647feee6c70aa98325e11355324cb128870d4063994369aadcd",
+      "sessionId": "landing-crew-sonar-judge5",
+      "sequence": 12,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_79095106-0311-4c76-9cc9-4f6df58cf9f5",
+        "taskId": "b01",
+        "from": {
+          "id": "lander",
+          "kind": "workflow_node",
+          "name": "lander"
+        },
+        "to": {
+          "id": "gate",
+          "kind": "workflow_node",
+          "name": "gate"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "sha": "e839a1405d3ef159e86ae8335105a64d3aaa044f",
+          "session": "sess_9b3b0e632e14fdff"
+        },
+        "contentSummary": "repair commit e839a140",
+        "timestamp": "2026-12-21T18:45:11.496Z"
+      },
+      "createdAt": "2026-12-21T18:45:11.496Z",
+      "updatedAt": "2026-12-21T18:48:33.175Z",
+      "parentDeliveryId": "sonar-judge5/b01/11",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "gate",
+        "kind": "workflow_node",
+        "name": "gate"
+      },
+      "claimedAt": "2026-12-21T18:45:11.554Z",
+      "claimExpiresAt": "2026-12-21T18:50:11.554Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "gate",
+          "kind": "workflow_node",
+          "name": "gate"
+        },
+        "at": "2026-12-21T18:48:33.175Z",
+        "summary": "answered by sonar-judge5/b01/13",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "commit:e839a1405d3ef159e86ae8335105a64d3aaa044f",
+        "tirion:sess_9b3b0e632e14fdff"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "sonar-judge5/b01/13",
+      "fingerprint": "41938d2e9ceac51b28264337151e933cfa652b67dde26da99ce1717df9fdfbf6",
+      "sessionId": "landing-crew-sonar-judge5",
+      "sequence": 13,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_68a5795a-7aa1-45d3-8a6b-75617ad9b4d2",
+        "taskId": "b01",
+        "from": {
+          "id": "gate",
+          "kind": "workflow_node",
+          "name": "gate"
+        },
+        "to": {
+          "id": "herald",
+          "kind": "workflow_node",
+          "name": "herald"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "status": "refused",
+          "session": "sess_9b3b0e632e14fdff",
+          "issues": []
+        },
+        "contentSummary": "taken out again: quality gate failed: new_coverage 38.8 (limit 80)",
+        "timestamp": "2026-12-21T18:48:33.147Z"
+      },
+      "createdAt": "2026-12-21T18:48:33.147Z",
+      "updatedAt": "2026-12-21T18:48:35.085Z",
+      "parentDeliveryId": "sonar-judge5/b01/12",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "herald",
+        "kind": "workflow_node",
+        "name": "herald"
+      },
+      "claimedAt": "2026-12-21T18:48:33.640Z",
+      "claimExpiresAt": "2026-12-21T18:53:33.640Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "herald",
+          "kind": "workflow_node",
+          "name": "herald"
+        },
+        "at": "2026-12-21T18:48:35.085Z",
+        "summary": "in the morning report",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_9b3b0e632e14fdff"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "sonar-judge5/human/13",
+      "fingerprint": "df8f6ea3b5364896dce08722f554fbcd613d20d8c80d20846cbdd705606fdf28",
+      "sessionId": "landing-crew-sonar-judge5",
+      "sequence": 14,
+      "status": "queued",
+      "message": {
+        "id": "msg_c8adb096-2af0-4c88-bb7d-14426e5bcdcb",
+        "taskId": "human",
+        "from": {
+          "id": "herald",
+          "kind": "workflow_node",
+          "name": "herald"
+        },
+        "to": {
+          "id": "human",
+          "kind": "human",
+          "name": "human"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "human",
+          "verdict": "NOTHING LANDED",
+          "sha": "c36849eb8ffcad2a678deeb591b49669497fa0ab"
+        },
+        "contentSummary": "NOTHING LANDED: 0 of 1 batches landed, 1 refused, 0 deferred; read morning-report.md",
+        "timestamp": "2026-12-21T18:48:35.063Z"
+      },
+      "createdAt": "2026-12-21T18:48:35.062Z",
+      "updatedAt": "2026-12-21T18:48:35.062Z",
+      "threadId": "human",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": [
+        "commit:c36849eb8ffcad2a678deeb591b49669497fa0ab"
+      ]
+    }
+  ]
+}
