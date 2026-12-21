@@ -594,7 +594,8 @@ async function check(cfg, batchId, deliveryId, { repairing }) {
 
   // Tirion was told not to commit. If it did, take the commit apart and judge the change like any other.
   const head = git(cfg, 'rev-parse HEAD').out.trim();
-  if (!repairing && j.startSha && head !== j.startSha) git(cfg, `reset -q --soft ${j.startSha}`);
+  const start = repairing ? j.landed.sha : j.startSha; // a gate repair starts on the batch's own landed commit
+  if (start && head !== start) git(cfg, `reset -q --soft ${start}`);
   // whatever Tirion staged is dropped from the index, so the Lander commits exactly the working tree that is checked here.
   git(cfg, 'reset -q');
   const changed = changedFiles(cfg);
