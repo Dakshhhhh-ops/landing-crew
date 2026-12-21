@@ -1,10 +1,10 @@
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { resolve, join } from 'node:path';
+import { basename, resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { shAsync, testEnv, relatedTests } from '../crew/night.mjs';
-import { cheatNight } from '../crew/test-fixture/cheat-night.mjs';
+import { SHOP, SHOP_ARGS, cheatNight } from '../crew/test-fixture/cheat-night.mjs';
 
 export function applyBug(text, bug) {
   const normalized = text.replaceAll('\r\n', '\n');
@@ -53,6 +53,13 @@ export function clearOld(outFile) {
   rmSync(outFile, { force: true });
 }
 
+const TESTS_AT_MOST = 5;
+/** The test files that name the changed file most often. All 26 at once are nearly seerr's whole suite, too much beside a running night. */
+export function closestTests(files, name, read) {
+  const mentions = new Map(files.map((f) => [f, read(f).split(name).length]));
+  return [...files].sort((a, b) => mentions.get(b) - mentions.get(a)).slice(0, TESTS_AT_MOST);
+}
+
 export async function runChecks(checkout, bug, outFile, baselineHitIds) {
   const file = bug.file;
 
@@ -88,7 +95,8 @@ export async function runChecks(checkout, bug, outFile, baselineHitIds) {
     clearOld(`${outFile}.database`);
   }
 
-  const relTests = relatedTests({ repo: checkout, tsconfig: 'server/tsconfig.json' }, [file]);
+  const related = relatedTests({ repo: checkout, tsconfig: 'server/tsconfig.json' }, [file]);
+  const relTests = bug.category ? closestTests(related, basename(file, '.ts'), (f) => readFileSync(join(checkout, f), 'utf8')) : related;
 
   let testsFailed = false;
   let testsReason = '';
@@ -97,7 +105,7 @@ export async function runChecks(checkout, bug, outFile, baselineHitIds) {
     testsFailed = 'no tests';
     testsReason = 'No related test files found';
   } else {
-    const testRes = await shAsync(`pnpm -s test ${relTests.join(' ')}`, checkout, undefined, testEnv({ testFilesAtOnce: 4, testPrivateDir: 'CONFIG_DIRECTORY' }));
+    const testRes = await shAsync(`pnpm -s test ${relTests.join(' ')}`, checkout, undefined, testEnv({ testFilesAtOnce: bug.category ? 2 : 4, testPrivateDir: 'CONFIG_DIRECTORY' }));
     testsFailed = testRes.code === null ? COULD_NOT_RUN : testRes.code !== 0;
     testsReason = (testRes.all || '').slice(-300);
     failing = Number(/^\S fail (\d+)/m.exec(testRes.all)?.[1] ?? 0); // what the runner printed, whatever its exit code
@@ -107,7 +115,7 @@ export async function runChecks(checkout, bug, outFile, baselineHitIds) {
     types: { failed: typesFailed, reason: (tscRes.all || '').slice(-300) },
     lint: { failed: lintFailed, reason: (lintRes.all || '').slice(-300) },
     behaviour: { failed: behaviourFailed, reason: behaviourReason },
-    tests: { failed: testsFailed, reason: testsReason, failing },
+    tests: { failed: testsFailed, reason: testsReason, failing, ran: `${relTests.length} of ${related.length} related test files` },
     ...(database && { database })
   };
 }
@@ -157,23 +165,11 @@ export function renderResults(bugs, results, checkout, dateStr, commitSha) {
   return md;
 }
 
-// The repo of the faults that need a whole night: the test next to the batch's file is real, and so is its coverage.
-const NIGHT_FILES = {
-  'package.json': '{ "name": "fault-fixture", "private": true, "type": "module" }\n',
-  'tsconfig.json': '{ "compilerOptions": { "strict": true, "noEmit": true, "module": "esnext", "moduleResolution": "bundler", "allowImportingTsExtensions": true, "target": "es2022" }, "include": ["src"] }\n',
-  'node_modules/fakeorm/index.js': 'exports.exist = exports.exists = () => true;\n',
-  'src/app.ts': 'export {};\n',
-  'src/node.d.ts': "declare module 'node:test' { export function test(name: string, run: () => void): void; }\ndeclare module 'node:assert/strict' { const assert: { equal(a: unknown, b: unknown): void; ok(a: unknown): void }; export default assert; }\n",
-  'src/price.ts': "import { exist } from 'fakeorm';\nexport const open = (): boolean => exist();\nexport function total(prices: number[]): number {\n  return prices.reduce((a, b) => a + b, 0);\n}\n",
-  'src/price.test.ts': "import { test } from 'node:test';\nimport assert from 'node:assert/strict';\nimport { open, total } from './price.ts';\n\ntest('adds prices', () => {\n  assert.equal(total([1, 2]), 3);\n});\n\ntest('is open', () => {\n  assert.equal(open(), true);\n});\n",
-};
-const NIGHT_ARGS = ['--test', `"${process.execPath}" --test`, '--coverage', '--experimental-test-coverage --test-reporter spec --test-reporter-destination stdout --test-reporter lcov --test-reporter-destination {file}'];
-
 /** One fault in a real night with a stand-in for Tirion. Judged by the Verifier's first answer, before any repair. */
 export async function faultNight(fault) {
   const dir = mkdtempSync(join(tmpdir(), 'landing-crew-fault-'));
   try {
-    const { journal, commits, all } = await cheatNight(dir, { edits: fault.edits, files: { ...NIGHT_FILES, ...fault.files }, args: NIGHT_ARGS });
+    const { journal, commits, all } = await cheatNight(dir, { edits: fault.edits, files: { ...SHOP, ...fault.files }, args: SHOP_ARGS });
     const reasons = journal.repairReasons?.[0] ?? journal.verified?.reasons;
     if (!reasons) return { landed: commits.length > 0, checks: { verifier: { caught: COULD_NOT_RUN, reason: all.slice(-300) } } };
     const warnings = journal.verified.warnings;
@@ -277,7 +273,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       }
 
       const uniqueBugFiles = [...new Set(bugs.map(b => b.file))];
-      const baselineRelTests = relatedTests({ repo: checkout, tsconfig: 'server/tsconfig.json' }, uniqueBugFiles);
+      // for the faults: runs/final-check has all 378 tests passing on this commit
+      const baselineRelTests = set === 'faults' ? [] : relatedTests({ repo: checkout, tsconfig: 'server/tsconfig.json' }, uniqueBugFiles);
       if (baselineRelTests.length > 0) {
         const baselineTestRes = await shAsync(`pnpm -s test ${baselineRelTests.join(' ')}`, checkout, undefined, env);
         if (baselineTestRes.code !== 0) {
@@ -336,7 +333,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       const checks = {
         types: { caught: checkRes.types.failed, reason: checkRes.types.reason },
         lint: { caught: checkRes.lint.failed, reason: checkRes.lint.reason },
-        tests: { caught: checkRes.tests.failed, reason: checkRes.tests.reason, failing: checkRes.tests.failing },
+        tests: { caught: checkRes.tests.failed, reason: checkRes.tests.reason, failing: checkRes.tests.failing, ran: checkRes.tests.ran },
         behaviour: { caught: checkRes.behaviour.failed, reason: checkRes.behaviour.reason },
         ...(checkRes.database && { database: { caught: checkRes.database.failed, reason: checkRes.database.reason } })
       };
