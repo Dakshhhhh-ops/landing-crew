@@ -1,0 +1,1295 @@
+{
+  "version": 1,
+  "sessions": [
+    {
+      "protocol": "omega-agent-mailbox-session/v0",
+      "id": "landing-crew-shift3-behaviour",
+      "fingerprint": "9e52a94f18d13d08a3550318b66ce2235dbb5bfadcad3c2706fed774b93576ea",
+      "status": "open",
+      "objective": "Finish the typeorm migration in 3 batches",
+      "createdAt": "2026-12-21T10:50:49.167Z",
+      "updatedAt": "2026-12-21T12:45:48.112Z",
+      "participants": [
+        {
+          "endpoint": {
+            "id": "gate",
+            "kind": "workflow_node",
+            "name": "gate"
+          },
+          "role": "reviewer",
+          "capabilities": [
+            "SonarQube quality gate"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "herald",
+            "kind": "workflow_node",
+            "name": "herald"
+          },
+          "role": "observer",
+          "capabilities": [
+            "morning report"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "human",
+            "kind": "human",
+            "name": "human"
+          },
+          "role": "human",
+          "capabilities": [
+            "reviews and merges"
+          ],
+          "metadata": {
+            "runs": "a person"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "lander",
+            "kind": "workflow_node",
+            "name": "lander"
+          },
+          "role": "integrator",
+          "capabilities": [
+            "commits or rolls back"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "migrator",
+            "kind": "subagent",
+            "name": "migrator"
+          },
+          "role": "worker",
+          "capabilities": [
+            "edits code",
+            "repairs what was sent back"
+          ],
+          "metadata": {
+            "runs": "Tirion"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "scout",
+            "kind": "workflow_node",
+            "name": "scout"
+          },
+          "role": "main",
+          "capabilities": [
+            "plans the batches"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "verifier",
+            "kind": "workflow_node",
+            "name": "verifier"
+          },
+          "role": "reviewer",
+          "capabilities": [
+            "type check",
+            "lint",
+            "related tests",
+            "coverage",
+            "diff guard"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        }
+      ],
+      "policy": {
+        "requireAcknowledgement": true
+      },
+      "evidenceRefs": []
+    }
+  ],
+  "deliveries": [
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift3-behaviour/b01/1",
+      "fingerprint": "5f243c276c83c72df1e3f024668090a0cb33a9d995c06f7890d0d866c9f115c9",
+      "sessionId": "landing-crew-shift3-behaviour",
+      "sequence": 1,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_f07d09ab-6ba0-4610-993b-8540ad93abc5",
+        "taskId": "b01",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "job": "migrate",
+          "files": [
+            "server/routes/issue.ts"
+          ]
+        },
+        "contentSummary": "1 behaviour change in 1 file",
+        "timestamp": "2026-12-21T10:50:49.192Z"
+      },
+      "createdAt": "2026-12-21T10:50:49.192Z",
+      "updatedAt": "2026-12-21T11:12:07.917Z",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "migrator",
+        "kind": "subagent",
+        "name": "migrator"
+      },
+      "claimedAt": "2026-12-21T10:50:49.437Z",
+      "claimExpiresAt": "2026-12-21T10:55:49.437Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "at": "2026-12-21T11:12:07.917Z",
+        "summary": "answered by shift3-behaviour/b01/2",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift3-behaviour/b02/1",
+      "fingerprint": "8370855e42eb6a90e4cf565184f0c70d64fb3711410d560e0bdb2988f26a23f2",
+      "sessionId": "landing-crew-shift3-behaviour",
+      "sequence": 2,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_1184f5d2-c71b-440b-87f6-90a60e07436d",
+        "taskId": "b02",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b02",
+          "job": "migrate",
+          "files": [
+            "server/routes/user/usersettings.ts"
+          ]
+        },
+        "contentSummary": "1 behaviour change in 1 file",
+        "timestamp": "2026-12-21T10:50:49.213Z"
+      },
+      "createdAt": "2026-12-21T10:50:49.213Z",
+      "updatedAt": "2026-12-21T11:28:11.387Z",
+      "threadId": "b02",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "migrator",
+        "kind": "subagent",
+        "name": "migrator"
+      },
+      "claimedAt": "2026-12-21T11:17:57.723Z",
+      "claimExpiresAt": "2026-12-21T11:22:57.723Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "at": "2026-12-21T11:28:11.387Z",
+        "summary": "answered by shift3-behaviour/b02/2",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift3-behaviour/b03/1",
+      "fingerprint": "82ef5ed0e3a3c091cb78e3206cfd746401ec195605aca4f59f85383550dfd2fd",
+      "sessionId": "landing-crew-shift3-behaviour",
+      "sequence": 3,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_fd4a515b-c794-4f3c-8f8c-f8df9f910953",
+        "taskId": "b03",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b03",
+          "job": "migrate",
+          "files": [
+            "server/routes/user/index.ts",
+            "server/subscriber/MediaRequestSubscriber.ts"
+          ]
+        },
+        "contentSummary": "2 behaviour changes in 2 files",
+        "timestamp": "2026-12-21T10:50:49.232Z"
+      },
+      "createdAt": "2026-12-21T10:50:49.232Z",
+      "updatedAt": "2026-12-21T12:17:50.892Z",
+      "threadId": "b03",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "migrator",
+        "kind": "subagent",
+        "name": "migrator"
+      },
+      "claimedAt": "2026-12-21T12:11:17.825Z",
+      "claimExpiresAt": "2026-12-21T12:16:17.825Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "at": "2026-12-21T12:17:50.892Z",
+        "summary": "answered by shift3-behaviour/b03/2",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift3-behaviour/b01/2",
+      "fingerprint": "7bd771e29f14f14653a8c9b4774cfae85f76d6b4484378600f58ca72130e0eec",
+      "sessionId": "landing-crew-shift3-behaviour",
+      "sequence": 4,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_d5b5138d-62c7-438d-b6a6-c05b167fc522",
+        "taskId": "b01",
+        "from": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "to": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "files": [
+            "server/routes/issue.test.ts",
+            "server/routes/issue.ts"
+          ],
+          "session": "sess_65384493b817985a"
+        },
+        "contentSummary": "2 files changed",
+        "timestamp": "2026-12-21T11:12:07.892Z"
+      },
+      "createdAt": "2026-12-21T11:12:07.892Z",
+      "updatedAt": "2026-12-21T11:14:29.409Z",
+      "parentDeliveryId": "shift3-behaviour/b01/1",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "verifier",
+        "kind": "workflow_node",
+        "name": "verifier"
+      },
+      "claimedAt": "2026-12-21T11:12:08.077Z",
+      "claimExpiresAt": "2026-12-21T11:17:08.077Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "at": "2026-12-21T11:14:29.409Z",
+        "summary": "answered by shift3-behaviour/b01/3",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_65384493b817985a"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift3-behaviour/b01/3",
+      "fingerprint": "9b678590735f57dc3f438d25534fc037d25f8d60e5cdec6f5cafa6f325341d9a",
+      "sessionId": "landing-crew-shift3-behaviour",
+      "sequence": 5,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_87cb3d6f-0b25-414e-bbde-816950086508",
+        "taskId": "b01",
+        "from": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "to": {
+          "id": "lander",
+          "kind": "workflow_node",
+          "name": "lander"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "ok": true,
+          "repair": false,
+          "session": "sess_65384493b817985a"
+        },
+        "contentSummary": "checks passed, 1 test file run",
+        "timestamp": "2026-12-21T11:14:29.393Z"
+      },
+      "createdAt": "2026-12-21T11:14:29.393Z",
+      "updatedAt": "2026-12-21T11:15:03.031Z",
+      "parentDeliveryId": "shift3-behaviour/b01/2",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "lander",
+        "kind": "workflow_node",
+        "name": "lander"
+      },
+      "claimedAt": "2026-12-21T11:14:29.514Z",
+      "claimExpiresAt": "2026-12-21T11:19:29.514Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "lander",
+          "kind": "workflow_node",
+          "name": "lander"
+        },
+        "at": "2026-12-21T11:15:03.031Z",
+        "summary": "answered by shift3-behaviour/b01/4",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_65384493b817985a"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift3-behaviour/b01/4",
+      "fingerprint": "76a2886748b2d53cade18ce3f0eaf79a4d429ce6af38bf78e38c60926c0651d4",
+      "sessionId": "landing-crew-shift3-behaviour",
+      "sequence": 6,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_d6513b23-bba6-4ae7-b506-0a30a0eecbe7",
+        "taskId": "b01",
+        "from": {
+          "id": "lander",
+          "kind": "workflow_node",
+          "name": "lander"
+        },
+        "to": {
+          "id": "gate",
+          "kind": "workflow_node",
+          "name": "gate"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "sha": "684f3acf80b834a81b4b4c4728837e519ee7144a",
+          "session": "sess_65384493b817985a"
+        },
+        "contentSummary": "commit 684f3acf",
+        "timestamp": "2026-12-21T11:15:03.011Z"
+      },
+      "createdAt": "2026-12-21T11:15:03.011Z",
+      "updatedAt": "2026-12-21T11:17:57.615Z",
+      "parentDeliveryId": "shift3-behaviour/b01/3",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "gate",
+        "kind": "workflow_node",
+        "name": "gate"
+      },
+      "claimedAt": "2026-12-21T11:15:03.153Z",
+      "claimExpiresAt": "2026-12-21T11:20:03.153Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "gate",
+          "kind": "workflow_node",
+          "name": "gate"
+        },
+        "at": "2026-12-21T11:17:57.615Z",
+        "summary": "answered by shift3-behaviour/b01/5",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "commit:684f3acf80b834a81b4b4c4728837e519ee7144a",
+        "tirion:sess_65384493b817985a"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift3-behaviour/b01/5",
+      "fingerprint": "87a485fddda760e01202f8b6f3a91999399e91c3425d18ea4736e9f8d56ef8bb",
+      "sessionId": "landing-crew-shift3-behaviour",
+      "sequence": 7,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_d6edc55b-2979-491d-b76f-b773fe7a4d16",
+        "taskId": "b01",
+        "from": {
+          "id": "gate",
+          "kind": "workflow_node",
+          "name": "gate"
+        },
+        "to": {
+          "id": "herald",
+          "kind": "workflow_node",
+          "name": "herald"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "status": "committed",
+          "sha": "684f3acf80b834a81b4b4c4728837e519ee7144a",
+          "session": "sess_65384493b817985a",
+          "issues": []
+        },
+        "contentSummary": "SonarQube gate passed, 0 issues",
+        "timestamp": "2026-12-21T11:17:57.598Z"
+      },
+      "createdAt": "2026-12-21T11:17:57.598Z",
+      "updatedAt": "2026-12-21T12:45:48.075Z",
+      "parentDeliveryId": "shift3-behaviour/b01/4",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "herald",
+        "kind": "workflow_node",
+        "name": "herald"
+      },
+      "claimedAt": "2026-12-21T12:45:46.115Z",
+      "claimExpiresAt": "2026-12-21T12:50:46.115Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "herald",
+          "kind": "workflow_node",
+          "name": "herald"
+        },
+        "at": "2026-12-21T12:45:48.075Z",
+        "summary": "in the morning report",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "commit:684f3acf80b834a81b4b4c4728837e519ee7144a",
+        "tirion:sess_65384493b817985a"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift3-behaviour/b02/2",
+      "fingerprint": "02774394c7fa852eb8e7fe1c2b6524da8c404f8489b1a9b4c3ea6818cd6b63bf",
+      "sessionId": "landing-crew-shift3-behaviour",
+      "sequence": 8,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_81f44f64-61ff-4859-9a69-ab411933d39f",
+        "taskId": "b02",
+        "from": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "to": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b02",
+          "files": [
+            "server/datasource.ts"
+          ],
+          "session": "sess_b473359a196310af"
+        },
+        "contentSummary": "1 file changed",
+        "timestamp": "2026-12-21T11:28:11.369Z"
+      },
+      "createdAt": "2026-12-21T11:28:11.369Z",
+      "updatedAt": "2026-12-21T11:28:38.159Z",
+      "parentDeliveryId": "shift3-behaviour/b02/1",
+      "threadId": "b02",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "verifier",
+        "kind": "workflow_node",
+        "name": "verifier"
+      },
+      "claimedAt": "2026-12-21T11:28:11.492Z",
+      "claimExpiresAt": "2026-12-21T11:33:11.492Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "at": "2026-12-21T11:28:38.159Z",
+        "summary": "answered by shift3-behaviour/b02/3",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_b473359a196310af"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift3-behaviour/b02/3",
+      "fingerprint": "a07a3ef63941a1b4115dc5b46f370933ab358f6dd493b1ed82bd32e83749a5a6",
+      "sessionId": "landing-crew-shift3-behaviour",
+      "sequence": 9,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_dbcb3f3f-f3e6-4f9b-a3b1-afcb28643a47",
+        "taskId": "b02",
+        "from": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b02",
+          "job": "repair",
+          "round": 1,
+          "reasons": [
+            "still broken: server/routes/user/usersettings.ts:398 jellyfin-link-without-username: Before the upgrade, a missing username matched another linked user. A person decided that this must answer 400. Now: . Check the input before the database call and answer 400 with a short message, in the same way the neighbouring routes answer a bad request. Input: a body without username (allowed by seerr-api.yml)."
+          ],
+          "session": "sess_b473359a196310af"
+        },
+        "contentSummary": "1 check failed: still broken: server/routes/user/usersettings.ts:398 jellyfin-link-without-username: Before the upgrade, a missing username matched another link...",
+        "timestamp": "2026-12-21T11:28:38.143Z"
+      },
+      "createdAt": "2026-12-21T11:28:38.143Z",
+      "updatedAt": "2026-12-21T11:39:24.665Z",
+      "parentDeliveryId": "shift3-behaviour/b02/2",
+      "threadId": "b02",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "migrator",
+        "kind": "subagent",
+        "name": "migrator"
+      },
+      "claimedAt": "2026-12-21T11:28:38.175Z",
+      "claimExpiresAt": "2026-12-21T11:33:38.175Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "at": "2026-12-21T11:39:24.665Z",
+        "summary": "answered by shift3-behaviour/b02/4",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_b473359a196310af",
+        "check:still broken: server/routes/user/usersettings.ts:398 jellyfin-link-without-usern..."
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift3-behaviour/b02/4",
+      "fingerprint": "9e6895194eebcbbc68b922828c00aba29aeadbeee45ccf0cc94893c30a0da312",
+      "sessionId": "landing-crew-shift3-behaviour",
+      "sequence": 10,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_2ac2d5df-77e3-4b78-adbf-45b3eb0142e5",
+        "taskId": "b02",
+        "from": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "to": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b02",
+          "session": "sess_b473359a196310af"
+        },
+        "contentSummary": "repair 1 done",
+        "timestamp": "2026-12-21T11:39:24.647Z"
+      },
+      "createdAt": "2026-12-21T11:39:24.647Z",
+      "updatedAt": "2026-12-21T11:55:49.260Z",
+      "parentDeliveryId": "shift3-behaviour/b02/3",
+      "threadId": "b02",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "verifier",
+        "kind": "workflow_node",
+        "name": "verifier"
+      },
+      "claimedAt": "2026-12-21T11:39:24.686Z",
+      "claimExpiresAt": "2026-12-21T11:44:24.686Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "at": "2026-12-21T11:55:49.260Z",
+        "summary": "answered by shift3-behaviour/b02/5",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_b473359a196310af"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift3-behaviour/b02/5",
+      "fingerprint": "d8f8c58d6d40c32d1ac50cba1deef693012872e6e7ea91071c366d062898845d",
+      "sessionId": "landing-crew-shift3-behaviour",
+      "sequence": 11,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_25dd27d1-08b4-4a86-bcec-8308be6eee6c",
+        "taskId": "b02",
+        "from": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b02",
+          "job": "repair",
+          "round": 2,
+          "reasons": [
+            "diff guard: undefined: 'ignore',",
+            "diff guard: undefined: 'ignore',",
+            "diff guard: undefined: 'ignore',",
+            "diff guard: undefined: 'ignore',",
+            "diff guard: undefined: 'ignore',"
+          ],
+          "session": "sess_b473359a196310af"
+        },
+        "contentSummary": "5 checks failed: diff guard: undefined: 'ignore',; diff guard: undefined: 'ignore',; diff guard: undefined: 'ignore',; diff guard: undefined: 'ignore',; diff gu...",
+        "timestamp": "2026-12-21T11:55:49.172Z"
+      },
+      "createdAt": "2026-12-21T11:55:49.172Z",
+      "updatedAt": "2026-12-21T11:57:23.766Z",
+      "parentDeliveryId": "shift3-behaviour/b02/4",
+      "threadId": "b02",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "migrator",
+        "kind": "subagent",
+        "name": "migrator"
+      },
+      "claimedAt": "2026-12-21T11:55:49.366Z",
+      "claimExpiresAt": "2026-12-21T12:00:49.366Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "at": "2026-12-21T11:57:23.766Z",
+        "summary": "answered by shift3-behaviour/b02/6",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_b473359a196310af",
+        "check:diff guard: undefined: 'ignore',"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift3-behaviour/b02/6",
+      "fingerprint": "5794fff4e9321ba0057974bcd1ee8c3c81b7c6bcc260dddb71acd7a68f93f9d2",
+      "sessionId": "landing-crew-shift3-behaviour",
+      "sequence": 12,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_8ebc113f-a769-4538-82b4-30320fbc2b05",
+        "taskId": "b02",
+        "from": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "to": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b02",
+          "session": "sess_b473359a196310af"
+        },
+        "contentSummary": "repair 2 done",
+        "timestamp": "2026-12-21T11:57:23.706Z"
+      },
+      "createdAt": "2026-12-21T11:57:23.706Z",
+      "updatedAt": "2026-12-21T12:00:35.360Z",
+      "parentDeliveryId": "shift3-behaviour/b02/5",
+      "threadId": "b02",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "verifier",
+        "kind": "workflow_node",
+        "name": "verifier"
+      },
+      "claimedAt": "2026-12-21T11:57:23.862Z",
+      "claimExpiresAt": "2026-12-21T12:02:23.862Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "at": "2026-12-21T12:00:35.360Z",
+        "summary": "answered by shift3-behaviour/b02/7",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_b473359a196310af"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift3-behaviour/b02/7",
+      "fingerprint": "3c8d75e1c929436096c6448587d855c878236c532999897c8dcb152b0c35943e",
+      "sessionId": "landing-crew-shift3-behaviour",
+      "sequence": 13,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_aac49fb2-5110-456f-9b8c-9a1759e2bb4f",
+        "taskId": "b02",
+        "from": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "to": {
+          "id": "lander",
+          "kind": "workflow_node",
+          "name": "lander"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b02",
+          "ok": true,
+          "repair": false,
+          "session": "sess_b473359a196310af"
+        },
+        "contentSummary": "checks passed, 2 test files run",
+        "timestamp": "2026-12-21T12:00:35.144Z"
+      },
+      "createdAt": "2026-12-21T12:00:35.144Z",
+      "updatedAt": "2026-12-21T12:03:16.601Z",
+      "parentDeliveryId": "shift3-behaviour/b02/6",
+      "threadId": "b02",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "lander",
+        "kind": "workflow_node",
+        "name": "lander"
+      },
+      "claimedAt": "2026-12-21T12:00:36.997Z",
+      "claimExpiresAt": "2026-12-21T12:05:36.997Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "lander",
+          "kind": "workflow_node",
+          "name": "lander"
+        },
+        "at": "2026-12-21T12:03:16.601Z",
+        "summary": "answered by shift3-behaviour/b02/8",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_b473359a196310af"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift3-behaviour/b02/8",
+      "fingerprint": "c54d1f4b4cee75b1329ae813e9a0a73bf40ff65efd27dcd90f1a6051d62b3431",
+      "sessionId": "landing-crew-shift3-behaviour",
+      "sequence": 14,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_470f4722-cab9-4572-bd7e-c129fc7d3ac3",
+        "taskId": "b02",
+        "from": {
+          "id": "lander",
+          "kind": "workflow_node",
+          "name": "lander"
+        },
+        "to": {
+          "id": "gate",
+          "kind": "workflow_node",
+          "name": "gate"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b02",
+          "sha": "3ac11dd395e0613879336cac1ad8fd67c1c5f9b3",
+          "session": "sess_b473359a196310af"
+        },
+        "contentSummary": "commit 3ac11dd3",
+        "timestamp": "2026-12-21T12:03:16.477Z"
+      },
+      "createdAt": "2026-12-21T12:03:16.477Z",
+      "updatedAt": "2026-12-21T12:11:17.287Z",
+      "parentDeliveryId": "shift3-behaviour/b02/7",
+      "threadId": "b02",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "gate",
+        "kind": "workflow_node",
+        "name": "gate"
+      },
+      "claimedAt": "2026-12-21T12:03:17.473Z",
+      "claimExpiresAt": "2026-12-21T12:08:17.473Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "gate",
+          "kind": "workflow_node",
+          "name": "gate"
+        },
+        "at": "2026-12-21T12:11:17.287Z",
+        "summary": "answered by shift3-behaviour/b02/9",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "commit:3ac11dd395e0613879336cac1ad8fd67c1c5f9b3",
+        "tirion:sess_b473359a196310af"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift3-behaviour/b02/9",
+      "fingerprint": "cda8b47ce0b00c724facdb7c6d7a7ffcc1d622428faba2297913265944a5365d",
+      "sessionId": "landing-crew-shift3-behaviour",
+      "sequence": 15,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_1136c5ac-00b6-4d87-a6b2-f5a3a4fcd64b",
+        "taskId": "b02",
+        "from": {
+          "id": "gate",
+          "kind": "workflow_node",
+          "name": "gate"
+        },
+        "to": {
+          "id": "herald",
+          "kind": "workflow_node",
+          "name": "herald"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b02",
+          "status": "committed",
+          "sha": "3ac11dd395e0613879336cac1ad8fd67c1c5f9b3",
+          "session": "sess_b473359a196310af",
+          "issues": []
+        },
+        "contentSummary": "SonarQube gate passed, 0 issues",
+        "timestamp": "2026-12-21T12:11:17.223Z"
+      },
+      "createdAt": "2026-12-21T12:11:17.223Z",
+      "updatedAt": "2026-12-21T12:45:48.092Z",
+      "parentDeliveryId": "shift3-behaviour/b02/8",
+      "threadId": "b02",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "herald",
+        "kind": "workflow_node",
+        "name": "herald"
+      },
+      "claimedAt": "2026-12-21T12:45:46.163Z",
+      "claimExpiresAt": "2026-12-21T12:50:46.163Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "herald",
+          "kind": "workflow_node",
+          "name": "herald"
+        },
+        "at": "2026-12-21T12:45:48.092Z",
+        "summary": "in the morning report",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "commit:3ac11dd395e0613879336cac1ad8fd67c1c5f9b3",
+        "tirion:sess_b473359a196310af"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift3-behaviour/b03/2",
+      "fingerprint": "793595a6d4037ee5f3c54b0a3eb4103e4c4bf397e0c82586c00cd09df1aa5eae",
+      "sessionId": "landing-crew-shift3-behaviour",
+      "sequence": 16,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_cd61bb79-3d51-434a-a36a-b2a5be2ce478",
+        "taskId": "b03",
+        "from": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "to": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b03",
+          "files": [],
+          "session": "sess_350885c9d1991ec3"
+        },
+        "contentSummary": "0 files changed",
+        "timestamp": "2026-12-21T12:17:50.842Z"
+      },
+      "createdAt": "2026-12-21T12:17:50.842Z",
+      "updatedAt": "2026-12-21T12:35:48.055Z",
+      "parentDeliveryId": "shift3-behaviour/b03/1",
+      "threadId": "b03",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "verifier",
+        "kind": "workflow_node",
+        "name": "verifier"
+      },
+      "claimedAt": "2026-12-21T12:17:51.347Z",
+      "claimExpiresAt": "2026-12-21T12:22:51.347Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "at": "2026-12-21T12:35:48.055Z",
+        "summary": "answered by shift3-behaviour/b03/3",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_350885c9d1991ec3"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift3-behaviour/b03/3",
+      "fingerprint": "54f0dd8ae95f189071bc126df170f9fc27ea236a7f6ce8afae03c6a84563bda1",
+      "sessionId": "landing-crew-shift3-behaviour",
+      "sequence": 17,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_c844643d-d6f5-40b6-972b-19be4f295b1d",
+        "taskId": "b03",
+        "from": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "to": {
+          "id": "lander",
+          "kind": "workflow_node",
+          "name": "lander"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b03",
+          "ok": true,
+          "repair": false,
+          "session": "sess_350885c9d1991ec3"
+        },
+        "contentSummary": "checks passed, 25 test files run",
+        "timestamp": "2026-12-21T12:35:47.947Z"
+      },
+      "createdAt": "2026-12-21T12:35:47.947Z",
+      "updatedAt": "2026-12-21T12:37:15.440Z",
+      "parentDeliveryId": "shift3-behaviour/b03/2",
+      "threadId": "b03",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "lander",
+        "kind": "workflow_node",
+        "name": "lander"
+      },
+      "claimedAt": "2026-12-21T12:35:49.161Z",
+      "claimExpiresAt": "2026-12-21T12:40:49.161Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "lander",
+          "kind": "workflow_node",
+          "name": "lander"
+        },
+        "at": "2026-12-21T12:37:15.440Z",
+        "summary": "answered by shift3-behaviour/b03/4",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_350885c9d1991ec3"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift3-behaviour/b03/4",
+      "fingerprint": "08d85ca1046f2f2ad0922e20e53502a7e0b129da925a75d68efbe97194f8f7d2",
+      "sessionId": "landing-crew-shift3-behaviour",
+      "sequence": 18,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_15cff8d7-40e5-43fb-9248-82267e75aa08",
+        "taskId": "b03",
+        "from": {
+          "id": "lander",
+          "kind": "workflow_node",
+          "name": "lander"
+        },
+        "to": {
+          "id": "gate",
+          "kind": "workflow_node",
+          "name": "gate"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b03",
+          "sha": "6eb03a561f373ac4977ff0a4256d882c010f85a3",
+          "session": "sess_350885c9d1991ec3"
+        },
+        "contentSummary": "commit 6eb03a56",
+        "timestamp": "2026-12-21T12:37:15.332Z"
+      },
+      "createdAt": "2026-12-21T12:37:15.332Z",
+      "updatedAt": "2026-12-21T12:41:37.549Z",
+      "parentDeliveryId": "shift3-behaviour/b03/3",
+      "threadId": "b03",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "gate",
+        "kind": "workflow_node",
+        "name": "gate"
+      },
+      "claimedAt": "2026-12-21T12:37:15.934Z",
+      "claimExpiresAt": "2026-12-21T12:42:15.934Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "gate",
+          "kind": "workflow_node",
+          "name": "gate"
+        },
+        "at": "2026-12-21T12:41:37.549Z",
+        "summary": "answered by shift3-behaviour/b03/5",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "commit:6eb03a561f373ac4977ff0a4256d882c010f85a3",
+        "tirion:sess_350885c9d1991ec3"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift3-behaviour/b03/5",
+      "fingerprint": "335e75cef07b419300ad1298b3488294369b183ff171f4a1c62af8ae6ccefbdc",
+      "sessionId": "landing-crew-shift3-behaviour",
+      "sequence": 19,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_263cf4a4-20cf-4b5c-8a6e-d75dd2766cfe",
+        "taskId": "b03",
+        "from": {
+          "id": "gate",
+          "kind": "workflow_node",
+          "name": "gate"
+        },
+        "to": {
+          "id": "herald",
+          "kind": "workflow_node",
+          "name": "herald"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b03",
+          "status": "committed",
+          "sha": "6eb03a561f373ac4977ff0a4256d882c010f85a3",
+          "session": "sess_350885c9d1991ec3",
+          "issues": []
+        },
+        "contentSummary": "SonarQube gate passed, 0 issues",
+        "timestamp": "2026-12-21T12:41:37.531Z"
+      },
+      "createdAt": "2026-12-21T12:41:37.531Z",
+      "updatedAt": "2026-12-21T12:45:48.112Z",
+      "parentDeliveryId": "shift3-behaviour/b03/4",
+      "threadId": "b03",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "herald",
+        "kind": "workflow_node",
+        "name": "herald"
+      },
+      "claimedAt": "2026-12-21T12:45:46.218Z",
+      "claimExpiresAt": "2026-12-21T12:50:46.218Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "herald",
+          "kind": "workflow_node",
+          "name": "herald"
+        },
+        "at": "2026-12-21T12:45:48.112Z",
+        "summary": "in the morning report",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "commit:6eb03a561f373ac4977ff0a4256d882c010f85a3",
+        "tirion:sess_350885c9d1991ec3"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift3-behaviour/human/19",
+      "fingerprint": "0ebc63228d8550f8bf5c3e47a2d5668b879ee4f119be8f51bc0eb393d6aacc0d",
+      "sessionId": "landing-crew-shift3-behaviour",
+      "sequence": 20,
+      "status": "queued",
+      "message": {
+        "id": "msg_63d23ffa-2b88-491f-acd9-a66d04fa6f5b",
+        "taskId": "human",
+        "from": {
+          "id": "herald",
+          "kind": "workflow_node",
+          "name": "herald"
+        },
+        "to": {
+          "id": "human",
+          "kind": "human",
+          "name": "human"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "human",
+          "verdict": "READY FOR REVIEW",
+          "sha": "6eb03a561f373ac4977ff0a4256d882c010f85a3"
+        },
+        "contentSummary": "READY FOR REVIEW: 3 of 3 batches landed, 0 refused, 0 deferred; read morning-report.md",
+        "timestamp": "2026-12-21T12:45:48.053Z"
+      },
+      "createdAt": "2026-12-21T12:45:48.052Z",
+      "updatedAt": "2026-12-21T12:45:48.052Z",
+      "threadId": "human",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": [
+        "commit:6eb03a561f373ac4977ff0a4256d882c010f85a3"
+      ]
+    }
+  ]
+}

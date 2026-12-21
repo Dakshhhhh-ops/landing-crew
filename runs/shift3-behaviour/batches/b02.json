@@ -1,0 +1,239 @@
+{
+  "id": "b02",
+  "attempts": 3,
+  "startSha": "684f3acf80b834a81b4b4c4728837e519ee7144a",
+  "sessionId": "sess_b473359a196310af",
+  "usage": {
+    "input": 1092719,
+    "output": 9482,
+    "requests": 38
+  },
+  "sessionUsage": {
+    "id": "sess_b473359a196310af",
+    "input": 1092719,
+    "output": 9482,
+    "requests": 38
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-2.5-flash",
+      "outcome": "incomplete"
+    },
+    {
+      "model": "gemini-2.5-flash",
+      "outcome": "incomplete"
+    },
+    {
+      "model": "gemini-2.5-flash",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_b473359a196310af",
+    "changedFiles": [
+      "server/datasource.ts"
+    ],
+    "usage": {
+      "input": 1092719,
+      "output": 9482,
+      "requests": 38
+    },
+    "exit": 1,
+    "classification": "incomplete",
+    "outcome": {
+      "status": "incomplete",
+      "reason": "step_limit"
+    }
+  },
+  "behaviour": [
+    {
+      "id": "jellyfin-link-without-username",
+      "kind": "loud",
+      "seerrSource": "server/routes/user/usersettings.ts:398",
+      "old": "a person decided: answer 400 (before the upgrade: result.status = 422; result.body.message = \"The specified account is already linked to a Seerr user\")",
+      "new": "result.status = 500; result.body.message = \"Undefined value encountered in property 'User.jellyfinUsername' of a where condition. Set 'invalidWhereValuesBehavior.undefined' to 'ignore' in connection options to skip properties with undefined va",
+      "patched": "a person decided: answer 400 (before the upgrade: result.status = 422; result.body.message = \"The specified account is already linked to a Seerr user\")"
+    }
+  ],
+  "checked": {
+    "id": "shift3-behaviour/b02/6",
+    "result": {
+      "ok": true,
+      "reasons": [],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": {
+        "files": [
+          "server/routes/user/index.test.ts",
+          "server/routes/user/usersettings.test.ts"
+        ],
+        "exit": 0
+      }
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/routes/user/index.test.ts",
+        "server/routes/user/usersettings.test.ts"
+      ],
+      "exit": 0
+    }
+  },
+  "repairReasons": [
+    [
+      "still broken: server/routes/user/usersettings.ts:398 jellyfin-link-without-username: Before the upgrade, a missing username matched another linked user. A person decided that this must answer 400. Now: . Check the input before the database call and answer 400 with a short message, in the same way the neighbouring routes answer a bad request. Input: a body without username (allowed by seerr-api.yml)."
+    ],
+    [
+      "diff guard: undefined: 'ignore',",
+      "diff guard: undefined: 'ignore',",
+      "diff guard: undefined: 'ignore',",
+      "diff guard: undefined: 'ignore',",
+      "diff guard: undefined: 'ignore',"
+    ]
+  ],
+  "repaired": {
+    "id": "shift3-behaviour/b02/5",
+    "ok": true
+  },
+  "baseSha": "684f3acf80b834a81b4b4c4728837e519ee7144a",
+  "landed": {
+    "status": "committed",
+    "sha": "3ac11dd395e0613879336cac1ad8fd67c1c5f9b3"
+  },
+  "scan": {
+    "id": "shift3-behaviour/b02/8",
+    "sonar": {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "96.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "issues": [],
+      "analysisId": "b2ca5cad-c5d0-4148-9f84-8302f172bcf3",
+      "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=5",
+      "rounds": 0
+    }
+  },
+  "gateHistory": [
+    {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "issues": [],
+      "analysisId": "b2ca5cad-c5d0-4148-9f84-8302f172bcf3"
+    }
+  ],
+  "sonar": {
+    "status": "OK",
+    "reason": "quality gate passed",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "96.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "b2ca5cad-c5d0-4148-9f84-8302f172bcf3",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=5",
+    "rounds": 0
+  }
+}
