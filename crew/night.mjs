@@ -36,7 +36,8 @@
 // --pr-repo: turns on the SonarQube gate. Each landed batch is pushed and scanned as part of one PR inside that
 // repo, opened by the crew (or given with --pr <number>). Needs SONAR_TOKEN, SONAR_PROJECT_KEY and SONAR_ORGANIZATION.
 // Env: TIRION_CMD (default "tirion"; "|" separates a program from its leading args),
-//      LANDING_CREW_SPEND_FILE (default ~/.landing-crew-spend.json), SKEPTIC_CMD (default node crew/behaviour/skeptic.mjs)
+//      LANDING_CREW_SPEND_FILE (default ~/.landing-crew-spend.json), SKEPTIC_CMD (default node crew/behaviour/skeptic.mjs),
+//      GH_EXE (default "gh"; "|" as in TIRION_CMD)
 import { spawnSync } from 'node:child_process';
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -803,7 +804,11 @@ function notAsChecked(cfg, j) {
 const headSha = (cfg) => git(cfg, 'rev-parse HEAD').out.trim();
 
 function commitChange(cfg, batchId, d, lines) {
-  if (alreadyCommitted(cfg, d)) return headSha(cfg);
+  if (alreadyCommitted(cfg, d)) {
+    const [sha, parent, subject] = git(cfg, 'log -1 --format=%H%n%P%n%s').out.split('\n');
+    log(cfg, 'land.reconciled', { batch: batchId, found: `commit ${sha.slice(0, 8)} on ${parent.slice(0, 8)} was already made: ${subject}`, sha });
+    return sha;
+  }
   // all inside the batch's scope, or it would not be verified; a file that a check left behind is not part of it
   git(cfg, `add -- ${(readJournal(cfg, batchId).checked?.result.files ?? changedFiles(cfg)).map((f) => `"${f}"`).join(' ')}`);
   const msgFile = join(cfg.runDir, 'batches', `${batchId}.msg`);
@@ -872,7 +877,7 @@ export async function gate(cfg, batchId, work, d) {
   };
   if (!cfg.gate) return save({ status: 'SKIPPED', reason: 'no --pr-repo: this batch was NOT scanned by SonarQube' }, 'landed, not scanned by SonarQube');
   const branch = git(cfg, 'branch --show-current').out.trim();
-  rollback(cfg); // a repair that was rejected leaves uncommitted edits
+  rollback(cfg); // a repair that was rejected, or a revert killed before its commit, leaves uncommitted edits
   const rounds = await repairsSinceLanding(cfg, batchId);
   if (d.message.from.id === 'lander') {
     if (j.scan?.id !== d.id) {
@@ -902,11 +907,7 @@ export async function gate(cfg, batchId, work, d) {
   const sonar = { ...j.scan.sonar, rounds };
   if (!sonar.conditions.some((c) => c.status === 'ERROR')) return save(sonar, `landed, but SonarQube says: ${sonar.reason}, ${sonar.issues.length} issues`);
   if (j.landed.status === 'committed') {
-    // nothing left to undo: an earlier run was killed right after the revert
-    if (git(cfg, `diff --quiet ${j.baseSha} HEAD`).code !== 0) {
-      const undo = git(cfg, `revert --no-edit ${j.baseSha}..HEAD`);
-      if (undo.code !== 0) throw new Error(`could not revert ${batchId}: ${tail(undo)}`);
-    }
+    revertBatch(cfg, j, d, sonar.reason);
     const push = await pushBranch(cfg, branch);
     if (push.code !== 0) throw new Error(`push of the revert failed for ${batchId}: ${tail(push)}`);
     j.landed = { status: 'refused', reasons: [`SonarQube ${sonar.reason}`] };
@@ -914,6 +915,26 @@ export async function gate(cfg, batchId, work, d) {
     log(cfg, 'gate.reverted', { batch: batchId, reason: sonar.reason });
   }
   return save(sonar, `taken out again: ${sonar.reason}`);
+}
+
+// The whole batch comes out in one commit, so a kill cannot leave half a revert. Its handoff mark lets a resumed gate find it,
+// and a commit that is not the batch's own is never reverted.
+function revertBatch(cfg, j, d, reason) {
+  if (alreadyCommitted(cfg, d)) {
+    log(cfg, 'gate.reconciled', { batch: j.id, found: `revert ${headSha(cfg).slice(0, 8)} was already committed` });
+    return;
+  }
+  const ours = `Landing-Crew-Batch: ${cfg.night}/${j.id}`;
+  const others = list(cfg, `rev-list ${j.baseSha}..HEAD`).filter((sha) => !git(cfg, `log -1 --format=%B ${sha}`).out.split('\n').some((l) => l.trim() === ours));
+  if (others.length) {
+    throw new Error(`${j.id} failed SonarQube but was not reverted: after its base ${j.baseSha.slice(0, 8)} come commits that are not its own: ${others.map((s) => s.slice(0, 8)).join(', ')}. Look at git log ${j.baseSha.slice(0, 8)}..HEAD and take the batch out by hand.`);
+  }
+  const undo = git(cfg, `revert --no-commit ${j.baseSha}..HEAD`);
+  if (undo.code !== 0) throw new Error(`could not revert ${j.id}: ${tail(undo)}`);
+  const msgFile = join(cfg.runDir, 'batches', `${j.id}.revert.msg`);
+  writeFileSync(msgFile, [`revert(${cfg.pkg}): take ${j.id} out again`, '', `SonarQube ${reason}`, '', `Landing-Crew-Revert: ${cfg.night}/${j.id}`, handoffMark(d)].join('\n'));
+  const c = git(cfg, `commit -q -F "${msgFile}"`);
+  if (c.code !== 0) throw new Error(`could not commit the revert of ${j.id}: ${tail(c)}`);
 }
 
 // git push, again once the internet is back if that was the reason
@@ -945,15 +966,20 @@ async function scanBatch(cfg, batchId, j, branch, round) {
 // The night's one PR, always inside --pr-repo. Opened after the first push, found again on later batches.
 function pullRequestOf(cfg, branch) {
   if (cfg.gate.pr) return cfg.gate.pr;
-  const gh = (args) => { const r = spawnSync(process.env.GH_EXE ?? 'gh', args, { cwd: cfg.repo, encoding: 'utf8' }); return { ...r, all: `${r.stdout ?? ''}${r.stderr ?? ''}` }; };
+  const [exe, ...pre] = (process.env.GH_EXE ?? 'gh').split('|');
+  const gh = (args) => { const r = spawnSync(exe, [...pre, ...args], { cwd: cfg.repo, encoding: 'utf8' }); return { ...r, all: `${r.stdout ?? ''}${r.stderr ?? ''}` }; };
   const { prRepo, prBase } = cfg.gate;
   const find = () => Number(gh(['pr', 'list', '--repo', prRepo, '--head', branch, '--base', prBase, '--state', 'open', '--json', 'number', '--jq', '.[0].number']).stdout?.trim());
   const found = find();
+  // opened before this start, perhaps by a run killed before it could log the number: logged once per start
+  if (found && cfg.pullRequestSeen !== found) log(cfg, 'gate.pull-request', { number: found, repo: prRepo, found: `already open for ${branch}` });
+  cfg.pullRequestSeen = found;
   if (found) return found;
   const made = gh(['pr', 'create', '--repo', prRepo, '--base', prBase, '--head', branch, '--title', `Landing Crew ${cfg.night}: ${cfg.pkg} migration`, '--body', `Opened by Landing Crew. One commit per verified batch; the morning report is in runs/${cfg.night}. Needs human review before merging.`]);
   const number = Number(/\/pull\/(\d+)/.exec(made.stdout ?? '')?.[1]) || find();
   if (!number) throw new Error(`could not open the pull request: ${tail(made)}`);
   log(cfg, 'gate.pull-request', { number, repo: prRepo });
+  cfg.pullRequestSeen = number;
   return number;
 }
 
