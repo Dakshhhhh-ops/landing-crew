@@ -4,6 +4,8 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import paths from './paths.cjs';
+import { nightCost } from './costs.mjs';
+import { ledgerEntries } from './providers.mjs';
 import { Mailbox } from './handoffs.mjs';
 import { isDeepStrictEqual, stripVTControlCharacters } from 'node:util';
 
@@ -272,17 +274,42 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   const base = meta.baseSha ?? events.find((e) => e.event === 'night.started')?.head;
   const r = resumeStats(events, handoffs);
   const resumeLine = r.resumes ? `Omega resumed this night ${count(r.resumes, 'time')} and skipped ${count(r.skippedSteps, 'finished step')}. Repeated work: ${count(r.repeatedCalls, 'finished Tirion call')} run again, ${count(r.doubleCommits, 'batch')} committed twice. ${count(r.resumedCalls, 'Tirion call')} cut off by a stop resumed in ${r.resumedCalls === 1 ? 'its' : 'their'} own session; ${count(r.handoffsTakenAgain, 'handoff')} taken up again.` : 'The night ran without a stop.';
+  const proven = [
+    landed.filter(({ j }) => j.verified?.ok && j.verified.tscErrors === 0).length && `- ${count(landed.filter(({ j }) => j.verified?.ok && j.verified.tscErrors === 0).length, 'batch')} landed with 0 TypeScript errors on record`,
+    landed.filter((b) => tested(b) && b.j.verified.tests.exit === 0).length && `- ${count(landed.filter((b) => tested(b) && b.j.verified.tests.exit === 0).length, 'batch')} landed with their related tests passing`,
+    gate('OK').length && `- ${count(gate('OK').length, 'batch')} passed the SonarQube gate`,
+    suite.status === 'passed' && '- The full test suite passed on the final commit',
+    differences.filter((s) => s.state === 'fixed').length && `- ${count(differences.filter((s) => s.state === 'fixed').length, 'behaviour difference')} fixed`,
+  ].filter(Boolean);
+  if (!proven.length) proven.push('Nothing.');
+  const notProven = [
+    ...blockers.map((b) => `- ${b[0].toUpperCase()}${b.slice(1)}`),
+    untested.length && `- ${count(untested.length, 'batch')} landed without a test run: ${ids(untested)}`,
+    uncompared.length && `- ${count(uncompared.length, 'batch')} landed without a behaviour comparison: ${ids(uncompared)}`,
+    landed.length && !['passed', 'failed'].includes(suite.status) && '- The full test suite was not run',
+  ].filter(Boolean);
+  if (!notProven.length) notProven.push('Nothing on record.');
+  const decisionsBox = decisions.length ? fold(decisions, 6, 'decisions') : ['Nothing beyond normal code review.'];
+  const costLine = meta.usd === undefined ? '' : `Cost: **$${meta.usd.toFixed(2)}**${meta.usdOpen > 0 ? ` (up to $${meta.usdOpen.toFixed(2)} more for runs that were cut off)` : ''}`;
+  const timeCostLine = [time.start === undefined ? '' : `Time worked: **${duration(time.activeMs)}**`, costLine].filter(Boolean).join('. ');
   const markdown = [
     `# ${verdict}: ${reasons.slice(0, 2).join('; ')}`,
     '',
     `Landing Crew morning report for ${code(night)}${plan?.pkg ? `, package ${code(plan.pkg)}` : ''}. ${landed.length} of ${count(batches.length, 'batch')} landed. Base ${base ? commit(base) : 'not recorded'}, head ${meta.headSha ? commit(meta.headSha) : 'not recorded'}.`,
+    ...(timeCostLine ? [timeCostLine] : []),
     '',
     resumeLine,
     '',
     '![Morning comic](morning-comic.svg)',
     '',
-    '## Needs your decision',
-    ...(decisions.length ? fold(decisions, 6, 'decisions') : ['Nothing beyond normal code review.']),
+    '## Proven',
+    ...proven,
+    '',
+    '## Not proven',
+    ...notProven,
+    '',
+    '## Your decision',
+    ...decisionsBox,
     '',
     '## Landed',
     ...(landedLines.length ? fold(landedLines, 10, 'landed batches') : ['None.']),
@@ -326,6 +353,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   return {
     markdown,
     summary: { verdict, reasons, resume: r, fixed, committed: landed.length, refused: refused.length, deferred: deferred.length, unfinished: unfinished.length + notStarted.length, activeMs: time.start === undefined ? null : time.activeMs },
+    boxes: { proven, notProven, decisions: decisionsBox },
   };
 }
 
@@ -339,8 +367,13 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     try { return [JSON.parse(line)]; } catch { console.error('skipped an unreadable log line'); return []; }
   }), []);
   const journals = optional(join(dir, 'batches'), (p) => readdirSync(p).filter((f) => /^[^.]+\.json$/.test(f)).sort().map((f) => json(join(p, f))), []);
-  const meta = { sonar: optional(join(dir, 'sonar-measures.json'), json, undefined) };
-  const run = { night: basename(dir), plan: optional(join(dir, 'plan.json'), json, null), journals, events, meta, handoffs: existsSync(join(dir, 'mailbox.json')) ? await new Mailbox(dir, basename(dir)).timeline() : [] };
+  const entries = ledgerEntries();
+  const night = basename(dir);
+  const meta = {
+    sonar: optional(join(dir, 'sonar-measures.json'), json, undefined),
+    ...(entries.some((e) => e.night === night) ? nightCost(entries, night) : {}),
+  };
+  const run = { night, plan: optional(join(dir, 'plan.json'), json, null), journals, events, meta, handoffs: existsSync(join(dir, 'mailbox.json')) ? await new Mailbox(dir, night).timeline() : [] };
   writeFileSync(join(dir, 'morning-report.md'), renderReport(run).markdown);
   // imported here so comic.mjs, which reads this module, is not part of an import cycle
   const { renderComic } = await import('./comic.mjs');

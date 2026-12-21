@@ -58,7 +58,8 @@ import { renderComic } from './comic.mjs';
 import { Mailbox } from './handoffs.mjs';
 import { alive, takeLock } from './lock.mjs';
 import { waitForNetwork } from './network.mjs';
-import { classify, providerState, reserve, routesOf, settle } from './providers.mjs';
+import { classify, ledgerEntries, providerState, reserve, routesOf, settle } from './providers.mjs';
+import { nightCost } from './costs.mjs';
 import { renderReport } from './report.mjs';
 import { toSonar } from './sonar-external.mjs';
 import { nightTrace } from './trace.mjs';
@@ -883,7 +884,12 @@ export async function report(cfg) {
   const journals = plan.batches.map((b) => readJournal(cfg, b.id));
   const events = readFileSync(join(cfg.runDir, 'log.jsonl'), 'utf8').split('\n').filter(Boolean)
     .flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } }); // a kill can leave a half-written line
-  const meta = { repoUrl: cfg.repoUrl, headSha: headSha(cfg), sonar: await measureAfter(cfg, events) };
+  const entries = ledgerEntries();
+  const nightEntries = entries.filter((e) => e.night === cfg.night);
+  const meta = {
+    repoUrl: cfg.repoUrl, headSha: headSha(cfg), sonar: await measureAfter(cfg, events),
+    ...(nightEntries.length ? nightCost(entries, cfg.night) : {}),
+  };
   const render = async () => renderReport({ night: cfg.night, plan, journals, events, meta, handoffs: await box.timeline() });
   const { summary } = await render();
   // The step is the number of handoffs so far, so a repeated report does not hand the same night over twice.
