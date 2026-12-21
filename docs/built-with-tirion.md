@@ -35,6 +35,7 @@ Until 21 December 2026 we have no Tirion records for this repository, so treat t
 | Fix what SonarQube rejected on PR #26 | `crew/night.mjs` | [skeptic-gate](../runs/tirion-build/skeptic-gate.json) | `1cb9131` |
 | Fix the test that failed on GitHub in PR #26: a fresh clone has no `work/` | `crew/paths.cjs`, `crew/behaviour/`, `crew/night.mjs` | [skeptic-ci](../runs/tirion-build/skeptic-ci.json) | `2986aa7` |
 | Killed between a commit, push, pull request or revert and its record: find it, never do it twice | `crew/night.mjs`, `crew/reconcile.test.mjs` | [reconcile](../runs/tirion-build/reconcile.json) | `aff4c01` |
+| Prove that a revert killed before its commit is cleared on the next start | `crew/reconcile.test.mjs` | [half-revert](../runs/tirion-build/half-revert.json) | `f96535f` |
 
 `changed` in a record is what git listed right after the session. It is empty when nothing was left uncommitted in that copy of the repository, so check the commit as well.
 
