@@ -58,8 +58,10 @@ import { renderComic } from './comic.mjs';
 import { Mailbox } from './handoffs.mjs';
 import { alive, takeLock } from './lock.mjs';
 import { waitForNetwork } from './network.mjs';
-import { classify, providerState, reserve, routesOf, settle } from './providers.mjs';
+import { classify, ledgerEntries, providerState, reserve, routesOf, settle } from './providers.mjs';
+import { nightCost } from './costs.mjs';
 import { renderReport } from './report.mjs';
+import { discordMessage, sendToDiscord } from './discord.mjs';
 import { toSonar } from './sonar-external.mjs';
 import { nightTrace } from './trace.mjs';
 import { sonarGate, sonarMeasures, sonarRule, tirionFixPrompt } from './sonar-gate.mjs';
@@ -138,7 +140,7 @@ export const testEnv = (cfg, nodeOptions = process.env.NODE_OPTIONS ?? '') => cf
   ...(cfg.testPrivateDir ? { TEST_PRIVATE_DIR: cfg.testPrivateDir } : {}),
 } : {};
 // the target repo's own scripts never see our keys
-const withoutSecrets = () => Object.fromEntries(Object.entries(process.env).filter(([k]) => !/(_API_KEY|_TOKEN)$/.test(k)));
+const withoutSecrets = () => Object.fromEntries(Object.entries(process.env).filter(([k]) => !/(_API_KEY|_TOKEN|_WEBHOOK_URL)$/.test(k)));
 // A hung test must not hang the night: seerr's whole suite takes minutes, so nothing honest needs this long.
 const COMMAND_LIMIT = 45 * 60_000;
 export const sh = (cmd, cwd, limit = COMMAND_LIMIT, env = {}) => {
@@ -896,16 +898,28 @@ export async function report(cfg) {
   const journals = plan.batches.map((b) => readJournal(cfg, b.id));
   const events = readFileSync(join(cfg.runDir, 'log.jsonl'), 'utf8').split('\n').filter(Boolean)
     .flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } }); // a kill can leave a half-written line
-  const meta = { repoUrl: cfg.repoUrl, headSha: headSha(cfg), sonar: await measureAfter(cfg, events) };
+  const entries = ledgerEntries();
+  const nightEntries = entries.filter((e) => e.night === cfg.night);
+  const meta = {
+    repoUrl: cfg.repoUrl, headSha: headSha(cfg), sonar: await measureAfter(cfg, events),
+    ...(nightEntries.length ? nightCost(entries, cfg.night) : {}),
+  };
   const render = async () => renderReport({ night: cfg.night, plan, journals, events, meta, handoffs: await box.timeline() });
   const { summary } = await render();
   // The step is the number of handoffs so far, so a repeated report does not hand the same night over twice.
   const step = (await box.all()).filter((d) => d.message.to.id !== 'human').length;
   await box.send('herald', 'human', 'human', `${summary.verdict}: ${summary.committed} of ${plan.batches.length} batches landed, ${summary.refused} refused, ${summary.deferred} deferred; read morning-report.md`, { verdict: summary.verdict, sha: meta.headSha }, undefined, step);
   for (const d of inbox) await box.finish(d, 'in the morning report');
-  writeFileSync(join(cfg.runDir, 'morning-report.md'), (await render()).markdown);
+  const finalReport = await render();
+  writeFileSync(join(cfg.runDir, 'morning-report.md'), finalReport.markdown);
   writeFileSync(join(cfg.runDir, 'morning-comic.svg'), renderComic({ night: cfg.night, plan, journals, events, meta, handoffs: await box.timeline() }));
   log(cfg, 'report.written', summary);
+  const webhook = process.env.DISCORD_WEBHOOK_URL;
+  if (webhook && !events.some((e) => e.event === 'report.sent' && e.sha === meta.headSha && e.verdict === summary.verdict)) {
+    const ok = await sendToDiscord(webhook, discordMessage({ night: cfg.night, summary, boxes: finalReport.boxes }));
+    if (ok) log(cfg, 'report.sent', { sha: meta.headSha, verdict: summary.verdict, ok: true });
+    else log(cfg, 'report.not-sent', { sha: meta.headSha });
+  }
   return summary;
 }
 

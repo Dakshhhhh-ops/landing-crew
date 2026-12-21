@@ -11,6 +11,13 @@ const per = (money, n) => (n ? usd(money / n) : '—');
 const or = (v, f = String) => (v == null ? '—' : f(v));
 
 // runs: [{ name, events }]. A night with no report yet counts land.committed lines and leaves fixed and hours open.
+export function nightCost(entries, night) {
+  return entries.filter((e) => e.night === night).reduce((cost, e) => {
+    cost[e.status === 'reserved' ? 'usdOpen' : 'usd'] += e.usd;
+    return cost;
+  }, { usd: 0, usdOpen: 0 });
+}
+
 export function costTable(entries, runs) {
   const nights = new Map();
   const night = (name) => nights.get(name) ?? nights.set(name, { name, calls: 0, settled: 0, reserved: 0, landed: null, fixed: null, activeMs: null }).get(name);
