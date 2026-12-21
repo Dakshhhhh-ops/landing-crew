@@ -1,0 +1,17 @@
+[
+  {
+    "started": "2026-12-21T01:45:16.037Z",
+    "minutes": 3.8,
+    "session": "sess_ad4125bcc141ba3a",
+    "resumed": true,
+    "model": "gpt-6-luna",
+    "exit": 1,
+    "outcome": "incomplete",
+    "tokens": {
+      "input": 370449,
+      "output": 8015
+    },
+    "changed": [],
+    "prompt": "Review of your Discord change. Fix these:\n1. crew/discord.test.mjs, last test: the server is closed before the first call, so a 500 is never tested. Keep the server open for the 500 call, assert false and that the server got the request, then close it and test the closed port.\n2. crew/night.mjs, `withoutSecrets`: the target repository's own scripts must never see our secrets. It removes names ending in _API_KEY or _TOKEN; DISCORD_WEBHOOK_URL is a secret too, so remove names ending in _WEBHOOK_URL as well.\n3. crew/report.mjs returns the folded decisions in `boxes.decisions`. Folding adds <details> lines, which show up in Discord and make \"and N more\" wrong. Return the plain `decisions` list in `boxes` (with the one \"Nothing beyond normal code review.\" line when it is empty) and fold only for the markdown. Add a check to the boxes test in crew/report.test.mjs: with more than 6 decisions, boxes.decisions has no line that starts with \"<\".\n4. crew/night.test.mjs: add one test that a finished night sends exactly one Discord message, also when the same command is started again. Use a local http server as DISCORD_WEBHOOK_URL and `setup()` / `argsFor()` like the test \"SonarQube findings go back to Tirion and are scanned again\" (grep for that name and read only that test). Name it \"a finished night is sent to Discord once\".\nRun only: node --test crew/discord.test.mjs crew/report.test.mjs   and   node --test --test-name-pattern=\"sent to Discord once\" crew/night.test.mjs\nDo not run git add or git commit: a person reviews and commits.\n"
+  }
+]

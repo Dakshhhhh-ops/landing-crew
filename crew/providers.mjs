@@ -25,14 +25,18 @@ export function classify({ status, error, stderr = '', stalled = false }, res = 
   // Tirion retries 429 and 503 until --timeout, so exit 143 can be a provider failure too.
   if (stalled || status === 75 || (/provider request failed|while the provider was being retried/.test(text) && [1, 143].includes(status))) {
     const wait = retryDelay(text);
-    if (/RESOURCE_EXHAUSTED|quota|rate.?limit|too many requests/i.test(text)) {
-      const daily = /per day|insufficient_quota/i.test(text) || (wait === null ? /quota/i.test(text) : wait > 5 * MIN);
+    if (/RESOURCE_EXHAUSTED|quota|rate.?limit|too many requests|credit_balance_exhausted|no credits remaining/i.test(text)) {
+      const daily = /per day|insufficient_quota|credit_balance_exhausted|no credits remaining/i.test(text) || (wait === null ? /quota/i.test(text) : wait > 5 * MIN);
       // The model named in the message can differ from the one asked for: Google served
       // gemini-3.5-flash as gemini-3.6-flash, and the quota is counted on the served one.
       return { outcome: daily ? 'quota' : 'rate-limited', waitMs: wait ?? (daily ? 60 * MIN : MIN), quotaModel: /limit: \d+, model: ([\w.-]+\w)/.exec(text)?.[1] };
     }
     if (stalled || status === 75 || /UNAVAILABLE|INTERNAL|DEADLINE_EXCEEDED|at capacity|overloaded|server error|connection|timed? ?out/i.test(text)) return { outcome: 'connection', waitMs: MIN };
     return { outcome: 'rejected' };
+  }
+  // Without credit the night must go on with the next model.
+  if (/provider stream failed: (?:credit_balance_exhausted|no credits remaining)/.test(text) && [1, 143].includes(status)) {
+    return { outcome: 'quota', waitMs: 60 * MIN };
   }
   if (status === 1 && !res.session_id && !/tirion: session /.test(stderr)) return { outcome: 'setup' };
   return { outcome: [1, 143].includes(status) ? 'incomplete' : 'crash' };
@@ -72,19 +76,19 @@ const perRequest = (p) => (MAX_CONVERSATION + 50_000) * p.input + MAX_OUTPUT * p
 export const reservationUsd = (model, maxRequests) => (maxRequests + 2) * perRequest(PRICES[model]);
 
 const ledgerPath = () => process.env.LANDING_CREW_SPEND_FILE ?? join(homedir(), '.landing-crew-spend.json');
-function readLedger() {
+export function ledgerEntries() {
   const entries = readJson(ledgerPath(), []);
   if (!Array.isArray(entries) || entries.some((e) => !(Number.isFinite(e.usd) && e.usd >= 0))) throw new Error(`spend ledger is damaged, refusing to spend: ${ledgerPath()}`);
   return entries;
 }
-export const spentUsd = () => readLedger().reduce((n, e) => n + e.usd, 0);
+export const spentUsd = () => ledgerEntries().reduce((n, e) => n + e.usd, 0);
 const affordable = (model, maxRequests) => spentUsd() + reservationUsd(model, maxRequests) <= SPEND_CAP_USD;
 
 // Written before Tirion starts; stays as spent unless settle() gets real usage.
 // shortcut: no lock, so one paid night at a time; add a lock before running two in parallel.
 export function reserve({ night, batch, session, model, maxRequests }) {
   if (!affordable(model, maxRequests)) throw new Error('spend cap');
-  const entries = readLedger();
+  const entries = ledgerEntries();
   const id = `${night}/${batch}/${Date.now()}`;
   entries.push({ id, ts: new Date().toISOString(), night, batch, session, model, input: null, output: null, usd: reservationUsd(model, maxRequests), status: 'reserved' });
   writeJson(ledgerPath(), entries);
@@ -93,7 +97,7 @@ export function reserve({ night, batch, session, model, maxRequests }) {
 
 // Returns a model name when Tirion ran something we have no price for.
 export function settle(id, { status, error, res, session }) {
-  const entries = readLedger();
+  const entries = ledgerEntries();
   const e = entries.find((x) => x.id === id);
   e.session = session ?? e.session;
   if (error?.syscall?.startsWith('spawn')) Object.assign(e, { usd: 0, status: 'never started' });

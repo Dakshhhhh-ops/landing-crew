@@ -11,6 +11,7 @@ export const normalise = (value, runYear) =>
 const visible = ({ result, error, state }) => ({ result, error, state });
 const same = (a, b) => isDeepStrictEqual(visible(a), visible(b));
 const loud = (o) => !!o.error || o.result?.status >= 500;
+export const meetsDecision = (decided, after) => after?.result?.status === decided.status;
 
 export function classify({ production, old, new: next, patched }) {
   const unchanged = same(production, next);

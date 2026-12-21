@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { costTable } from './costs.mjs';
+import { costTable, nightCost } from './costs.mjs';
 
 test('costs: reserved money stays apart from settled, and nights without a report count their commits', () => {
   const ledger = [
@@ -10,6 +10,7 @@ test('costs: reserved money stays apart from settled, and nights without a repor
     { night: 'n1', batch: 'b04', usd: 0, status: 'never started' },
     { night: 'n2', batch: 'b01', usd: 0.5, status: 'settled' },
   ];
+  assert.deepEqual(nightCost(ledger, 'n1'), { usd: 0.75, usdOpen: 1 });
   const runs = [
     { name: 'dir1', events: [{ night: 'n1', event: 'report.written', committed: 3, fixed: 6, activeMs: 1_800_000 }] },
     { name: 'dir2', events: [{ night: 'n2', event: 'land.committed', batch: 'b01' }, { night: 'n2', event: 'land.committed', batch: 'b01' }] },

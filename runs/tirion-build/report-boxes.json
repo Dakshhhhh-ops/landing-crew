@@ -1,0 +1,24 @@
+[
+  {
+    "started": "2026-12-21T01:35:03.752Z",
+    "minutes": 1.5,
+    "session": "sess_ad4125bcc141ba3a",
+    "resumed": false,
+    "model": "gpt-6-luna",
+    "exit": 0,
+    "outcome": "ok",
+    "tokens": {
+      "input": 217625,
+      "output": 6859
+    },
+    "changed": [
+      "M crew/costs.mjs",
+      " M crew/costs.test.mjs",
+      " M crew/night.mjs",
+      " M crew/providers.mjs",
+      " M crew/report.mjs",
+      " M crew/report.test.mjs"
+    ],
+    "prompt": "You are working on Landing Crew, a Node 24 ESM project. Make one change, with its tests.\n\nWanted: the morning report must start with three boxes a tired person can read in 20 seconds: what is proven, what is not proven, and what the person must decide. Also show cost and time there. All of it from recorded data, no invented numbers.\n\nIn crew/report.mjs, `renderReport()` (read from \"export function renderReport\" to its end):\n1. Accept `meta.usd` (a number, money settled for this night) and `meta.usdOpen` (money still held for runs without a recorded price).\n2. In the `markdown` array, replace the single \"## Needs your decision\" section with these three sections, in this order, right after the comic line:\n   `## Proven`\n   `## Not proven`\n   `## Your decision` (exactly the old decisions content, only the title changes)\n3. Proven lines (each \"- ...\", only when true and the count is above 0; use the existing helpers count(), ids()):\n   - N batches landed with 0 TypeScript errors on record: landed where j.verified?.ok and j.verified.tscErrors === 0\n   - N landed with their related tests passing: tested(b) and exit 0\n   - N passed the SonarQube gate: sonar.status 'OK'\n   - \"The full test suite passed on the final commit\" when suite.status === 'passed'\n   - N behaviour differences fixed: differences with state 'fixed'\n   If there is none: \"Nothing.\"\n4. Not proven lines (only when the count is above 0):\n   - every entry of `blockers` as its own line, first letter upper case\n   - batches landed without a test run (`untested`), with ids\n   - batches landed without a behaviour comparison (`uncompared`), with ids\n   - the full test suite was not run, when landed.length and suite.status is neither 'passed' nor 'failed'\n   If there is none: \"Nothing on record.\"\n   Declare things in an order that works: `untested` and `uncompared` are defined in part 2 of the function.\n5. Directly under the \"Landing Crew morning report for ...\" line add one line: `Time worked: **<duration(time.activeMs)>**. Cost: **$<meta.usd with 2 decimals>**` plus ` (up to $<x> more for runs that were cut off)` when usdOpen > 0. Leave out the cost part when meta.usd is undefined, and leave out the time part when time.start is undefined; leave out the line when both are missing.\n6. Return `{ markdown, summary, boxes: { proven, notProven, decisions } }`, where the boxes are arrays of the lines as shown.\n\nIn crew/costs.mjs add and export `nightCost(entries, night)` that returns `{ usd, usdOpen }`: the sum of `usd` of the entries of that night, split like costTable does it (status 'reserved' goes to usdOpen, everything else to usd). In crew/night.mjs, function `report(cfg)`, add it to `meta` when the ledger has entries for this night; the ledger is read with a new small exported function `ledgerEntries()` in crew/providers.mjs (it already has readLedger(), just export that under this name). In the command line part at the end of crew/report.mjs do the same for `basename(dir)`. Avoid an import cycle: if there is one, use a dynamic import like the comic does.\n\nTests: crew/report.test.mjs has a list of section titles in the test 'a good night is ready, with links, evidence and numbers' (update it) and may check \"Needs your decision\" elsewhere (grep crew/ for it and update). Add one test for the boxes: a night with one good batch, one landed batch without tests and one refused batch shows them in the right box, with cost and time; and a night without cost shows no cost. Add a check of nightCost to crew/costs.test.mjs.\n\nRules: smallest change, same style as the surrounding code, short comments that say why. Do not touch other files. Run only: node --test crew/report.test.mjs crew/costs.test.mjs\n"
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "started": "2026-12-21T01:35:48.603Z",
+    "minutes": 9.2,
+    "session": "sess_0ad6b0b0790b02b6",
+    "resumed": false,
+    "model": "gpt-6-luna",
+    "exit": 1,
+    "outcome": "incomplete",
+    "tokens": {
+      "input": 456021,
+      "output": 11850
+    },
+    "changed": [
+      "M crew/behaviour/child.cjs",
+      "?? crew/behaviour/database-check.mjs",
+      "?? crew/behaviour/database-child.cjs",
+      "?? crew/behaviour/loader.cjs",
+      "?? runs/database-check.json"
+    ],
+    "prompt": "You are working on Landing Crew, a Node 24 ESM project. Write one new check: does an existing seerr database, created and filled by TypeORM 0.3, still open and answer the same after the upgrade to 1.1?\n\nHow the pieces already work (read crew/behaviour/child.cjs, about 145 lines, and crew/behaviour/variants.cjs): child.cjs runs seerr's own TypeScript source on a chosen TypeORM version, by variant: `production` reads the source from a git commit and uses typeorm 0.3.31 with the sqlite3 driver; `worktree` reads the working tree and uses typeorm 1.x. CONFIG_DIRECTORY decides where seerr keeps its database.\n\nWrite:\n1. crew/behaviour/database-child.cjs: usage `node database-child.cjs <variant> <seerr repo> <create|read> <out.json>`. To avoid copying the loader, move the part of child.cjs from its top down to and including the line `const seerr = Module.createRequire(...)` into a new file crew/behaviour/loader.cjs that exports a function `load(name, repo)` returning `{ seerr, show, unusedEdits, logged, files }`, and use it in both. child.cjs must behave exactly as before.\n   The database is a FILE, not in memory. seerr's server/datasource.ts picks an in-memory or development or production config from NODE_ENV: run the children with NODE_ENV=production; then it uses its production config (file `db/db.sqlite3` under CONFIG_DIRECTORY, migrations from dist/). dist/ does not exist here, so set `dataSource.setOptions({ migrations: [...], synchronize: false })` before `initialize()` with the migration classes loaded through `seerr(...)` from server/migration/sqlite/*.ts.\n   - `create`: initialize, `runMigrations()`, fill it with `seed(insert)` from scenarios.cjs plus 200 more rows each in media and media_request (plain loop, valid foreign keys), then close.\n   - `read`: initialize, run pending migrations and record how many ran, record `PRAGMA integrity_check` and `PRAGMA foreign_key_check`, all rows of every table (ORDER BY 1; leave out the tables `migrations` and `sqlite_*`), and the results of about 8 key repository queries that seerr really does (users with settings, media with requests and seasons, requests with relations sorted by modified date with take/skip, issues with comments, blocklist with a null user, counts by status), as plain JSON.\n2. crew/behaviour/database-check.mjs: usage `node database-check.mjs <repo for 0.3> <repo for 1.1> <out.json>`: creates the database with `production` in a temporary folder under work/, copies the folder twice, reads one copy with `production` and the other with `worktree`, compares with isDeepStrictEqual, writes out.json with: tables, rows per table, pending migrations run by 1.1, integrity results, for each table and query \"same\" or the first difference, and prints a short summary. Exit code 1 when anything differs. Remove the temporary folder at the end.\n\nRules: no new dependency, smallest code, same style as the surrounding files (short comments that say why). Do not touch other files. You may run: node crew/behaviour/database-check.mjs work/seerr work/seerr-up runs/database-check.json\nand, to show that child.cjs still works: node crew/behaviour/scout.mjs work/seerr-up work/tmp/scout-check.json\nThe folders work/seerr and work/seerr-up are other people’s repositories: read them, never change anything in them.\n"
+  }
+]

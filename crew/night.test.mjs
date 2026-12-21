@@ -289,6 +289,11 @@ test('Tirion failures are told apart (texts from real 0.5.0 runs)', () => {
   assert.equal(of(143, "agent error: the run's time limit ended it while the provider was being retried (--timeout 2m 00s): provider at capacity; the provider's last refusal: Google rejected request (UNAVAILABLE): The model is overloaded.").outcome, 'connection');
   assert.equal(of(75).outcome, 'connection');
   assert.equal(of(1, 'provider request failed: Google rejected request (INVALID_ARGUMENT): API key not valid.').outcome, 'rejected');
+  const credit = of(1, 'error: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.');
+  assert.equal(credit.outcome, 'quota');
+  assert.equal(credit.waitMs, 60 * 60_000);
+  assert.equal(classify({ status: 1, stderr: 'tirion: session sess_1\nerror: provider stream failed: something else' }).outcome, 'incomplete');
+  assert.equal(classify({ status: 1, stderr: 'tirion: session sess_1\n' }).outcome, 'incomplete');
   assert.equal(of(3221225725).outcome, 'crash');
   assert.equal(of(143).outcome, 'incomplete');
   assert.equal(of(1).outcome, 'incomplete');
@@ -392,6 +397,90 @@ writeFileSync(d + '/report-task.txt', 'ceTaskId=T\\n');`);
   assert.equal(n.g(['--git-dir', remote, 'rev-parse', branch]).stdout, n.g(['rev-parse', 'HEAD']).stdout, 'the revert was pushed');
   assert.ok(n.clean());
   assert.doesNotMatch(out, /secret-token/);
+});
+
+test('a SonarQube scan that never finishes stops the night, and the next start scans again and lands', async () => {
+  const n = setup();
+  const remote = join(n.dir, 'remote.git');
+  n.g(['init', '-q', '--bare', remote]);
+  n.g(['remote', 'add', 'fork', remote]);
+  const scanner = join(n.dir, 'scanner.mjs');
+  const scanLog = join(n.dir, 'scans.txt');
+  writeFileSync(scanner, `import { appendFileSync } from 'node:fs';
+const params = JSON.parse(process.env.SONAR_SCANNER_JSON_PARAMS);
+const batch = params['sonar.externalIssuesReportPaths'].split(/[\\\\/]/).at(-1).replace('.sonar.json', '');
+appendFileSync(process.env.SCAN_LOG, batch + '\\n');
+process.exit(1);`);
+  const server = createServer((req, res) => {
+    const { pathname } = new URL(req.url, 'http://x');
+    const body = {
+      '/api/ce/task': { task: { status: 'SUCCESS', analysisId: 'A' } },
+      '/api/qualitygates/project_status': { projectStatus: { status: 'OK', conditions: [] } },
+      '/api/issues/search': { issues: [], paging: { total: 0 } },
+      '/api/measures/component': { component: { measures: [{ metric: 'bugs', value: '1' }] } },
+    }[pathname] ?? {};
+    res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(body));
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const env = { ...n.env, SCAN_LOG: scanLog, SONAR_TOKEN: 'secret-token', SONAR_PROJECT_KEY: 'k', SONAR_ORGANIZATION: 'o', SONAR_HOST_URL: `http://127.0.0.1:${server.address().port}`, SONAR_SCANNER_CMD: `"${process.execPath}" "${scanner}"` };
+  const args = n.argsFor({ more: ['--pr-repo', 'me/fork', '--pr', '7', '--push-remote', 'fork', '--scan-retry-wait', '0'] });
+  const run = () => new Promise((resolve) => {
+    const child = spawn(process.execPath, args, { env });
+    let out = '';
+    for (const s of [child.stdout, child.stderr]) s.on('data', (d) => { out += d; });
+    child.on('close', (code) => resolve({ code, out }));
+  });
+  try {
+    const first = await run();
+    assert.equal(first.code, 1, first.out);
+    assert.ok(existsSync(scanLog), first.out);
+    assert.deepEqual(readFileSync(scanLog, 'utf8').trim().split(/\r?\n/), ['b01', 'b01', 'b01']);
+    const b01 = n.journal('b01');
+    assert.equal(b01.sonar, undefined);
+    assert.equal(b01.scan, undefined);
+    assert.equal(n.calls().some((c) => c.batch === 'b02'), false, 'b02 was not migrated');
+
+    writeFileSync(scanner, `import { mkdirSync, writeFileSync } from 'node:fs';
+const d = JSON.parse(process.env.SONAR_SCANNER_JSON_PARAMS)['sonar.working.directory'];
+mkdirSync(d, { recursive: true });
+writeFileSync(d + '/report-task.txt', 'ceTaskId=T\\n');`);
+    const second = await run();
+    assert.equal(second.code, 0, second.out);
+    assert.equal(n.journal('b01').sonar.status, 'OK');
+    assert.equal(n.journal('b02').sonar.status, 'OK');
+  } finally {
+    server.close();
+    server.closeAllConnections();
+  }
+});
+
+test('a finished night is sent to Discord once', async () => {
+  const n = setup();
+  let requests = 0;
+  const server = createServer((req, res) => {
+    requests += 1;
+    req.resume();
+    res.writeHead(204).end();
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const env = { ...n.env, DISCORD_WEBHOOK_URL: `http://127.0.0.1:${server.address().port}/webhook` };
+  const run = () => new Promise((resolve) => {
+    const child = spawn(process.execPath, n.argsFor(), { env });
+    let out = '';
+    for (const stream of [child.stdout, child.stderr]) stream.on('data', (data) => { out += data; });
+    child.on('close', (code) => resolve({ code, out }));
+  });
+  try {
+    const first = await run();
+    assert.equal(first.code, 0, first.out);
+    const second = await run();
+    assert.equal(second.code, 0, second.out);
+    assert.equal(requests, 1);
+    assert.equal(n.log().filter((event) => event.event === 'report.sent').length, 1);
+  } finally {
+    server.closeAllConnections();
+    await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+  }
 });
 
 test('work that Tirion staged or committed by itself is still checked and landed once', () => {

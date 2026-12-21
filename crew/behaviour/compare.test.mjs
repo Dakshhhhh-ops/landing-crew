@@ -1,9 +1,16 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { classify, normalise } from './compare.mjs';
+import { classify, meetsDecision, normalise } from './compare.mjs';
 
 const ok = (rows, state = {}) => ({ result: { status: 200, rows }, state, sql: ['a'] });
 const all = (o, over = {}) => ({ production: o, old: o, new: o, patched: o, ...over });
+
+test('a decided status is met only by a matching result status', () => {
+  const decided = { status: 400 };
+  assert.equal(meetsDecision(decided, { result: { status: 400 } }), true);
+  assert.equal(meetsDecision(decided, { result: { status: 500 } }), false);
+  assert.equal(meetsDecision(decided, {}), false);
+});
 
 test('identical outcomes are the same, even when the SQL differs', () => {
   const r = classify(all(ok([1]), { new: { ...ok([1]), sql: ['b'] } }));

@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { classify, differences, normalise } from './compare.mjs';
+import { classify, differences, meetsDecision, normalise } from './compare.mjs';
 import paths from '../paths.cjs';
 import { scenarios } from './scenarios.cjs';
 
@@ -27,16 +27,20 @@ rmSync(tmp, { recursive: true, force: true, maxRetries: 5 });
 
 const hits = [];
 const needsHuman = [];
-for (const { id, seerrSource, needs, constructed, decision, what } of scenarios) {
+for (const { id, seerrSource, needs, constructed, decision, decided, what } of scenarios) {
   const c = classify({ production: before[id], old: before[id], new: after[id], patched: after[id] });
-  if (c.same || constructed) continue;
+  // Being the same as before is wrong for these scenarios.
+  if (decided && meetsDecision(decided, after[id])) continue;
+  if (!decided && (c.same || constructed)) continue;
   const d = differences(before[id], after[id]);
-  const behaviour = { id, kind: c.kind, seerrSource, old: d.old, new: d.new };
+  const behaviour = { id, kind: c.kind, seerrSource, old: decided ? `a person decided: answer ${decided.status} (before the upgrade: ${d.old})` : d.old, new: d.new };
   if (decision) { needsHuman.push({ ...behaviour, decision }); continue; }
   const [, source, line] = /^(.+?\.ts)(?::(\d+))?/.exec(seerrSource);
   hits.push({
-    id, file: source, line: Number(line ?? 1), symbol: id, group: d.group, behaviour,
-    problem: `${what ?? 'The call behaves differently after the upgrade.'} Before the upgrade: ${d.old}. Now: ${d.new}. Make it behave as before.${needs ? ` Input: ${needs}.` : ''}`,
+    id, file: source, line: Number(line ?? 1), symbol: id, group: decided ? `decided:${id}` : d.group, behaviour,
+    problem: decided
+      ? `${decided.why} A person decided that this must answer ${decided.status}. Now: ${d.new}. Check the input before the database call and answer ${decided.status} with a short message, in the same way the neighbouring routes answer a bad request.${needs ? ` Input: ${needs}.` : ''}`
+      : `${what ?? 'The call behaves differently after the upgrade.'} Before the upgrade: ${d.old}. Now: ${d.new}. Make it behave as before.${needs ? ` Input: ${needs}.` : ''}`,
   });
 }
 writeFileSync(out, JSON.stringify({ unit: 'behaviour change', hits, needsHuman }, null, 2));

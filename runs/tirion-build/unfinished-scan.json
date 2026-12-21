@@ -1,0 +1,17 @@
+[
+  {
+    "started": "2026-12-21T01:30:04.223Z",
+    "minutes": 7,
+    "session": "sess_f0ba9da2141898e0",
+    "resumed": false,
+    "model": "gpt-6-luna",
+    "exit": 1,
+    "outcome": "incomplete",
+    "tokens": {
+      "input": 363855,
+      "output": 12999
+    },
+    "changed": [],
+    "prompt": "You are working on Landing Crew, a Node 24 ESM project. Make one change, with its test.\n\nProblem: when a SonarQube scan does not finish (network error, scanner crash), the Gate role keeps the batch and the night moves on. That lets work through without a SonarQube result.\n\nWanted behaviour, in `gate()` and `scanBatch()` in crew/night.mjs (search for \"export async function gate(\" and read only that part of the file, about 90 lines; the file is long, do not read it whole):\n1. A scan is \"unfinished\" when its status is not 'OK', not 'SKIPPED', and it has no conditions (`!sonar.conditions.length`).\n2. Scan an unfinished batch again, up to 3 scans in total for one delivery, waiting `cfg.scanRetryWait` seconds between scans. Log each repeat with `log(cfg, 'gate.rescan', { batch, scan, reason })`. Keep the existing waitForNetwork behaviour.\n3. If it is still unfinished after the third scan, log `gate.blocked` with the batch and reason and throw an Error whose message starts with \"SonarQube gave no result for <batchId> after 3 scans\". The night then stops; the watchdog starts it again and the Gate must scan again. So an unfinished scan must NOT be saved in `j.scan`, or the next run would reuse it.\n4. Remove or correct the old comment and code path \"A scan that never finished says nothing about the batch: keep it\" so that nothing is kept without a result.\n5. Add the option next to the other numeric options where the config is built (search for \"retryBackoff: num(\"): `scanRetryWait: num('scan-retry-wait', 60)`, and one usage line in the comment at the top of the file.\n\nTest, in crew/night.test.mjs: add one test after the test named \"SonarQube findings go back to Tirion and are scanned again\". Search for that name and read only it as the pattern (fake scanner script + local http server). The new test, named \"a SonarQube scan that never finishes stops the night, and the next start scans again and lands\", must check:\n- first run, with a scanner that always exits 1 and `--scan-retry-wait 0`: the exit code is 1, the scanner ran 3 times for b01, b01 has no `sonar` result in its journal, and b02 was not migrated;\n- second run of the same command with a working scanner and an always-passing server: exit code 0, and both batches have sonar.status 'OK'.\nClose the server in the test.\n\nRules: smallest change that does this, same style as the surrounding code, short comments that say why. Do not touch other files. Do not run the whole test suite; run only your new test with:\nnode --test --test-name-pattern=\"never finishes\" crew/night.test.mjs\n"
+  }
+]

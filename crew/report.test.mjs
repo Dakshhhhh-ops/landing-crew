@@ -30,8 +30,39 @@ test('a good night is ready, with links, evidence and numbers', () => {
   assert.match(r.markdown, /Planned deprecated uses \| 4 \| 0 \|/);
   assert.match(r.markdown, /Tirion tokens: 2,100,/);
   assert.match(r.markdown, /2 different or incomplete, 0 unresolved/);
-  const order = ['Needs your decision', 'Landed', 'Not landed', 'Behaviour differences', 'Quality gate (SonarQube)', 'Before and after', 'The night', 'Handoffs', 'How the verdict is decided'];
+  const order = ['Proven', 'Not proven', 'Your decision', 'Landed', 'Not landed', 'Behaviour differences', 'Quality gate (SonarQube)', 'Before and after', 'The night', 'Handoffs', 'How the verdict is decided'];
   assert.deepEqual(r.markdown.match(/^## .*/gm).map((h) => h.slice(3)), order);
+});
+
+test('the three boxes summarize recorded proof, gaps, decisions, cost and time', () => {
+  const r = render([
+    good('b01'),
+    good('b02', { verified: { ok: true, tscErrors: 0, deprecatedLeft: 0, tests: null }, behaviour: undefined, sonar: undefined }),
+    { id: 'b03', attempts: 1, landed: { status: 'refused', reasons: ['needs review'] } },
+  ], {
+    plan: planOf('b01', 'b02', 'b03'),
+    events: [ev(0, 'night.started'), ev(20, 'land.committed', { batch: 'b01' }), ev(40, 'land.committed', { batch: 'b02' }), ev(50, 'tests.full', { status: 'passed', exit: 0 })],
+    meta: { usd: 1.2, usdOpen: 0.3 },
+  });
+  assert.deepEqual(r.boxes.proven, [
+    '- 2 batches landed with 0 TypeScript errors on record',
+    '- 1 batch landed with their related tests passing',
+    '- 1 batch passed the SonarQube gate',
+    '- The full test suite passed on the final commit',
+    '- 1 behaviour difference fixed',
+  ]);
+  assert.ok(r.boxes.notProven.includes('- 1 batch refused'));
+  assert.ok(r.boxes.notProven.some((line) => line.includes('landed without a test run: b02')));
+  assert.ok(r.boxes.notProven.some((line) => line.includes('landed without a behaviour comparison: b02')));
+  assert.ok(r.boxes.decisions.some((line) => line.includes('b02: landed without a test run')));
+  const manyDecisions = render([], { plan: { batches: [], needsHuman: Array.from({ length: 7 }, (_, i) => ({ id: `check-${i}` })) } });
+  assert.ok(manyDecisions.boxes.decisions.length > 6);
+  assert.ok(manyDecisions.boxes.decisions.every((line) => !line.startsWith('<')));
+  assert.match(r.markdown, /Time worked: \*\*50 min 0 s\*\*\. Cost: \*\*\$1\.20\*\* \(up to \$0\.30 more for runs that were cut off\)/);
+
+  const withoutCost = render([good('b01')]);
+  assert.match(withoutCost.markdown, /Time worked:/);
+  assert.doesNotMatch(withoutCost.markdown, /Cost:/);
 });
 
 test('a mixed night is not ready and tool output cannot break the markdown', () => {
