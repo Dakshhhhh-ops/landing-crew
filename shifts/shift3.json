@@ -1,0 +1,12 @@
+[
+  {
+    "name": "behaviour",
+    "run": "node crew/night.mjs --repo work/seerr-up --night shift3-behaviour --push-remote origin --pkg typeorm --tsconfig server/tsconfig.json --tsc \"pnpm -s typecheck:server\" --lint \"pnpm -s exec eslint\" --test \"pnpm -s test\" --coverage \"--coverage --test-reporter spec --test-reporter-destination stdout --test-reporter lcov --test-reporter-destination {file}\" --models gemini-3.8-flash,gemini-3.7-flash,gemini-3.6-flash --tirion-max-requests 16 --pr-repo Dakshhhhh-ops/seerr --pr-base develop --repo-url https://github.com/Dakshhhhh-ops/seerr --scout \"node crew/behaviour/scout.mjs\" --edit-under server/ --batch-size 1 --coverage-from shift2-deprecations,shift2-compile-errors,shift2-behaviour,shift2-sonar-bugs --wait-for-quota --coverage-judge sonarqube --test-files-at-once 4 --test-private-dir CONFIG_DIRECTORY",
+    "goOn": true
+  },
+  {
+    "name": "sonar-bugs",
+    "run": "node crew/night.mjs --repo work/seerr-up --night shift3-sonar-bugs --push-remote origin --pkg typeorm --tsconfig server/tsconfig.json --tsc \"pnpm -s typecheck:server\" --lint \"pnpm -s exec eslint\" --test \"pnpm -s test\" --coverage \"--coverage --test-reporter spec --test-reporter-destination stdout --test-reporter lcov --test-reporter-destination {file}\" --models gemini-3.8-flash,gemini-3.7-flash,gemini-3.6-flash --tirion-max-requests 16 --pr-repo Dakshhhhh-ops/seerr --pr-base develop --repo-url https://github.com/Dakshhhhh-ops/seerr --scout \"node crew/scout-sonar.mjs Dakshhhhh-ops_seerr server/\" --batch-size 1 --coverage-from shift2-deprecations,shift2-compile-errors,shift2-behaviour,shift2-sonar-bugs,shift3-behaviour --test-files-at-once 4 --test-private-dir CONFIG_DIRECTORY --wait-for-quota --coverage-judge sonarqube",
+    "goOn": true
+  }
+]
