@@ -1033,7 +1033,8 @@ function createRunner(cfg) {
   // instead of re-running them (same runId across restarts).
   const journal = { runId: `landing-crew-${cfg.night}`, store: new FileOmegaDurableTaskJournalStore(join(cfg.runDir, 'tool-journal.json')) };
   const runtime = new OmegaRuntime({ tools, providers: new ProviderRegistry(), journal, trace: cfg.trace.sink });
-  return new AgentWorkflowRunner({ runtime, journal, agents: [], onEvent });
+  // the graph is a chain with no loops, so Omega's default guard of 64 supersteps would only stop a long night (16 batches need 69)
+  return new AgentWorkflowRunner({ runtime, journal, agents: [], onEvent, maxSupersteps: 10_000 });
 }
 
 const deferredBatches = (cfg) => scout(cfg).batches.map((b) => readJournal(cfg, b.id)).filter((j) => j.landed?.status === 'deferred');
