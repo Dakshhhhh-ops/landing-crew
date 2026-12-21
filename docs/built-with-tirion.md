@@ -42,6 +42,8 @@ Until 21 December 2026 we have no Tirion records for this repository, so treat t
 | Prove that a revert killed before its commit is cleared on the next start | `crew/reconcile.test.mjs` | [half-revert](../runs/tirion-build/half-revert.json) | `f96535f` |
 | Map what an upgrade can reach, and which routes no scenario checks | `crew/impact.mjs` | [impact](../runs/tirion-build/impact.json) | `b9014a3` |
 | 'Not checked' in the morning report: routes the night's changes reach that no scenario checks | `crew/report.mjs`, `crew/impact.mjs`, `crew/night.mjs` | [risk](../runs/tirion-build/risk.json), [2](../runs/tirion-build/risk-2.json) | `573fb08` |
+| One Omega proof receipt per finished batch, checked against journals and git | `crew/night.mjs`, `evaluation/check-claims.mjs` | [receipts](../runs/tirion-build/receipts.json) | `3cec8cd` |
+| Fix what SonarQube rejected on PR #33 | `evaluation/check-claims.mjs` | [receipts-sonar](../runs/tirion-build/receipts-sonar.json) | `dd1416a` |
 
 `changed` in a record is what git listed right after the session. It is empty when nothing was left uncommitted in that copy of the repository, so check the commit as well.
 

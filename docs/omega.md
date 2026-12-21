@@ -52,6 +52,8 @@ The `runId` stays the same across restarts, and that same id resumes the run (`t
 | `acknowledgeDelivery` (`received`, then `handled`) | `crew/handoffs.mjs:82`, `:87` | Together with "the answer's id is the question's id plus one", these two marks tell a restarted night exactly which step was cut off (`crew/handoffs.mjs:3-8`). |
 | `listDeliveries`, `listSessions` | `crew/handoffs.mjs:53`, `:112` | Used by the morning report, by `crew/journey.mjs`, and by `node crew/handoffs.mjs accept`, where a person takes over the night. |
 
+**Proof receipts.** Every batch that lands and passes the gate, or is refused, gets one Omega evidence proof receipt (`createOmegaEvidenceProofReceipt`), saved with `FileOmegaProofReceiptStore` in `runs/<night>/proof-receipts.json` under the id `lc-<night>-<batch>`. It names the batch and its commit, lists the Verifier's checks (tsc, deprecated uses, related tests, verdict) and the SonarQube gate result, and keeps the Tirion session id and the final status in its metadata. A restarted night finds an existing receipt and leaves it. `node evaluation/check-claims.mjs receipts runs/<night> <repo>` checks every receipt against the batch journals and git. Nights run before 22 December have no receipts.
+
 ## What `npm run plug-test` proves
 
 The test uses a stand-in for Tirion and needs no keys.
