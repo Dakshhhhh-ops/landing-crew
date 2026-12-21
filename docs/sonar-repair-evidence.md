@@ -4,7 +4,7 @@ Every case where SonarQube rejected real work, with how it ended. No fault was p
 
 ## Rejections that ended in a pass
 
-Both happened on this repository, while building the crew. A person started each repair session. Neither happened inside a night.
+All three happened on this repository, while building the crew. A person started each repair session. Neither happened inside a night.
 
 ### PR #1: Reliability D, Security B
 
@@ -25,6 +25,15 @@ Both happened on this repository, while building the crew. A person started each
 | SonarQube passes the PR | 17:25:42 | [check on `3b19897`](https://github.com/Dakshhhhh-ops/landing-crew/runs/156970681280) |
 
 Our own time limit stopped Tirion after the edit and before it wrote its result file, so that record was filled in by hand. It says so.
+
+### PR #26: Reliability C
+
+| Step | Time (UTC, 21 Dec) | Proof |
+|---|---|---|
+| SonarQube fails the PR: Reliability C, must be A | 20:29:13 | [check on `bc29eb0`](https://github.com/Dakshhhhh-ops/landing-crew/runs/157090542994) |
+| Tirion gets the finding: S6959 (`reduce` without a first value), in code Tirion had written itself | 20:30:52 | [session `sess_4522336659c32ff2`](../runs/tirion-build/skeptic-gate.json), prompt included |
+| The fix, with a new test file | 20:33 | [`1cb9131`](https://github.com/Dakshhhhh-ops/landing-crew/commit/1cb9131) |
+| SonarQube passes the PR | 20:35:05 | [check on `87b5a18`](https://github.com/Dakshhhhh-ops/landing-crew/runs/157094331787) |
 
 ## Rejections inside a night
 

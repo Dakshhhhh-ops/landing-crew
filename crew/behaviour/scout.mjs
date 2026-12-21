@@ -2,7 +2,7 @@
 // Runs the target repo's working tree on its installed TypeORM and compares it with saved production results.
 // Usage: node crew/behaviour/scout.mjs <repo> <out.json>   (BEHAVIOUR_BASELINE=<file> compares with other saved answers)
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { classify, differences, frozenBaseline, meetsDecision, normalise } from './compare.mjs';
@@ -15,7 +15,7 @@ const own = process.env.BEHAVIOUR_BASELINE;
 const production = own ? JSON.parse(readFileSync(own, 'utf8')) : frozenBaseline(readFileSync(join(here, 'baseline.json'), 'utf8'));
 const year = new Date().getUTCFullYear();
 
-const tmp = mkdtempSync(join(here, '../../work/behaviour-'));
+const tmp = paths.tempInWork('behaviour-');
 mkdirSync(join(tmp, 'config'));
 const file = join(tmp, 'worktree.json');
 const r = spawnSync(process.execPath, ['--no-warnings', join(here, 'child.cjs'), 'worktree', repo, file], {

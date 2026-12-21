@@ -260,7 +260,7 @@ To see where the checks are blind, we put ten bugs we chose beforehand into the 
 
 Three got past everything: a missing owner check (a security hole: anyone who may create issues can edit other people's comments), a wrong field in a notification, and a copy-paste mistake in a default. The full table is in [runs/planted-bugs/](runs/planted-bugs/). Ten hand-made bugs are not a detection rate.
 
-Afterwards we tried [a Skeptic](runs/skeptic/) on those three: a second, read-only Tirion session proposes requests, and plain code compares the answers before and after. It found the copy-paste mistake and missed the other two, the security hole included. We knew the bugs when we wrote its prompt, so this does not change the 7 of 10. It is not part of the night yet.
+Afterwards we tried [a Skeptic](runs/skeptic/) on those three: a second, read-only Tirion session proposes requests, and plain code compares the answers before and after. It found the copy-paste mistake and missed the other two, the security hole included. We knew the bugs when we wrote its prompt, so this does not change the 7 of 10. Since 22 December `--skeptic <the project before the upgrade>` runs it at the end of a night. No real night has used that option yet.
 
 ## When SonarQube says no
 
@@ -317,6 +317,7 @@ Everything in [runs/](runs/) is raw output, failures included.
 | OpenAI gpt-6-luna | | The model Tirion used in shift2, behind a hard spending cap (`crew/providers.mjs`). |
 | Google Gemini (free tier) | gemini-3.6-flash in shift2; mostly gemini-3.5-flash-lite in shift3 | Tirion's fallback model in shift2, its only one in shift3. Google often answered with gemini-3.5-flash-lite when another model was asked for; `served_model` in each `*.tirion.json` says which one answered. |
 | Claude Code | | Wrote most of Landing Crew's own code until 21 December 2026. Since then it still wrote more new lines than Tirion, among them the certificate, the Skeptic and the Zod check. It also writes the prompts for Tirion, reviews and tests what comes back, makes small edits and writes the docs. It wrote `crew/cheats.test.mjs`, because [Tirion's version](runs/tirion-build/cheats.json) never ran the Verifier. It also wrote `evaluation/check-claims.mjs`, because [Tirion's version](runs/tirion-build/check-claims.json) compared nothing. It also watched shift 3 and the small SonarQube nights, stopped and restarted them, and found and removed the [unsafe setting](#shift-3-finishing-the-upgrade). |
+| Claude Opus 5.5 | | The model Tirion used from 22 December for Landing Crew's own code, through Tirion's Claude plan provider. The nights do not use it. |
 | OpenRouter (free models) | flint-v1.1, glm-5.3 | Tried as Tirion's model at the start of sonar-judge5. No change came out of it. |
 | Node.js, pnpm, TypeScript, ESLint, git, GitHub CLI | Node 24 | The checks the Verifier runs, and the commits and PR. |
 
