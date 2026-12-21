@@ -32,6 +32,7 @@ Until 21 December 2026 we have no Tirion records for this repository, so treat t
 | Kill the plug test only once there is a session to resume | `crew/night.test.mjs` | [plug-race](../runs/tirion-build/plug-race.json) | `3e13ed7` |
 | Fix what SonarQube rejected on PR #14 | `crew/test-fixture/cheat-tirion.mjs` | [cheats-s4036](../runs/tirion-build/cheats-s4036.json) | `3b19897` |
 | The Skeptic as a role in the night | `crew/night.mjs`, `crew/report.mjs`, `crew/handoffs.mjs` | [skeptic-night](../runs/tirion-build/skeptic-night.json) | `7d60e76` |
+| Fix what SonarQube rejected on PR #26 | `crew/night.mjs` | [skeptic-gate](../runs/tirion-build/skeptic-gate.json) | `1cb9131` |
 
 `changed` in a record is what git listed right after the session. It is empty when nothing was left uncommitted in that copy of the repository, so check the commit as well.
 
