@@ -1,4 +1,4 @@
-// Runs in the certificate page: plays one night's recorded events. crew/certificate.mjs copies this file into the page.
+// Runs in the certificate page: plays one night's recorded events. A plain script, not a module, so the page also works when opened from a folder.
 // An event is [second, timestamp, lane, who, what, mark, log line, mode].
 const [AT, TS, LANE, WHO, WHAT, MARK, LINE, MODE] = [0, 1, 2, 3, 4, 5, 6, 7];
 const MODES = {
@@ -8,21 +8,21 @@ const MODES = {
 };
 
 /** Index of the last event at or before a second; -1 before the first one. */
-export const indexAt = (events, second) => events.findLastIndex((e) => e[AT] <= second);
+const indexAt = (events, second) => events.findLastIndex((e) => e[AT] <= second);
 
 /** The recorded time that belongs to a second of the replay. */
-export function clockAt(events, second) {
+function clockAt(events, second) {
   const e = events[Math.max(0, indexAt(events, second))];
   return `${new Date(Date.parse(e[TS]) + Math.max(0, second - e[AT]) * 1000).toISOString().slice(0, 19).replace('T', ' ')} UTC`;
 }
 
-export function duration(seconds) {
+function duration(seconds) {
   const minutes = Math.round(seconds / 60);
   if (minutes < 1) return `${seconds} s`;
   return minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
 }
 
-export function start(document) {
+function start(document) {
   const $ = (id) => document.getElementById(id);
   const make = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text ?? '' });
   const nights = JSON.parse($('replay-data').textContent);
@@ -136,4 +136,5 @@ export function start(document) {
   open(Number($('r-night').value));
 }
 
+globalThis.nightReplay = { indexAt, clockAt, duration }; // for crew/certificate.test.mjs
 if (globalThis.document) start(globalThis.document);

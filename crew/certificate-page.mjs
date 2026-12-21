@@ -172,7 +172,7 @@ ${table(`${d.claims.length} claims`, ['Claim', 'Result', 'Scope and limits', 'Re
 <p>No keys needed.</p>
 <pre tabindex="0"><code>${REPLAY_COMMANDS}</code></pre></section>`;
 
-export function renderPage(d, { css, script }) {
+export function renderPage(d, { css }) {
   const decisions = decisionList(d);
   // "<" cannot close the script element once it is written as an escape
   const data = new Safe(JSON.stringify(d.replay).replaceAll('<', String.raw`\u003c`));
@@ -191,7 +191,7 @@ export function renderPage(d, { css, script }) {
 <nav aria-label="Sections"><ol>${SECTIONS.map(([id, name]) => html`<li><a href="#${id}">${name}</a></li>`)}</ol></nav></header>
 <main>${briefing(d, decisions)}${nearly(d)}${impact(d)}${timeline(d)}${results(d)}${map(d)}${decide(decisions, d)}${index(d)}</main>
 <script type="application/json" id="replay-data">${data}</script>
-<script type="module">${new Safe(script)}</script>
+<script src="replay.js"></script>
 </body>
 </html>
 `.text;

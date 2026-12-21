@@ -4,7 +4,9 @@ import { readFileSync } from 'node:fs';
 import { certificate } from './certificate.mjs';
 import { readLog, replay } from './certificate-nights.mjs';
 import { esc, renderPage } from './certificate-page.mjs';
-import { clockAt, duration, indexAt } from './certificate-replay.mjs';
+import '../docs/certificate/replay.js';
+
+const { clockAt, duration, indexAt } = globalThis.nightReplay;
 
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
 // the certificate with one source file changed in memory
@@ -86,16 +88,16 @@ test('the replay keeps the log lines, cuts out stops and says who was watching',
   assert.deepEqual([duration(20), duration(600), duration(7260)], ['20 s', '10 min', '2 h 1 min']);
 });
 
-test('the page is one safe file under 1 MB', () => {
+test('the page is safe, loads only its own script and stays under 1 MB', () => {
   const evil = structuredClone(data);
   evil.claims[0].result = '<img src=x onerror=alert(1)>';
   evil.claims[0].sources = [{ label: 'x', url: 'javascript:alert(1)' }];
   evil.replay[0].events[0][4] = '</script><script>alert(1)</script>';
-  const page = renderPage(evil, { css: read('crew/certificate.css'), script: read('crew/certificate-replay.mjs') });
+  const page = renderPage(evil, { css: read('crew/certificate.css') });
   assert.ok(!page.includes('<img') && !page.includes('javascript:') && !page.includes('<script>alert'));
   assert.equal(esc(`<a b="c" d='&'>`), '&lt;a b=&quot;c&quot; d=&#39;&amp;&#39;&gt;');
   assert.ok(Buffer.byteLength(page) < 1_000_000);
-  assert.doesNotMatch(page, /<link|<script[^>]{0,80} src=|@import|url\(/);
+  assert.doesNotMatch(page, /<link|<script(?! src=\"replay\.js\">)[^>]{0,80} src=|@import|url\(/);
   const ids = ['briefing', 'nearly', 'impact', 'timeline', 'results', 'map', 'decisions', 'evidence'].map((id) => page.indexOf(`<h2 id="${id}">`));
   assert.deepEqual(ids, ids.toSorted((a, b) => a - b));
   assert.ok(ids[0] > 0);

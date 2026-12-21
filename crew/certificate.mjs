@@ -368,7 +368,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   mkdirSync(out, { recursive: true });
   const { replay: nightsToPlay, ...published } = data;
   writeFileSync(new URL('seerr-typeorm.json', out), `${JSON.stringify(published, null, 2)}\n`);
-  const page = renderPage(data, { css: fromRepo('crew/certificate.css'), script: fromRepo('crew/certificate-replay.mjs') });
+  const page = renderPage(data, { css: fromRepo('crew/certificate.css') });
   writeFileSync(new URL('index.html', out), page);
   console.log(`${data.verdict}\n${data.claims.length} claims, ${nightsToPlay.length} nights to replay, page of ${Math.round(page.length / 1024)} KB`);
   console.log(`Not measured: ${data.claims.filter((c) => c.result.includes(NM)).map((c) => c.what).join(', ') || 'nothing'}`);
