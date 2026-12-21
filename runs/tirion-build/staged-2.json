@@ -1,0 +1,17 @@
+[
+  {
+    "started": "2026-12-21T13:16:41.002Z",
+    "minutes": 9.7,
+    "session": "sess_4abc4c72ceb9523a",
+    "resumed": true,
+    "model": "gemini-3.5-flash-lite",
+    "exit": 1,
+    "outcome": "incomplete",
+    "tokens": {
+      "input": 684955,
+      "output": 7028
+    },
+    "changed": [],
+    "prompt": "Your change in crew/night.mjs is right; leave it. crew/test-fixture/fake-tirion.mjs does not recreate the bug. Fix only that file:\n1. In the BAD_FIRST branch, the leftover must go into the file named by FAKE_TIRION_LEAVES_STAGED, not into `f`:\n  const staged = process.env.FAKE_TIRION_LEAVES_STAGED;\n  if (staged) {\n    appendFileSync(staged, '\\nexport const leftover = 1;\\n');\n    spawnSync(process.env.GIT_EXE ?? 'git', ['add', '--', staged]);\n  }\n2. In the normal branch (resumed), restore the file in the working tree only: delete the line spawnSync(..., ['add', '--', file]); after writeFileSync(file, orig). The staged leftover must stay in the index; that is the bug the test recreates.\n3. The comment at the top becomes: // FAKE_TIRION_LEAVES_STAGED=<file>: with BAD_FIRST, stages a bad line in this file; the repair takes it back in the working tree only.\nThen run only: node --test --test-name-pattern=\"staged\" crew/night.test.mjs\nDo not run git add or git commit: a person reviews and commits.\n"
+  }
+]

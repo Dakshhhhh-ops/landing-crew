@@ -3,6 +3,7 @@
 // every call. FAKE_TIRION_HANG=<batch> makes a fresh (non-resumed) call hang.
 // FAKE_TIRION_MODES={"<model>":"<mode>"} makes a model fail: quota, quota-once, stall, crash.
 // FAKE_TIRION_STAGES=add|commit: it stages or commits its work, though told not to.
+// FAKE_TIRION_LEAVES_STAGED=<file>: with BAD_FIRST, stages a bad line in this file; the repair takes it back in the working tree only.
 // FAKE_TIRION_KILLS_CREW=<marker file>: the first repair kills the crew that started it, then ends.
 // FAKE_TIRION_BAD_FIRST=<batch>: its first edit does not compile; the repair is right.
 import { spawnSync } from 'node:child_process';
@@ -53,9 +54,19 @@ else if (mode === 'stall') {
   // a first try that does not compile, so the crew has to send it back
   const f = /Edit only these files: (.+)\.$/m.exec(prompt)[1].split(', ')[0];
   writeFileSync(f, `${readFileSync(f, 'utf8')}\nexport const broken: number = 'x';\n`);
+  const staged = process.env.FAKE_TIRION_LEAVES_STAGED;
+  if (staged) {
+    appendFileSync(staged, '\nexport const leftover = 1;\n');
+    spawnSync(process.env.GIT_EXE ?? 'git', ['add', '--', staged]);
+  }
   finish(0);
 } else {
   const files = /Edit only these files: (.+)\.$/m.exec(prompt)[1].split(', ');
+  if (process.env.FAKE_TIRION_LEAVES_STAGED && resumed) {
+    const file = process.env.FAKE_TIRION_LEAVES_STAGED;
+    const orig = spawnSync(process.env.GIT_EXE ?? 'git', ['show', `HEAD:${file}`], { encoding: 'utf8' }).stdout;
+    writeFileSync(file, orig);
+  }
   if (process.env.FAKE_TIRION_WRITES_TESTS && prompt.includes('no test runs') && prompt.includes('You may also add tests')) writeFileSync(files[0].replace(/\.ts$/, '.test.ts'), `import './${files[0].slice(4, -3)}';\n`);
   for (const f of files) {
     const src = readFileSync(f, 'utf8')
