@@ -1,0 +1,17 @@
+[
+  {
+    "started": "2026-12-21T01:37:44.399Z",
+    "minutes": 3.9,
+    "session": "sess_ad4125bcc141ba3a",
+    "resumed": true,
+    "model": "gpt-6-luna",
+    "exit": 0,
+    "outcome": "ok",
+    "tokens": {
+      "input": 399647,
+      "output": 9042
+    },
+    "changed": [],
+    "prompt": "You are working on Landing Crew, a Node 24 ESM project. Make one change, with its test.\n\nWanted: when a night ends, the morning report's key points arrive in Discord. Only when the environment variable DISCORD_WEBHOOK_URL is set; without it nothing changes.\n\n1. New file crew/discord.mjs, exporting:\n   - `discordMessage({ night, summary, boxes, reportUrl })`: a pure function that returns the text. First line: `**<verdict>** <night>: <committed> of <total> batches landed`. Then the three boxes as `**Proven**`, `**Not proven**`, `**Your decision**`, each with at most 5 of its lines and `and N more` when cut; then reportUrl when there is one. Discord refuses messages over 2000 characters, so cut the whole text to at most 1900 and end it with `...` when it was cut. `total` = committed + refused + deferred + unfinished.\n   - `sendToDiscord(url, content)`: POST with fetch, JSON body `{ content, allowed_mentions: { parse: [] } }` (text from tools must not ping people), a 10 second timeout with AbortSignal.timeout. Returns true when the answer is ok, else false; it never throws, because a report that cannot be sent must not fail the night. It must never log or return the URL: a webhook URL is a secret.\n2. In crew/night.mjs, at the end of `report(cfg)`: when process.env.DISCORD_WEBHOOK_URL is set and this night's log.jsonl has no `report.sent` event with the same `sha` (the head commit) and verdict, send the message and log `report.sent` with { sha, verdict, ok: true }, or `report.not-sent` with { sha } when it failed. So a restart does not send the same report twice. `renderReport` returns `{ markdown, summary, boxes }`.\n3. New test file crew/discord.test.mjs: discordMessage puts each box in, cuts long input to 1900 characters or less, and shows `and N more`; sendToDiscord against a local http server on 127.0.0.1 sends the content with no mentions allowed, and returns false (without throwing) on a 500 and on a closed port.\n\nRules: no new dependency, smallest change, same style as the surrounding code, short comments that say why. Do not touch other files. Run only: node --test crew/discord.test.mjs\n\nAlso one tidy-up of your last change in crew/report.mjs: `proven` runs three filters twice each. Name each filtered list once (`compiled`, `testsPassed`, `fixedDifferences`) before the array and use the names; the output stays the same. Then also run: node --test crew/report.test.mjs\n"
+  }
+]
