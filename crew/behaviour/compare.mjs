@@ -1,6 +1,16 @@
 // Compares one scenario's outcomes. `production` is 0.3.31 on sqlite3 (what seerr ships),
 // `old` is 0.3.31 and `new` is 1.1.4 on the same better-sqlite3 API, so a driver change is not blamed on TypeORM.
+import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
+
+// The answers from before the upgrade. If they could change during a night, the comparison would prove nothing.
+export const BASELINE_SHA256 = 'e663123decd6859f73681886e8883be2d07212096f827ba3c0ded02e0257895f';
+export function frozenBaseline(text, expected = BASELINE_SHA256) {
+  const answers = JSON.parse(text);
+  // hashing the parsed value keeps line endings out of it
+  if (createHash('sha256').update(JSON.stringify(answers)).digest('hex') !== expected) throw new Error('the saved answers from before the upgrade were changed; restore crew/behaviour/baseline.json');
+  return answers;
+}
 
 // Timestamps made during the run differ between runs; seeded ones are in 2024 and stay exact.
 export const normalise = (value, runYear) =>
