@@ -262,6 +262,10 @@ test('a paid attempt that crashes keeps its reservation as spent', () => {
 test('a paid model without a known price is refused', () => {
   assert.throws(() => routesOf({ configSet: 'mystery', models: [] }), /no known price/);
   assert.throws(() => routesOf({ models: ['gpt-6-luna'] }), /only free Gemini Flash/);
+  assert.throws(() => routesOf({ models: ['openrouter:z-ai/glm-5.3'] }), /only free/, 'without :free it could cost money');
+  const [free] = routesOf({ models: ['openrouter:z-ai/glm-5.3:free'] });
+  assert.deepEqual([free.paid, free.args], [false, ['--build-provider-profile', 'openrouter', '--build-base-model', 'z-ai/glm-5.3:free']]);
+  assert.equal(classify({ status: 1, stderr: 'provider request failed: Rate limit exceeded: free-models-per-day' }).outcome, 'quota');
 });
 
 test('a tsc or Scout that cannot run fails verification', () => {
