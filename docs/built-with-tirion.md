@@ -42,3 +42,15 @@ Until 21 December 2026 we have no Tirion records for this repository, so treat t
 | `evaluation/check-claims.mjs` | It compared nothing ([record](../runs/tirion-build/check-claims.json)). |
 
 Claude Code wrote both. It also wrote most of the code from before 21 December and the docs.
+
+## How much of it, counted
+
+Counted from git on 22 December 2026, 01:00 IST. A commit counts as Tirion's if it is in the first table above, small edits by others included.
+
+| Code | Tirion | Everyone else |
+|---|---|---|
+| seerr's upgrade, `.ts` lines added on the branch | 2,080 | 0, and 15 lines removed by hand |
+| Landing Crew, `.js` lines on `main` today, tests included | 1,030 of 6,467 (16%) | 5,437 (84%) |
+| Landing Crew, `.js` lines added since 21 December | 1,173 in 23 commits | 2,923 in 26 commits |
+
+Until 22 December the README said that Tirion wrote most of the changes to Landing Crew since 21 December. That was wrong.
