@@ -1,17 +1,18 @@
 // Scout for the upgrade phase: every scenario that behaves differently from production is one piece of work.
 // Runs the target repo's working tree on its installed TypeORM and compares it with saved production results.
-// Usage: node crew/behaviour/scout.mjs <repo> <out.json>   (first run crew/behaviour/run.mjs once, for production.json)
+// Usage: node crew/behaviour/scout.mjs <repo> <out.json>   (BEHAVIOUR_BASELINE=<file> compares with other saved answers)
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { classify, differences, meetsDecision, normalise } from './compare.mjs';
+import { classify, differences, frozenBaseline, meetsDecision, normalise } from './compare.mjs';
 import paths from '../paths.cjs';
 import { scenarios } from './scenarios.cjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const [repo, out] = process.argv.slice(2).map(paths.insideProject);
-const production = process.env.BEHAVIOUR_BASELINE ?? join(here, '../../work/behaviour/production.json');
+const own = process.env.BEHAVIOUR_BASELINE;
+const production = own ? JSON.parse(readFileSync(own, 'utf8')) : frozenBaseline(readFileSync(join(here, 'baseline.json'), 'utf8'));
 const year = new Date().getUTCFullYear();
 
 const tmp = mkdtempSync(join(here, '../../work/behaviour-'));
@@ -21,7 +22,7 @@ const r = spawnSync(process.execPath, ['--no-warnings', join(here, 'child.cjs'),
   encoding: 'utf8', env: { ...process.env, NODE_ENV: 'test', CONFIG_DIRECTORY: join(tmp, 'config') },
 });
 if (r.status !== 0) { console.error(`the scenarios could not run: ${r.stderr.slice(-1500)}`); process.exit(1); }
-const before = normalise(JSON.parse(readFileSync(production, 'utf8')), year);
+const before = normalise(production, year);
 const after = normalise(JSON.parse(readFileSync(file, 'utf8')), year);
 rmSync(tmp, { recursive: true, force: true, maxRetries: 5 });
 

@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { classify, meetsDecision, normalise } from './compare.mjs';
+import { readFileSync } from 'node:fs';
+import { classify, frozenBaseline, meetsDecision, normalise } from './compare.mjs';
 
 const ok = (rows, state = {}) => ({ result: { status: 200, rows }, state, sql: ['a'] });
 const all = (o, over = {}) => ({ production: o, old: o, new: o, patched: o, ...over });
@@ -42,4 +43,11 @@ test('only timestamps from the run year are normalised', () => {
     normalise({ a: '2026-12-19T01:02:03.000Z', b: '2026-12-19 01:02:03', c: '2024-01-01T00:00:00.000Z', d: undefined, e: '2026-12-19' }, 2026),
     { a: '<now>', b: '<now>', c: '2024-01-01T00:00:00.000Z', e: '2026-12-19' }
   );
+});
+
+test('the frozen answers are accepted only unchanged', () => {
+  const text = readFileSync(new URL('./baseline.json', import.meta.url), 'utf8');
+  assert.equal(frozenBaseline(text)['blocklist-add-duplicate'].result.status, 412);
+  assert.doesNotThrow(() => frozenBaseline(`${text.trimEnd()}\r\n`));
+  assert.throws(() => frozenBaseline(text.replace('"status":412', '"status":409')), /were changed/);
 });
