@@ -36,6 +36,8 @@ async function seed(insert) {
   await insert('user_push_subscription', { id: 1, userId: 2, endpoint: 'e1', p256dh: 'p', auth: 'k', userAgent: 'ua', createdAt: at });
 }
 
+const TYPEORM_CASCADE_REASON = "TypeORM 1.x changed what `cascade: true` on a relation means: it now also includes remove. 0.3 did not cascade remove() to children. So removing the parent now removes loaded children one by one and clears their id, where before the database's ON DELETE CASCADE did it.";
+
 const http = (id, seerrSource, method, url, body, user, needs, more) => ({ id, seerrSource, needs, ...more, what: `${method} ${url} changed.`, run: ({ call }) => call(method, url, body, user) });
 const repo = (seerr, entity) => {
   const m = seerr(`@server/entity/${entity}`);
@@ -96,7 +98,7 @@ const scenarios = [
   http('media-delete', 'server/routes/media.ts:185', 'DELETE', '/media/2'),
   http('request-delete', 'server/routes/request.ts:741', 'DELETE', '/request/3'),
   http('issue-delete', 'server/routes/issue.ts:411', 'DELETE', '/issue/1'),
-  http('user-delete', 'server/routes/user/index.ts:658', 'DELETE', '/user/3'),
+  { ...http('user-delete', 'server/routes/user/index.ts:658', 'DELETE', '/user/3'), what: TYPEORM_CASCADE_REASON },
   http('blocklist-delete', 'server/routes/blocklist.ts:288', 'DELETE', '/blocklist/104?mediaType=movie'),
   {
     id: 'blocklist-tag-cleanup', seerrSource: 'server/job/blocklistedTagsProcessor.ts:247',
@@ -104,6 +106,7 @@ const scenarios = [
   },
   {
     id: 'request-approve-without-tvdb-id', seerrSource: 'server/subscriber/MediaRequestSubscriber.ts:663',
+    what: TYPEORM_CASCADE_REASON,
     async prepare({ seerr, getSettings, dataSource }) {
       await dataSource.query('UPDATE media SET status = 2, tvdbId = NULL WHERE id = 2');
       getSettings().sonarr = [{ id: 0, name: 's', hostname: 'h', port: 1, apiKey: 'k', isDefault: true, is4k: false, activeProfileId: 1, activeDirectory: '/', tags: [], animeTags: [] }];
