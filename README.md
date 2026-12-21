@@ -8,7 +8,7 @@ Evidence: [built with Tirion](docs/built-with-tirion.md) · [SonarQube rejection
 
 1. **The job:** seerr's stuck upgrade from TypeORM 0.3 to 1.1, a major version with 76 compile errors.
 2. **The crew:** Tirion writes every fix. Omega runs the night and the handoffs. SonarQube scans the PR after every landed batch.
-3. **The run:** [6 hours without a stop](#the-6-hour-run), then more. 27 of 29 batches landed and 18 of the 29 were sent back at least once first.
+3. **The run:** [6 hours without a stop](#the-6-hour-run), then more with restarts. 27 of 29 batches landed (committed after every check passed, then scanned by SonarQube; a person still merges) and 18 of the 29 were sent back at least once first.
 4. **The catch:** it compares the app's answers before and after the upgrade, and found a bug that compiles fine: a 412 that turned into a 409.
 5. **The finish:** that run ended NOT READY. [Shift 3](#shift-3-finishing-the-upgrade) fixed what was left. The final code passes [every check in a clean copy](#the-final-check), and a person still has to review and merge it.
 
@@ -193,7 +193,7 @@ If the shift ends before it is done, [crew/watchdog.mjs](crew/watchdog.mjs) writ
 
 ## The 6-hour run
 
-`shift2` worked on seerr without a stop from 18:10 to past 00:10 IST on 20 December 2026 (12:40 to 18:40 UTC). Nobody touched the crew in that time and the watchdog had nothing to restart. The proof is [the log](runs/shift2/night-shift.log), from line 76 on. The longest silence in it is 21.5 minutes, while seerr's tests ran.
+`shift2` worked on seerr without a stop from 18:10 IST on 20 December to past 00:10 IST on 21 December 2026 (12:40 to 18:40 UTC, 20 December). Nobody touched the crew in that time and the watchdog had nothing to restart. The proof is [the log](runs/shift2/night-shift.log), from line 76 on. The longest silence in it is 21.5 minutes, while seerr's tests ran.
 
 | Phase | Result | Report |
 |---|---|---|
@@ -316,7 +316,7 @@ Everything in [runs/](runs/) is raw output, failures included.
 | [SonarQube Cloud](https://sonarcloud.io/) | | The Gate: a PR scan after every landed batch; also the source of the bugs phase. |
 | OpenAI gpt-6-luna | | The model Tirion used in shift2, behind a hard spending cap (`crew/providers.mjs`). |
 | Google Gemini (free tier) | gemini-3.6-flash in shift2; mostly gemini-3.5-flash-lite in shift3 | Tirion's fallback model in shift2, its only one in shift3. Google often answered with gemini-3.5-flash-lite when another model was asked for; `served_model` in each `*.tirion.json` says which one answered. |
-| Claude Code | | Wrote most of Landing Crew's own code until 21 December 2026. Since then it still wrote more new lines than Tirion, among them the certificate, the Skeptic and the Zod check. It also writes the prompts for Tirion, reviews and tests what comes back, makes small edits and writes the docs. It wrote `crew/cheats.test.mjs`, because [Tirion's version](runs/tirion-build/cheats.json) never ran the Verifier. It also wrote `evaluation/check-claims.mjs`, because [Tirion's version](runs/tirion-build/check-claims.json) compared nothing. It also watched shift 3 and the small SonarQube nights, stopped and restarted them, and found and removed the [unsafe setting](#shift-3-finishing-the-upgrade). |
+| Claude Code | | Wrote most of Landing Crew's own code until 21 December 2026. On 21 December it still wrote more new lines than Tirion, among them the certificate and the Zod check. From 22 December every change to the crew's code is written by Tirion, as [docs/built-with-tirion.md](docs/built-with-tirion.md) lists, and Claude Code only reviews it. It also writes the prompts for Tirion, reviews and tests what comes back, makes small edits and writes the docs. It wrote `crew/cheats.test.mjs`, because [Tirion's version](runs/tirion-build/cheats.json) never ran the Verifier. It also wrote `evaluation/check-claims.mjs`, because [Tirion's version](runs/tirion-build/check-claims.json) compared nothing. It also watched shift 3 and the small SonarQube nights, stopped and restarted them, and found and removed the [unsafe setting](#shift-3-finishing-the-upgrade). |
 | Claude Opus 5.5 | | The model Tirion used from 22 December for Landing Crew's own code, through Tirion's Claude plan provider. The nights do not use it. |
 | OpenRouter (free models) | flint-v1.1, glm-5.3 | Tried as Tirion's model at the start of sonar-judge5. No change came out of it. |
 | Node.js, pnpm, TypeScript, ESLint, git, GitHub CLI | Node 24 | The checks the Verifier runs, and the commits and PR. |
