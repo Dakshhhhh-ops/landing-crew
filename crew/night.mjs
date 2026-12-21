@@ -1,6 +1,6 @@
 // Landing Crew: one night = one durable Omega workflow.
 //
-//   scout -> [migrate -> verify -> land -> gate] per batch -> full test suite -> report
+//   scout -> [migrate -> verify -> land -> gate] per batch -> full test suite -> [skeptic] -> report
 //
 // The roles hand work to each other through a durable Omega mailbox (crew/handoffs.mjs): each one acts only on a delivery
 // it claimed, and its answer is the next delivery. A failed check (Verifier -> Migrator) or a SonarQube finding
@@ -19,7 +19,7 @@
 //     [--models gemini-a-flash,gemini-b-flash] [--config-set luna] [--wait-for-quota] [--max-night-requests N] \
 //     [--pr-repo <you>/<fork> --pr-base develop --push-remote fork] [--lint "<command, gets the changed files>"] [--coverage "<test args with {file}>"] \
 //     [--repo-url https://github.com/<you>/<fork>] [--max-crashes 3] [--retry-backoff 30] [--retry-stall 120] [--scan-retry-wait 60] \
-//     [--test-files-at-once 4 [--test-private-dir CONFIG_DIRECTORY]] [--parallel 2]
+//     [--test-files-at-once 4 [--test-private-dir CONFIG_DIRECTORY]] [--parallel 2] [--skeptic <the project before the upgrade>]
 // --models: free models, tried in order. --config-set: a paid Tirion config set, tried before them, under the
 // project's spend cap; on its own it has no free fallback.
 // --test-files-at-once: run a node:test repo's test files side by side (crew/fast-tests.cjs); --test-private-dir names the
@@ -27,16 +27,18 @@
 // --parallel 2: Tirion edits the next batch in a second worktree (<repo>.landing-crew-lane) while this one is checked; batches
 // still land one by one, each checked on top of everything landed before it. Batches that may touch the same files never overlap.
 // If no model is available the batch is deferred: run the same command again later to pick it up.
+// --skeptic: after the full test suite, crew/behaviour/skeptic.mjs gets the diff from the plan's base to HEAD and a free
+// model of --models (the next one when a model has no quota); its result is runs/<night>/skeptic.json and goes in the report.
 // --scout: another scout for the upgrade phase (crew/scout-tsc.mjs, crew/behaviour/scout.mjs); it gets <repo> <out.json>
 // and writes {hits:[{id,file,line,symbol,problem}]}. --edit-under <dir/>: let Tirion follow a cause into other files there.
 // --pr-repo: turns on the SonarQube gate. Each landed batch is pushed and scanned as part of one PR inside that
 // repo, opened by the crew (or given with --pr <number>). Needs SONAR_TOKEN, SONAR_PROJECT_KEY and SONAR_ORGANIZATION.
 // Env: TIRION_CMD (default "tirion"; "|" separates a program from its leading args),
-//      LANDING_CREW_SPEND_FILE (default ~/.landing-crew-spend.json)
+//      LANDING_CREW_SPEND_FILE (default ~/.landing-crew-spend.json), SKEPTIC_CMD (default node crew/behaviour/skeptic.mjs)
 import { spawn, spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { dirname, join, relative, resolve } from 'node:path';
+import { dirname, join, parse, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   AgentWorkflowRunner,
@@ -90,6 +92,7 @@ export function parseArgs(argv) {
     throw new Error('--pr-repo needs SONAR_TOKEN, SONAR_PROJECT_KEY and SONAR_ORGANIZATION');
   }
   if (![undefined, '1', '2'].includes(a.parallel)) throw new Error('--parallel must be 1 or 2');
+  if (a.skeptic && !existsSync(a.skeptic)) throw new Error(`--skeptic: no such folder: ${a.skeptic}`);
   const runDir = resolve(a.runs ?? join(HERE, '..', 'runs'), a.night);
   return {
     repo: resolve(a.repo),
@@ -109,6 +112,7 @@ export function parseArgs(argv) {
     lintCmd: a.lint,
     scoutCmd: a.scout,
     editUnder: a['edit-under'],
+    skeptic: a.skeptic ? resolve(a.skeptic) : null, // the project before the upgrade
     gate: a['pr-repo'] ? {
       prRepo: a['pr-repo'], prBase: a['pr-base'] ?? 'main', remote: a['push-remote'] ?? 'origin',
       token: process.env.SONAR_TOKEN, projectKey: process.env.SONAR_PROJECT_KEY, organization: process.env.SONAR_ORGANIZATION,
@@ -227,6 +231,7 @@ export function scout(cfg) {
   const plan = {
     createdAt: new Date().toISOString(),
     pkg: cfg.pkg,
+    base: git(cfg, 'rev-parse HEAD').out.trim(), // the Skeptic's diff starts here
     total: hits.length,
     untracked: untracked(cfg),
     ...(needsHuman && { needsHuman }),
@@ -894,6 +899,72 @@ export function fullTests(cfg) {
   return result;
 }
 
+// ---------- Skeptic (--skeptic): a read-only Tirion session proposes requests; code compares the answers before and after ----------
+const skepticPath = (cfg) => join(cfg.runDir, 'skeptic.json');
+// skeptic.mjs takes only paths inside the folder it runs in
+// The deepest folder that holds them all: '/' or 'C:\' when only the root is shared, an error across Windows drives.
+export const commonDir = (first, ...rest) => {
+  const { root } = parse(resolve(first));
+  const parts = resolve(first).slice(root.length).split(sep).filter(Boolean);
+  const shared = rest.reduce((n, dir) => {
+    const full = resolve(dir);
+    if (parse(full).root !== root) throw new Error(`${resolve(first)} and ${full} have no folder in common`);
+    const other = full.slice(root.length).split(sep);
+    let i = 0;
+    while (i < n && parts[i] === other[i]) i++;
+    return i;
+  }, parts.length);
+  return join(root, ...parts.slice(0, shared));
+};
+
+function askSkeptic(cfg, diff, model) {
+  const out = join(cfg.runDir, 'skeptic.answer.json');
+  rmSync(out, { force: true });
+  const [cmd, ...pre] = (process.env.SKEPTIC_CMD ?? `${process.execPath}|${join(HERE, 'behaviour', 'skeptic.mjs')}`).split('|');
+  const r = spawnSync(cmd, [...pre, cfg.skeptic, cfg.repo, diff, out, '--model', model], { cwd: commonDir(cfg.skeptic, cfg.repo, cfg.runDir), encoding: 'utf8', timeout: COMMAND_LIMIT, maxBuffer: 1 << 28 });
+  if (r.status === 0 && existsSync(out)) return { ...readJson(out), status: 'done' };
+  const outcome = /did not answer \(([a-z-]+)\)/.exec(r.stderr ?? '')?.[1];
+  const error = (r.stderr ?? '').split('\n').find((l) => l.startsWith('Error: '))?.slice(7) ?? r.error?.message ?? tail(r);
+  return { outcome, reason: `${model}: ${outcome ?? error}` };
+}
+
+function runSkeptic(cfg, head) {
+  const plan = scout(cfg);
+  if (!plan.batches.some((b) => readJournal(cfg, b.id).landed?.status === 'committed')) return { status: 'skipped', head, reason: 'nothing landed' };
+  if (!plan.base) return { status: 'not run', head, reason: 'the plan has no base commit' };
+  const diff = join(cfg.runDir, 'skeptic.diff');
+  writeFileSync(diff, git(cfg, `diff ${plan.base} HEAD`).out);
+  const tried = [];
+  for (const { model } of cfg.routes.filter((r) => !r.paid)) {
+    log(cfg, 'skeptic.started', { model, base: plan.base, head });
+    const r = askSkeptic(cfg, diff, model);
+    if (r.status === 'done') return { ...r, head, base: plan.base };
+    tried.push(r.reason);
+    if (!['quota', 'rate-limited'].includes(r.outcome)) break;
+  }
+  return { status: 'not run', head, base: plan.base, reason: tried.join('; ') || 'no free model in --models' };
+}
+
+const skepticText = (s) => (s.status === 'done'
+  ? `${s.tried} attempts, ${s.counterexamples.length} answered differently, ${s.refusedBefore} refused before the change too`
+  : `${s.status}: ${s.reason}`);
+
+// A finished result for this HEAD is never asked for again, so a resumed night does not call the model twice.
+export async function skeptic(cfg) {
+  const head = headSha(cfg);
+  const saved = readJson(skepticPath(cfg), null);
+  const s = saved?.status === 'done' && saved.head === head ? saved : runSkeptic(cfg, head);
+  if (s === saved) log(cfg, 'skeptic.skip', { head });
+  else writeJsonAtomic(skepticPath(cfg), s);
+  log(cfg, 'skeptic', { status: s.status, differences: s.counterexamples?.length ?? null, ...(s.reason && { reason: s.reason }) });
+  // The result belongs to the whole night, not to a batch: like the herald's own handoff to a person, it gets a thread named after who receives it.
+  const box = mailbox(cfg);
+  const sent = await box.chain('herald');
+  const step = (sent.findIndex((d) => d.message.content.sha === head && d.message.content.status === s.status) + 1) || sent.length + 1;
+  await box.send('skeptic', 'herald', 'herald', skepticText(s), { status: s.status, sha: head, session: s.session }, undefined, step);
+  return { status: s.status, differences: s.counterexamples?.length ?? null };
+}
+
 // ---------- SonarQube's numbers for the whole project: once when the night starts, again for the report ----------
 const measuresPath = (cfg) => join(cfg.runDir, 'sonar-measures.json');
 async function measureBefore(cfg) {
@@ -918,7 +989,7 @@ export async function report(cfg) {
   const box = mailbox(cfg);
   const plan = scout(cfg);
   const inbox = [];
-  for (const { id } of plan.batches) { const d = await box.take(id, ['herald']); if (d) inbox.push(d); }
+  for (const id of [...plan.batches.map((b) => b.id), 'herald']) { const d = await box.take(id, ['herald']); if (d) inbox.push(d); }
   const journals = plan.batches.map((b) => readJournal(cfg, b.id));
   const events = readFileSync(join(cfg.runDir, 'log.jsonl'), 'utf8').split('\n').filter(Boolean)
     .flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } }); // a kill can leave a half-written line
@@ -926,6 +997,7 @@ export async function report(cfg) {
   const nightEntries = entries.filter((e) => e.night === cfg.night);
   const meta = {
     repoUrl: cfg.repoUrl, headSha: headSha(cfg), sonar: await measureAfter(cfg, events),
+    ...(cfg.skeptic && { skeptic: readJson(skepticPath(cfg), undefined) }),
     ...(nightEntries.length ? nightCost(entries, cfg.night) : {}),
   };
   const render = async () => renderReport({ night: cfg.night, plan, journals, events, meta, handoffs: await box.timeline() });
@@ -1002,6 +1074,8 @@ const overlaps = (cfg, a, b) => { const fa = footprint(cfg, a); const fb = footp
 const oneTirion = (cfg, fn) => { const run = (cfg.tirionTurn ?? Promise.resolve()).then(fn); cfg.tirionTurn = run.catch(() => {}); return run; };
 
 // ---------- the Omega workflow ----------
+const skepticSteps = (cfg) => (cfg.skeptic ? [toolStep('skeptic', 'skeptic', { arguments: {} })] : []);
+
 export function nightWorkflow(cfg) {
   const plan = scout(cfg);
   if (cfg.parallel > 1) return pipelineWorkflow(cfg, plan);
@@ -1014,7 +1088,7 @@ export function nightWorkflow(cfg) {
       toolStep(`gate_${id}`, 'gate', { arguments: { batchId: id } }),
     );
   }
-  steps.push(toolStep('full_tests', 'full_tests', { arguments: {} }), toolStep('report', 'report', { arguments: {} }), outputStep('final', { inputFrom: 'nodes.report.content' }));
+  steps.push(toolStep('full_tests', 'full_tests', { arguments: {} }), ...skepticSteps(cfg), toolStep('report', 'report', { arguments: {} }), outputStep('final', { inputFrom: 'nodes.report.content' }));
   return defineWorkflow({ id: `landing-crew-${cfg.night}`, name: `Landing Crew ${cfg.night}`, steps }).workflow;
 }
 
@@ -1034,8 +1108,9 @@ function pipelineWorkflow(cfg, plan) {
     if (prev && overlaps(cfg, prev, b)) edges.push(workflowEdge(`land_${prev.id}`, `migrate_${b.id}`));
     last = `land_${b.id}`;
   });
-  steps.push(toolStep('full_tests', 'full_tests', { arguments: {} }), toolStep('report', 'report', { arguments: {} }), outputStep('final', { inputFrom: 'nodes.report.content' }));
-  edges.push(workflowEdge(last, 'full_tests'), workflowEdge('full_tests', 'report'), workflowEdge('report', 'final'));
+  steps.push(toolStep('full_tests', 'full_tests', { arguments: {} }), ...skepticSteps(cfg), toolStep('report', 'report', { arguments: {} }), outputStep('final', { inputFrom: 'nodes.report.content' }));
+  const toReport = cfg.skeptic ? [workflowEdge('full_tests', 'skeptic'), workflowEdge('skeptic', 'report')] : [workflowEdge('full_tests', 'report')];
+  edges.push(workflowEdge(last, 'full_tests'), ...toReport, workflowEdge('report', 'final'));
   return defineWorkflow({ id: `landing-crew-${cfg.night}`, name: `Landing Crew ${cfg.night}`, steps, edges }).workflow;
 }
 
@@ -1072,6 +1147,7 @@ function createRunner(cfg) {
     reg('land_in_turn', 'Verify, land and gate one batch on the real branch, after every batch before it.', { batchId: 'string' }, turn('verifier', 'migrator', 'lander', 'gate'), { idempotencyKeyArgument: 'batchId', ...long(2 * ((MAX_COVERAGE_REPAIRS + 1) * 3 * 3600 + MAX_COVERAGE_REPAIRS * (cfg.tirionTimeout + 130)) + migrateTimeout) });
   }
   reg('full_tests', 'Run the whole test suite on the final commit.', {}, () => fullTests(cfg), long(3600));
+  reg('skeptic', 'Have a read-only Tirion session propose requests that answer differently after the change.', {}, () => skeptic(cfg), long(3600 * (cfg.routes.length + 1)));
   reg('report', 'Write the morning report.', {}, () => report(cfg));
 
   const ckpt = join(cfg.runDir, 'checkpoint.json');

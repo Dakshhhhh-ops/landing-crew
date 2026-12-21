@@ -1,0 +1,25 @@
+[
+  {
+    "started": "2026-12-21T20:38:58.988Z",
+    "minutes": 9.9,
+    "session": "sess_4522336659c32ff2",
+    "resumed": true,
+    "model": "claude-opus-5-5",
+    "provider": "Claude plan, through Tirion",
+    "exit": 0,
+    "outcome": "completed",
+    "tokens": {
+      "input": 1050387,
+      "output": 10077
+    },
+    "changed": [
+      "M crew/behaviour/scout.mjs",
+      " M crew/behaviour/skeptic.mjs",
+      " M crew/behaviour/speed.mjs",
+      " M crew/common-dir.test.mjs",
+      " M crew/night.mjs",
+      " M crew/paths.cjs"
+    ],
+    "prompt": "Your pull request passes on this laptop but one of your tests fails on GitHub, on Linux in a fresh clone (crew/night.test.mjs line 682):\n\n--skeptic with --parallel: with no quota on any model it is not run, with the reason; with nothing landed it is skipped\nAssertionError: the next model was tried. actual [], expected ['gemini-a-flash', 'gemini-b-flash']\n\nSo the Skeptic child ended before it asked any model. A likely cause, to check and not to believe: crew/behaviour/skeptic.mjs makes its temporary folder inside ../../work, and work/ is git-ignored, so a fresh clone does not have it. Anybody who clones the repository would hit that. Prove the cause first, for example with a fresh clone of this folder in the system's temp directory (link node_modules, delete the clone afterwards). Then:\n1. Fix the cause in the product code, not in the test. Look for the same mistake in the other files of crew/behaviour.\n2. Check commonDir and its use for Linux paths too: when the folders share only the root, it must return '/', not an empty string. On Windows, two drives have nothing in common, and that needs a clear error.\n3. Run the failing test in such a fresh clone and here, plus crew/common-dir.test.mjs and crew/behaviour/skeptic.test.mjs.\nFollow the style of the code. No new dependency. Do not commit, push, use the network, or change anything outside this folder except that temporary clone. At the end say what the cause was, what you changed, and what each test really printed.\n"
+  }
+]
