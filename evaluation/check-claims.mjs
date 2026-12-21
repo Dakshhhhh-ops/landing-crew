@@ -54,7 +54,8 @@ export function claims(read = fromRepo) {
 
 const readJson = (path) => (existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : {});
 const isFinal = (j) => Boolean(j.sonar) || j.landed?.status === 'refused';
-const inGit = (repo, sha) => spawnSync('git', ['cat-file', '-e', `${sha}^{commit}`], { cwd: repo }).status === 0;
+const GIT = process.env.GIT_EXE ?? 'git'; // set it to pin one git binary
+const inGit = (repo, sha) => spawnSync(GIT, ['cat-file', '-e', `${sha}^{commit}`], { cwd: repo }).status === 0;
 
 // [holds, what is wrong when it does not], for one receipt against its batch's journal
 const RECEIPT_RULES = [
