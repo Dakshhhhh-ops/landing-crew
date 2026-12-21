@@ -213,7 +213,7 @@ const scenarios = [
   },
   // Written after faults of the second list (evaluation/faults.json) got past every check.
   http('request-count', 'server/routes/request.ts:346', 'GET', '/request/count'),
-  http('user-search-by-email', 'server/routes/user/index.ts:73', 'GET', '/user?q=u3@x.dev'),
+  http('user-search-by-email', 'server/routes/user/index.ts:73', 'GET', '/user?q=u3%40x.dev'),
   {
     ...http('user-quota-used-up', 'server/entity/User.ts:373', 'GET', '/user/2/quota'),
     async prepare({ dataSource }) {

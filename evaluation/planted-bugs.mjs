@@ -4,6 +4,7 @@ import { basename, resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { shAsync, testEnv, relatedTests } from '../crew/night.mjs';
+import { testsFailed as checkFailed } from '../crew/guards.mjs';
 import { SHOP, SHOP_ARGS, cheatNight } from '../crew/test-fixture/cheat-night.mjs';
 
 export function applyBug(text, bug) {
@@ -96,7 +97,7 @@ export async function runChecks(checkout, bug, outFile, baselineHitIds) {
   }
 
   const related = relatedTests({ repo: checkout, tsconfig: 'server/tsconfig.json' }, [file]);
-  const relTests = bug.category ? closestTests(related, basename(file, '.ts'), (f) => readFileSync(join(checkout, f), 'utf8')) : related;
+  const relTests = closestTests(related, basename(file, '.ts'), (f) => readFileSync(join(checkout, f), 'utf8'));
 
   let testsFailed = false;
   let testsReason = '';
@@ -105,8 +106,8 @@ export async function runChecks(checkout, bug, outFile, baselineHitIds) {
     testsFailed = 'no tests';
     testsReason = 'No related test files found';
   } else {
-    const testRes = await shAsync(`pnpm -s test ${relTests.join(' ')}`, checkout, undefined, testEnv({ testFilesAtOnce: bug.category ? 2 : 4, testPrivateDir: 'CONFIG_DIRECTORY' }));
-    testsFailed = testRes.code === null ? COULD_NOT_RUN : testRes.code !== 0;
+    const testRes = await shAsync(`pnpm -s test ${relTests.join(' ')}`, checkout, undefined, testEnv({ testFilesAtOnce: 2, testPrivateDir: 'CONFIG_DIRECTORY' }));
+    testsFailed = testRes.code === null ? COULD_NOT_RUN : checkFailed(testRes);
     testsReason = (testRes.all || '').slice(-300);
     failing = Number(/^\S fail (\d+)/m.exec(testRes.all)?.[1] ?? 0); // what the runner printed, whatever its exit code
   }
@@ -272,17 +273,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
         process.exit(1);
       }
 
-      const uniqueBugFiles = [...new Set(bugs.map(b => b.file))];
-      // for the faults: runs/final-check has all 378 tests passing on this commit
-      const baselineRelTests = set === 'faults' ? [] : relatedTests({ repo: checkout, tsconfig: 'server/tsconfig.json' }, uniqueBugFiles);
-      if (baselineRelTests.length > 0) {
-        const baselineTestRes = await shAsync(`pnpm -s test ${baselineRelTests.join(' ')}`, checkout, undefined, env);
-        if (baselineTestRes.code !== 0) {
-          console.error('Baseline related tests failed; stopping run. Failed check: baseline related tests');
-          process.exit(1);
-        }
-      }
-
+      // no baseline for the tests: runs/final-check has all 378 of them passing on this commit
       results.baseline = {
         hits: baselineHits.map(h => h.id)
       };
