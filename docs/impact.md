@@ -1,0 +1,200 @@
+# What the typeorm upgrade can reach
+
+Made by crew/impact.mjs from the source alone (imports, Express routers, the requests in crew/behaviour/scenarios.cjs), without a model.
+
+- 106 files import typeorm; 308 files reach it through imports, 235 of them only through type-only imports.
+- 223 routes found. The upgrade reaches 203: 27 checked by a scenario, **176 not checked**.
+- 0 route forms not resolved.
+- 51 scenarios: 37 send plain requests, 14 call code directly.
+
+## Reached routes without a check
+
+Closest to typeorm first. Routes reached only through type-only imports come last.
+
+- `GET /api/v1/blacklist` server/routes/blocklist.ts:39, 1 import away: server/routes/blocklist.ts → typeorm
+- `GET /api/v1/blacklist/:id` server/routes/blocklist.ts:96, 1 import away: server/routes/blocklist.ts → typeorm
+- `POST /api/v1/blacklist` server/routes/blocklist.ts:133, 1 import away: server/routes/blocklist.ts → typeorm
+- `POST /api/v1/blacklist/collection/:id` server/routes/blocklist.ts:170, 1 import away: server/routes/blocklist.ts → typeorm
+- `POST /api/v1/blocklist/collection/:id` server/routes/blocklist.ts:170, 1 import away: server/routes/blocklist.ts → typeorm
+- `DELETE /api/v1/blacklist/:id` server/routes/blocklist.ts:271, 1 import away: server/routes/blocklist.ts → typeorm
+- `DELETE /api/v1/blacklist/collection/:id` server/routes/blocklist.ts:321, 1 import away: server/routes/blocklist.ts → typeorm
+- `DELETE /api/v1/blocklist/collection/:id` server/routes/blocklist.ts:321, 1 import away: server/routes/blocklist.ts → typeorm
+- `POST /api/v1/media/:id/:status` server/routes/media.ts:98, 1 import away: server/routes/media.ts → typeorm
+- `DELETE /api/v1/media/:id/file` server/routes/media.ts:203, 1 import away: server/routes/media.ts → typeorm
+- `GET /api/v1/media/:id/watch_data` server/routes/media.ts:308, 1 import away: server/routes/media.ts → typeorm
+- `POST /api/v1/user` server/routes/user/index.ts:170, 1 import away: server/routes/user/index.ts → typeorm
+- `GET /api/v1/user/:id/pushSubscriptions` server/routes/user/index.ts:325, 1 import away: server/routes/user/index.ts → typeorm
+- `GET /api/v1/user/:id/pushSubscription/:endpoint` server/routes/user/index.ts:344, 1 import away: server/routes/user/index.ts → typeorm
+- `DELETE /api/v1/user/:id/pushSubscription/:endpoint` server/routes/user/index.ts:368, 1 import away: server/routes/user/index.ts → typeorm
+- `GET /api/v1/user/:id` server/routes/user/index.ts:412, 1 import away: server/routes/user/index.ts → typeorm
+- `GET /api/v1/user/jellyfin/:jellyfinUserId` server/routes/user/index.ts:428, 1 import away: server/routes/user/index.ts → typeorm
+- `GET /api/v1/user/:id/requests` server/routes/user/index.ts:454, 1 import away: server/routes/user/index.ts → typeorm
+- `PUT /api/v1/user` server/routes/user/index.ts:524, 1 import away: server/routes/user/index.ts → typeorm
+- `POST /api/v1/user/import-from-plex` server/routes/user/index.ts:683, 1 import away: server/routes/user/index.ts → typeorm
+- `POST /api/v1/user/import-from-jellyfin` server/routes/user/index.ts:755, 1 import away: server/routes/user/index.ts → typeorm
+- `GET /api/v1/user/:id/watch_data` server/routes/user/index.ts:869, 1 import away: server/routes/user/index.ts → typeorm
+- `GET /api/v1/user/:id/settings/main` server/routes/user/usersettings.ts:31, 1 import away: server/routes/user/usersettings.ts → typeorm
+- `GET /api/v1/user/:id/settings/password` server/routes/user/usersettings.ts:171, 1 import away: server/routes/user/usersettings.ts → typeorm
+- `POST /api/v1/user/:id/settings/password` server/routes/user/usersettings.ts:194, 1 import away: server/routes/user/usersettings.ts → typeorm
+- `POST /api/v1/user/:id/settings/linked-accounts/plex` server/routes/user/usersettings.ts:272, 1 import away: server/routes/user/usersettings.ts → typeorm
+- `DELETE /api/v1/user/:id/settings/linked-accounts/plex` server/routes/user/usersettings.ts:319, 1 import away: server/routes/user/usersettings.ts → typeorm
+- `DELETE /api/v1/user/:id/settings/linked-accounts/jellyfin` server/routes/user/usersettings.ts:478, 1 import away: server/routes/user/usersettings.ts → typeorm
+- `POST /api/v1/user/:id/settings/linked-accounts/jellyfin/quickconnect` server/routes/user/usersettings.ts:541, 1 import away: server/routes/user/usersettings.ts → typeorm
+- `GET /api/v1/user/:id/settings/notifications` server/routes/user/usersettings.ts:616, 1 import away: server/routes/user/usersettings.ts → typeorm
+- `POST /api/v1/user/:id/settings/notifications` server/routes/user/usersettings.ts:660, 1 import away: server/routes/user/usersettings.ts → typeorm
+- `GET /api/v1/user/:id/settings/permissions` server/routes/user/usersettings.ts:745, 1 import away: server/routes/user/usersettings.ts → typeorm
+- `POST /api/v1/user/:id/settings/permissions` server/routes/user/usersettings.ts:767, 1 import away: server/routes/user/usersettings.ts → typeorm
+- `POST /api/v1/watchlist` server/routes/watchlist.ts:15, 1 import away: server/routes/watchlist.ts → typeorm
+- `DELETE /api/v1/watchlist/:tmdbId` server/routes/watchlist.ts:53, 1 import away: server/routes/watchlist.ts → typeorm
+- `GET /*path` server/index.ts:270, 2 imports away: server/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/auth/me` server/routes/auth.ts:33, 2 imports away: server/routes/auth.ts → server/datasource.ts → typeorm
+- `POST /api/v1/auth/plex` server/routes/auth.ts:69, 2 imports away: server/routes/auth.ts → server/datasource.ts → typeorm
+- `POST /api/v1/auth/jellyfin` server/routes/auth.ts:255, 2 imports away: server/routes/auth.ts → server/datasource.ts → typeorm
+- `POST /api/v1/auth/jellyfin/quickconnect/initiate` server/routes/auth.ts:649, 2 imports away: server/routes/auth.ts → server/datasource.ts → typeorm
+- `GET /api/v1/auth/jellyfin/quickconnect/check` server/routes/auth.ts:685, 2 imports away: server/routes/auth.ts → server/datasource.ts → typeorm
+- `POST /api/v1/auth/jellyfin/quickconnect/authenticate` server/routes/auth.ts:724, 2 imports away: server/routes/auth.ts → server/datasource.ts → typeorm
+- `POST /api/v1/auth/local` server/routes/auth.ts:862, 2 imports away: server/routes/auth.ts → server/datasource.ts → typeorm
+- `POST /api/v1/auth/logout` server/routes/auth.ts:914, 2 imports away: server/routes/auth.ts → server/datasource.ts → typeorm
+- `POST /api/v1/auth/reset-password` server/routes/auth.ts:991, 2 imports away: server/routes/auth.ts → server/datasource.ts → typeorm
+- `POST /api/v1/auth/reset-password/:guid` server/routes/auth.ts:1026, 2 imports away: server/routes/auth.ts → server/datasource.ts → typeorm
+- `GET /avatarproxy/:jellyfinUserId` server/routes/avatarproxy.ts:101, 2 imports away: server/routes/avatarproxy.ts → server/datasource.ts → typeorm
+- `GET /api/v1/collection/:id` server/routes/collection.ts:10, 2 imports away: server/routes/collection.ts → server/entity/Media.ts → typeorm
+- `GET /api/v1/discover/movies` server/routes/discover.ts:105, 2 imports away: server/routes/discover.ts → server/datasource.ts → typeorm
+- `GET /api/v1/discover/movies/language/:language` server/routes/discover.ts:193, 2 imports away: server/routes/discover.ts → server/datasource.ts → typeorm
+- `GET /api/v1/discover/movies/genre/:genreId` server/routes/discover.ts:253, 2 imports away: server/routes/discover.ts → server/datasource.ts → typeorm
+- `GET /api/v1/discover/movies/studio/:studioId` server/routes/discover.ts:315, 2 imports away: server/routes/discover.ts → server/datasource.ts → typeorm
+- `GET /api/v1/discover/movies/upcoming` server/routes/discover.ts:367, 2 imports away: server/routes/discover.ts → server/datasource.ts → typeorm
+- `GET /api/v1/discover/tv` server/routes/discover.ts:418, 2 imports away: server/routes/discover.ts → server/datasource.ts → typeorm
+- `GET /api/v1/discover/tv/language/:language` server/routes/discover.ts:505, 2 imports away: server/routes/discover.ts → server/datasource.ts → typeorm
+- `GET /api/v1/discover/tv/genre/:genreId` server/routes/discover.ts:565, 2 imports away: server/routes/discover.ts → server/datasource.ts → typeorm
+- `GET /api/v1/discover/tv/network/:networkId` server/routes/discover.ts:627, 2 imports away: server/routes/discover.ts → server/datasource.ts → typeorm
+- `GET /api/v1/discover/tv/upcoming` server/routes/discover.ts:679, 2 imports away: server/routes/discover.ts → server/datasource.ts → typeorm
+- `GET /api/v1/discover/trending` server/routes/discover.ts:729, 2 imports away: server/routes/discover.ts → server/datasource.ts → typeorm
+- `GET /api/v1/discover/keyword/:keywordId/movies` server/routes/discover.ts:805, 2 imports away: server/routes/discover.ts → server/datasource.ts → typeorm
+- `GET /api/v1/discover/genreslider/movie` server/routes/discover.ts:854, 2 imports away: server/routes/discover.ts → server/datasource.ts → typeorm
+- `GET /api/v1/discover/genreslider/tv` server/routes/discover.ts:898, 2 imports away: server/routes/discover.ts → server/datasource.ts → typeorm
+- `GET /api/v1/discover/watchlist` server/routes/discover.ts:942, 2 imports away: server/routes/discover.ts → server/datasource.ts → typeorm
+- `GET /api/v1/status` server/routes/index.ts:50, 2 imports away: server/routes/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/status/appdata` server/routes/index.ts:104, 2 imports away: server/routes/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/public` server/routes/index.ts:113, 2 imports away: server/routes/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/discover` server/routes/index.ts:124, 2 imports away: server/routes/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/notifications/pushover/sounds` server/routes/index.ts:131, 2 imports away: server/routes/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/regions` server/routes/index.ts:183, 2 imports away: server/routes/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/languages` server/routes/index.ts:202, 2 imports away: server/routes/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/studio/:id` server/routes/index.ts:221, 2 imports away: server/routes/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/network/:id` server/routes/index.ts:241, 2 imports away: server/routes/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/genres/movie` server/routes/index.ts:261, 2 imports away: server/routes/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/genres/tv` server/routes/index.ts:282, 2 imports away: server/routes/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/backdrops` server/routes/index.ts:303, 2 imports away: server/routes/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/keyword/:keywordId` server/routes/index.ts:336, 2 imports away: server/routes/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/watchproviders/regions` server/routes/index.ts:357, 2 imports away: server/routes/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/watchproviders/movies` server/routes/index.ts:375, 2 imports away: server/routes/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/watchproviders/tv` server/routes/index.ts:396, 2 imports away: server/routes/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/certifications/movie` server/routes/index.ts:417, 2 imports away: server/routes/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/certifications/tv` server/routes/index.ts:440, 2 imports away: server/routes/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1` server/routes/index.ts:459, 2 imports away: server/routes/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/issue/count` server/routes/issue.ts:171, 2 imports away: server/routes/issue.ts → server/datasource.ts → typeorm
+- `POST /api/v1/issue/:issueId/comment` server/routes/issue.ts:284, 2 imports away: server/routes/issue.ts → server/datasource.ts → typeorm
+- `POST /api/v1/issue/:issueId/:status` server/routes/issue.ts:331, 2 imports away: server/routes/issue.ts → server/datasource.ts → typeorm
+- `GET /api/v1/issueComment/:commentId` server/routes/issueComment.ts:10, 2 imports away: server/routes/issueComment.ts → server/datasource.ts → typeorm
+- `DELETE /api/v1/issueComment/:commentId` server/routes/issueComment.ts:93, 2 imports away: server/routes/issueComment.ts → server/datasource.ts → typeorm
+- `GET /api/v1/movie/:id` server/routes/movie.ts:16, 2 imports away: server/routes/movie.ts → server/datasource.ts → typeorm
+- `GET /api/v1/movie/:id/recommendations` server/routes/movie.ts:63, 2 imports away: server/routes/movie.ts → server/datasource.ts → typeorm
+- `GET /api/v1/movie/:id/similar` server/routes/movie.ts:109, 2 imports away: server/routes/movie.ts → server/datasource.ts → typeorm
+- `GET /api/v1/movie/:id/ratings` server/routes/movie.ts:158, 2 imports away: server/routes/movie.ts → server/datasource.ts → typeorm
+- `GET /api/v1/movie/:id/ratingscombined` server/routes/movie.ts:196, 2 imports away: server/routes/movie.ts → server/datasource.ts → typeorm
+- `GET /api/v1/overrideRule` server/routes/overrideRule.ts:22, 2 imports away: server/routes/overrideRule.ts → server/datasource.ts → typeorm
+- `POST /api/v1/overrideRule` server/routes/overrideRule.ts:38, 2 imports away: server/routes/overrideRule.ts → server/datasource.ts → typeorm
+- `POST /api/v1/overrideRule/advancedRequest` server/routes/overrideRule.ts:76, 2 imports away: server/routes/overrideRule.ts → server/datasource.ts → typeorm
+- `PUT /api/v1/overrideRule/:ruleId` server/routes/overrideRule.ts:197, 2 imports away: server/routes/overrideRule.ts → server/datasource.ts → typeorm
+- `DELETE /api/v1/overrideRule/:ruleId` server/routes/overrideRule.ts:243, 2 imports away: server/routes/overrideRule.ts → server/datasource.ts → typeorm
+- `GET /api/v1/person/:id` server/routes/person.ts:13, 2 imports away: server/routes/person.ts → server/entity/Media.ts → typeorm
+- `GET /api/v1/person/:id/combined_credits` server/routes/person.ts:35, 2 imports away: server/routes/person.ts → server/entity/Media.ts → typeorm
+- `POST /api/v1/request` server/routes/request.ts:313, 2 imports away: server/routes/request.ts → server/datasource.ts → typeorm
+- `PUT /api/v1/request/:requestId` server/routes/request.ts:470, 2 imports away: server/routes/request.ts → server/datasource.ts → typeorm
+- `GET /api/v1/search` server/routes/search.ts:11, 2 imports away: server/routes/search.ts → server/entity/Media.ts → typeorm
+- `GET /api/v1/search/keyword` server/routes/search.ts:63, 2 imports away: server/routes/search.ts → server/entity/Media.ts → typeorm
+- `GET /api/v1/search/company` server/routes/search.ts:86, 2 imports away: server/routes/search.ts → server/entity/Media.ts → typeorm
+- `POST /api/v1/settings/discover/add` server/routes/settings/discover.ts:56, 2 imports away: server/routes/settings/discover.ts → server/datasource.ts → typeorm
+- `PUT /api/v1/settings/discover/:sliderId` server/routes/settings/discover.ts:83, 2 imports away: server/routes/settings/discover.ts → server/datasource.ts → typeorm
+- `DELETE /api/v1/settings/discover/:sliderId` server/routes/settings/discover.ts:114, 2 imports away: server/routes/settings/discover.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/main` server/routes/settings/index.ts:71, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/main` server/routes/settings/index.ts:81, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/network` server/routes/settings/index.ts:90, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/network` server/routes/settings/index.ts:96, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/main/regenerate` server/routes/settings/index.ts:105, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/plex` server/routes/settings/index.ts:117, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/plex` server/routes/settings/index.ts:123, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/plex/devices/servers` server/routes/settings/index.ts:160, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/plex/library` server/routes/settings/index.ts:237, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `PUT /api/v1/settings/plex/library/:libraryId` server/routes/settings/index.ts:243, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/plex/library/sync` server/routes/settings/index.ts:266, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/plex/sync` server/routes/settings/index.ts:288, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/plex/sync` server/routes/settings/index.ts:292, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/jellyfin` server/routes/settings/index.ts:306, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/jellyfin` server/routes/settings/index.ts:312, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/jellyfin/library` server/routes/settings/index.ts:369, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `PUT /api/v1/settings/jellyfin/library/:libraryId` server/routes/settings/index.ts:375, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/jellyfin/library/sync` server/routes/settings/index.ts:398, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/jellyfin/users` server/routes/settings/index.ts:462, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/jellyfin/sync` server/routes/settings/index.ts:489, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/jellyfin/sync` server/routes/settings/index.ts:493, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/tautulli` server/routes/settings/index.ts:506, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/tautulli` server/routes/settings/index.ts:512, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/plex/users` server/routes/settings/index.ts:543, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/logs` server/routes/settings/index.ts:609, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/jobs` server/routes/settings/index.ts:728, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/jobs/:jobId/run` server/routes/settings/index.ts:742, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/jobs/:jobId/cancel` server/routes/settings/index.ts:762, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/jobs/:jobId/schedule` server/routes/settings/index.ts:789, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/cache` server/routes/settings/index.ts:824, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/cache/:cacheId/flush` server/routes/settings/index.ts:851, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/cache/dns/:dnsEntry/flush` server/routes/settings/index.ts:865, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/initialize` server/routes/settings/index.ts:879, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/about` server/routes/settings/index.ts:892, 2 imports away: server/routes/settings/index.ts → server/datasource.ts → typeorm
+- `GET /api/v1/tv/:id` server/routes/tv.ts:17, 2 imports away: server/routes/tv.ts → server/datasource.ts → typeorm
+- `GET /api/v1/tv/:id/season/:seasonNumber` server/routes/tv.ts:69, 2 imports away: server/routes/tv.ts → server/datasource.ts → typeorm
+- `GET /api/v1/tv/:id/recommendations` server/routes/tv.ts:102, 2 imports away: server/routes/tv.ts → server/datasource.ts → typeorm
+- `GET /api/v1/tv/:id/similar` server/routes/tv.ts:147, 2 imports away: server/routes/tv.ts → server/datasource.ts → typeorm
+- `GET /api/v1/tv/:id/ratings` server/routes/tv.ts:192, 2 imports away: server/routes/tv.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/notifications/discord` server/routes/settings/notifications.ts:38, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/notifications/discord` server/routes/settings/notifications.ts:44, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/notifications/discord/test` server/routes/settings/notifications.ts:53, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/notifications/slack` server/routes/settings/notifications.ts:72, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/notifications/slack` server/routes/settings/notifications.ts:78, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/notifications/slack/test` server/routes/settings/notifications.ts:87, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/notifications/telegram` server/routes/settings/notifications.ts:106, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/notifications/telegram` server/routes/settings/notifications.ts:112, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/notifications/telegram/test` server/routes/settings/notifications.ts:121, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/notifications/pushbullet` server/routes/settings/notifications.ts:140, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/notifications/pushbullet` server/routes/settings/notifications.ts:146, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/notifications/pushbullet/test` server/routes/settings/notifications.ts:155, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/notifications/pushover` server/routes/settings/notifications.ts:174, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/notifications/pushover` server/routes/settings/notifications.ts:180, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/notifications/pushover/test` server/routes/settings/notifications.ts:189, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/notifications/email` server/routes/settings/notifications.ts:208, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/notifications/email` server/routes/settings/notifications.ts:214, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/notifications/email/test` server/routes/settings/notifications.ts:223, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/notifications/webpush` server/routes/settings/notifications.ts:242, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/notifications/webpush` server/routes/settings/notifications.ts:248, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/notifications/webpush/test` server/routes/settings/notifications.ts:257, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/notifications/webhook` server/routes/settings/notifications.ts:276, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/notifications/webhook` server/routes/settings/notifications.ts:300, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/notifications/webhook/test` server/routes/settings/notifications.ts:327, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/notifications/gotify` server/routes/settings/notifications.ts:367, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/notifications/gotify` server/routes/settings/notifications.ts:373, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/notifications/gotify/test` server/routes/settings/notifications.ts:382, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `GET /api/v1/settings/notifications/ntfy` server/routes/settings/notifications.ts:401, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/notifications/ntfy` server/routes/settings/notifications.ts:407, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+- `POST /api/v1/settings/notifications/ntfy/test` server/routes/settings/notifications.ts:416, 3 imports away: server/routes/settings/notifications.ts → server/lib/notifications/agents/discord.ts → server/datasource.ts → typeorm
+
+## Scenarios that call code directly
+
+Not matched to routes: non-nullable-owning-relations, availability-sync-pages, related-media, blocklist-tag-cleanup, request-approve-without-tvdb-id, constructed-remove-media-with-requests, media-available-completes-requests, season-available-completes-requests, session-store, sqlite-migrations, issue-notification-season, user-quota-series-default, media-with-issues, media-available-keeps-4k-request.
+
+## What this page cannot know
+
+- A route in the list is not a bug. It means only that the route's file imports, through the chain shown, a file that imports typeorm. Whether a request runs that code is not known: every route in a reached file counts.
+- Dynamic imports (`import()`) and `require()` are not followed. Test files are not read.
+- Type-only imports are followed but marked: they cannot change behaviour.
+- A route counts as checked when a scenario sends a request with its method to a path it matches (scenario urls are under /api/v1). A request counts for every route it matches, a catch-all only when nothing else does. What the scenario asserts is not read.
