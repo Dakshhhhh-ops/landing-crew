@@ -12,13 +12,14 @@ import { fileURLToPath } from 'node:url';
 import { FileAgentMailboxStore } from '@future-agi/omega-core/agent-mailbox';
 import paths from './paths.cjs';
 
-// Only the Migrator is a model (Tirion runs it). The others are plain code, and the session says so.
+// Only the Migrator and the Skeptic are models (Tirion runs them). The others are plain code, and the session says so.
 const CREW = {
   scout: { kind: 'workflow_node', role: 'main', runs: 'code', capabilities: ['plans the batches'] },
   migrator: { kind: 'subagent', role: 'worker', runs: 'Tirion', capabilities: ['edits code', 'repairs what was sent back'] },
   verifier: { kind: 'workflow_node', role: 'reviewer', runs: 'code', capabilities: ['type check', 'lint', 'related tests', 'coverage', 'diff guard'] },
   lander: { kind: 'workflow_node', role: 'integrator', runs: 'code', capabilities: ['commits or rolls back'] },
   gate: { kind: 'workflow_node', role: 'reviewer', runs: 'code', capabilities: ['SonarQube quality gate'] },
+  skeptic: { kind: 'subagent', role: 'reviewer', runs: 'Tirion, read-only', capabilities: ['proposes requests that could prove the change wrong'] },
   herald: { kind: 'workflow_node', role: 'observer', runs: 'code', capabilities: ['morning report'] },
   human: { kind: 'human', role: 'human', runs: 'a person', capabilities: ['reviews and merges'] },
 };

@@ -8,7 +8,7 @@ Tirion made the fixes that landed on [the upgrade branch](https://github.com/Dak
 
 ## Landing Crew's own code
 
-Until 21 December 2026 we have no Tirion records for this repository, so treat that code as not written by Tirion. From then on Tirion made these changes. Each record holds the prompt, the model, the session id and the result. A person or Claude Code wrote the prompts, reviewed the results and committed them, sometimes after small edits.
+Until 21 December 2026 we have no Tirion records for this repository, so treat that code as not written by Tirion. From then on Tirion made these changes. Each record holds the prompt, the model, the session id and the result. A person or Claude Code wrote the prompts, reviewed the results and committed them, sometimes after small edits. The model behind Tirion is in each record. Since 22 December that is mostly Claude Opus 5.5 on Daksh's own Claude plan, which Tirion supports as a provider.
 
 | Change | Files | Tirion session | Commit |
 |---|---|---|---|
@@ -31,6 +31,9 @@ Until 21 December 2026 we have no Tirion records for this repository, so treat t
 | Use OpenRouter's free models | `crew/providers.mjs` | [openrouter-free](../runs/tirion-build/openrouter-free.json) | `cefe296` |
 | Kill the plug test only once there is a session to resume | `crew/night.test.mjs` | [plug-race](../runs/tirion-build/plug-race.json) | `3e13ed7` |
 | Fix what SonarQube rejected on PR #14 | `crew/test-fixture/cheat-tirion.mjs` | [cheats-s4036](../runs/tirion-build/cheats-s4036.json) | `3b19897` |
+| The Skeptic as a role in the night | `crew/night.mjs`, `crew/report.mjs`, `crew/handoffs.mjs` | [skeptic-night](../runs/tirion-build/skeptic-night.json) | `7d60e76` |
+| Fix what SonarQube rejected on PR #26 | `crew/night.mjs` | [skeptic-gate](../runs/tirion-build/skeptic-gate.json) | `1cb9131` |
+| Fix the test that failed on GitHub in PR #26: a fresh clone has no `work/` | `crew/paths.cjs`, `crew/behaviour/`, `crew/night.mjs` | [skeptic-ci](../runs/tirion-build/skeptic-ci.json) | `2986aa7` |
 
 `changed` in a record is what git listed right after the session. It is empty when nothing was left uncommitted in that copy of the repository, so check the commit as well.
 

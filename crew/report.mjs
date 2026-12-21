@@ -110,6 +110,28 @@ const behaviourState = (s) => {
   return s.patched !== undefined && isDeepStrictEqual(s.old, s.patched) ? 'fixed' : 'open';
 };
 
+// The Skeptic (--skeptic). It only shows what it tried: an attempt that answered the same proves nothing about the rest.
+const asked = (requests) => requests.map((q) => `${q.method} ${q.url} (user ${q.user})`).join(', then ');
+function skepticParts(s) {
+  const none = { lines: [], blockers: [], decisions: [], notProven: [] };
+  if (!s) return none;
+  if (s.status === 'skipped') return { ...none, lines: [`Skipped: ${plain(s.reason ?? 'no reason recorded')}.`] };
+  if (s.status !== 'done') {
+    const reason = code(s.reason ?? 'no reason recorded', 300);
+    return { ...none, lines: [`Not run: ${reason}.`], notProven: [`- The Skeptic did not run: ${reason}`] };
+  }
+  const found = s.counterexamples ?? [];
+  return {
+    lines: [
+      `${count(s.tried ?? 0, 'attempt')} by ${code(s.model ?? 'model not recorded')}, ${s.refusedBefore ?? NM} refused by the app before the change too, ${found.length} answered differently. Requests it did not try are not covered.`,
+      ...found.map((c) => `- ${code(c.id)} ${code(asked(c.requests), 300)}: ${code(c.why)}<br>before ${code(c.before)}, after ${code(c.after)}`),
+    ],
+    blockers: found.length ? [`${count(found.length, 'Skeptic difference')} unexplained`] : [],
+    decisions: found.map((c) => `Skeptic ${code(c.id)}: ${code(asked(c.requests), 300)} answered ${code(c.before)} before and ${code(c.after)} after. Is that intended?`),
+    notProven: [],
+  };
+}
+
 // ---------- the report ----------
 // What Omega's resume saved, counted from the log and the mailbox rather than claimed. Every handoff to the Migrator
 // asks for one Tirion call. A call started with no new request after one that succeeded is repeated work; a call
@@ -158,6 +180,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   const differences = scenarios.filter((s) => s.state !== 'same');
   const openDifferences = differences.filter((s) => s.state !== 'fixed');
   const time = nightTime(events);
+  const sk = skepticParts(meta?.skeptic);
 
   // Only a full run made after the last commit says anything about what landed.
   const lastCommit = events.findLastIndex((e) => e.event === 'land.committed');
@@ -179,6 +202,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
     gateFailed.length && `the SonarQube gate failed for ${ids(gateFailed)}`,
     gateNotRun.length && `the SonarQube gate did not run for ${ids(gateNotRun)}`,
     openDifferences.length && `${count(openDifferences.length, 'behaviour difference')} unresolved`,
+    ...sk.blockers,
   ].filter(Boolean);
   const verdict = !landed.length ? 'NOTHING LANDED' : blockers.length ? 'NOT READY' : 'READY FOR REVIEW';
   const failures = [...Map.groupBy(notLanded.filter((b) => b.failure), (b) => b.failure.short)].sort((a, b) => b[1].length - a[1].length);
@@ -199,6 +223,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   const decisions = [
     ...openDifferences.map((s) => s.state === 'incomplete' ? `${s.batch.id}: the behaviour check ${code(s.id)} has no full old/new result. Rerun it or accept the risk?`
       : s.decision ? `${code(s.id)} (${code(s.seerrSource)}): ${plain(s.decision)}` : `${s.batch.id}: is the new behaviour of ${code(s.id)} acceptable?`),
+    ...sk.decisions,
     unproven.length && `${ids(unproven)}: committed without a passing verification on record. Verify again or revert?`,
     gateFailed.length && `${ids(gateFailed)}: fix the SonarQube issues or accept them?`,
     gateNotRun.length && `${ids(gateNotRun)}: run the SonarQube gate before review.`,
@@ -300,6 +325,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
     unstable.length && `- ${count(unstable.length, 'batch')} landed with related tests that failed once and passed when run again: ${ids(unstable)}`,
     uncompared.length && `- ${count(uncompared.length, 'batch')} landed without a behaviour comparison: ${ids(uncompared)}`,
     landed.length && !['passed', 'failed'].includes(suite.status) && '- The full test suite was not run',
+    ...sk.notProven,
   ].filter(Boolean);
   if (!notProven.length) notProven.push('Nothing on record.');
   const decisionsBox = decisions.length ? decisions : ['Nothing beyond normal code review.'];
@@ -335,6 +361,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
     scenarios.length ? `${count(scenarios.length, 'check')} recorded, ${differences.length} different or incomplete, ${openDifferences.length} unresolved.` : 'Not measured.',
     ...(behaviourLines.length ? ['', ...fold(behaviourLines, 5, 'differences')] : []),
     '',
+    ...(sk.lines.length ? ['## Skeptic', ...fold(sk.lines, 6, 'differences'), ''] : []),
     '## Quality gate (SonarQube)',
     ...(gateLines.length ? fold(gateLines, 10, 'gate results') : ['Not measured.']),
     '',
@@ -385,6 +412,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const night = basename(dir);
   const meta = {
     sonar: optional(join(dir, 'sonar-measures.json'), json, undefined),
+    skeptic: optional(join(dir, 'skeptic.json'), json, undefined),
     ...(entries.some((e) => e.night === night) ? nightCost(entries, night) : {}),
   };
   const run = { night, plan: optional(join(dir, 'plan.json'), json, null), journals, events, meta, handoffs: existsSync(join(dir, 'mailbox.json')) ? await new Mailbox(dir, night).timeline() : [] };

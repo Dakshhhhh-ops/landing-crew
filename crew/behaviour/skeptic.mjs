@@ -2,7 +2,7 @@
 // It only proposes. This file sends each proposal to the app before and after the change, and the answers decide.
 // Usage: node --env-file=<keys> crew/behaviour/skeptic.mjs <repo before> <repo after> <diff file> <out.json> [--model <free model>] [--requests <saved proposals.json>]
 import { execFile, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -57,10 +57,12 @@ ${diff}
 
 function ask(repo, prompt, model) {
   const [route] = routesOf({ models: [model] });
-  const out = mkdtempSync(join(here, '../../work/skeptic-'));
+  const out = paths.tempInWork('skeptic-');
   const result = join(out, 'tirion.json');
   const { SONAR_TOKEN: _sonar, OPENAI_API_KEY: _openai, ...env } = process.env;
-  const r = spawnSync(process.env.TIRION ?? 'tirion', ['--prompt', '-', '--mode', 'ask', '--prompt-permission-mode', 'fail-on-ask', '--format', 'result-json', '--result-file', result,
+  // the night's TIRION_CMD: "|" separates a program from its leading args
+  const [cmd, ...pre] = (process.env.TIRION_CMD ?? process.env.TIRION ?? 'tirion').split('|');
+  const r = spawnSync(cmd, [...pre, '--prompt', '-', '--mode', 'ask', '--prompt-permission-mode', 'fail-on-ask', '--format', 'result-json', '--result-file', result,
     '--timeout', '600', '--max-model-requests', '12', '--no-subagents', '--no-memory-auto-save', ...route.args], { cwd: repo, input: prompt, env: { ...env, TIRION_ROUTING_ENABLED: 'false', ...route.env }, encoding: 'utf8', timeout: 660_000, maxBuffer: 1 << 28 });
   const res = existsSync(result) ? JSON.parse(readFileSync(result, 'utf8')) : {};
   rmSync(out, { recursive: true, force: true, maxRetries: 5 });
@@ -88,7 +90,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const seed = scenarios.slice(scenarios.indexOf('async function seed'), scenarios.indexOf('const TYPEORM_CASCADE_REASON'));
   const asked = values.requests ? { session: null, model: null, text: readFileSync(paths.insideProject(values.requests), 'utf8') } : ask(after, question(readFileSync(diffFile, 'utf8'), seed), values.model);
   const { proposals, refused } = readProposals(asked.text);
-  const tmp = mkdtempSync(join(here, '../../work/skeptic-'));
+  const tmp = paths.tempInWork('skeptic-');
   try {
     const list = join(tmp, 'requests.json');
     writeFileSync(list, JSON.stringify(proposals));
