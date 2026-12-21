@@ -37,6 +37,7 @@ Until 21 December 2026 we have no Tirion records for this repository, so treat t
 | A file per behaviour difference that a person can check alone | `crew/reproduce.mjs`, `crew/report.mjs`, `crew/behaviour/` | [reproduce](../runs/tirion-build/reproduce.json) | `33ccd47` |
 | Refuse a cast through `unknown` and a new test that checks nothing | `crew/guards.mjs`, `crew/behaviour/scenarios.cjs` | [last-guards](../runs/tirion-build/last-guards.json) | `7b62ba7` |
 | Run failed tests again, on the old code too, and never blame a stopped test on the change | `crew/limit.mjs`, `crew/night.mjs`, `crew/report.mjs` | [unstable-tests](../runs/tirion-build/unstable-tests.json), [join](../runs/tirion-build/join.json) | `0743e08`, `fb425e9` |
+| Fix what SonarQube rejected on PR #29 | `crew/limit.mjs`, `crew/limit-worker.mjs`, `crew/night.mjs` | [limit-fix](../runs/tirion-build/limit-fix.json) | `f72d139` |
 
 `changed` in a record is what git listed right after the session. It is empty when nothing was left uncommitted in that copy of the repository, so check the commit as well.
 
