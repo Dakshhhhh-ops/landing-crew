@@ -1,0 +1,245 @@
+{
+  "baseline": {
+    "hits": []
+  },
+  "undefined-id": {
+    "checks": {
+      "types": {
+        "caught": false,
+        "reason": ""
+      },
+      "lint": {
+        "caught": false,
+        "reason": ""
+      },
+      "tests": {
+        "caught": "no tests",
+        "reason": "No related test files found"
+      },
+      "behaviour": {
+        "caught": true,
+        "reason": "New hit found: slider-create-without-id"
+      },
+      "sonar": {
+        "caught": false,
+        "reason": "no issue on these lines"
+      }
+    }
+  },
+  "old-error-code": {
+    "checks": {
+      "types": {
+        "caught": false,
+        "reason": ""
+      },
+      "lint": {
+        "caught": false,
+        "reason": ""
+      },
+      "tests": {
+        "caught": false,
+        "reason": "ex 0)\n      at async Suite.run (node:internal/test_runner/test:1935:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 409,\n    expected: 412,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+      },
+      "behaviour": {
+        "caught": true,
+        "reason": "New hit found: blocklist-add-duplicate"
+      },
+      "sonar": {
+        "caught": false,
+        "reason": "no issue on these lines"
+      }
+    }
+  },
+  "relation-not-loaded": {
+    "checks": {
+      "types": {
+        "caught": false,
+        "reason": ""
+      },
+      "lint": {
+        "caught": false,
+        "reason": ""
+      },
+      "tests": {
+        "caught": false,
+        "reason": "ts:143:12)\n      at async Test.run (node:internal/test_runner/test:1439:7)\n      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 1,\n    expected: 5,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+      },
+      "behaviour": {
+        "caught": true,
+        "reason": "New hit found: request-get"
+      },
+      "sonar": {
+        "caught": false,
+        "reason": "no issue on these lines"
+      }
+    }
+  },
+  "inverted-filter": {
+    "checks": {
+      "types": {
+        "caught": false,
+        "reason": ""
+      },
+      "lint": {
+        "caught": true,
+        "reason": "\nC:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\landing-crew\\work\\clean\\server\\entity\\User.ts\n  21:3  error  'Not' is defined but never used  @typescript-eslint/no-unused-vars\n\n✖ 1 problem (1 error, 0 warnings)\n\n"
+      },
+      "tests": {
+        "caught": false,
+        "reason": "104:5)\n      at async Test.run (node:internal/test_runner/test:1439:7)\n      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 200,\n    expected: 403,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+      },
+      "behaviour": {
+        "caught": true,
+        "reason": "New hit found: user-quota"
+      },
+      "sonar": {
+        "caught": false,
+        "reason": "no issue on these lines"
+      }
+    }
+  },
+  "paging-off-by-one": {
+    "checks": {
+      "types": {
+        "caught": false,
+        "reason": ""
+      },
+      "lint": {
+        "caught": false,
+        "reason": ""
+      },
+      "tests": {
+        "caught": false,
+        "reason": "active request still covers it (458.9373ms)\n  ✔ leaves season status4k untouched when deleting a non-4K request (466.1923ms)\n✔ DELETE /request/:requestId, orphaned season status reset (2279.0213ms)\nℹ tests 74\nℹ suites 16\nℹ pass 74\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 46544.9072\n"
+      },
+      "behaviour": {
+        "caught": true,
+        "reason": "New hit found: request-list"
+      },
+      "sonar": {
+        "caught": false,
+        "reason": "no issue on these lines"
+      }
+    }
+  },
+  "missing-owner-check": {
+    "checks": {
+      "types": {
+        "caught": false,
+        "reason": ""
+      },
+      "lint": {
+        "caught": false,
+        "reason": ""
+      },
+      "tests": {
+        "caught": false,
+        "reason": " does not exist (466.0044ms)\n✔ POST /issue (3152.7205ms)\n▶ GET /issueComment/:commentId\n  ✔ omits notification settings from the comment author (477.3506ms)\n✔ GET /issueComment/:commentId (477.6557ms)\nℹ tests 7\nℹ suites 2\nℹ pass 7\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 12715.3275\n"
+      },
+      "behaviour": {
+        "caught": false,
+        "reason": "No new hit"
+      },
+      "sonar": {
+        "caught": false,
+        "reason": "no issue on these lines"
+      }
+    }
+  },
+  "wrong-field-in-message": {
+    "checks": {
+      "types": {
+        "caught": false,
+        "reason": ""
+      },
+      "lint": {
+        "caught": false,
+        "reason": ""
+      },
+      "tests": {
+        "caught": false,
+        "reason": "aSubscriber (536.2997ms)\n▶ test database guard\n  ✔ refuses to seed when NODE_ENV is not test (1.3396ms)\n  ✔ refuses to reset when NODE_ENV is not test (0.4222ms)\n✔ test database guard (2.8022ms)\nℹ tests 313\nℹ suites 87\nℹ pass 313\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 127139.4427\n"
+      },
+      "behaviour": {
+        "caught": false,
+        "reason": "No new hit"
+      },
+      "sonar": {
+        "caught": false,
+        "reason": "no issue on these lines"
+      }
+    }
+  },
+  "misspelled-column": {
+    "checks": {
+      "types": {
+        "caught": true,
+        "reason": "server/routes/media.ts(65,9): error TS2561: Object literal may only specify known properties, but 'mediaAdded' does not exist in type 'FindOptionsOrder<Media>'. Did you mean to write 'mediaAddedAt'?\r\n"
+      },
+      "lint": {
+        "caught": false,
+        "reason": ""
+      },
+      "tests": {
+        "caught": false,
+        "reason": "52463.2039ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 52477.7612\n\n✖ failing tests:\n\ntest at server\\routes\\media.test.ts:1:1\n✖ C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\landing-crew\\work\\clean\\server\\routes\\media.test.ts (52463.2039ms)\n  'test failed'\n"
+      },
+      "behaviour": {
+        "caught": true,
+        "reason": "New hit found: media-list"
+      },
+      "sonar": {
+        "caught": false,
+        "reason": "no issue on these lines"
+      }
+    }
+  },
+  "missing-await": {
+    "checks": {
+      "types": {
+        "caught": false,
+        "reason": ""
+      },
+      "lint": {
+        "caught": false,
+        "reason": ""
+      },
+      "tests": {
+        "caught": false,
+        "reason": "tops a manager from demoting an admin to reset their password (759.0418ms)\n  ✔ lets the owner demote an admin and reset their password (1978.6599ms)\n✔ POST /user/:id/settings/password (6899.1863ms)\nℹ tests 27\nℹ suites 13\nℹ pass 27\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 60790.0676\n"
+      },
+      "behaviour": {
+        "caught": false,
+        "reason": "No new hit"
+      },
+      "sonar": {
+        "caught": true,
+        "reason": "typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+      }
+    }
+  },
+  "copy-paste-operand": {
+    "checks": {
+      "types": {
+        "caught": false,
+        "reason": ""
+      },
+      "lint": {
+        "caught": false,
+        "reason": ""
+      },
+      "tests": {
+        "caught": false,
+        "reason": "aSubscriber (674.3738ms)\n▶ test database guard\n  ✔ refuses to seed when NODE_ENV is not test (1.5696ms)\n  ✔ refuses to reset when NODE_ENV is not test (0.4308ms)\n✔ test database guard (2.9367ms)\nℹ tests 313\nℹ suites 87\nℹ pass 313\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 262439.3997\n"
+      },
+      "behaviour": {
+        "caught": false,
+        "reason": "No new hit"
+      },
+      "sonar": {
+        "caught": false,
+        "reason": "no issue on these lines"
+      }
+    }
+  }
+}

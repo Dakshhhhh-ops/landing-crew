@@ -1,0 +1,21 @@
+{
+  "unit": "behaviour change",
+  "hits": [
+    {
+      "id": "user-quota",
+      "file": "server/entity/User.ts",
+      "line": 306,
+      "symbol": "user-quota",
+      "group": "body.movie.remaining:number>number|body.movie.used:number>number",
+      "behaviour": {
+        "id": "user-quota",
+        "kind": "silent",
+        "seerrSource": "server/entity/User.ts:306",
+        "old": "result.body.movie.used = 1; result.body.movie.remaining = 4",
+        "new": "result.body.movie.used = 0; result.body.movie.remaining = 5"
+      },
+      "problem": "GET /user/2/quota changed. Before the upgrade: result.body.movie.used = 1; result.body.movie.remaining = 4. Now: result.body.movie.used = 0; result.body.movie.remaining = 5. Make it behave as before."
+    }
+  ],
+  "needsHuman": []
+}
