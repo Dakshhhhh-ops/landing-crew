@@ -53,10 +53,12 @@ function setup(files = {}) {
 test('plug: a night killed mid-batch resumes without redoing or re-committing finished batches', async (t) => {
   const { g, runs, env, args, calls: tirionCalls, run } = setup();
 
-  // 1. run until batch 2 is in Tirion's hands, then pull the plug
+  // 1. run until batch 2 is in Tirion's hands and its session id is saved, then pull the plug: before that there is nothing to resume
+  const nightLog = join(runs, 'night0', 'log.jsonl');
+  const inFlight = () => existsSync(nightLog) && /"event":"migrate\.session","batch":"b02"/.test(readFileSync(nightLog, 'utf8'));
   const child = spawn(process.execPath, args, { env: { ...env, FAKE_TIRION_HANG: 'b02' }, stdio: 'ignore' });
   t.after(() => child.kill('SIGKILL'));
-  for (const t0 = Date.now(); !tirionCalls().some((c) => c.batch === 'b02'); ) {
+  for (const t0 = Date.now(); !inFlight(); ) {
     assert.ok(Date.now() - t0 < 300_000, 'night never reached batch 2');
     await new Promise((r) => setTimeout(r, 100));
   }
