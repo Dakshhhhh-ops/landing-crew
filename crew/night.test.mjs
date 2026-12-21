@@ -289,6 +289,11 @@ test('Tirion failures are told apart (texts from real 0.5.0 runs)', () => {
   assert.equal(of(143, "agent error: the run's time limit ended it while the provider was being retried (--timeout 2m 00s): provider at capacity; the provider's last refusal: Google rejected request (UNAVAILABLE): The model is overloaded.").outcome, 'connection');
   assert.equal(of(75).outcome, 'connection');
   assert.equal(of(1, 'provider request failed: Google rejected request (INVALID_ARGUMENT): API key not valid.').outcome, 'rejected');
+  const credit = of(1, 'error: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.');
+  assert.equal(credit.outcome, 'quota');
+  assert.equal(credit.waitMs, 60 * 60_000);
+  assert.equal(classify({ status: 1, stderr: 'tirion: session sess_1\nerror: provider stream failed: something else' }).outcome, 'incomplete');
+  assert.equal(classify({ status: 1, stderr: 'tirion: session sess_1\n' }).outcome, 'incomplete');
   assert.equal(of(3221225725).outcome, 'crash');
   assert.equal(of(143).outcome, 'incomplete');
   assert.equal(of(1).outcome, 'incomplete');
