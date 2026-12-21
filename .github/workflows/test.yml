@@ -11,6 +11,15 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # the last three together are every test in crew/night.test.mjs
+        run:
+          - npm test
+          - npm run plug-test
+          - node --test --test-name-pattern="^parallel" crew/night.test.mjs
+          - node --test --test-skip-pattern="^(plug|parallel)" crew/night.test.mjs
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,5 +31,4 @@ jobs:
       - run: |
           git config --global user.name "landing-crew test"
           git config --global user.email "test@landing-crew.invalid"
-      - run: npm test
-      - run: npm run plug-test
+      - run: ${{ matrix.run }}
