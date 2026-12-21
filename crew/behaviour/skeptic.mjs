@@ -60,7 +60,9 @@ function ask(repo, prompt, model) {
   const out = mkdtempSync(join(here, '../../work/skeptic-'));
   const result = join(out, 'tirion.json');
   const { SONAR_TOKEN: _sonar, OPENAI_API_KEY: _openai, ...env } = process.env;
-  const r = spawnSync(process.env.TIRION ?? 'tirion', ['--prompt', '-', '--mode', 'ask', '--prompt-permission-mode', 'fail-on-ask', '--format', 'result-json', '--result-file', result,
+  // the night's TIRION_CMD: "|" separates a program from its leading args
+  const [cmd, ...pre] = (process.env.TIRION_CMD ?? process.env.TIRION ?? 'tirion').split('|');
+  const r = spawnSync(cmd, [...pre, '--prompt', '-', '--mode', 'ask', '--prompt-permission-mode', 'fail-on-ask', '--format', 'result-json', '--result-file', result,
     '--timeout', '600', '--max-model-requests', '12', '--no-subagents', '--no-memory-auto-save', ...route.args], { cwd: repo, input: prompt, env: { ...env, TIRION_ROUTING_ENABLED: 'false', ...route.env }, encoding: 'utf8', timeout: 660_000, maxBuffer: 1 << 28 });
   const res = existsSync(result) ? JSON.parse(readFileSync(result, 'utf8')) : {};
   rmSync(out, { recursive: true, force: true, maxRetries: 5 });
