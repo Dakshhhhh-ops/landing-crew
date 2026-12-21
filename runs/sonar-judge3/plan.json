@@ -1,0 +1,26 @@
+{
+  "createdAt": "2026-12-21T16:06:09.955Z",
+  "pkg": "typeorm",
+  "total": 1,
+  "untracked": [],
+  "unit": "SonarQube bug",
+  "intro": "SonarQube reports these bugs in this repository. Fix each one at its cause:",
+  "subject": "fix(server): repair",
+  "batches": [
+    {
+      "id": "b01",
+      "files": [
+        "server/lib/email/openpgpEncrypt.ts"
+      ],
+      "hits": [
+        {
+          "id": "AaKOtdnOJ7EgO8WEj0Os",
+          "file": "server/lib/email/openpgpEncrypt.ts",
+          "line": 40,
+          "symbol": "typescript:S6544",
+          "problem": "Promise-returning method provided where a void return was expected by extended/implemented type 'Transform'."
+        }
+      ]
+    }
+  ]
+}

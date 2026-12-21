@@ -238,8 +238,9 @@ In the upgrade, the Verifier caught problems before SonarQube saw them. To see S
 |---|---|
 | [sonar-judge](runs/sonar-judge/morning-report.md) | The Verifier refused the only batch after two repairs. SonarQube never judged it. |
 | [sonar-judge2](runs/sonar-judge2/morning-report.md) | 1 of 6 batches landed. SonarQube rejected four others for untested code, and every one was taken out again. |
+| [sonar-judge3](runs/sonar-judge3/morning-report.md) | One of those four again, alone. Nothing landed: Tirion ran `git reset HEAD~1`, which undid an unrelated seerr commit, and the Verifier refused the result. SonarQube never judged it. |
 
-The closest was b05. The same Tirion session repaired it twice and coverage went from 4.5% to 37.5%, still under the limit of 80%. That night also showed three gaps in our own code, [fixed since](https://github.com/Dakshhhhh-ops/landing-crew/pull/7): a repair the Verifier refused was the last one, the repair request did not name the untested lines, and the report counts b05's repairs as "committed twice". We stopped the night by hand twice to load [another fix](https://github.com/Dakshhhhh-ops/landing-crew/pull/6): the first restart still ran the old code, so b02 was judged without it.
+**So no SonarQube rejection has ended in a pass yet.** The closest was b05 of sonar-judge2. The same Tirion session repaired it twice and coverage went from 4.5% to 37.5%, still under the limit of 80%. That night also showed three gaps in our own code, [fixed since](https://github.com/Dakshhhhh-ops/landing-crew/pull/7): a repair the Verifier refused was the last one, the repair request did not name the untested lines, and the report counts b05's repairs as "committed twice". We stopped the night by hand twice to load [another fix](https://github.com/Dakshhhhh-ops/landing-crew/pull/6): the first restart still ran the old code, so b02 was judged without it. We also restarted sonar-judge3 by hand once, on other free models, when the daily quota ran out; its report does not count that as a stop.
 
 ## Logs
 
@@ -254,7 +255,7 @@ Everything in [runs/](runs/) is raw output, failures included.
 | [rehearsal](runs/rehearsal/), [2](runs/rehearsal2/), [3](runs/rehearsal3/) | Practice for the later phases, without SonarQube. |
 | [shift2](runs/shift2/) | [The 6-hour run](#the-6-hour-run), with the stops before it. One folder for each phase: `runs/shift2-*`. |
 | [shift3](runs/shift3/) | [Finishing the upgrade](#shift-3-finishing-the-upgrade). Watched, and restarted by hand twice. |
-| [sonar-judge](runs/sonar-judge/), [2](runs/sonar-judge2/) | [Small nights](#when-sonarqube-says-no) to see SonarQube reject real work. |
+| [sonar-judge](runs/sonar-judge/), [2](runs/sonar-judge2/), [3](runs/sonar-judge3/) | [Small nights](#when-sonarqube-says-no) to see SonarQube reject real work. |
 | [planted-bugs](runs/planted-bugs/) | Not a night: [ten bugs planted on purpose](#ten-planted-bugs-7-caught). |
 | [final-check](runs/final-check/) | Not a night: every check again on the final commit, in a fresh clone. |
 | [tirion-build](runs/tirion-build/) | The Tirion sessions that changed Landing Crew itself, from 21 December. |

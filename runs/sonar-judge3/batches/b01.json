@@ -1,0 +1,141 @@
+{
+  "id": "b01",
+  "attempts": 12,
+  "usage": {
+    "input": 546518,
+    "output": 11011,
+    "requests": 39
+  },
+  "sessionUsage": {
+    "id": "sess_06d400aa8ea8320e",
+    "requests": 26,
+    "input": 512399,
+    "output": 10884
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "quota"
+    },
+    {
+      "model": "gemini-2.5-flash",
+      "outcome": "quota"
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "outcome": "quota"
+    },
+    {
+      "model": "gemini-3.7-flash",
+      "outcome": "quota"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "connection"
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "outcome": "quota"
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "outcome": "quota"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "connection"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "connection"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "startSha": "62f45d2b1fd4b697697d2b0af81c4d9f548fad6d",
+  "sessionId": "sess_06d400aa8ea8320e",
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "migrated": {
+    "sessionId": "sess_06d400aa8ea8320e",
+    "changedFiles": [],
+    "usage": {
+      "input": 546518,
+      "output": 11011,
+      "requests": 39
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "sonar-judge3/b01/9",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "edited a file outside the batch: src/hooks/useDiscover.ts",
+        "edited a file outside the batch: src/hooks/useScrollRestoration.ts",
+        "edited a file outside the batch: src/hooks/useSearchInput.ts",
+        "edited a file outside the batch: src/pages/_app.tsx",
+        "lint failed (exit 2): Oops! Something went wrong! :(\n\nESLint: 9.39.3\n\nNo files matching the pattern \"src/hooks/useScrollRestoration.ts\" were found.\nPlease check for typing mistakes in the pattern."
+      ],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": null
+    }
+  },
+  "verified": {
+    "ok": false,
+    "reasons": [
+      "edited a file outside the batch: src/hooks/useDiscover.ts",
+      "edited a file outside the batch: src/hooks/useScrollRestoration.ts",
+      "edited a file outside the batch: src/hooks/useSearchInput.ts",
+      "edited a file outside the batch: src/pages/_app.tsx",
+      "lint failed (exit 2): Oops! Something went wrong! :(\n\nESLint: 9.39.3\n\nNo files matching the pattern \"src/hooks/useScrollRestoration.ts\" were found.\nPlease check for typing mistakes in the pattern."
+    ],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": null
+  },
+  "repairReasons": [
+    [
+      "diff guard: } catch (e: any) {"
+    ],
+    [
+      "edited a file outside the batch: src/hooks/useDiscover.ts",
+      "edited a file outside the batch: src/hooks/useScrollRestoration.ts",
+      "edited a file outside the batch: src/hooks/useSearchInput.ts",
+      "edited a file outside the batch: src/pages/_app.tsx",
+      "tsc: 1 errors: server/lib/email/openpgpEncrypt.ts(166,19): error TS1196: Catch clause variable type annotation must be 'any' or 'unknown' if specified.\r",
+      "lint failed (exit 2): Oops! Something went wrong! :(\n\nESLint: 9.39.3\n\nNo files matching the pattern \"src/hooks/useScrollRestoration.ts\" were found.\nPlease check for typing mistakes in the pattern."
+    ]
+  ],
+  "repaired": {
+    "id": "sonar-judge3/b01/8",
+    "ok": true
+  },
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "edited a file outside the batch: src/hooks/useDiscover.ts",
+      "edited a file outside the batch: src/hooks/useScrollRestoration.ts",
+      "edited a file outside the batch: src/hooks/useSearchInput.ts",
+      "edited a file outside the batch: src/pages/_app.tsx",
+      "lint failed (exit 2): Oops! Something went wrong! :(\n\nESLint: 9.39.3\n\nNo files matching the pattern \"src/hooks/useScrollRestoration.ts\" were found.\nPlease check for typing mistakes in the pattern."
+    ]
+  }
+}
