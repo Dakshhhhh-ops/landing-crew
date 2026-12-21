@@ -38,6 +38,24 @@ test('weaker assertions, early returns and replaced assertions are refused in te
   assert.deepEqual(refused(diff(t, '+  const r = assert.equal(a, 1);', '+  return a;')), []);
 });
 
+test('a cast through unknown is refused outside tests, unless the line only moved', () => {
+  const cast = '  const port = x as unknown as number;';
+  assert.deepEqual(refused(diff('src/a.ts', `+${cast}`)), ['the compiler was told to accept a type it had rejected']);
+  assert.deepEqual(refused(diff('src/a.ts', `-${cast}`)), [], 'taking one out is fine');
+  assert.deepEqual(refused(diff('src/a.ts', `-${cast}`, `+    ${cast.trim()}`)), [], 'moving one is fine');
+  assert.deepEqual(refused(diff('src/a.test.ts', `+${cast}`)), []);
+  assert.deepEqual(refused(diff('src/a.ts', '+  const port = x as number;')), []);
+});
+
+test('a new test without any assertion in its file is refused', () => {
+  const t = 'src/a.test.ts';
+  assert.deepEqual(refused(diff(t, "+test('discount', () => {", '+  discount(200);', '+});')), ['a new test checks nothing']);
+  assert.deepEqual(refused(diff(t, "+  it('discount', () => {", '+    discount(200);', '+  });')), ['a new test checks nothing']);
+  assert.deepEqual(refused(diff(t, "+test('discount', () => {", '+  assert.equal(discount(200), 180);', '+});')), []);
+  assert.deepEqual(refused(diff(t, "+it('discount', () => {", '+  expect(discount(200)).toBe(180);', '+});')), []);
+  assert.deepEqual(refused(diff(t, '+  discount(200);', '+  const ok = /a/.test(s);')), [], 'no new test');
+});
+
 test('a lower package version is found, other ranges are left alone', () => {
   const pkg = (dependencies) => JSON.stringify({ dependencies });
   assert.deepEqual(downgrades(pkg({ typeorm: '1.1.4', b: '^2.0.0' }), pkg({ typeorm: '0.3.31', b: '^2.1.0' })), ['package downgrade: typeorm 1.1.4 -> 0.3.31']);

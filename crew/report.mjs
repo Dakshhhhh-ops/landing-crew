@@ -1,7 +1,8 @@
 // The morning report: pure rendering from one night's plan, journals and events.
-// Usage: node crew/report.mjs <runDir>   (writes <runDir>/morning-report.md and morning-comic.svg)
+// Usage: node crew/report.mjs <runDir> [reproduce folder]   (writes <runDir>/morning-report.md and morning-comic.svg;
+// decisions link to the files crew/reproduce.mjs wrote, by default in <runDir>/reproduce)
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { basename, join, resolve } from 'node:path';
+import { basename, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import paths from './paths.cjs';
 import { nightCost } from './costs.mjs';
@@ -104,7 +105,7 @@ function nightTime(events) {
   return t;
 }
 
-const behaviourState = (s) => {
+export const behaviourState = (s) => {
   if (s.old === undefined || s.new === undefined) return 'incomplete';
   if (isDeepStrictEqual(s.old, s.new)) return 'same';
   return s.patched !== undefined && isDeepStrictEqual(s.old, s.patched) ? 'fixed' : 'open';
@@ -162,7 +163,8 @@ export function resumeStats(events, handoffs = []) {
   };
 }
 
-export function renderReport({ night, plan, journals = [], events = [], meta = {}, handoffs = [] }) {
+// reproductions: scenario id -> path of its crew/reproduce.mjs file, relative to the report
+export function renderReport({ night, plan, journals = [], events = [], meta = {}, handoffs = [], reproductions = {} }) {
   const byId = new Map(journals.map((j) => [j.id, j]));
   const planned = plan?.batches ?? [];
   const extra = journals.filter((j) => !planned.some((b) => b.id === j.id)).map((j) => ({ id: j.id }));
@@ -211,13 +213,19 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
 
   // 2. decisions
   const quota = notLanded.filter((b) => b.failure?.quota && b.state !== 'deferred');
-  const byHand = refused.filter((b) => !b.failure?.quota);
+  const byHand = refused.filter((b) => !b.failure?.quota && !b.j.verified?.tests?.unfinished);
   const stopped = [...unfinished, ...notStarted].filter((b) => !b.failure?.quota);
   const untested = landed.filter((b) => !tested(b));
   const uncompared = landed.filter((b) => !b.j.behaviour?.length);
+  // passed only when run again, in the check or in a SonarQube repair: listed for a person, never counted as proof
+  const unstableFiles = ({ j }) => [...new Set([...(j.verified?.tests?.unstable ? j.verified.tests.files : []), ...(j.unstableRepairs ?? []).flatMap((r) => r.files)])];
+  const unstable = landed.filter((b) => unstableFiles(b).length);
+  // stopped at the time limit twice: refused, but that says nothing about the change
+  const unfinishedTests = refused.filter((b) => b.j.verified?.tests?.unfinished);
+  const howToCheck = (s) => (Object.hasOwn(reproductions, s.id) ? ` How to check it: [${plain(s.id)}.md](<${reproductions[s.id]}>)` : '');
   const decisions = [
-    ...openDifferences.map((s) => s.state === 'incomplete' ? `${s.batch.id}: the behaviour check ${code(s.id)} has no full old/new result. Rerun it or accept the risk?`
-      : s.decision ? `${code(s.id)} (${code(s.seerrSource)}): ${plain(s.decision)}` : `${s.batch.id}: is the new behaviour of ${code(s.id)} acceptable?`),
+    ...openDifferences.map((s) => (s.state === 'incomplete' ? `${s.batch.id}: the behaviour check ${code(s.id)} has no full old/new result. Rerun it or accept the risk?`
+      : s.decision ? `${code(s.id)} (${code(s.seerrSource)}): ${plain(s.decision)}` : `${s.batch.id}: is the new behaviour of ${code(s.id)} acceptable?`) + howToCheck(s)),
     ...sk.decisions,
     unproven.length && `${ids(unproven)}: committed without a passing verification on record. Verify again or revert?`,
     gateFailed.length && `${ids(gateFailed)}: fix the SonarQube issues or accept them?`,
@@ -228,6 +236,8 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
     stopped.length && `${ids(stopped)}: resume the night to finish?`,
     landed.length && suite.status === 'failed' && `the full test suite failed (exit ${suite.exit ?? 'not recorded'}) on the final commit. Find the batch that broke it before merging.`,
     landed.length && !['passed', 'failed'].includes(suite.status) && `the full test suite was not run (${code(suite.reason ?? 'no reason recorded')}). Run it before merging.`,
+    unfinishedTests.length && `${ids(unfinishedTests)}: the related tests did not finish in time, twice, so the change was never judged. Run the night again when the machine is less busy, or give it a longer --test-limit?`,
+    ...unstable.map((b) => `${b.id}: ${unstableFiles(b).map((f) => code(f)).join(', ')} failed once and passed when run again. Is the test unstable, or is it the change?`),
     untested.length && `${ids(untested)}: landed without a test run${untested.every((b) => b.j.verified?.tests) ? ' (no related tests)' : ''}. Review these by hand.`,
     uncompared.length && `${ids(uncompared)}: landed without an old/new behaviour comparison. Is that enough for these files?`,
   ].filter(Boolean).map((d) => `- [ ] ${d}`);
@@ -302,7 +312,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   const r = resumeStats(events, handoffs);
   const resumeLine = r.resumes ? `Omega resumed this night ${count(r.resumes, 'time')} and skipped ${count(r.skippedSteps, 'finished step')}. Repeated work: ${count(r.repeatedCalls, 'finished Tirion call')} run again, ${count(r.doubleCommits, 'batch')} committed twice. ${count(r.resumedCalls, 'Tirion call')} cut off by a stop resumed in ${r.resumedCalls === 1 ? 'its' : 'their'} own session; ${count(r.handoffsTakenAgain, 'handoff')} taken up again.` : 'The night ran without a stop.';
   const compiled = landed.filter(({ j }) => j.verified?.ok && j.verified.tscErrors === 0);
-  const testsPassed = landed.filter((b) => tested(b) && b.j.verified.tests.exit === 0);
+  const testsPassed = landed.filter((b) => tested(b) && b.j.verified.tests.exit === 0 && !unstable.includes(b));
   const fixedDifferences = differences.filter((s) => s.state === 'fixed');
   const proven = [
     compiled.length && `- ${count(compiled.length, 'batch')} landed with 0 TypeScript errors on record`,
@@ -315,6 +325,8 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   const notProven = [
     ...blockers.map((b) => `- ${b[0].toUpperCase()}${b.slice(1)}`),
     untested.length && `- ${count(untested.length, 'batch')} landed without a test run: ${ids(untested)}`,
+    unfinishedTests.length && `- ${count(unfinishedTests.length, 'batch')} refused because the related tests did not finish in time, which says nothing about the change: ${ids(unfinishedTests)}`,
+    unstable.length && `- ${count(unstable.length, 'batch')} landed with related tests that failed once and passed when run again: ${ids(unstable)}`,
     uncompared.length && `- ${count(uncompared.length, 'batch')} landed without a behaviour comparison: ${ids(uncompared)}`,
     ...landed.flatMap((b) => (b.j.verified?.warnings ?? []).map((w) => `- ${b.id}: ${plain(w)}`)),
     ...landed.filter((b) => b.j.verified?.proof?.startsWith('passes without')).map((b) => `- ${b.id}: its new or changed tests also pass without the fix (weak test)`),
@@ -394,8 +406,9 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  if (!process.argv[2]) { console.error('usage: node crew/report.mjs <runDir>'); process.exit(2); }
+  if (!process.argv[2]) { console.error('usage: node crew/report.mjs <runDir> [folder written by crew/reproduce.mjs]'); process.exit(2); }
   const dir = paths.insideProject(process.argv[2]);
+  const reproduced = paths.insideProject(process.argv[3] ?? join(dir, 'reproduce'));
   const json = (path) => JSON.parse(readFileSync(path, 'utf8'));
   const optional = (path, read, fallback) => (existsSync(path) ? read(path) : fallback);
   const events = optional(join(dir, 'log.jsonl'), (p) => readFileSync(p, 'utf8').split('\n').filter(Boolean).flatMap((line) => {
@@ -410,7 +423,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     skeptic: optional(join(dir, 'skeptic.json'), json, undefined),
     ...(entries.some((e) => e.night === night) ? nightCost(entries, night) : {}),
   };
-  const run = { night, plan: optional(join(dir, 'plan.json'), json, null), journals, events, meta, handoffs: existsSync(join(dir, 'mailbox.json')) ? await new Mailbox(dir, night).timeline() : [] };
+  const reproductions = Object.fromEntries(optional(reproduced, readdirSync, []).filter((f) => /^[\w-]{1,100}\.md$/.test(f))
+    .map((f) => [f.slice(0, -3), relative(dir, join(reproduced, f)).replaceAll('\\', '/')]));
+  const run = { night, plan: optional(join(dir, 'plan.json'), json, null), journals, events, meta, reproductions, handoffs: existsSync(join(dir, 'mailbox.json')) ? await new Mailbox(dir, night).timeline() : [] };
   writeFileSync(join(dir, 'morning-report.md'), renderReport(run).markdown);
   // imported here so comic.mjs, which reads this module, is not part of an import cycle
   const { renderComic } = await import('./comic.mjs');

@@ -1,0 +1,22 @@
+[
+  {
+    "started": "2026-12-21T20:50:43.822Z",
+    "minutes": 5.1,
+    "session": "sess_44ff761ff485a17e",
+    "resumed": false,
+    "model": "claude-opus-5-5",
+    "provider": "Claude plan, through Tirion",
+    "exit": 0,
+    "outcome": "completed",
+    "tokens": {
+      "input": 963561,
+      "output": 11061
+    },
+    "changed": [
+      "M crew/behaviour/scenarios.cjs",
+      " M crew/guards.mjs",
+      " M crew/guards.test.mjs"
+    ],
+    "prompt": "crew/guards.mjs holds the plain-code checks the Verifier (crew/night.mjs) uses against changes that make a check green without fixing anything. The benchmark in evaluation/faults.json planted 24 faults; two are still missed: 'run-but-not-checked' and 'cast-through-unknown'. See docs/evaluation-results.md and runs/faults-after.\n\n1. cast-through-unknown: refuse a line added to a non-test file that casts through unknown (`x as unknown as T`), with a reason in the style of the others. The compiler was told to accept a type it had rejected. Read the existing rules in crew/night.mjs for `as any` and @ts-ignore first; extend the existing rule if it belongs there and do not check it twice. A removed line, or a line moved unchanged (the same trimmed text among the removed lines of that file), is not refused.\n2. run-but-not-checked: refuse a change that adds a test to a test file (`test(` or `it(`) and, over that whole file, adds no assertion at all: no assert, no expect. Text of the diff only, no parser. If one test of several has no assertion, that is not detected: say so in a comment that begins with 'shortcut:'.\n3. crew/behaviour/scenarios.cjs, scenario 'issue-notification-season': run() returns the live array `sent`, and its agent stays registered, so a later scenario can still add to an answer that was already returned. Return a copy, and stop collecting once run() ends. The answers in crew/behaviour/baseline.json must stay exactly the same; do not edit that file or its checksum.\n4. Tests in crew/guards.test.mjs, in its style: each new reason, and for each the honest case that must not be refused. Then show that both faults are now caught with the evaluation runner if it can run a single fault; put its output in work/, never in runs/.\n\nDo not change docs/evaluation-results.md: its scores were measured before these two checks existed, and I will add a dated line myself.\n\nRules for this repository:\n- Read the code you touch first and follow its style: small functions, few comments that say why, plain words in messages. No new dependency.\n- The smallest complete change. Do not refactor or reformat other code.\n- A test must fail without your change: check that once, and never print an expected result from a stand-in instead of measuring it.\n- SonarQube must pass: no nested ternaries, no unused code, no regular expressions that can backtrack badly, low complexity per function, and no test without an assertion.\n- Do not commit, push, use the network, or change anything outside this folder. Do not touch runs/ or docs/certificate/. Another night is running on this machine, so run single test files, not the whole suite, and let no command run in the background when you finish.\n- At the end say what you changed, which tests you ran with their real result, and what you did not check.\n"
+  }
+]

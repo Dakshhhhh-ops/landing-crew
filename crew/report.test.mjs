@@ -121,11 +121,43 @@ test('READY needs a gate that ran, proof, and every batch finished', () => {
   assert.match(render([good('b01'), good('b02', bad.skipped)]).markdown, /- b02: \*\*skipped\*\*, issues: not measured, rounds: not measured, `no token`/);
 });
 
+test('a behaviour decision links to its reproduction when there is one', () => {
+  const open = { behaviour: [{ id: 'join', old: 1, new: 2 }] };
+  const r = render([good('b01', open), good('b02')], { reproductions: { join: '../out/join.md' } });
+  assert.ok(r.boxes.decisions.includes('- [ ] b01: is the new behaviour of `join` acceptable? How to check it: [join.md](<../out/join.md>)'));
+  assert.ok(render([good('b01', open), good('b02')]).boxes.decisions.includes('- [ ] b01: is the new behaviour of `join` acceptable?'));
+});
+
 test('missing tests and behaviour checks are shown for a decision, not passed', () => {
   const r = render([good('b01'), good('b02', { verified: { ok: true, tscErrors: 0, deprecatedLeft: 0, tests: null }, behaviour: undefined })]);
   assert.equal(r.summary.verdict, 'READY FOR REVIEW');
   assert.match(r.markdown, /- \[ \] b02: landed without a test run/);
   assert.match(r.markdown, /tests: not measured, SonarQube: passed, behaviour: not measured/);
+});
+
+test('tests that passed only when run again are shown for a decision and never count as proof', () => {
+  const flaky = good('b02', { verified: { ok: true, reasons: [], tscErrors: 0, deprecatedLeft: 0, tests: { files: ['src/b02.test.ts'], exit: 0, unstable: true, firstFailure: 'exit 1: boom' } } });
+  const r = render([good('b01'), flaky]);
+  assert.equal(r.summary.verdict, render([good('b01'), good('b02')]).summary.verdict);
+  assert.ok(r.boxes.proven.includes('- 1 batch landed with their related tests passing'));
+  assert.ok(r.boxes.notProven.includes('- 1 batch landed with related tests that failed once and passed when run again: b02'));
+  assert.ok(r.boxes.decisions.includes('- [ ] b02: `src/b02.test.ts` failed once and passed when run again. Is the test unstable, or is it the change?'));
+});
+
+test('tests that passed only when run again in a SonarQube repair are listed for the batch too', () => {
+  const r = render([good('b01'), good('b02', { unstableRepairs: [{ files: ['src/b02.test.ts'], firstFailure: 'exit 1: boom' }] })]);
+  assert.ok(r.boxes.proven.includes('- 1 batch landed with their related tests passing'));
+  assert.ok(r.boxes.notProven.includes('- 1 batch landed with related tests that failed once and passed when run again: b02'));
+  assert.ok(r.boxes.decisions.includes('- [ ] b02: `src/b02.test.ts` failed once and passed when run again. Is the test unstable, or is it the change?'));
+});
+
+test('tests that did not finish in time are not blamed on the change, and never land', () => {
+  const stopped = { verified: { ok: false, reasons: ['tests did not finish'], tests: { files: ['src/b02.test.ts'], exit: null, unfinished: true } }, landed: { status: 'refused', reasons: ['tests did not finish'] } };
+  const r = render([good('b01'), { id: 'b02', attempts: 1, ...stopped }]);
+  assert.equal(r.summary.verdict, 'NOT READY');
+  assert.ok(r.boxes.notProven.includes('- 1 batch refused because the related tests did not finish in time, which says nothing about the change: b02'));
+  assert.ok(r.boxes.decisions.some((line) => line.startsWith('- [ ] b02: the related tests did not finish in time, twice')));
+  assert.ok(!r.boxes.decisions.some((line) => line.includes('migrate by hand')));
 });
 
 test('a paused night does not count its gaps as unattended work', () => {

@@ -39,7 +39,7 @@ async function seed(insert) {
 
 const TYPEORM_CASCADE_REASON = "TypeORM 1.x changed what `cascade: true` on a relation means: it now also includes remove. 0.3 did not cascade remove() to children. So removing the parent now removes loaded children one by one and clears their id, where before the database's ON DELETE CASCADE did it.";
 
-const http = (id, seerrSource, method, url, body, user, needs, more) => ({ id, seerrSource, needs, ...more, what: `${method} ${url} changed.`, run: ({ call }) => call(method, url, body, user) });
+const http = (id, seerrSource, method, url, body, user, needs, more) => ({ id, seerrSource, needs, ...more, what: `${method} ${url} changed.`, request: { method, url, body, user }, run: ({ call }) => call(method, url, body, user) });
 const repo = (seerr, entity) => {
   const m = seerr(`@server/entity/${entity}`);
   return seerr('@server/datasource').getRepository(m[entity] ?? m.default);
@@ -194,10 +194,12 @@ const scenarios = [
     },
     async run({ call, seerr }) {
       const sent = [];
-      seerr('@server/lib/notifications').default.registerAgents([{ shouldSend: () => true, send: async (type, { subject, extra }) => { sent.push({ type, subject, extra }); } }]);
+      let open = true; // the agent stays registered, so later scenarios would still add to `sent`
+      seerr('@server/lib/notifications').default.registerAgents([{ shouldSend: () => true, send: async (type, { subject, extra }) => { if (open) sent.push({ type, subject, extra }); } }]);
       const { status } = await call('POST', '/issue', { issueType: 1, message: 'm', mediaId: 2, problemSeason: 2, problemEpisode: 5 });
       await new Promise((r) => setTimeout(r, 30)); // the subscriber does not wait for its own notification
-      return { status, sent };
+      open = false;
+      return { status, sent: [...sent] };
     },
   },
   {
