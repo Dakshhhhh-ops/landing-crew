@@ -1,0 +1,22 @@
+[
+  {
+    "started": "2026-12-21T01:36:49.843Z",
+    "minutes": 0.9,
+    "session": "sess_cdabeeff16045528",
+    "resumed": true,
+    "model": "gpt-6-luna",
+    "exit": 0,
+    "outcome": "ok",
+    "tokens": {
+      "input": 68870,
+      "output": 550
+    },
+    "changed": [
+      "M crew/behaviour/compare.mjs",
+      " M crew/behaviour/compare.test.mjs",
+      " M crew/behaviour/scenarios.cjs",
+      " M crew/behaviour/scout.mjs"
+    ],
+    "prompt": "Review of your change in crew/behaviour/scout.mjs, two small fixes:\n1. crew/night.mjs records `patched = behaviour.old` when a hit is gone. For a decided scenario that puts the old wrong value in the morning report as if it were the result after the fix. So for a decided scenario set `behaviour.old` to the text `a person decided: answer ${decided.status} (before the upgrade: ${d.old})`.\n2. Add one short comment above the `decided` check that says why it comes before the \"same\" check: being the same as before is wrong for these scenarios.\nChange only crew/behaviour/scout.mjs. Then run: node --check crew/behaviour/scout.mjs\n"
+  }
+]

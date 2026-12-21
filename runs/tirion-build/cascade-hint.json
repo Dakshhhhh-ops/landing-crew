@@ -1,0 +1,34 @@
+[
+  {
+    "started": "2026-12-21T10:44:29.087Z",
+    "minutes": 0.2,
+    "session": "sess_cdabeeff16045528",
+    "resumed": true,
+    "model": "gpt-6-luna",
+    "exit": 1,
+    "outcome": "incomplete",
+    "tokens": {
+      "input": 28243,
+      "output": null
+    },
+    "changed": [],
+    "prompt": "In crew/behaviour/scenarios.cjs, the scenarios `user-delete` and `request-approve-without-tvdb-id` have one shared cause that the crew's Migrator did not find in two tries, because their text only describes the symptom. Give both a `what` text that names the fact, checked in the source of both versions (metadata/RelationMetadata.js): \n\"TypeORM 1.x changed what `cascade: true` on a relation means: it now also includes remove. 0.3 did not cascade remove() to children. So removing the parent now removes loaded children one by one and clears their id, where before the database's ON DELETE CASCADE did it.\"\nWrite the text once as a constant and use it in both. `http(...)` sets its own `what`, so spread its result like the scenario `jellyfin-link-without-username` does and set `what` after it. Do not say how to fix it. Change only that file, then run: node --check crew/behaviour/scenarios.cjs\nDo not run git add or git commit: a person reviews and commits.\n"
+  },
+  {
+    "started": "2026-12-21T10:46:21.785Z",
+    "minutes": 1.4,
+    "session": "sess_f0e9ad8ed6dd9bf7",
+    "resumed": false,
+    "model": "gemini-3.5-flash-lite",
+    "exit": 0,
+    "outcome": "ok",
+    "tokens": {
+      "input": 148885,
+      "output": 1361
+    },
+    "changed": [
+      "M crew/behaviour/scenarios.cjs"
+    ],
+    "prompt": "In crew/behaviour/scenarios.cjs, the scenarios `user-delete` and `request-approve-without-tvdb-id` have one shared cause that the crew's Migrator did not find in two tries, because their text only describes the symptom. Give both a `what` text that names the fact, checked in the source of both versions (metadata/RelationMetadata.js): \n\"TypeORM 1.x changed what `cascade: true` on a relation means: it now also includes remove. 0.3 did not cascade remove() to children. So removing the parent now removes loaded children one by one and clears their id, where before the database's ON DELETE CASCADE did it.\"\nWrite the text once as a constant and use it in both. `http(...)` sets its own `what`, so spread its result like the scenario `jellyfin-link-without-username` does and set `what` after it. Do not say how to fix it. Change only that file, then run: node --check crew/behaviour/scenarios.cjs\nDo not run git add or git commit: a person reviews and commits.\n"
+  }
+]
