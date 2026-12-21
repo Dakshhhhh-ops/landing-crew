@@ -2,7 +2,7 @@
 
 `node crew/behaviour/run.mjs` runs seerr's real route code against a fresh SQLite database in four variants: production (0.3.31 with sqlite3), old (0.3.31 with better-sqlite3), new (1.1.4, code that compiles) and patched (new plus the fixes below). It compares HTTP responses, errors and final database state.
 
-Run on 19 Dec 2026: 38 scenarios, 31 the same, 7 different.
+Run on 19 Dec 2026: 38 scenarios, 31 the same, 7 different. These are the findings before the crew fixed them. On 21 Dec the crew's final code behaved as expected in all 38; the two marked "left for a human" now answer 400, which a person decided. See [the final check](../README.md#the-final-check).
 
 | Scenario | Where | Old -> new -> patched | Visible to the compiler? |
 |---|---|---|---|
@@ -25,5 +25,4 @@ The cause is the driver change that comes with the upgrade, not TypeORM's query 
 - Run with better-sqlite3 13.2.0 from npm. An earlier run the same day used a small stand-in for it and gave the same 7 differences.
 - Only SQLite was run, not Postgres.
 - No silent data corruption and no wrong query results were found in these 38 scenarios.
-- seerr's own test suite has not been completed on 1.1.4.
 - The harness needs a prepared `work/seerr` checkout with both TypeORM versions installed and the codemod output commit.

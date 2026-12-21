@@ -1,0 +1,218 @@
+{
+  "id": "b06",
+  "attempts": 2,
+  "startSha": "719b6ed6137365136e75f91866b291f047509904",
+  "sessionId": "sess_d0f7860f5cb37aa4",
+  "usage": {
+    "input": 530406,
+    "output": 4967,
+    "requests": 30
+  },
+  "sessionUsage": {
+    "id": "sess_d0f7860f5cb37aa4",
+    "input": 530406,
+    "output": 4967,
+    "requests": 30
+  },
+  "lastExit": {
+    "exit": 1,
+    "classification": "incomplete"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "incomplete"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_d0f7860f5cb37aa4",
+    "changedFiles": [],
+    "usage": {
+      "input": 530406,
+      "output": 4967,
+      "requests": 30
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "sonar-judge2/b06/6",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "removed lines from an existing test file: server/lib/scanners/plex/plex.test.ts; only add to it",
+        "edited a file outside the batch: server/lib/scanners/plex/plex.test.ts",
+        "tsc: 2 errors: server/lib/scanners/plex/plex.test.ts(817,1): error TS1128: Declaration or statement expected.\r | server/lib/scanners/plex/plex.test.ts(817,2): error TS1128: Declaration or statement expected.\r",
+        "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\landing-crew\\work\\scan-develop\\server\\lib\\scanners\\plex\\plex.test.ts\n  817:0  error  Parsing error: Declaration or statement expected\n\n✖ 1 problem (1 error, 0 warnings)"
+      ],
+      "tscErrors": 2,
+      "deprecatedLeft": 0,
+      "tests": null
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/lib/scanners/plex/plex.test.ts",
+        "server/routes/auth.test.ts",
+        "server/routes/blocklist.test.ts",
+        "server/routes/issue.test.ts",
+        "server/routes/media.test.ts",
+        "server/routes/mediaInfo.test.ts",
+        "server/routes/request.test.ts",
+        "server/routes/user/index.test.ts",
+        "server/routes/user/usersettings.test.ts"
+      ],
+      "exit": 0
+    }
+  },
+  "baseSha": "719b6ed6137365136e75f91866b291f047509904",
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "SonarQube quality gate failed: new_coverage 4.8 (limit 80)"
+    ]
+  },
+  "scan": {
+    "id": "sonar-judge2/b06/4",
+    "sonar": {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 4.8 (limit 80)",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "ERROR",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "4.8"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "issues": [],
+      "analysisId": "2d6b2c79-0c4f-465b-9e18-f850103cb384",
+      "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=7",
+      "rounds": 0
+    }
+  },
+  "gateHistory": [
+    {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 4.8 (limit 80)",
+      "issues": [],
+      "analysisId": "2d6b2c79-0c4f-465b-9e18-f850103cb384"
+    }
+  ],
+  "repaired": {
+    "id": "sonar-judge2/b06/5",
+    "ok": true
+  },
+  "sonar": {
+    "status": "ERROR",
+    "reason": "quality gate failed: new_coverage 4.8 (limit 80)",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "ERROR",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "4.8"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "2d6b2c79-0c4f-465b-9e18-f850103cb384",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=7",
+    "rounds": 1
+  }
+}

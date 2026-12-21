@@ -1,0 +1,42 @@
+{
+  "unit": "SonarQube bug",
+  "intro": "SonarQube reports these bugs in this repository. Fix each one at its cause:",
+  "subject": "fix(server): repair",
+  "hits": [
+    {
+      "id": "AaKOtdnOJ7EgO8WEj0Os",
+      "file": "server/lib/email/openpgpEncrypt.ts",
+      "line": 40,
+      "symbol": "typescript:S6544",
+      "problem": "Promise-returning method provided where a void return was expected by extended/implemented type 'Transform'."
+    },
+    {
+      "id": "AaKOtdnMJ7EgO8WEj0Or",
+      "file": "server/lib/imageproxy.ts",
+      "line": 74,
+      "symbol": "typescript:S1751",
+      "problem": "Invalid loop. Its body allows only one iteration."
+    },
+    {
+      "id": "AaKOtdm-J7EgO8WEj0Om",
+      "file": "server/lib/notifications/index.ts",
+      "line": 111,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdnTJ7EgO8WEj0O3",
+      "file": "server/lib/refreshToken.ts",
+      "line": 31,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdnGJ7EgO8WEj0Oo",
+      "file": "server/lib/scanners/plex/index.ts",
+      "line": 311,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    }
+  ]
+}

@@ -8,21 +8,21 @@ Dependency bots open upgrade PRs. Landing Crew finishes them overnight: it migra
 2. **The crew:** Tirion writes every fix. Omega runs the night and the handoffs. SonarQube scans the PR after every landed batch.
 3. **The run:** [6 hours without a stop](#the-6-hour-run), then more. 27 of 29 batches landed and 18 of the 29 were sent back at least once first.
 4. **The catch:** it compares the app's answers before and after the upgrade, and found a bug that compiles fine: a 412 that turned into a 409.
-5. **What is left:** 2 batches were refused and 3 behaviour differences are open. The report says NOT READY, and a person decides.
+5. **The finish:** that run ended NOT READY. [Shift 3](#shift-3-finishing-the-upgrade) fixed what was left. The final code passes [every check in a clean copy](#the-final-check), and a person still has to review and merge it.
 
-A bot such as Renovate opens a major-version PR and, where an admin allows it, can run your codemod before committing. It does not decide how to fix the code a codemod misses, and it leaves checking behaviour to your CI. So the PR goes red and waits. That waiting PR is where this crew starts.
+A bot such as Renovate can open that PR and run a codemod, but it does not fix what the codemod misses. The PR goes red and waits. That is where this crew starts.
 
-First target: [seerr-team/seerr#3660](https://github.com/seerr-team/seerr/pull/3660), TypeORM 0.3.31 to 1.1.4. On that upgrade seerr has 76 TypeScript errors in 18 files. All work happens in a fork, never upstream.
+First target: [seerr-team/seerr#3660](https://github.com/seerr-team/seerr/pull/3660), TypeORM 0.3.31 to 1.1.4, with 76 TypeScript errors in 18 files. All work happens in a fork, never upstream.
 
 ![The morning comic of the deprecations night: nine batches, each one a panel of real handoffs from Scout to Tirion, the Verifier, the Lander and the Gate](runs/shift2-deprecations/morning-comic.svg)
 
-The morning report comes with a comic of the night, drawn by code from the real handoffs: one panel per batch, and a stamp for what happened to it. This is the deprecations night of the 6-hour shift. Two batches were sent back to Tirion for missing tests and landed after one repair. The [behaviour night](runs/shift2-behaviour/morning-comic.svg) shows a refused batch. We added the comic after the 6-hour run, so the shift2 reports are still the originals and their comics were drawn afterwards from the same logs.
+A comic of the deprecations night, drawn by code from the real handoffs, one panel per batch. The [behaviour night](runs/shift2-behaviour/morning-comic.svg) shows a refused batch. The comic was added after the 6-hour run, so these two were drawn later from the same logs.
 
 ## What it found
 
 Adding a title that is already blocklisted used to answer "Item already blocklisted" (412). After the upgrade it answers "Something wrong" (409). The code compiles in both cases. The new database driver that TypeORM 1.x requires reports errors in a different shape, so seerr's check for duplicates stops matching.
 
-Landing Crew runs seerr's own routes on both versions and compares the answers: 38 scenarios, 7 differences. The comparison uses fixes we wrote by hand, to prove the cause. Having Tirion fix them is phase 4 of the [shift](#a-whole-shift). In the [6-hour run](#the-6-hour-run) its own fix brought the blocklist answer back to 412 and landed. Details and limits: [docs/behaviour-findings.md](docs/behaviour-findings.md).
+Landing Crew runs seerr's own routes on both versions and compares the answers: 38 scenarios, 7 differences. The comparison uses fixes we wrote by hand, to prove the cause. Having Tirion fix them is phase 4 of the [shift](#a-whole-shift). In the [6-hour run](#the-6-hour-run) its own fix brought the blocklist answer back to 412 and landed. [Shift 3](#shift-3-finishing-the-upgrade) fixed the rest. Details and limits: [docs/behaviour-findings.md](docs/behaviour-findings.md).
 
 ## The crew
 
@@ -45,17 +45,17 @@ flowchart LR
 |---|---|
 | Scout | Finds work with the target's own type checker: deprecated uses before the upgrade, compile errors after it, then scenarios that behave differently, then bugs SonarQube already reports. It sees deprecated type aliases that SonarQube rule S1874 does not (72 uses against 8 expected in seerr). |
 | Migrator | Sends one small batch to `tirion --prompt`. Its session id is saved as soon as Tirion prints it. |
-| Verifier | Checks that only allowed files changed and that nothing was silenced (`eslint-disable`, `@ts-ignore`, `NOSONAR`, `any`, skipped tests). Then it runs `tsc`, ESLint, the Scout again, and every test that imports a changed file. If more than 20% of the changed lines are not run by any test, Tirion has to add one. |
+| Verifier | Checks that only allowed files changed and that nothing was silenced (`eslint-disable`, `@ts-ignore`, `NOSONAR`, `any`, skipped tests, TypeORM's check for missing search values). Then it runs `tsc`, ESLint, the Scout again, and every test that imports a changed file. If more than 20% of the changed lines are not run by any test, Tirion has to add one. |
 | Lander | One commit per batch, with the Tirion session id in the message. |
-| Gate | Scans the PR with SonarQube. Findings go back to the same Tirion session and the result is scanned again. A batch that still fails is reverted. |
+| Gate | Scans the PR with SonarQube. Findings go back to the same Tirion session and the result is scanned again. A batch that still fails is reverted. A scan that does not finish is repeated, 3 scans at most; then the night stops instead of counting it as passed. |
 | Herald | Writes the [morning report](#the-morning-report) from the logs. Fixed rules decide the verdict. |
 
 ### Handoffs
 
-Work moves between roles as deliveries in the mailbox, including what is sent back for repair and the last handoff to a person. A role has to claim and acknowledge a delivery before it starts, and its answer is the next delivery. Each one carries the batch, the Tirion session, and the evidence: commit, failed checks or SonarQube issue keys. In the log it is one line:
+Work moves between roles as deliveries in the mailbox, including what is sent back for repair and the last handoff to a person. A role has to claim and acknowledge a delivery before it starts, and its answer is the next delivery. Each one carries the batch, the Tirion session, and the evidence: commit, failed checks or SonarQube issue keys. In the log it is one line, here from [sonar-judge2](runs/sonar-judge2/log.jsonl):
 
 ```
-handoff gate -> migrator b03: 2 SonarQube issues: ...
+handoff gate -> migrator b02: 0 SonarQube issues, failed condition new_coverage 30.0 (limit 80)
 ```
 
 The id of an answer follows from the id it answers, so a restarted night can see which work is already done and never sends, commits or pays for it twice. The morning report ends with the whole chain. To take over a night: `node crew/handoffs.mjs accept runs/<night>`.
@@ -72,7 +72,7 @@ The id of an answer follows from the id it answers, so a restarted night can see
 | A trace of the whole night | Omega `FileTraceSink`, in `runs/<night>/trace.json` |
 | Our own code | The roles' rules, the stall rule for Tirion's provider retries, the spend cap, the locks |
 
-The morning report counts what resuming saved (added after shift2, so its numbers here come from the same counter run on its logs): how many times Omega resumed the night, how many finished steps it skipped, and how many Tirion calls or commits were repeated. In shift2, Omega resumed the nights 11 times and skipped 360 finished steps; 2 Tirion calls cut off by a kill were resumed in their own sessions, and 0 calls or commits were repeated. Details, with line numbers: [docs/omega.md](docs/omega.md).
+The morning report counts what resuming saved. Counted afterwards from the shift2 logs, Omega resumed the nights 11 times and skipped 360 finished steps; 2 Tirion calls cut off by a kill were resumed in their own sessions, and 0 calls or commits were repeated. Details, with line numbers: [docs/omega.md](docs/omega.md).
 
 One limit we found: a step that was running at a kill keeps only its `started` record in Omega's journal, even after the resumed night finishes it. Our per-batch journal covers that.
 
@@ -109,7 +109,7 @@ It uses a stand-in for Tirion and kills the crew 16 times: before a claim, after
 
 ## The morning report
 
-The first line is a verdict: `READY FOR REVIEW`, `NOT READY` or `NOTHING LANDED`, with the reason. Next come the decisions that need a person, then what landed, what did not and why, behaviour differences, gate results, and how long it really worked. Anything not measured says "not measured".
+The first line is a verdict: `READY FOR REVIEW`, `NOT READY` or `NOTHING LANDED`, with the reason. Next come the time and cost and three boxes: **Proven**, **Not proven** and **Your decision**. Then what landed, what did not and why, behaviour differences, gate results, and how long it really worked. Anything not measured says "not measured". With `DISCORD_WEBHOOK_URL` set, the boxes are also sent to a Discord channel. The shift2 reports were written before the boxes existed.
 
 An honest bad one: [night0](runs/night0/morning-report.md), where the free model quota ran out.
 
@@ -137,12 +137,11 @@ node --env-file=.env crew/night.mjs \
 
 - It uses the free Gemini Flash tier by default. `--config-set luna` picks a paid Tirion config set, under the cap.
 - Without `--pr-repo` nothing is pushed and the report says that the gate did not run.
-- `--test-files-at-once 4` runs test files side by side. `--parallel 2` lets Tirion edit the next batch in a second checkout while this one is tested; batches still land in order. The shift did not use `--parallel`.
 - `--coverage-judge sonarqube` leaves the coverage rule to SonarQube. A gate that fails on coverage alone then also goes back to Tirion.
+- Tell SonarQube which files are tests, or it counts them as product code: [docs/sonarqube-setup.md](docs/sonarqube-setup.md).
 - `npm run costs -- runs/<night>` shows what a night cost. `node crew/journey.mjs runs/<night>` writes the path of each issue through the crew ([example](docs/journeys/shift2-behaviour.md)).
 - To leave it running overnight: [docs/run-overnight.md](docs/run-overnight.md).
-- Another package needs a short replacement guide in [crew/migrations/](crew/migrations/).
-- All options are at the top of [crew/night.mjs](crew/night.mjs). SonarQube setup: [docs/sonarqube-setup.md](docs/sonarqube-setup.md).
+- Another package needs a short replacement guide in [crew/migrations/](crew/migrations/). All other options are at the top of [crew/night.mjs](crew/night.mjs).
 
 ## A whole shift
 
@@ -182,23 +181,65 @@ What did not work:
 - Four landed batches have no related test: b01 of the behaviour phase, and b05, b13 and b14 of the SonarQube bugs. The type check, ESLint and the full suite cover them, and the reports ask a person to read them.
 - 18 of the 29 batches were sent back at least once, mostly because no test ran the changed lines. Once Tirion deleted lines from an existing test file; the Verifier sent it back.
 
-The same shift had stopped four times before those 6 hours, and none of that time is counted: it died with the terminal that had started it (20 December, about 00:02 IST), we stopped it by hand (04:05), we force-killed it in the middle of a Tirion call to test the watchdog (17:09, running again after 31 seconds), and the whole process tree ended without an error at 17:59, most likely because its console window was closed. It resumed at the next unfinished step each time.
-
-After the 6 hours the crew kept going with the SonarQube-bugs phase, and it stopped seven more times. The watchdog writes a `watchdog:` line for every restart it makes. These restarts have none, because we made them by hand with the same command. The watchdog had died together with the crew. [The log](runs/shift2/night-shift.log) shows each one as "the run before this one died without an exit line":
-
-| Log line | Stopped (UTC, 20 Dec) | What happened | Started again |
-|---|---|---|---|
-| 404 | 20:44, silently | The whole process tree, watchdog included, ended without an error. | 20:57, by hand |
-| 421-425 | 21:56, by us | We stopped it on purpose to switch on side-by-side test files (below). The restart came too soon: Windows was still ending the old night, so the new one refused to start ("already running"). The old `goOn` rule then saved the step as done, and the shift logged "shift finished". We fixed `crew/shift.mjs` so a failed step stays unfinished, added a test, and removed the wrong entry from `shift-state.json` by hand. | 21:56, by hand, and it ended at 21:57 |
-| 426 | | The real restart. | 21:58, by hand |
-| 430 | 21:58, silently | Same as line 404. | 22:08, by hand |
-| 446 | 22:40, silently | Same as line 404. | 22:40, by hand |
-| 467 | 23:12, silently | Same as line 404. | 23:13, by hand |
-| 472 | 23:14, silently | Same as line 404, one minute after that restart. | 23:16, by hand |
-
-We do not know why the whole tree died five times. The first three times we had started `node --test` in another checkout on the same machine seconds before, but the last two came with no tests running, so that is not the cause. Neither is Omega's clean-up of left-over sandbox processes, which works through POSIX process groups and never ends a Windows process tree. The silent stops ended with the restart at 23:16. The next stop, at 00:50 on 21 December (line 550), was a different one with a known cause: Omega ends a workflow after 64 supersteps by default, and 16 batches need 69. That time the watchdog was alive and restarted the shift by itself after 30 seconds. We raised the limit in `crew/night.mjs` before it did. Each time it resumed from its checkpoint and repeated no Tirion call, commit or handoff.
+The shift also stopped 4 times before those 6 hours and 8 times after them. Seven of the later restarts were made by hand, one by the watchdog; the cause of five silent stops is still unknown.
+Every restart resumed from its checkpoint. The full list, with log lines: [docs/shift2-stops.md](docs/shift2-stops.md).
 
 **Side-by-side test files.** seerr's suite took 2,018 s with one test file at a time. With `--test-files-at-once 4` it took 455 s. Each file got its own config folder (`--test-private-dir CONFIG_DIRECTORY`), so files could not share `settings.json`. Both runs passed 351 of 351 tests, and a test-by-test comparison found no difference. See `crew/fast-tests.cjs`.
+
+## Shift 3: finishing the upgrade
+
+[Shift 3](shifts/shift3.json) ran on 21 December 2026, 16:20 to 18:40 IST, to finish what shift2 had left open. It was not an unattended night: it was watched, stopped twice and started again by hand.
+
+| Piece | Result |
+|---|---|
+| An issue without `mediaId` | Landed. Answers 400 with a clear message |
+| Linking Jellyfin without a username | Landed after two repairs. Answers 400 |
+| Deleted requests lost their season ids (2 scenarios) | Landed. TypeORM 1.1 reads `cascade: true` as "also remove", so it now says `['insert', 'update']` |
+| 3 SonarQube bugs in `IssueSubscriber.ts` | Landed after two repairs. All 47 bugs of that phase are now fixed |
+
+The first two were bugs before the upgrade too. We decided that both must answer 400, and [the scenarios](crew/behaviour/scenarios.cjs) name that decision. Reports: [behaviour](runs/shift3-behaviour/morning-report.md), [SonarQube bugs](runs/shift3-sonar-bugs/morning-report.md).
+
+**The crew's own "READY FOR REVIEW" was wrong here.** In the Jellyfin batch, Tirion also set `invalidWhereValuesBehavior` to `ignore` for the whole database, which lets a missing value match any row again.
+
+1. No rule covered that. A review outside the crew noticed it and stopped the crew before it landed, and the Verifier got [a rule for it](https://github.com/Dakshhhhh-ops/landing-crew/pull/2).
+2. With the rule, the Verifier refused the setting and Tirion took it out of the file. But Tirion had already staged it. The Verifier looked at the files and the Lander committed what was staged, so the setting landed in `3ac11dd3`.
+3. The review of the final diff found it, and it was removed by hand (`8a328633`). The Verifier now clears the staged copy first, so it checks [exactly what gets committed](https://github.com/Dakshhhhh-ops/landing-crew/pull/3). The new test fails without that line.
+
+No other forbidden line is in the upgrade's 53 changed files. The logs and reports of the shift are unchanged.
+
+SonarQube passed all four batches at the first scan, so in this shift it never sent work back. `--coverage-judge sonarqube` was on.
+
+### The final check
+
+Because the shift had checked some work with that setting on, everything ran again on the final commit `8a328633`, in a fresh clone:
+
+| Check | Result |
+|---|---|
+| TypeScript | 0 errors |
+| ESLint on the changed files | 0 errors, 2 warnings |
+| seerr's whole test suite | 378 of 378 passed |
+| Behaviour, before and after the upgrade | 38 of 38 scenarios as expected; 2 of them are the decided 400s |
+| A filled 0.3 database opened with 1.1 | 14 of 14 tables the same, 8 of 8 queries the same, no migration needed |
+| SonarQube, the whole PR | passed: 0 issues, 96.7% coverage on new code |
+
+The raw output is in [runs/final-check/](runs/final-check/). Run the database check yourself with `node crew/behaviour/database-check.mjs <repo on 0.3> <repo on 1.1> <out.json>`.
+
+### Ten planted bugs: 7 caught
+
+To see where the checks are blind, we put ten bugs we chose beforehand into the final code, one at a time. The behaviour comparison caught 6, and for 4 of those nothing else noticed. SonarQube caught 1 that nothing else saw. seerr's own related tests caught none.
+
+Three got past everything: a missing owner check (a security hole: anyone who may create issues can edit other people's comments), a wrong field in a notification, and a copy-paste mistake in a default. The full table is in [runs/planted-bugs/](runs/planted-bugs/). Ten hand-made bugs are not a detection rate.
+
+## When SonarQube says no
+
+In the upgrade, the Verifier caught problems before SonarQube saw them. To see SonarQube reject real work, we ran small nights on real SonarQube bugs in seerr's `develop` branch, with `--coverage-judge sonarqube`. No fault was planted. The upgrade PR already fixes the same bugs, so this was a test of the loop, not new work.
+
+| Night | Result |
+|---|---|
+| [sonar-judge](runs/sonar-judge/morning-report.md) | The Verifier refused the only batch after two repairs. SonarQube never judged it. |
+| [sonar-judge2](runs/sonar-judge2/morning-report.md) | 1 of 6 batches landed. SonarQube rejected four others for untested code, and every one was taken out again. |
+
+The closest was b05. The same Tirion session repaired it twice and coverage went from 4.5% to 37.5%, still under the limit of 80%. That night also showed three gaps in our own code, [fixed since](https://github.com/Dakshhhhh-ops/landing-crew/pull/7): a repair the Verifier refused was the last one, the repair request did not name the untested lines, and the report counts b05's repairs as "committed twice". We stopped the night by hand twice to load [another fix](https://github.com/Dakshhhhh-ops/landing-crew/pull/6): the first restart still ran the old code, so b02 was judged without it.
 
 ## Logs
 
@@ -206,15 +247,17 @@ Everything in [runs/](runs/) is raw output, failures included.
 
 | Run | What happened |
 |---|---|
-| [night0](runs/night0/) | Free quota ran out. Nothing landed. |
-| [night1](runs/night1/) | First batch verified, then seerr's interactive commit prompt stopped the night. |
+| [night0](runs/night0/), [night1](runs/night1/) | Free quota ran out; then seerr's interactive commit prompt stopped the night. |
 | [night2](runs/night2/) | Full loop with real SonarQube scans, including the force-kill above. |
-| [trial1](runs/trial1/) | One batch landed. One was refused: we told Tirion to add tests and, in the same message, to edit only another file. It pointed out the conflict. Stopped by hand to fix that. |
-| [trial2](runs/trial2/) | The refused batch again. Tirion added the tests, but SonarQube sent it back at 47.8% coverage, partly because we had not uploaded the coverage of the earlier batch. Fixed since. |
-| [shift1](runs/shift1/) | Stopped by hand after 47 minutes: coverage of TypeScript was counted on the wrong lines, so good work was refused. Fixed since. |
-| [rehearsal](runs/rehearsal/) | The later phases on a free model. The daily quota ran out, so the batch was deferred. |
-| [rehearsal2](runs/rehearsal2/), [rehearsal3](runs/rehearsal3/) | A short practice without SonarQube, on a base where a script had already converted most old calls. Tirion fixed the 7 remaining compile errors and seerr's whole test suite passed on TypeORM 1.1.4, with the blocklist bug still in it. Then it tried that bug: see [What it found](#what-it-found). |
+| [trial1](runs/trial1/), [trial2](runs/trial2/) | One batch was refused because our prompt contradicted itself. On the second try SonarQube sent it back at 47.8% coverage. |
+| [shift1](runs/shift1/) | Stopped by hand after 47 minutes: we counted coverage on the wrong lines, so good work was refused. Fixed since. |
+| [rehearsal](runs/rehearsal/), [2](runs/rehearsal2/), [3](runs/rehearsal3/) | Practice for the later phases, without SonarQube. |
 | [shift2](runs/shift2/) | [The 6-hour run](#the-6-hour-run), with the stops before it. One folder for each phase: `runs/shift2-*`. |
+| [shift3](runs/shift3/) | [Finishing the upgrade](#shift-3-finishing-the-upgrade). Watched, and restarted by hand twice. |
+| [sonar-judge](runs/sonar-judge/), [2](runs/sonar-judge2/) | [Small nights](#when-sonarqube-says-no) to see SonarQube reject real work. |
+| [planted-bugs](runs/planted-bugs/) | Not a night: [ten bugs planted on purpose](#ten-planted-bugs-7-caught). |
+| [final-check](runs/final-check/) | Not a night: every check again on the final commit, in a fresh clone. |
+| [tirion-build](runs/tirion-build/) | The Tirion sessions that changed Landing Crew itself, from 21 December. |
 
 ## Limits
 
@@ -227,11 +270,12 @@ Everything in [runs/](runs/) is raw output, failures included.
 
 | Tool | Version | What it does here |
 |---|---|---|
-| [Tirion](https://www.tirioncode.com/) by Sonar | 0.5.0 | The Migrator: the only model-driven role, and the only thing that edits seerr. |
+| [Tirion](https://www.tirioncode.com/) by Sonar | 0.5.0 | The Migrator: the only model-driven role. It wrote every seerr fix; one setting it had added was [taken out by hand](#shift-3-finishing-the-upgrade). It also wrote most of the changes to Landing Crew's own code since 21 December ([sessions](runs/tirion-build/)). |
 | [Omega](https://github.com/future-agi/omega) by Future AGI | `@future-agi/omega-core` 1.4.2 | The workflow, checkpoints, tool journal, mailbox, worker supervisor, sandbox that starts Tirion, and trace. |
 | [SonarQube Cloud](https://sonarcloud.io/) | | The Gate: a PR scan after every landed batch; also the source of the bugs phase. |
-| OpenAI gpt-6-luna | | The model Tirion used in the shifts, behind a hard spending cap (`crew/providers.mjs`). |
-| Google Gemini (free tier) | gemini-3.6-flash | Tirion's fallback model. |
+| OpenAI gpt-6-luna | | The model Tirion used in shift2, behind a hard spending cap (`crew/providers.mjs`). |
+| Google Gemini (free tier) | gemini-3.6-flash in shift2; mostly gemini-3.5-flash-lite in shift3 | Tirion's fallback model in shift2, its only one in shift3. Google often answered with gemini-3.5-flash-lite when another model was asked for; `served_model` in each `*.tirion.json` says which one answered. |
+| Claude Code | | Wrote most of Landing Crew's own code until 21 December 2026. Since then it writes the prompts for Tirion, reviews and tests what comes back, makes small edits and writes the docs. It also watched shift 3 and the small SonarQube nights, stopped and restarted them, and found and removed the [unsafe setting](#shift-3-finishing-the-upgrade). |
 | Node.js, pnpm, TypeScript, ESLint, git, GitHub CLI | Node 24 | The checks the Verifier runs, and the commits and PR. |
 
 ## License
