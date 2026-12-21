@@ -1,10 +1,10 @@
-// Creates or reads a file-backed seerr database: node database-child.cjs <variant> <seerr repo> <create|read> <out.json>
+// Creates or reads a file-backed seerr database: node database-child.cjs <variant> <seerr repo> <create|read|time> <out.json>
 const fs = require('node:fs');
 const path = require('node:path');
 const { insideProject } = require('../paths.cjs');
 const [, , name, repoArg, action, outArg] = process.argv;
-if (!name || !repoArg || !['create', 'read'].includes(action) || !outArg) {
-  throw new Error('usage: node database-child.cjs <variant> <seerr repo> <create|read> <out.json>');
+if (!name || !repoArg || !['create', 'read', 'time'].includes(action) || !outArg) {
+  throw new Error('usage: node database-child.cjs <variant> <seerr repo> <create|read|time> <out.json>');
 }
 const repo = insideProject(repoArg);
 const out = insideProject(outArg);
@@ -70,33 +70,47 @@ const { seerr, files } = require('./loader.cjs')(name, repo);
         .select(`${alias}.status`, 'status').addSelect('COUNT(*)', 'count')
         .groupBy(`${alias}.status`).orderBy(`${alias}.status`, 'ASC').getRawMany();
 
-      result.queries = {
-        usersWithSettings: await userRepository.find({ relations: { settings: true }, order: { id: 'ASC' } }),
-        mediaWithRequestsAndSeasons: await mediaRepository.find({
+      const queries = {
+        usersWithSettings: () => userRepository.find({ relations: { settings: true }, order: { id: 'ASC' } }),
+        mediaWithRequestsAndSeasons: () => mediaRepository.find({
           relations: { requests: true, seasons: true }, order: { id: 'ASC' }, take: 8,
         }),
-        requestsModifiedPage: await requestRepository.createQueryBuilder('request')
+        requestsModifiedPage: () => requestRepository.createQueryBuilder('request')
           .leftJoinAndSelect('request.requestedBy', 'requestedBy')
           .leftJoinAndSelect('request.modifiedBy', 'modifiedBy')
           .leftJoinAndSelect('request.media', 'media')
           .leftJoinAndSelect('request.seasons', 'seasons')
           .orderBy('request.updatedAt', 'DESC').addOrderBy('request.id', 'ASC')
           .take(5).skip(1).getManyAndCount(),
-        issuesWithComments: await issueRepository.createQueryBuilder('issue')
+        issuesWithComments: () => issueRepository.createQueryBuilder('issue')
           .leftJoinAndSelect('issue.createdBy', 'createdBy')
           .leftJoinAndSelect('issue.media', 'media')
           .leftJoinAndSelect('issue.modifiedBy', 'modifiedBy')
           .leftJoinAndSelect('issue.comments', 'comments')
           .orderBy('issue.updatedAt', 'DESC').take(10).getManyAndCount(),
-        blocklistWithNullUser: await blocklistRepository.createQueryBuilder('blocklist')
+        blocklistWithNullUser: () => blocklistRepository.createQueryBuilder('blocklist')
           .leftJoinAndSelect('blocklist.user', 'user').where('user.id IS NULL')
           .orderBy('blocklist.createdAt', 'DESC').take(10).getManyAndCount(),
-        mediaCountsByStatus: await statusCounts(mediaRepository, 'media'),
-        requestCountsByStatus: await statusCounts(requestRepository, 'request'),
-        watchlistWithRelations: await watchlistRepository.find({
+        mediaCountsByStatus: () => statusCounts(mediaRepository, 'media'),
+        requestCountsByStatus: () => statusCounts(requestRepository, 'request'),
+        watchlistWithRelations: () => watchlistRepository.find({
           relations: { requestedBy: true, media: true }, order: { id: 'ASC' }, take: 10,
         }),
       };
+      result.queries = {};
+      for (const [name, query] of Object.entries(queries)) result.queries[name] = await query();
+      if (action === 'time') {
+        result.milliseconds = {};
+        for (const [name, query] of Object.entries(queries)) {
+          for (let i = 0; i < 20; i++) await query(); // warm-up, not counted
+          result.milliseconds[name] = [];
+          for (let i = 0; i < 100; i++) {
+            const start = performance.now();
+            await query();
+            result.milliseconds[name].push(performance.now() - start);
+          }
+        }
+      }
     }
   } finally {
     if (dataSource.isInitialized) await dataSource.destroy();

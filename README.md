@@ -1,6 +1,8 @@
 # Landing Crew
 
-Dependency bots open upgrade PRs. Landing Crew finishes them overnight: it migrates the code, catches behaviour that changed without a compile error, checks every change before it lands, and leaves one PR and a report to read in the morning.
+**Landing Crew finishes the breaking upgrades that survive the codemod, the compiler and the tests.** Dependency bots open upgrade PRs and leave them red. This crew migrates the code overnight, compares the app's answers before and after, checks every change before it lands, and leaves one PR and a report to read in the morning.
+
+Evidence: [built with Tirion](docs/built-with-tirion.md) · [SonarQube rejections and repairs](docs/sonar-repair-evidence.md) · [recovery after a kill](docs/recovery-evidence.md) · [the same upgrade, three ways](docs/migration-verification.md) · [migration certificate with a replay of the nights](https://dakshhhhh-ops.github.io/landing-crew/certificate/)
 
 **In five lines**
 
@@ -46,7 +48,7 @@ flowchart LR
   V -- rejected, max 2 repairs --> M
   V -- passed --> L[Lander<br/>commits]
   L --> Q{Gate<br/>SonarQube on the PR}
-  Q -- findings, max 2 repairs --> M
+  Q -- findings, max 2 repairs,<br/>4 while coverage rises --> M
   Q -- still failing: revert --> H[Herald<br/>morning report]
   Q -- passed --> H
   H --> P([A person])
@@ -58,7 +60,7 @@ flowchart LR
 | Migrator | Sends one small batch to `tirion --prompt`. Its session id is saved as soon as Tirion prints it. |
 | Verifier | Checks that only allowed files changed and that nothing was silenced (`eslint-disable`, `@ts-ignore`, `NOSONAR`, `any`, skipped tests, TypeORM's check for missing search values). Then it runs `tsc`, ESLint, the Scout again, and every test that imports a changed file. If more than 20% of the changed lines are not run by any test, Tirion has to add one. |
 | Lander | One commit per batch, with the Tirion session id in the message. |
-| Gate | Scans the PR with SonarQube. Findings go back to the same Tirion session and the result is scanned again. A batch that still fails is reverted. A scan that does not finish is repeated, 3 scans at most; then the night stops instead of counting it as passed. |
+| Gate | Scans the PR with SonarQube. Findings go back to the same Tirion session and the result is scanned again, at most twice; up to four times when untested code is all that is left and the last repair raised the coverage. A batch that still fails is reverted. A scan that does not finish is repeated, 3 scans at most; then the night stops instead of counting it as passed. |
 | Herald | Writes the [morning report](#the-morning-report) from the logs. Fixed rules decide the verdict. |
 
 ### Handoffs
@@ -246,7 +248,7 @@ Because the shift had checked some work with that setting on, everything ran aga
 | TypeScript | 0 errors |
 | ESLint on the changed files | 0 errors, 2 warnings |
 | seerr's whole test suite | 378 of 378 passed |
-| Behaviour, before and after the upgrade | 38 of 38 scenarios as expected; 2 of them are the decided 400s |
+| Behaviour, before and after the upgrade | 35 of 38 scenarios the same; 2 answer 400 because a person decided it; 1 still differs, a constructed case that no seerr code does |
 | A filled 0.3 database opened with 1.1 | 14 of 14 tables the same, 8 of 8 queries the same, no migration needed |
 | SonarQube, the whole PR | passed: 0 issues, 96.7% coverage on new code |
 

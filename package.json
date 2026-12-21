@@ -6,10 +6,11 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "test": "node --test --test-concurrency=1 crew/comic.test.mjs crew/costs.test.mjs crew/coverage.test.mjs crew/discord.test.mjs crew/fast-tests.test.mjs crew/guard.test.mjs crew/journey.test.mjs crew/network.test.mjs crew/report.test.mjs crew/scout-deprecations.test.mjs crew/scout-sonar.test.mjs crew/scout-tsc.test.mjs crew/shift.test.mjs crew/sonar-external.test.mjs crew/sonar-gate.test.mjs crew/trace.test.mjs crew/behaviour/*.test.mjs evaluation/planted-bugs.test.mjs evaluation/check-claims.test.mjs && node --test --test-name-pattern=\"night killed mid-batch\" crew/night.test.mjs",
+    "test": "node --test --test-concurrency=1 crew/certificate.test.mjs crew/comic.test.mjs crew/costs.test.mjs crew/coverage.test.mjs crew/discord.test.mjs crew/fast-tests.test.mjs crew/guard.test.mjs crew/journey.test.mjs crew/network.test.mjs crew/report.test.mjs crew/scout-deprecations.test.mjs crew/scout-sonar.test.mjs crew/scout-tsc.test.mjs crew/shift.test.mjs crew/sonar-external.test.mjs crew/sonar-gate.test.mjs crew/trace.test.mjs crew/behaviour/*.test.mjs evaluation/planted-bugs.test.mjs evaluation/check-claims.test.mjs && node --test --test-name-pattern=\"night killed mid-batch\" crew/night.test.mjs",
     "costs": "node crew/costs.mjs",
     "plug-test": "node --test --test-concurrency=1 --test-reporter=spec --test-name-pattern=\"^plug\" crew/night.test.mjs crew/shift.test.mjs",
     "check-claims": "node evaluation/check-claims.mjs",
+    "certificate": "node crew/certificate.mjs",
     "test:all": "node --test --test-concurrency=1 crew/*.test.mjs crew/behaviour/*.test.mjs"
   },
   "dependencies": {
