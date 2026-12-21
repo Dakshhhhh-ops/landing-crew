@@ -19,7 +19,9 @@
 //     [--models gemini-a-flash,gemini-b-flash] [--config-set luna] [--wait-for-quota] [--max-night-requests N] \
 //     [--pr-repo <you>/<fork> --pr-base develop --push-remote fork] [--lint "<command, gets the changed files>"] [--coverage "<test args with {file}>"] \
 //     [--repo-url https://github.com/<you>/<fork>] [--max-crashes 3] [--retry-backoff 30] [--retry-stall 120] [--scan-retry-wait 60] \
-//     [--test-files-at-once 4 [--test-private-dir CONFIG_DIRECTORY]] [--parallel 2] [--skeptic <the project before the upgrade>]
+//     [--test-files-at-once 4 [--test-private-dir CONFIG_DIRECTORY]] [--parallel 2] [--test-limit 2700] \
+//     [--skeptic <the project before the upgrade>]
+// --test-limit: seconds the related tests of one batch may run before they are stopped (default 45 minutes).
 // --models: free models, tried in order. --config-set: a paid Tirion config set, tried before them, under the
 // project's spend cap; on its own it has no free fallback.
 // --test-files-at-once: run a node:test repo's test files side by side (crew/fast-tests.cjs); --test-private-dir names the
@@ -35,7 +37,7 @@
 // repo, opened by the crew (or given with --pr <number>). Needs SONAR_TOKEN, SONAR_PROJECT_KEY and SONAR_ORGANIZATION.
 // Env: TIRION_CMD (default "tirion"; "|" separates a program from its leading args),
 //      LANDING_CREW_SPEND_FILE (default ~/.landing-crew-spend.json), SKEPTIC_CMD (default node crew/behaviour/skeptic.mjs)
-import { spawn, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, parse, relative, resolve, sep } from 'node:path';
@@ -61,12 +63,13 @@ import {
 import { addedLines, changedLineCoverage, currentRecords } from './coverage.mjs';
 import { renderComic } from './comic.mjs';
 import { downgrades, guardReasons, onlyLoaded, proofVerdict, testsFailed } from './guards.mjs';
+import { runLimited, runLimitedSync } from './limit.mjs';
 import { Mailbox } from './handoffs.mjs';
 import { alive, takeLock } from './lock.mjs';
 import { waitForNetwork } from './network.mjs';
 import { classify, ledgerEntries, providerState, reserve, routesOf, settle } from './providers.mjs';
 import { nightCost } from './costs.mjs';
-import { renderReport } from './report.mjs';
+import { impactFor, renderReport } from './report.mjs';
 import { discordMessage, sendToDiscord } from './discord.mjs';
 import { toSonar } from './sonar-external.mjs';
 import { nightTrace } from './trace.mjs';
@@ -109,6 +112,7 @@ export function parseArgs(argv) {
     // crew (default): the Verifier refuses changed lines no test runs. sonarqube: the lcov still goes to SonarQube, whose new-code coverage condition is then the only judge
     coverageJudge: a['coverage-judge'] ?? 'crew',
     testFilesAtOnce: num('test-files-at-once', 1),
+    testLimit: num('test-limit', COMMAND_LIMIT / 1000) * 1000,
     parallel: num('parallel', 1),
     testPrivateDir: a['test-private-dir'],
     coverageFrom: (a['coverage-from'] ?? '').split(',').filter(Boolean).map((night) => resolve(a.runs ?? join(HERE, '..', 'runs'), night)),
@@ -152,28 +156,14 @@ const withoutSecrets = () => Object.fromEntries(Object.entries(process.env).filt
 // A hung test must not hang the night: seerr's whole suite takes minutes, so nothing honest needs this long.
 const COMMAND_LIMIT = 45 * 60_000;
 const PROOF_LIMIT = 10 * 60_000;
+// Through crew/limit.mjs, so a stop at the limit ends what the command started too, not only its shell.
 export const sh = (cmd, cwd, limit = COMMAND_LIMIT, env = {}) => {
-  const r = spawnSync(cmd, { cwd, shell: true, env: { ...withoutSecrets(), ...env }, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, timeout: limit });
-  const stopped = r.error?.code === 'ETIMEDOUT' ? `\nstopped: still running after ${Math.round(limit / 1000)} s` : '';
-  // out = stdout only (git file lists); all = stdout + stderr (tool output to scan)
-  return { code: r.status, out: r.stdout ?? '', all: `${r.stdout ?? ''}${r.stderr ?? ''}${stopped}` };
+  const r = runLimitedSync(cmd, cwd, limit, { ...withoutSecrets(), ...env });
+  // out = stdout only (git file lists); all = stdout + stderr (tool output to scan); a command that could not start or died by a signal: 1
+  return { code: r.stopped ? null : r.code ?? 1, out: r.out, all: r.all, stopped: r.stopped };
 };
 // The same as sh, without blocking: with --parallel, Tirion's lane must keep running while the tests do.
-export const shAsync = (cmd, cwd, limit = COMMAND_LIMIT, env = {}) => new Promise((done) => {
-  const child = spawn(cmd, { cwd, shell: true, env: { ...withoutSecrets(), ...env } });
-  let out = '';
-  let err = '';
-  child.stdout.setEncoding('utf8').on('data', (d) => { out += d; });
-  child.stderr.setEncoding('utf8').on('data', (d) => { err += d; });
-  const finish = (code, stopped = '') => { clearTimeout(timer); done({ code, out, all: `${out}${err}${stopped}` }); };
-  const timer = setTimeout(() => {
-    if (process.platform === 'win32') spawnSync(join(process.env.SystemRoot, 'System32', 'taskkill.exe'), ['/pid', String(child.pid), '/T', '/F']);
-    else child.kill('SIGKILL');
-    finish(null, `\nstopped: still running after ${Math.round(limit / 1000)} s`);
-  }, limit);
-  child.on('error', () => finish(null));
-  child.on('close', (code) => finish(code));
-});
+export const shAsync = (cmd, cwd, limit = COMMAND_LIMIT, env = {}) => runLimited(cmd, cwd, limit, { ...withoutSecrets(), ...env });
 const shFor = (cfg) => (cfg.parallel > 1 ? shAsync : sh);
 const git = (cfg, args) => sh(`git ${args}`, cfg.repo);
 const list = (cfg, args) => git(cfg, args).out.split('\n').map((s) => s.trim()).filter(Boolean);
@@ -321,7 +311,7 @@ export async function migrate(cfg, batchId) {
   const j = readJournal(cfg, batchId);
   // Landed as deferred means an earlier pass gave up on it: this pass starts the batch over.
   if (j.landed?.status === 'deferred') {
-    for (const k of ['migrated', 'verified', 'landed', 'sessionId', 'crashes', 'lastExit', 'repairReasons', 'startSha', 'checked', 'patch', 'adopted']) delete j[k];
+    for (const k of ['migrated', 'verified', 'landed', 'sessionId', 'crashes', 'lastExit', 'repairReasons', 'startSha', 'checked', 'patch', 'adopted', 'unstableRepairs']) delete j[k];
     saveJournal(cfg, j);
   }
   if (j.migrated) { log(cfg, 'migrate.skip', { batch: batchId, reason: 'already migrated' }); return j.migrated; }
@@ -593,6 +583,8 @@ export async function verifier(cfg, batchId, work, d) {
   const { ok, reasons, tests } = await check(cfg, batchId, d.id, { repairing });
   if (ok) return { to: 'lander', text: `checks passed${tests?.files.length ? `, ${tests.files.length} test file${tests.files.length === 1 ? '' : 's'} run` : ', no related tests'}`, ok, repair: repairing, session };
   const what = `${reasons.length} check${reasons.length === 1 ? '' : 's'} failed: ${reasons.join('; ')}`;
+  // tests that did not finish say nothing about the change: no repair round is spent on them
+  if (tests?.unfinished) return repairing ? { to: 'gate', text: `repair rejected, ${what}`, reasons, session } : { to: 'lander', text: `refused, ${what}`, reasons, session };
   if (repairing) {
     const repairs = await repairsSinceLanding(cfg, batchId);
     return repairs < MAX_REPAIRS
@@ -614,6 +606,33 @@ const repairPrompt = (cfg, reasons, batch) => [
   'Undo any change you made outside that scope. Fix the cause and keep behaviour exactly the same. Never add eslint-disable, @ts-ignore, @ts-expect-error, NOSONAR or `any`, never set invalidWhereValuesBehavior to \'ignore\'; never skip, delete or weaken a test assertion.',
   'Do not run builds or linters, and never run a git command that changes anything (add, commit, reset, checkout, restore, stash). The crew verifies and commits your change itself; if you did commit, it has already undone that commit and kept your edits.',
 ].join('\n');
+
+// A test that fails now and then must not send good work back: a failure is run once more on the same tree.
+// If that passes the batch goes on, with the tests on record as unstable; coverage is then from the run that passed.
+// A run stopped at the limit is no verdict on the change (a busy machine), so it is run once more too, and is not unstable.
+async function testsTwiceIfFailed(cfg, batchId, files, cmd, env) {
+  const run = () => shFor(cfg)(cmd, cfg.repo, cfg.testLimit, env);
+  const first = await run();
+  if (!testsFailed(first)) return first;
+  const again = await run();
+  if (testsFailed(again) || first.stopped) return again;
+  log(cfg, 'verify.unstable-tests', { batch: batchId, files });
+  return { ...again, unstable: { unstable: true, firstFailure: `exit ${first.code}: ${first.all.trim().slice(-1500)}` } };
+}
+
+// Tests that failed twice run once more on the code from before the batch, in a worktree of its own like the lane:
+// Tirion's change in the working tree is never touched, so a kill at any moment cannot lose it or leave the old code in place.
+async function failedBefore(cfg, sha, files) {
+  const before = beforeOf(cfg);
+  try { worktreeAt(cfg, before, sha); } catch (error) { return `; could not run them on the code from before this change: ${error.message}`; }
+  const there = new Set(list(cfg, `ls-tree -r --name-only ${sha}`));
+  const old = files.filter((f) => there.has(f)); // test files the batch made are not there
+  if (!old.length) return '';
+  const t = await shFor(cfg)(`${cfg.testCmd} ${old.map((f) => `"${f}"`).join(' ')}`, before.repo, cfg.testLimit, testEnv(cfg));
+  rollback(before); // in case the tests rewrote a tracked file
+  if (t.stopped) return `; on the code from before this change, at ${sha.slice(0, 8)}, they did not finish in time`;
+  return testsFailed(t) ? `; ${old.join(', ')} already failed before this change, at ${sha.slice(0, 8)}` : '';
+}
 
 // The git tree a commit of these files would have, made in an index of its own.
 function treeOf(cfg, files) {
@@ -725,9 +744,9 @@ async function check(cfg, batchId, deliveryId, { repairing }) {
         const coverage = cfg.coverage ? ` ${cfg.coverage.replaceAll('{file}', `"${lcov}"`)}` : '';
         // without source maps, Node reports coverage of TypeScript on the line numbers of the compiled JavaScript
         const maps = cfg.coverage ? { NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ''} --enable-source-maps`.trim() } : {};
-        const t = await shFor(cfg)(`${cfg.testCmd}${coverage} ${testFiles.map((f) => `"${f}"`).join(' ')}`, cfg.repo, COMMAND_LIMIT, { ...maps, ...testEnv(cfg, maps.NODE_OPTIONS) });
-        const failed = testsFailed(t);
-        tests = { files: testFiles, exit: failed ? t.code || 1 : 0 };
+        const t = await testsTwiceIfFailed(cfg, batchId, testFiles, `${cfg.testCmd}${coverage} ${testFiles.map((f) => `"${f}"`).join(' ')}`, { ...maps, ...testEnv(cfg, maps.NODE_OPTIONS) });
+        const failed = testsFailed(t); // a stop at the limit counts here too, so it gets no coverage or proof
+        tests = { files: testFiles, exit: failed ? t.code || 1 : 0, ...t.unstable };
         if (!failed && cfg.coverage && existsSync(lcov)) {
           for (const f of onlyLoaded(readFileSync(lcov, 'utf8'), changed.filter((x) => !isTest(x)))) warnings.push(`${f}: no test calls a function in it; line hits may only come from loading the module`);
         }
@@ -740,7 +759,10 @@ async function check(cfg, batchId, deliveryId, { repairing }) {
           }
         }
         if (!failed && !reasons.length) proof = await provesFix(cfg, changed, repairing ? j.baseSha : 'HEAD');
-        if (failed) reasons.push(`tests failed (exit ${t.code}): ${testFiles.join(', ')}\n${t.all.trim().slice(-1500)}`.trim());
+        if (t.stopped) {
+          tests.unfinished = true;
+          reasons.push(`tests did not finish: stopped twice after ${Math.round(cfg.testLimit / 1000)} s: ${testFiles.join(', ')}. This says nothing about the change; the machine may have been too busy`);
+        } else if (failed) reasons.push(`tests failed (exit ${t.code}): ${testFiles.join(', ')}${await failedBefore(cfg, repairing ? j.baseSha : headSha(cfg), testFiles)}\n${t.all.trim().slice(-1500)}`.trim());
       } else {
         tests = { files: [], exit: null, reason: 'no related tests' };
         log(cfg, 'verify.not-tested', { batch: batchId, reason: tests.reason });
@@ -754,6 +776,7 @@ async function check(cfg, batchId, deliveryId, { repairing }) {
   log(cfg, verified.ok ? 'verify.pass' : 'verify.fail', { batch: batchId, reasons, ...(warnings.length && { warnings }), ...(proof && { proof }) });
   j.checked = { id: deliveryId, result: verified };
   if (!repairing) j.verified = verified;
+  else if (tests?.unstable) (j.unstableRepairs ??= []).push({ files: tests.files, firstFailure: tests.firstFailure }); // a later repair's check replaces j.checked
   saveJournal(cfg, j);
   return verified;
 }
@@ -1112,7 +1135,8 @@ export async function report(cfg) {
     ...(cfg.skeptic && { skeptic: readJson(skepticPath(cfg), undefined) }),
     ...(nightEntries.length ? nightCost(entries, cfg.night) : {}),
   };
-  const render = async () => renderReport({ night: cfg.night, plan, journals, events, meta, handoffs: await box.timeline() });
+  const impact = await impactFor(cfg.repo, cfg.pkg);
+  const render = async () => renderReport({ night: cfg.night, plan, journals, events, meta, impact, handoffs: await box.timeline() });
   const { summary } = await render();
   // The step is the number of handoffs so far, so a repeated report does not hand the same night over twice.
   const step = (await box.all()).filter((d) => d.message.to.id !== 'human').length;
@@ -1134,8 +1158,10 @@ export async function report(cfg) {
 // ---------- --parallel 2: Tirion works on the next batch in a second worktree, the lane ----------
 // The lane is the same night with another checkout: everything but the repo is shared, and what Tirion sets (supervisor) lands on the night.
 const laneOf = (cfg) => (cfg.lane ??= new Proxy(cfg, { get: (night, key) => (key === 'repo' ? `${night.repo}.landing-crew-lane` : night[key]) }));
+// The same for the code from before a batch, where the Verifier runs tests that failed twice: separate, as the lane may be busy.
+const beforeOf = (cfg) => (cfg.before ??= new Proxy(cfg, { get: (night, key) => (key === 'repo' ? `${night.repo}.landing-crew-before` : night[key]) }));
 
-// Put the lane on a commit of the real branch, with nothing of an earlier batch left in it.
+// Put the lane (or another worktree: before, proof) on a commit of the real branch, with nothing of an earlier batch left in it.
 const laneAt = (cfg, sha) => worktreeAt(cfg, laneOf(cfg), sha);
 function worktreeAt(cfg, lane, sha) {
   if (!existsSync(join(lane.repo, '.git'))) {

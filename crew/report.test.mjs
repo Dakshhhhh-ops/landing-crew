@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
 import { test } from 'node:test';
+import { checkRoutes, impactMap } from './impact.mjs';
 import { renderReport, resumeStats } from './report.mjs';
 
 const SHA = 'a1b2c3d4e5f60718293a4b5c6d7e8f9012345678';
@@ -135,6 +137,31 @@ test('missing tests and behaviour checks are shown for a decision, not passed', 
   assert.match(r.markdown, /tests: not measured, SonarQube: passed, behaviour: not measured/);
 });
 
+test('tests that passed only when run again are shown for a decision and never count as proof', () => {
+  const flaky = good('b02', { verified: { ok: true, reasons: [], tscErrors: 0, deprecatedLeft: 0, tests: { files: ['src/b02.test.ts'], exit: 0, unstable: true, firstFailure: 'exit 1: boom' } } });
+  const r = render([good('b01'), flaky]);
+  assert.equal(r.summary.verdict, render([good('b01'), good('b02')]).summary.verdict);
+  assert.ok(r.boxes.proven.includes('- 1 batch landed with their related tests passing'));
+  assert.ok(r.boxes.notProven.includes('- 1 batch landed with related tests that failed once and passed when run again: b02'));
+  assert.ok(r.boxes.decisions.includes('- [ ] b02: `src/b02.test.ts` failed once and passed when run again. Is the test unstable, or is it the change?'));
+});
+
+test('tests that passed only when run again in a SonarQube repair are listed for the batch too', () => {
+  const r = render([good('b01'), good('b02', { unstableRepairs: [{ files: ['src/b02.test.ts'], firstFailure: 'exit 1: boom' }] })]);
+  assert.ok(r.boxes.proven.includes('- 1 batch landed with their related tests passing'));
+  assert.ok(r.boxes.notProven.includes('- 1 batch landed with related tests that failed once and passed when run again: b02'));
+  assert.ok(r.boxes.decisions.includes('- [ ] b02: `src/b02.test.ts` failed once and passed when run again. Is the test unstable, or is it the change?'));
+});
+
+test('tests that did not finish in time are not blamed on the change, and never land', () => {
+  const stopped = { verified: { ok: false, reasons: ['tests did not finish'], tests: { files: ['src/b02.test.ts'], exit: null, unfinished: true } }, landed: { status: 'refused', reasons: ['tests did not finish'] } };
+  const r = render([good('b01'), { id: 'b02', attempts: 1, ...stopped }]);
+  assert.equal(r.summary.verdict, 'NOT READY');
+  assert.ok(r.boxes.notProven.includes('- 1 batch refused because the related tests did not finish in time, which says nothing about the change: b02'));
+  assert.ok(r.boxes.decisions.some((line) => line.startsWith('- [ ] b02: the related tests did not finish in time, twice')));
+  assert.ok(!r.boxes.decisions.some((line) => line.includes('migrate by hand')));
+});
+
 test('a paused night does not count its gaps as unattended work', () => {
   const r = render([good('b01'), good('b02')], { events: [
     ev(0, 'night.started'), ev(30, 'checkpoint'), // 30 min of work, then killed
@@ -188,6 +215,39 @@ test('a Skeptic difference blocks READY and asks for a decision; finding nothing
   assert.match(notRun.markdown, /## Skeptic\nNot run: `gemini-a-flash: quota`\./);
   assert.ok(notRun.boxes.notProven.includes('- The Skeptic did not run: `gemini-a-flash: quota`'));
   assert.doesNotMatch(render([good('b01'), good('b02')]).markdown, /Skeptic/, 'without --skeptic the report does not change');
+});
+
+test('routes the changed files reach that no scenario checks are listed closest first, with a question per file', () => {
+  const ts = createRequire(import.meta.url)('typescript');
+  const puts = Array.from({ length: 10 }, (_, i) => `userRoutes.put('/p${i}', (_req, res) => res.end());`);
+  const map = impactMap(ts, {
+    'server/lib/db.ts': "import { DataSource } from 'fakeorm';\nexport const db = new DataSource();\n",
+    'server/routes/user.ts': [
+      "import { Router } from 'express';",
+      "import { db } from '../lib/db';",
+      'export const userRoutes = Router();',
+      "userRoutes.get('/:id', (_req, res) => res.json(db));",
+      "userRoutes.delete('/:id', (_req, res) => res.json(db));",
+      ...puts,
+    ].join('\n'),
+    'server/routes/status.ts': "import { Router } from 'express';\nimport { db } from '../lib/db';\nexport const statusRoutes = Router();\nstatusRoutes.get('/status', (_req, res) => res.json(db));\n",
+    'server/index.ts': "import express from 'express';\nimport { userRoutes } from './routes/user';\nimport { statusRoutes } from './routes/status';\nconst app = express();\napp.use('/api/v1/user', userRoutes);\napp.use('/api/v1', statusRoutes);\n",
+  }, 'fakeorm');
+  const impact = checkRoutes(map, [{ id: 'get-user', requests: [{ method: 'GET', url: '/user/1' }] }]);
+  const plan = { pkg: 'fakeorm', batches: [{ id: 'b01', files: ['server/lib/db.ts'] }, { id: 'b02', files: ['server/routes/user.ts'] }] };
+  const r = render([good('b01'), good('b02')], { plan, impact });
+  const lines = r.markdown.split('## Not checked\n')[1].split('\n\n')[0].split('\n').filter((line) => line.startsWith('- '));
+  assert.equal(lines.length, 11);
+  assert.equal(lines[0], '- `DELETE /api/v1/user/:id` `server/routes/user.ts:5`, in `server/routes/user.ts` (b02)');
+  assert.equal(lines[10], '- and 2 more');
+  assert.ok(!lines.some((line) => line.includes('GET /api/v1/user/:id')), 'a checked route is not listed');
+  assert.ok(!lines.some((line) => line.includes('/status')), 'a route reached only through b01 comes after those of b02');
+  assert.ok(r.boxes.decisions.includes('- [ ] b02 changed `server/routes/user.ts`; nobody checked `DELETE /api/v1/user/:id` or 10 other routes it reaches after the upgrade. Try it once before merging.'));
+  assert.ok(r.boxes.decisions.includes('- [ ] b01 changed `server/lib/db.ts`; nobody checked `GET /api/v1/status` or 11 other routes it reaches after the upgrade. Try it once before merging.'));
+
+  const missing = render([good('b01'), good('b02')], { impact: { error: 'no package in plan.json' } });
+  assert.match(missing.markdown, /## Not checked\nThe impact map could not be made for this repository: `no package in plan\.json`\.\n\n/);
+  assert.ok(!missing.boxes.decisions.some((line) => line.includes('nobody checked')));
 });
 
 test('the resume counter tells a resumed cut-off call from repeated work', () => {
