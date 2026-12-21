@@ -630,3 +630,64 @@ test('parallel: a later batch made beside a refused one is checked only after it
   assert.deepEqual(n.commits(), ['Landing-Crew-Batch: night0/b02']);
   assert.ok(n.clean());
 });
+
+// --skeptic: the project as it was before the night, beside the repo
+const withBefore = (n) => { const before = join(n.dir, 'before'); cpSync(n.repo, before, { recursive: true }); return before; };
+const skepticCalls = (n) => n.calls().filter((c) => c.batch === 'skeptic');
+const inOrder = (n, events) => { const where = events.map((e) => n.log().findIndex((l) => l.event === e)); return where.every((i, k) => i >= 0 && (k === 0 || i > where[k - 1])); };
+const reportOf = (n, night = 'night0') => readFileSync(join(n.runs, night, 'morning-report.md'), 'utf8');
+
+test('--skeptic is off by default; on, its difference reaches the report and the verdict, and a resumed night does not ask again', () => {
+  const off = setup();
+  assert.equal(off.run({ more: free }).status, 0);
+  assert.doesNotMatch(reportOf(off), /skeptic/i);
+  assert.ok(!existsSync(join(off.runs, 'night0', 'skeptic.json')));
+  assert.ok(!off.log().some((l) => /skeptic/i.test(JSON.stringify(l))), 'nothing in the log or the graph');
+
+  const n = setup();
+  const before = withBefore(n);
+  const found = { session: 'sess_skeptic', model: A, tried: 8, refusedBefore: 6, refused: 0, proposals: [], counterexamples: [
+    { id: 'skeptic-3', why: 'an issue without mediaId', requests: [{ method: 'POST', url: '/issue', body: {}, user: 1 }], kind: 'silent', before: 'result.0.status = 201', after: 'result.0.status = 400' }] };
+  const killed = join(n.dir, 'killed.txt');
+  const env = { ...n.env, SKEPTIC_CMD: `${process.execPath}|${join(here, 'test-fixture', 'fake-skeptic.mjs')}`, FAKE_SKEPTIC_RESULT: JSON.stringify(found), KILL_AT: JSON.stringify(['after-answer skeptic herald']), KILL_LOG: killed };
+  const start = () => spawnSync(process.execPath, ['--import', pathToFileURL(join(here, 'test-fixture', 'kill-at.mjs')).href, ...n.argsFor({ more: [...free, '--skeptic', before] })], { env, encoding: 'utf8' });
+  assert.notEqual(start().status, 0);
+  assert.equal(readFileSync(killed, 'utf8').trim(), 'after-answer skeptic herald', 'killed once the Skeptic had handed over');
+  const resumed = start();
+  assert.equal(resumed.status, 0, resumed.stdout + resumed.stderr);
+
+  const calls = skepticCalls(n);
+  assert.deepEqual(calls.map((c) => c.model), [A], 'asked once, not again after the resume');
+  assert.equal(calls[0].before, before);
+  assert.match(calls[0].diff, /^\+.*\bexists\(\)/m, 'the diff from the plan\'s base to HEAD');
+  assert.ok(n.log().some((l) => l.event === 'skeptic.skip'));
+  assert.ok(inOrder(n, ['tests.full', 'skeptic', 'report.written']));
+  const saved = JSON.parse(readFileSync(join(n.runs, 'night0', 'skeptic.json'), 'utf8'));
+  assert.deepEqual([saved.status, saved.head], ['done', n.g(['rev-parse', 'HEAD']).stdout.trim()]);
+
+  const report = reportOf(n);
+  assert.match(report, /^# NOT READY: the SonarQube gate did not run for b01, b02; 1 Skeptic difference unexplained$/m);
+  assert.match(report, /## Skeptic\n8 attempts by `gemini-a-flash`, 6 refused by the app before the change too, 1 answered differently\./);
+  assert.match(report, /- \[ \] Skeptic `skeptic-3`: `POST \/issue \(user 1\)` answered `result\.0\.status = 201` before and `result\.0\.status = 400` after/);
+  assert.match(report, /skeptic -> herald: `8 attempts, 1 answered differently, 6 refused before the change too`$/m);
+  const { deliveries } = JSON.parse(readFileSync(join(n.runs, 'night0', 'mailbox.json'), 'utf8'));
+  assert.deepEqual(deliveries.filter((d) => d.message.from.id === 'skeptic').map((d) => [d.message.to.id, d.acknowledgement?.status]), [['herald', 'handled']]);
+});
+
+test('--skeptic with --parallel: with no quota on any model it is not run, with the reason; with nothing landed it is skipped', () => {
+  const n = parallelNight();
+  // the real skeptic.mjs, with the fake Tirion
+  const r = n.run({ more: [...n.more, ...free, '--skeptic', withBefore(n)], env: { FAKE_TIRION_SKEPTIC_MODES: JSON.stringify({ [A]: 'quota', [B]: 'quota' }) } });
+  assert.equal(r.status, 0, r.all);
+  assert.deepEqual(skepticCalls(n).map((c) => c.model), [A, B], 'the next model was tried');
+  assert.equal(JSON.parse(readFileSync(join(n.runs, 'night0', 'skeptic.json'), 'utf8')).reason, `${A}: quota; ${B}: quota`);
+  assert.ok(inOrder(n, ['tests.full', 'skeptic', 'report.written']));
+  assert.match(reportOf(n), /## Skeptic\nNot run: `gemini-a-flash: quota; gemini-b-flash: quota`\./);
+  assert.match(reportOf(n), /- The Skeptic did not run: `gemini-a-flash: quota; gemini-b-flash: quota`/);
+
+  const none = setup();
+  const nothing = none.run({ more: [...free, '--skeptic', withBefore(none)], modes: { [A]: 'quota', [B]: 'quota' } });
+  assert.equal(nothing.status, 0, nothing.all);
+  assert.deepEqual(skepticCalls(none), []);
+  assert.match(reportOf(none), /## Skeptic\nSkipped: nothing landed\./);
+});

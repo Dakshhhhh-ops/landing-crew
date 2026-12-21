@@ -163,6 +163,26 @@ test('SonarQube numbers for the project, before and after, and not measured when
   assert.match(render([good('b01')]).markdown, /\| SonarQube open issues \| main: not measured \| main: not measured \|/);
 });
 
+test('a Skeptic difference blocks READY and asks for a decision; finding nothing proves nothing; not run is a gap', () => {
+  const diff = { id: 'skeptic-2', why: 'an empty quota', requests: [{ method: 'POST', url: '/request', user: 2 }], before: 'result.0.status = 201', after: 'result.0.status = 500' };
+  const done = (counterexamples) => ({ meta: { skeptic: { status: 'done', model: 'gemini-a-flash', tried: 8, refusedBefore: 6, counterexamples } } });
+  const found = render([good('b01'), good('b02')], done([diff]));
+  assert.match(firstLine(found), /^# NOT READY: 1 Skeptic difference unexplained$/);
+  assert.match(found.markdown, /## Skeptic\n8 attempts by `gemini-a-flash`, 6 refused by the app before the change too, 1 answered differently\./);
+  assert.match(found.markdown, /- `skeptic-2` `POST \/request \(user 2\)`: `an empty quota`<br>before `result\.0\.status = 201`, after `result\.0\.status = 500`/);
+  assert.ok(found.boxes.decisions.includes('- [ ] Skeptic `skeptic-2`: `POST /request (user 2)` answered `result.0.status = 201` before and `result.0.status = 500` after. Is that intended?'));
+
+  const nothing = render([good('b01'), good('b02')], done([]));
+  assert.equal(nothing.summary.verdict, 'READY FOR REVIEW');
+  assert.ok(!nothing.boxes.proven.some((line) => line.includes('Skeptic')), 'finding nothing is no proof');
+  assert.match(nothing.markdown, /0 answered differently\. Requests it did not try are not covered\./);
+
+  const notRun = render([good('b01'), good('b02')], { meta: { skeptic: { status: 'not run', reason: 'gemini-a-flash: quota' } } });
+  assert.match(notRun.markdown, /## Skeptic\nNot run: `gemini-a-flash: quota`\./);
+  assert.ok(notRun.boxes.notProven.includes('- The Skeptic did not run: `gemini-a-flash: quota`'));
+  assert.doesNotMatch(render([good('b01'), good('b02')]).markdown, /Skeptic/, 'without --skeptic the report does not change');
+});
+
 test('the resume counter tells a resumed cut-off call from repeated work', () => {
 
   const e = (event, batch, more = {}) => ({ event, batch, ...more });
