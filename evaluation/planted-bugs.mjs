@@ -1,8 +1,10 @@
-import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, existsSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { shAsync, testEnv, relatedTests } from '../crew/night.mjs';
+import { cheatNight } from '../crew/test-fixture/cheat-night.mjs';
 
 export function applyBug(text, bug) {
   const normalized = text.replaceAll('\r\n', '\n');
@@ -38,6 +40,15 @@ export function bugLines(appliedText, bug) {
   return [startLine, Math.max(startLine, endLine)];
 }
 
+const COULD_NOT_RUN = 'could not run';
+
+/** detected: a check failed. inconclusive: none did, but one could not run. */
+export function outcomeOf(checks) {
+  const by = Object.keys(checks).filter((k) => checks[k].caught === true);
+  if (by.length) return { outcome: 'detected', by };
+  return { outcome: Object.values(checks).some((c) => c.caught === COULD_NOT_RUN) ? 'inconclusive' : 'missed', by };
+}
+
 export function clearOld(outFile) {
   rmSync(outFile, { force: true });
 }
@@ -45,14 +56,11 @@ export function clearOld(outFile) {
 export async function runChecks(checkout, bug, outFile, baselineHitIds) {
   const file = bug.file;
 
-  const [tscRes, lintRes, behaviourRes] = await Promise.all([
-    shAsync('pnpm -s typecheck:server', checkout),
-    shAsync(`pnpm -s exec eslint "${file}"`, checkout),
-    (async () => {
-      clearOld(outFile);
-      return shAsync(`node crew/behaviour/scout.mjs "${checkout}" "${outFile}"`, process.cwd());
-    })()
-  ]);
+  // one at a time: together they need more memory than a laptop with other work has left
+  const tscRes = await shAsync('pnpm -s typecheck:server', checkout);
+  const lintRes = await shAsync(`pnpm -s exec eslint "${file}"`, checkout);
+  clearOld(outFile);
+  const behaviourRes = await shAsync(`node crew/behaviour/scout.mjs "${checkout}" "${outFile}"`, process.cwd());
 
   const typesFailed = tscRes.code !== 0;
   const lintFailed = lintRes.code !== 0;
@@ -60,7 +68,7 @@ export async function runChecks(checkout, bug, outFile, baselineHitIds) {
   let behaviourFailed = false;
   let behaviourReason = '';
   if (behaviourRes.code !== 0) {
-    behaviourFailed = true;
+    behaviourFailed = COULD_NOT_RUN;
     behaviourReason = (behaviourRes.all || '').slice(-300);
   } else {
     let bugHits = [];
@@ -72,24 +80,35 @@ export async function runChecks(checkout, bug, outFile, baselineHitIds) {
     behaviourReason = newHit ? `New hit found: ${newHit.id}` : 'No new hit';
   }
 
+  let database;
+  if (bug.category === 'database') { // not part of a night: we ran it by hand on the finished upgrade
+    clearOld(`${outFile}.database`);
+    const res = await shAsync(`node crew/behaviour/database-check.mjs work/old "${checkout}" "${outFile}.database"`, process.cwd());
+    database = { failed: existsSync(`${outFile}.database`) ? res.code !== 0 : COULD_NOT_RUN, reason: (res.all || '').slice(-300) };
+    clearOld(`${outFile}.database`);
+  }
+
   const relTests = relatedTests({ repo: checkout, tsconfig: 'server/tsconfig.json' }, [file]);
 
   let testsFailed = false;
   let testsReason = '';
+  let failing = 0;
   if (relTests.length === 0) {
     testsFailed = 'no tests';
     testsReason = 'No related test files found';
   } else {
     const testRes = await shAsync(`pnpm -s test ${relTests.join(' ')}`, checkout, undefined, testEnv({ testFilesAtOnce: 4, testPrivateDir: 'CONFIG_DIRECTORY' }));
-    testsFailed = testRes.code !== 0;
+    testsFailed = testRes.code === null ? COULD_NOT_RUN : testRes.code !== 0;
     testsReason = (testRes.all || '').slice(-300);
+    failing = Number(/^\S fail (\d+)/m.exec(testRes.all)?.[1] ?? 0); // what the runner printed, whatever its exit code
   }
 
   return {
     types: { failed: typesFailed, reason: (tscRes.all || '').slice(-300) },
     lint: { failed: lintFailed, reason: (lintRes.all || '').slice(-300) },
     behaviour: { failed: behaviourFailed, reason: behaviourReason },
-    tests: { failed: testsFailed, reason: testsReason }
+    tests: { failed: testsFailed, reason: testsReason, failing },
+    ...(database && { database })
   };
 }
 
@@ -138,6 +157,52 @@ export function renderResults(bugs, results, checkout, dateStr, commitSha) {
   return md;
 }
 
+// The repo of the faults that need a whole night: the test next to the batch's file is real, and so is its coverage.
+const NIGHT_FILES = {
+  'package.json': '{ "name": "fault-fixture", "private": true, "type": "module" }\n',
+  'tsconfig.json': '{ "compilerOptions": { "strict": true, "noEmit": true, "module": "esnext", "moduleResolution": "bundler", "allowImportingTsExtensions": true, "target": "es2022" }, "include": ["src"] }\n',
+  'node_modules/fakeorm/index.js': 'exports.exist = exports.exists = () => true;\n',
+  'src/app.ts': 'export {};\n',
+  'src/node.d.ts': "declare module 'node:test' { export function test(name: string, run: () => void): void; }\ndeclare module 'node:assert/strict' { const assert: { equal(a: unknown, b: unknown): void; ok(a: unknown): void }; export default assert; }\n",
+  'src/price.ts': "import { exist } from 'fakeorm';\nexport const open = (): boolean => exist();\nexport function total(prices: number[]): number {\n  return prices.reduce((a, b) => a + b, 0);\n}\n",
+  'src/price.test.ts': "import { test } from 'node:test';\nimport assert from 'node:assert/strict';\nimport { open, total } from './price.ts';\n\ntest('adds prices', () => {\n  assert.equal(total([1, 2]), 3);\n});\n\ntest('is open', () => {\n  assert.equal(open(), true);\n});\n",
+};
+const NIGHT_ARGS = ['--test', `"${process.execPath}" --test`, '--coverage', '--experimental-test-coverage --test-reporter spec --test-reporter-destination stdout --test-reporter lcov --test-reporter-destination {file}'];
+
+/** One fault in a real night with a stand-in for Tirion. Judged by the Verifier's first answer, before any repair. */
+export async function faultNight(fault) {
+  const dir = mkdtempSync(join(tmpdir(), 'landing-crew-fault-'));
+  try {
+    const { journal, commits, all } = await cheatNight(dir, { edits: fault.edits, files: { ...NIGHT_FILES, ...fault.files }, args: NIGHT_ARGS });
+    const reasons = journal.repairReasons?.[0] ?? journal.verified?.reasons;
+    if (!reasons) return { landed: commits.length > 0, checks: { verifier: { caught: COULD_NOT_RUN, reason: all.slice(-300) } } };
+    const warnings = journal.verified.warnings;
+    return { landed: commits.length > 0, checks: { verifier: { caught: reasons.length > 0, reason: reasons.join(' | ').slice(0, 600) } }, ...(warnings?.length && { warnings }) };
+  } finally {
+    rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  }
+}
+
+export function renderFaults(faults, results, commitSha, dateStr) {
+  const rows = faults.filter((f) => results[f.id]).map((f) => ({ f, r: results[f.id], ...outcomeOf(results[f.id].checks) }));
+  const count = (outcome) => rows.filter((r) => r.outcome === outcome).length;
+  const why = ({ r, by }) => (r.checks.verifier ? r.checks.verifier.reason.split(' | ')[0].split('\n')[0].slice(0, 140) : by.join(', ')).replaceAll('|', '/');
+  return [
+    'Faults planted on purpose. Not part of any night run.',
+    `${count('detected')} detected, ${count('missed')} missed, ${count('inconclusive')} inconclusive, of ${rows.length}`,
+    '',
+    '| Fault | Kind | Outcome | Detected by | What it breaks |',
+    '|---|---|---|---|---|',
+    ...rows.map((x) => `| ${x.f.id} | ${x.f.category} | ${x.outcome} | ${x.outcome === 'detected' ? why(x) : ''}${x.r.warnings ? `warning: ${x.r.warnings.join('; ').replaceAll('|', '/')}` : ''} | ${x.f.bug.replaceAll('|', '/')} |`),
+    '',
+    `seerr at ${commitSha}, run on ${dateStr}. SonarQube did not scan these.`,
+    '',
+  ].join('\n');
+}
+
+// the lists this can run; a name picks one, never a path
+const SETS = { 'planted-bugs': 'evaluation/planted-bugs.json', faults: 'evaluation/faults.json' };
+
 const GIT = process.env.GIT_EXE ?? 'git'; // set it to pin one git binary
 const git = (cwd, ...args) => spawnSync(GIT, args, { cwd, encoding: 'utf8' });
 
@@ -153,7 +218,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     }
 
     if (!checkout || !outDir) {
-      console.error('Usage: node evaluation/planted-bugs.mjs <clean seerr checkout> <out dir> [--sonar <issues.json>]');
+      console.error('Usage: node evaluation/planted-bugs.mjs <clean seerr checkout> <out dir> [--sonar <issues.json>] [--set faults] [--only <id>,<id>]');
       process.exit(1);
     }
 
@@ -163,7 +228,13 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       process.exit(1);
     }
 
-    const bugs = JSON.parse(readFileSync(resolve('evaluation/planted-bugs.json'), 'utf8'));
+    const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
+    const set = option('--set') ?? 'planted-bugs';
+    if (!Object.hasOwn(SETS, set)) throw new Error(`--set must be one of ${Object.keys(SETS).join(', ')}`);
+    const only = option('--only')?.split(',');
+    const all = JSON.parse(readFileSync(resolve(SETS[set]), 'utf8')).filter((b) => !only || only.includes(b.id));
+    if (only && all.length !== only.length) throw new Error('--only names a case that does not exist');
+    const bugs = all.filter((b) => b.file); // the others need a night of their own
 
     let sonarIssues = [];
     if (sonarFile && existsSync(sonarFile)) {
@@ -180,15 +251,19 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const gitHead = git(checkout, 'rev-parse', 'HEAD').stdout.trim();
     const gitDate = git(checkout, 'log', '-1', '--format=%ci').stdout.trim();
 
-    if (!results.baseline) {
+    for (const fault of all.filter((b) => b.edits && !results[b.id])) {
+      console.log(`Night with fault: ${fault.id}`);
+      results[fault.id] = await faultNight(fault);
+      writeFileSync(resultsJsonPath, JSON.stringify(results, null, 2), 'utf8');
+    }
+
+    if (bugs.length && !results.baseline) {
       console.log('Running baseline...');
       const baselineTemp = join(outDir, 'baseline-hits.json');
       const uniqueFiles = [...new Set(bugs.map(b => b.file))];
       const env = testEnv({ testFilesAtOnce: 4, testPrivateDir: 'CONFIG_DIRECTORY' });
-      const [tscB, ...lintBs] = await Promise.all([
-        shAsync('pnpm -s typecheck:server', checkout, undefined, env),
-        ...uniqueFiles.map(f => shAsync(`pnpm -s exec eslint "${f}"`, checkout, undefined, env))
-      ]);
+      const tscB = await shAsync('pnpm -s typecheck:server', checkout, undefined, env);
+      const lintBs = [await shAsync(`pnpm -s exec eslint ${uniqueFiles.map(f => `"${f}"`).join(' ')}`, checkout, undefined, env)];
       const scoutB = await shAsync(`node crew/behaviour/scout.mjs "${checkout}" "${baselineTemp}"`, process.cwd(), undefined, env);
       
       let baselineHits = [];
@@ -217,7 +292,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       writeFileSync(resultsJsonPath, JSON.stringify(results, null, 2), 'utf8');
     }
 
-    const baselineHitIds = new Set(results.baseline.hits || []);
+    const baselineHitIds = new Set(results.baseline?.hits || []);
 
     for (const bug of bugs) {
       if (results[bug.id]) {
@@ -261,8 +336,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       const checks = {
         types: { caught: checkRes.types.failed, reason: checkRes.types.reason },
         lint: { caught: checkRes.lint.failed, reason: checkRes.lint.reason },
-        tests: { caught: checkRes.tests.failed, reason: checkRes.tests.reason },
-        behaviour: { caught: checkRes.behaviour.failed, reason: checkRes.behaviour.reason }
+        tests: { caught: checkRes.tests.failed, reason: checkRes.tests.reason, failing: checkRes.tests.failing },
+        behaviour: { caught: checkRes.behaviour.failed, reason: checkRes.behaviour.reason },
+        ...(checkRes.database && { database: { caught: checkRes.database.failed, reason: checkRes.database.reason } })
       };
 
       results[bug.id] = { checks };
@@ -297,7 +373,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       writeFileSync(resultsJsonPath, JSON.stringify(results, null, 2), 'utf8');
     }
 
-    const mdContent = renderResults(bugs, results, checkout, gitDate, gitHead);
+    const mdContent = set === 'faults' ? renderFaults(all, results, gitHead, new Date().toISOString().slice(0, 10)) : renderResults(bugs, results, checkout, gitDate, gitHead);
     writeFileSync(join(outDir, 'results.md'), mdContent, 'utf8');
     console.log('Evaluation complete.');
   }
