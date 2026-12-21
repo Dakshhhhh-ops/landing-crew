@@ -495,6 +495,16 @@ test('work that Tirion staged or committed by itself is still checked and landed
   }
 });
 
+test('a line that Tirion staged and then took back is not committed', () => {
+  const n = setup();
+  const r = n.run({ env: { FAKE_TIRION_BAD_FIRST: 'b01', FAKE_TIRION_LEAVES_STAGED: 'src/other.ts' } });
+  assert.equal(r.status, 0, r.all);
+  assert.equal(n.commits().length, 2);
+  const log = n.g(['log', '-p', '--format=%H']).stdout;
+  assert.equal(/leftover/.test(log), false);
+  assert.ok(n.clean());
+});
+
 test('a changed line that no test runs is sent back for a test; the new test file lands with the batch', () => {
   const n = setup({ 'package.json': '{}' });
   // coverage says line 1 is never run, until a test file exists; without source maps real coverage is on the wrong lines, so refuse to run
