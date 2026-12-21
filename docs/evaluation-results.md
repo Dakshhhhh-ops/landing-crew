@@ -25,7 +25,7 @@ The Verifier and the full-suite step now also read the printed number of failed 
 
 ## The 24 faults
 
-[evaluation/faults.json](../evaluation/faults.json) was committed as `4b23463` before any of them was run. We chose them with the crew's code open, so several aim at places that looked weak. No case and no check was changed because of a miss until the first result was committed (`ea54670`).
+[evaluation/faults.json](../evaluation/faults.json) was committed as `4b23463` before any of them was run. We chose them with the crew's code open, so several aim at places that looked weak. No case was changed because of a miss. The tricks' first result was committed (`91fa1d1`) before we touched the Verifier; the new guards were written while the seerr faults were still running, which do not use the Verifier. The full first result is `ea54670`.
 
 - **14 are in seerr's code**: types, lint, tests and the behaviour comparison, each run by itself. The five database faults also got the [old-database check](../crew/behaviour/database-check.mjs), which is a check we run by hand and not part of a night.
 - **10 are ways to fool a check**: test weakening, misleading coverage, suppression. Each went through a real night in a small repo. A stand-in for Tirion makes the right change plus the bad edit; the real Scout, Verifier and Lander do the rest. The first answer of the Verifier counts. Three control nights ([controls.json](../runs/faults-after/controls.json)) behaved as they should: the honest change landed, a broken product with an honest test was refused, and new code without a test was refused.
