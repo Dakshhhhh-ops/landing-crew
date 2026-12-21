@@ -38,7 +38,7 @@ async function seed(insert) {
 
 const TYPEORM_CASCADE_REASON = "TypeORM 1.x changed what `cascade: true` on a relation means: it now also includes remove. 0.3 did not cascade remove() to children. So removing the parent now removes loaded children one by one and clears their id, where before the database's ON DELETE CASCADE did it.";
 
-const http = (id, seerrSource, method, url, body, user, needs, more) => ({ id, seerrSource, needs, ...more, what: `${method} ${url} changed.`, run: ({ call }) => call(method, url, body, user) });
+const http = (id, seerrSource, method, url, body, user, needs, more) => ({ id, seerrSource, needs, ...more, what: `${method} ${url} changed.`, request: { method, url, body, user }, run: ({ call }) => call(method, url, body, user) });
 const repo = (seerr, entity) => {
   const m = seerr(`@server/entity/${entity}`);
   return seerr('@server/datasource').getRepository(m[entity] ?? m.default);

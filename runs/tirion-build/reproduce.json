@@ -1,0 +1,26 @@
+[
+  {
+    "started": "2026-12-21T20:28:16.645Z",
+    "minutes": 18.6,
+    "session": "sess_2e5ea8bf446f2fb4",
+    "resumed": false,
+    "model": "claude-opus-5-5",
+    "provider": "Claude plan, through Tirion",
+    "exit": 0,
+    "outcome": "completed",
+    "tokens": {
+      "input": 2765614,
+      "output": 24492
+    },
+    "changed": [
+      "M crew/behaviour/child.cjs",
+      " M crew/behaviour/run.mjs",
+      " M crew/behaviour/scenarios.cjs",
+      " M crew/report.mjs",
+      " M crew/report.test.mjs",
+      "?? crew/reproduce.mjs",
+      "?? crew/reproduce.test.mjs"
+    ],
+    "prompt": "Landing Crew leaves a morning report (crew/report.mjs) with a section 'Your decision'. Today its lines are general: 'is the new behaviour acceptable?'. A person has to dig for what was tried.\n\nWrite crew/reproduce.mjs: for each behaviour difference that is recorded in a finished night (see the batch journals under runs/<night>/batches and needsHuman in plan.json), it writes one small file a person can run without the crew:\n1. Usage: node crew/reproduce.mjs <run folder> <out folder>. For each open or fixed difference it writes <id>.md with: the question to answer in one sentence, the request (method, path, body, user) taken from the scenario with that id in crew/behaviour/scenarios.cjs, the answer before and after, the source line in the target, the Tirion session and the attempts so far, and the exact command that runs only that scenario on both versions.\n2. If crew/behaviour cannot run a single scenario yet, add the smallest option for it (see child.cjs and compare.mjs) and use that same option in the command. The command in the file must really work.\n3. A scenario that is not a plain request says so and points to its place in scenarios.cjs. Never invent a request.\n4. The report's 'Your decision' lines for behaviour differences link to that file when it exists.\nUse a published night, for example runs/shift3-behaviour, as the test input, without changing anything in runs/.\nRules for this repository:\n- Read the code you touch first and follow its style: small functions, few comments that say why, plain words in messages. No new dependency.\n- The smallest complete change. Do not refactor or reformat other code.\n- Add tests with node:test in the existing test file for that module, in its style. A test must fail without your change: check that once, and never print an expected result from a stand-in instead of measuring it.\n- SonarQube must pass: no nested ternaries, no unused code, no regular expressions that can backtrack badly, low complexity per function, and no test without an assertion.\n- Do not commit, push, use the network, or change anything outside this folder. Do not touch runs/ or docs/certificate/. Another night is running on this machine, so run single test files, not the whole suite.\n- At the end say what you changed, which tests you ran with their real result, and what you did not check.\n"
+  }
+]

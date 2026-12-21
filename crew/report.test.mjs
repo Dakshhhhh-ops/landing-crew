@@ -121,6 +121,13 @@ test('READY needs a gate that ran, proof, and every batch finished', () => {
   assert.match(render([good('b01'), good('b02', bad.skipped)]).markdown, /- b02: \*\*skipped\*\*, issues: not measured, rounds: not measured, `no token`/);
 });
 
+test('a behaviour decision links to its reproduction when there is one', () => {
+  const open = { behaviour: [{ id: 'join', old: 1, new: 2 }] };
+  const r = render([good('b01', open), good('b02')], { reproductions: { join: '../out/join.md' } });
+  assert.ok(r.boxes.decisions.includes('- [ ] b01: is the new behaviour of `join` acceptable? How to check it: [join.md](<../out/join.md>)'));
+  assert.ok(render([good('b01', open), good('b02')]).boxes.decisions.includes('- [ ] b01: is the new behaviour of `join` acceptable?'));
+});
+
 test('missing tests and behaviour checks are shown for a decision, not passed', () => {
   const r = render([good('b01'), good('b02', { verified: { ok: true, tscErrors: 0, deprecatedLeft: 0, tests: null }, behaviour: undefined })]);
   assert.equal(r.summary.verdict, 'READY FOR REVIEW');
