@@ -27,12 +27,15 @@ export function kill(moment) {
   return true;
 }
 `;
-// post-commit and pre-push tell the crew's revert from its other commits; post-receive runs in the remote, after the push
-const HOOK = `import { execFileSync } from 'node:child_process';
+// post-commit and pre-push tell the crew's revert from its other commits; post-receive runs in the remote, after the push.
+// pre-commit runs before the commit exists, so there a revert is told by its REVERT_HEAD.
+const HOOK = `import { execFileSync, spawnSync } from 'node:child_process';
 import { kill } from './kill.mjs';
 const hook = process.argv[2];
-const subject = hook === 'post-receive' ? '' : execFileSync('git', ['log', '-1', '--format=%s'], { encoding: 'utf8' });
-const moment = hook === 'post-receive' ? hook : hook + (subject.startsWith('revert(') ? ' revert' : ' commit');
+const isRevert = () => (hook === 'pre-commit'
+  ? spawnSync('git', ['rev-parse', '-q', '--verify', 'REVERT_HEAD']).status === 0
+  : execFileSync('git', ['log', '-1', '--format=%s'], { encoding: 'utf8' }).startsWith('revert('));
+const moment = hook === 'post-receive' ? hook : hook + (isRevert() ? ' revert' : ' commit');
 if (kill(moment)) process.exit(1);
 `;
 // gh: one open pull request per line of GH_PRS
@@ -69,7 +72,7 @@ async function setup(name, { failing = false, killTask = 0, pr = ['--pr', '7'] }
 
   mkdirSync(join(dir, 'hooks'));
   for (const [file, text] of [['kill.mjs', KILL], ['hook.mjs', HOOK], ['gh.mjs', GH], ['scanner.mjs', SCANNER]]) writeFileSync(join(dir, file), text);
-  for (const hook of ['post-commit', 'pre-push', 'post-receive']) {
+  for (const hook of ['pre-commit', 'post-commit', 'pre-push', 'post-receive']) {
     writeFileSync(join(dir, 'hooks', hook), `#!/bin/sh\nexec "${slash(process.execPath)}" "${slash(join(dir, 'hook.mjs'))}" ${hook}\n`, { mode: 0o755 }); // git on Linux skips a hook that may not run
   }
   // a local push clears GIT_CONFIG_* before the remote's side runs, so the remote names its hooks itself
@@ -182,6 +185,34 @@ for (const [moment, how] of [['post-commit revert', 'committed, before the journ
     assert.match(n.events('gate.reconciled').map((e) => e.found).join(), /^revert [0-9a-f]{8} was already committed$/);
   });
 }
+
+test('killed between git revert and its commit: the next start puts the half revert back, reverts once and pushes it', async () => {
+  const n = await setup('pre-commit-revert', { failing: true });
+  const first = await n.start('pre-commit revert');
+  assert.deepEqual(n.killed(), ['pre-commit revert'], first.out);
+  assert.notEqual(n.g('rev-parse', '-q', '--verify', 'REVERT_HEAD'), '', 'the kill left a revert in progress');
+  assert.notEqual(n.g('diff', '--cached', '--name-only'), '', 'and its changes staged');
+  const r = await n.night();
+  assert.equal(r.code, 0, r.out);
+  assert.equal(r.starts, 1, r.out);
+  assert.equal(n.reverts().length, 1, 'one revert');
+  assert.equal(n.commits().length, 3, 'the batch and its two repairs');
+  assert.equal(n.g('diff', n.base, 'HEAD'), '', 'all of the batch is out');
+  assert.equal(n.g('status', '--porcelain'), '', 'nothing left over');
+  assert.equal(n.pushed(), n.head());
+  assert.equal(n.journal().landed.status, 'refused');
+  assert.equal(n.events('gate.reverted').length, 1);
+});
+
+test('killed in the pre-commit hook of the batch commit: the next start lands the batch once', async () => {
+  const n = await setup('pre-commit-commit');
+  const r = await n.night('pre-commit commit');
+  assert.equal(r.code, 0, r.out);
+  assert.deepEqual([n.killed(), r.starts], [['pre-commit commit'], 2], r.out);
+  assert.equal(n.commits().length, 1, 'one commit');
+  assert.equal(n.journal().landed.sha, n.head());
+  assert.equal(n.pushed(), n.head());
+});
 
 test('a commit somebody else made while the crew was down is never reverted: the gate stops and says what it found', async () => {
   const n = await setup('stranger', { failing: true, killTask: 3 }); // the third scan is the last before the revert

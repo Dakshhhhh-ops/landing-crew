@@ -854,7 +854,7 @@ export async function gate(cfg, batchId, work, d) {
   };
   if (!cfg.gate) return save({ status: 'SKIPPED', reason: 'no --pr-repo: this batch was NOT scanned by SonarQube' }, 'landed, not scanned by SonarQube');
   const branch = git(cfg, 'branch --show-current').out.trim();
-  rollback(cfg); // a repair that was rejected leaves uncommitted edits
+  rollback(cfg); // a repair that was rejected, or a revert killed before its commit, leaves uncommitted edits
   const rounds = await repairsSinceLanding(cfg, batchId);
   if (d.message.from.id === 'lander') {
     if (j.scan?.id !== d.id) {
