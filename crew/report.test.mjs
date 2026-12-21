@@ -173,6 +173,7 @@ test('the resume counter tells a resumed cut-off call from repeated work', () =>
     e('handoff', 'b01', { to: 'migrator' }), e('migrate.started', 'b01'), e('repair.done', 'b01', { outcome: 'ok' }), // a send-back
     e('migrate.started', 'b01'), // nobody asked: repeated
     e('land.committed', 'b01', { status: 'committed' }), e('land.committed', 'b01', { status: 'committed' }),
+    e('land.committed', 'b02', { status: 'committed' }), e('land.committed', 'b02', { status: 'committed', repair: 1 }), // asked for by SonarQube
   ];
   assert.deepEqual(resumeStats(events, [{ attempts: 1 }, { attempts: 2 }]), { resumes: 1, skippedSteps: 1, resumedCalls: 1, repeatedCalls: 1, doubleCommits: 1, handoffsTakenAgain: 1 });
 });

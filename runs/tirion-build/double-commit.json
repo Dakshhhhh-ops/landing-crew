@@ -1,0 +1,20 @@
+[
+  {
+    "started": "2026-12-21T15:50:26.099Z",
+    "minutes": 15.1,
+    "session": "sess_7301fc4499992146",
+    "resumed": false,
+    "model": "gemini-3.5-flash-lite",
+    "exit": 143,
+    "outcome": "incomplete",
+    "tokens": {
+      "input": 247835,
+      "output": 610
+    },
+    "changed": [
+      "M crew/report.mjs",
+      " M crew/report.test.mjs"
+    ],
+    "prompt": "You are working on Landing Crew, a Node 24 ESM project. The morning report counts a batch as \"committed twice\" when SonarQube asked for a repair and the repair was committed. That is asked-for work, not repeated work. Its log line carries `repair: 1` or `repair: 2`. Edit exactly two files. Do not run commands, do not stage or commit.\n\ncrew/report.mjs, function `resumeStats`\n1. In the line that starts `const commits = Map.groupBy(`, change the last callback from `(e) => e.batch` to `(e) => `${e.batch}/${e.repair ?? 0}``.\n2. Directly above that line add the comment:\n  // a repair SonarQube asked for is a commit of its own; only the same commit again is repeated work\n\ncrew/report.test.mjs, test 'the resume counter tells a resumed cut-off call from repeated work'\n3. Directly after the line that contains two `e('land.committed', 'b01', { status: 'committed' })` add this line:\n    e('land.committed', 'b02', { status: 'committed' }), e('land.committed', 'b02', { status: 'committed', repair: 1 }), // asked for by SonarQube\nThe expected numbers stay the same.\n"
+  }
+]
