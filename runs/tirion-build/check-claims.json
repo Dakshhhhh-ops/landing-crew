@@ -1,0 +1,17 @@
+[
+  {
+    "started": "2026-12-21T17:24:46.252Z",
+    "minutes": 5.6,
+    "session": "sess_b7b61ea647f18146",
+    "resumed": false,
+    "model": "gemini-3.1-flash-lite",
+    "exit": 1,
+    "outcome": "incomplete",
+    "tokens": {
+      "input": 278675,
+      "output": 2110
+    },
+    "changed": [],
+    "prompt": "You are working on Landing Crew, a Node 24 ESM project. Create evaluation/check-claims.mjs and evaluation/check-claims.test.mjs, and the package.json script \"check-claims\": \"node evaluation/check-claims.mjs\". Offline, reads only, no new dependency. Do not run any git command.\n\nIt recomputes figures from runs/ and compares each with the number written in README.md. Print one line per figure (claim, recomputed, source file, OK or MISMATCH) and exit 1 on any mismatch, or when a claim is no longer found in README.md.\n\nFigures, from the four folders runs/shift2-behaviour, -compile-errors, -deprecations, -sonar-bugs:\n- batches planned: length of batches in plan.json, summed. Expected 29.\n- batches landed: `committed` in the last report.written event of log.jsonl, summed. Expected 27.\n- batches sent back at least once: distinct batches with a verify.fail event or a handoff from verifier or gate to migrator. Expected 18.\nFrom runs/shift2/night-shift.log, line 76 on:\n- unattended window: first timestamp 2026-12-20T12:40:03Z; no `watchdog:` line and no gap over 22 minutes for the next 6 hours. Longest gap expected 21.5 minutes. Include the first line after the 6 hours when measuring gaps.\nFrom runs/planted-bugs/results.json: caught 7 of 10.\n\nSpending is not checked: the ledger is outside this repo. Say so in one printed line.\nThe test uses small made-up run folders in a temp dir: one that matches, one with a wrong number.\nRun only: node --test evaluation/check-claims.test.mjs && node evaluation/check-claims.mjs\n\nImportant: read the real files before writing. Compute every figure from them. Never write an expected value into check-claims.mjs, and never copy a recomputed number from the README: the README number must be found with a regular expression and compared with the computed one. README wording to match: \"27 of 29 batches landed and 18 of the 29 were sent back at least once first\", \"The longest silence in it is 21.5 minutes\", \"7 caught\".\n"
+  }
+]

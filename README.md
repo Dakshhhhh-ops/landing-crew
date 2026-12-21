@@ -18,6 +18,7 @@ Dependency bots open upgrade PRs. Landing Crew finishes them overnight: it migra
 | Does Omega survive a pulled plug? | [A real kill](#pull-the-plug) in the middle of a Tirion edit, resumed in the same session. `npm run plug-test` repeats it with a stand-in for Tirion, no keys needed. |
 | Do the tools work as one crew? | Follow one night's issues from Tirion to the commit and SonarQube: [journeys](docs/journeys/shift2-behaviour.md). |
 | Would a team leave it running? | [6 hours unattended](#the-6-hour-run), a spending cap, and it never merges. We also [planted ten bugs](#ten-planted-bugs-7-caught) to test the checks and publish the three they missed. |
+| Are these numbers real? | `npm run check-claims` recounts the batches, the six hours and the planted bugs from the published logs and compares them with this page. Offline, no keys. |
 | What do I read in the morning? | [A morning report](runs/shift3-behaviour/morning-report.md): proven, not proven, your decision. Its verdict was wrong once, and [we say how](#shift-3-finishing-the-upgrade). |
 
 A bot such as Renovate can open that PR and run a codemod, but it does not fix what the codemod misses. The PR goes red and waits. That is where this crew starts.
@@ -308,7 +309,7 @@ Everything in [runs/](runs/) is raw output, failures included.
 | [SonarQube Cloud](https://sonarcloud.io/) | | The Gate: a PR scan after every landed batch; also the source of the bugs phase. |
 | OpenAI gpt-6-luna | | The model Tirion used in shift2, behind a hard spending cap (`crew/providers.mjs`). |
 | Google Gemini (free tier) | gemini-3.6-flash in shift2; mostly gemini-3.5-flash-lite in shift3 | Tirion's fallback model in shift2, its only one in shift3. Google often answered with gemini-3.5-flash-lite when another model was asked for; `served_model` in each `*.tirion.json` says which one answered. |
-| Claude Code | | Wrote most of Landing Crew's own code until 21 December 2026. Since then it writes the prompts for Tirion, reviews and tests what comes back, makes small edits and writes the docs. It wrote `crew/cheats.test.mjs`, because [Tirion's version](runs/tirion-build/cheats.json) never ran the Verifier. It also watched shift 3 and the small SonarQube nights, stopped and restarted them, and found and removed the [unsafe setting](#shift-3-finishing-the-upgrade). |
+| Claude Code | | Wrote most of Landing Crew's own code until 21 December 2026. Since then it writes the prompts for Tirion, reviews and tests what comes back, makes small edits and writes the docs. It wrote `crew/cheats.test.mjs`, because [Tirion's version](runs/tirion-build/cheats.json) never ran the Verifier. It also wrote `evaluation/check-claims.mjs`, because [Tirion's version](runs/tirion-build/check-claims.json) compared nothing. It also watched shift 3 and the small SonarQube nights, stopped and restarted them, and found and removed the [unsafe setting](#shift-3-finishing-the-upgrade). |
 | Node.js, pnpm, TypeScript, ESLint, git, GitHub CLI | Node 24 | The checks the Verifier runs, and the commits and PR. |
 
 ## License
