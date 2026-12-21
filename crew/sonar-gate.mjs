@@ -109,7 +109,7 @@ export function tirionFixPrompt(issues, files, conditions = [], testFiles = []) 
     `Edit only these files: ${[...new Set([...files, ...(coverage ? testFiles : [])])].join(', ')}.`,
     'Fix the cause and keep behaviour exactly the same. Never hide a finding: no NOSONAR, eslint-disable, @ts-ignore, @ts-expect-error or `any`, and never skip, delete or weaken a test.',
     'If a finding cannot be fixed without changing behaviour, leave that code alone and say why.',
-    'Do not run builds, tests or linters; the crew verifies your change itself.',
+    'Do not run builds, tests or linters, and do not stage or commit; the crew verifies and commits your change itself.',
   ].join('\n');
 }
 

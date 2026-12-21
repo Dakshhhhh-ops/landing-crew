@@ -349,7 +349,11 @@ test('a rejected change goes back to the same Tirion session, then lands; a hope
   assert.ok(bad.clean());
 });
 
-for (const stages of ['', 'commit']) test(`SonarQube findings go back to Tirion${stages && ', which commits by itself,'} and are scanned again; a batch that still fails is reverted`, async () => {
+for (const [how, extra, repairs] of [
+  ['', {}, 1],
+  [', which commits by itself,', { FAKE_TIRION_STAGES: 'commit' }, 1],
+  [', whose first repair the Verifier refuses,', { FAKE_TIRION_BAD_GATE_REPAIR: 'b01' }, 2],
+]) test(`SonarQube findings go back to Tirion${how} and are scanned again; a batch that still fails is reverted`, async () => {
   const n = setup();
   const remote = join(n.dir, 'remote.git');
   n.g(['init', '-q', '--bare', remote]);
@@ -376,7 +380,7 @@ writeFileSync(d + '/report-task.txt', 'ceTaskId=T\\n');`);
     res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(body));
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
-  const env = { ...n.env, SONAR_TOKEN: 'secret-token', SONAR_PROJECT_KEY: 'k', SONAR_ORGANIZATION: 'o', SONAR_HOST_URL: `http://127.0.0.1:${server.address().port}`, SONAR_SCANNER_CMD: `"${process.execPath}" "${scanner}"`, ...(stages && { FAKE_TIRION_STAGES: stages }) };
+  const env = { ...n.env, SONAR_TOKEN: 'secret-token', SONAR_PROJECT_KEY: 'k', SONAR_ORGANIZATION: 'o', SONAR_HOST_URL: `http://127.0.0.1:${server.address().port}`, SONAR_SCANNER_CMD: `"${process.execPath}" "${scanner}"`, ...extra };
   const child = spawn(process.execPath, n.argsFor({ more: ['--pr-repo', 'me/fork', '--pr', '7', '--push-remote', 'fork'] }), { env });
   let out = '';
   for (const s of [child.stdout, child.stderr]) s.on('data', (d) => { out += d; });
@@ -386,11 +390,11 @@ writeFileSync(d + '/report-task.txt', 'ceTaskId=T\\n');`);
   const [b01, b02] = [n.journal('b01'), n.journal('b02')];
   assert.equal(code, 0, out);
   assert.equal(b01.landed.status, 'committed');
-  assert.deepEqual([b01.sonar.status, b01.sonar.rounds, b01.gateHistory.length], ['OK', 1, 2]);
+  assert.deepEqual([b01.sonar.status, b01.sonar.rounds, b01.gateHistory.length], ['OK', repairs, 2]);
   assert.deepEqual([b02.landed.status, b02.sonar.status, b02.sonar.rounds], ['refused', 'ERROR', 2]);
   assert.match(b02.landed.reasons[0], /new_violations 1/);
   assert.match(readFileSync(join(n.repo, 'src', 'app.ts'), 'utf8'), /tidied/);
-  assert.deepEqual(n.calls().filter((c) => c.batch === 'b01').map((c) => c.resumed), [false, true], 'the gate finding went back to the same Tirion session');
+  assert.deepEqual(n.calls().filter((c) => c.batch === 'b01').map((c) => c.resumed), [false, ...Array(repairs).fill(true)], 'the gate finding went back to the same Tirion session');
   assert.match(readFileSync(join(n.runs, 'night0', 'morning-report.md'), 'utf8'), /\| SonarQube bugs \| main: 3 \| main: 1; PR #7: 1 \|/);
   assert.match(readFileSync(join(n.repo, 'src', 'other.ts'), 'utf8'), /\bexist\b/, 'b02 is back as it was');
   const branch = n.g(['branch', '--show-current']).stdout.trim();
