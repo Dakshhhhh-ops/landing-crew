@@ -41,7 +41,7 @@ function firstDifference(left, right, key = '$') {
     return { path: `${key}.length`, production: left.length, worktree: right.length };
   }
   if (left && right && typeof left === 'object' && typeof right === 'object') {
-    const keys = [...new Set([...Object.keys(left), ...Object.keys(right)])].sort();
+    const keys = [...new Set([...Object.keys(left), ...Object.keys(right)])].sort((a, b) => a.localeCompare(b));
     for (const property of keys) {
       if (!(property in left) || !(property in right)) {
         return { path: `${key}.${property}`, production: left[property], worktree: right[property] };
@@ -63,7 +63,7 @@ try {
   const production = run('production', oldRepo, 'read', productionConfig, path.join(temporary, 'production.json'));
   const worktree = run('worktree', newRepo, 'read', worktreeConfig, path.join(temporary, 'worktree.json'));
 
-  const tables = [...new Set([...production.tables, ...worktree.tables])].sort();
+  const tables = [...new Set([...production.tables, ...worktree.tables])].sort((a, b) => a.localeCompare(b));
   const tableComparisons = {};
   const rowsPerTable = {};
   for (const table of tables) {
@@ -72,7 +72,7 @@ try {
     rowsPerTable[table] = { production: left?.length ?? 0, worktree: right?.length ?? 0 };
     tableComparisons[table] = firstDifference(left, right) ?? 'same';
   }
-  const queryNames = [...new Set([...Object.keys(production.queries), ...Object.keys(worktree.queries)])].sort();
+  const queryNames = [...new Set([...Object.keys(production.queries), ...Object.keys(worktree.queries)])].sort((a, b) => a.localeCompare(b));
   const queryComparisons = {};
   for (const query of queryNames) {
     queryComparisons[query] = firstDifference(production.queries[query], worktree.queries[query]) ?? 'same';

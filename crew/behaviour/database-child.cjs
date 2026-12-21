@@ -18,7 +18,7 @@ const { seerr, files } = require('./loader.cjs')(name, repo);
   const dataSource = seerr('@server/datasource').default;
   const migrations = [...files]
     .filter((f) => f.startsWith('server/migration/sqlite/') && f.endsWith('.ts'))
-    .sort()
+    .sort((a, b) => a.localeCompare(b))
     .flatMap((f) => Object.values(seerr(`@server/${f.slice(7, -3)}`)));
   dataSource.setOptions({ migrations, synchronize: false });
 

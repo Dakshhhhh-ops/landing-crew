@@ -136,8 +136,11 @@ export function renderResults(bugs, results, checkout, dateStr, commitSha) {
   return md;
 }
 
+const GIT = process.env.GIT_EXE ?? 'git'; // set it to pin one git binary
+const git = (cwd, ...args) => spawnSync(GIT, args, { cwd, encoding: 'utf8' });
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  (async () => {
+  async function main() {
     const args = process.argv.slice(2);
     const checkout = args[0];
     const outDir = args[1];
@@ -152,7 +155,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       process.exit(1);
     }
 
-    const status = spawnSync('git', ['status', '--porcelain'], { cwd: checkout, encoding: 'utf8' });
+    const status = git(checkout, 'status', '--porcelain');
     if (status.stdout.trim() !== '') {
       console.error('Refusing to start: git status of checkout is not empty.');
       process.exit(1);
@@ -172,8 +175,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       try { results = JSON.parse(readFileSync(resultsJsonPath, 'utf8')); } catch {}
     }
 
-    const gitHead = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: checkout, encoding: 'utf8' }).stdout.trim();
-    const gitDate = spawnSync('git', ['log', '-1', '--format=%ci'], { cwd: checkout, encoding: 'utf8' }).stdout.trim();
+    const gitHead = git(checkout, 'rev-parse', 'HEAD').stdout.trim();
+    const gitDate = git(checkout, 'log', '-1', '--format=%ci').stdout.trim();
 
     if (!results.baseline) {
       console.log('Running baseline...');
@@ -245,8 +248,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       try {
         checkRes = await runChecks(checkout, bug, bugTemp, baselineHitIds);
       } finally {
-        spawnSync('git', ['checkout', '--', bug.file], { cwd: checkout });
-        const postStatus = spawnSync('git', ['status', '--porcelain'], { cwd: checkout, encoding: 'utf8' });
+        git(checkout, 'checkout', '--', bug.file);
+        const postStatus = git(checkout, 'status', '--porcelain');
         if (postStatus.stdout.trim() !== '') {
           console.error(`git status is not empty after restoring ${bug.file}`);
           process.exit(1);
@@ -295,5 +298,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const mdContent = renderResults(bugs, results, checkout, gitDate, gitHead);
     writeFileSync(join(outDir, 'results.md'), mdContent, 'utf8');
     console.log('Evaluation complete.');
-  })();
+  }
+
+  await main();
 }
