@@ -74,7 +74,7 @@ import { impactFor, renderReport } from './report.mjs';
 import { discordMessage, sendToDiscord } from './discord.mjs';
 import { toSonar } from './sonar-external.mjs';
 import { nightTrace } from './trace.mjs';
-import { MAX_COVERAGE_REPAIRS, MAX_REPAIRS, coverageOf, mayRepairAgain, sonarGate, sonarMeasures, sonarRule, tirionFixPrompt } from './sonar-gate.mjs';
+import { MAX_COVERAGE_REPAIRS, MAX_REPAIRS, SONAR_MCP, coverageOf, mayRepairAgain, sonarGate, sonarMeasures, sonarRule, tirionFixPrompt } from './sonar-gate.mjs';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
 // TypeORM 1 refuses missing search values; 'ignore' turns that off for the whole database.
@@ -533,6 +533,28 @@ function uncoveredLines(cfg, batchId, j) {
   return changedLineCoverage(git(cfg, `diff -U0 ${j.baseSha} ${j.landed.sha}`).out, currentRecords(readFileSync(lcov, 'utf8'), (f) => !isTest(f))).uncovered;
 }
 
+// Which SonarQube MCP tools the session called since a moment. Tirion's result JSON only counts tool calls, so this reads
+// the session export, where each call has a tool_started event with the real tool name.
+function sonarMcpCalls(cfg, sessionId, since) {
+  if (!sessionId) return { calls: [], reason: 'no Tirion session recorded' };
+  const file = join(cfg.runDir, 'batches', `${sessionId}.export.json`);
+  const [cmd, ...pre] = (process.env.TIRION_CMD ?? 'tirion').split('|');
+  const r = spawnSync(cmd, [...pre, 'sessions', 'export', sessionId, '--json', '--output', file], { cwd: cfg.repo, encoding: 'utf8', timeout: 120_000, windowsHide: true });
+  try {
+    const why = (r.error?.message ?? '') + (r.stderr ?? '');
+    if (r.status !== 0) return { calls: [], reason: `tirion sessions export failed: ${why.trim().slice(-300)}` };
+    const tools = JSON.parse(readFileSync(file, 'utf8')).events
+      .filter((e) => e.kind === 'tool_started' && e.ts_unix_ms >= since && e.payload?.tool?.startsWith(SONAR_MCP))
+      .map((e) => e.payload.tool.slice(SONAR_MCP.length));
+    const calls = [...Map.groupBy(tools, (t) => t)].map(([tool, list]) => ({ tool, count: list.length }));
+    return { calls, reason: calls.length ? null : 'none in the session export' };
+  } catch (e) {
+    return { calls: [], reason: `the session export could not be read: ${e.message}` };
+  } finally {
+    rmSync(file, { force: true });
+  }
+}
+
 // The Migrator's turn: a fresh batch from Scout, or something the Verifier or the Gate sent back.
 export async function migrator(cfg, batchId, work, d) {
   const j = readJournal(cfg, batchId);
@@ -544,8 +566,11 @@ export async function migrator(cfg, batchId, work, d) {
   const sender = d.message.from.id;
   const batch = batchOf(cfg, batchId);
   if (j.repaired?.id !== d.id) {
-    const text = sender === 'gate' ? tirionFixPrompt(work.issues, [...new Set([...batch.files, ...work.issues.map((i) => i.file)])], work.conditions, besideTests(batch.files), uncoveredLines(cfg, batchId, j)) : repairPrompt(cfg, work.reasons, batch);
+    const sonar = { projectKey: cfg.gate?.projectKey, pullRequest: work.pullRequest };
+    const text = sender === 'gate' ? tirionFixPrompt(work.issues, [...new Set([...batch.files, ...work.issues.map((i) => i.file)])], work.conditions, besideTests(batch.files), uncoveredLines(cfg, batchId, j), sonar) : repairPrompt(cfg, work.reasons, batch);
+    const since = Date.now();
     j.repaired = { id: d.id, ok: await repair(cfg, batch, j, text) };
+    if (sender === 'gate') (j.gateRepairs ??= []).push({ round: work.round, sonarMcp: sonarMcpCalls(cfg, j.sessionId, since) });
     saveJournal(cfg, j);
   }
   if (j.repaired.ok) return { to: 'verifier', text: `repair ${work.round} done`, session: j.sessionId };
@@ -904,7 +929,7 @@ export async function gate(cfg, batchId, work, d) {
     const conditions = j.scan.sonar.conditions.filter((c) => c.status === 'ERROR');
     const found = [`${issues.length} SonarQube issue${issues.length === 1 ? '' : 's'}`, ...issues.map((i) => `${i.rule} ${i.file}:${i.line}`), ...conditions.map((c) => `failed condition ${c.metricKey} ${c.actualValue} (limit ${c.errorThreshold})`)].join(', ');
     if (status === 'OK' && !issues.length) return save(j.scan.sonar, 'SonarQube gate passed, 0 issues');
-    if ((issues.length || conditions.length) && mayRepairAgain(rounds, j.gateHistory)) return { to: 'migrator', text: found, job: 'repair', round: rounds + 1, issues, conditions, sha: j.landed.sha, session };
+    if ((issues.length || conditions.length) && mayRepairAgain(rounds, j.gateHistory)) return { to: 'migrator', text: found, job: 'repair', round: rounds + 1, issues, conditions, sha: j.landed.sha, pullRequest: j.scan.sonar.pullRequest, session };
   } // otherwise the repair did not hold up: judge the batch as it landed
   const sonar = { ...j.scan.sonar, rounds };
   if (!sonar.conditions.some((c) => c.status === 'ERROR')) return save(sonar, `landed, but SonarQube says: ${sonar.reason}, ${sonar.issues.length} issues`);
@@ -962,7 +987,7 @@ async function scanBatch(cfg, batchId, j, branch, round) {
   const { token, projectKey, organization, hostUrl } = cfg.gate;
   const sonar = await sonarGate({ repo: cfg.repo, projectKey, organization, token, hostUrl, branch, pullRequest, externalIssues: external, changedFiles: git(cfg, `diff --name-only ${j.baseSha} HEAD`).out.split('\n').map((f) => f.trim()).filter(Boolean), params: cfg.coverage ? { 'sonar.javascript.lcov.reportPaths': lcov } : {} });
   if (!sonar.conditions.length && sonar.status !== 'OK' && await waitForNetwork((event, data) => log(cfg, event, data))) return scanBatch(cfg, batchId, j, branch, round);
-  return sonar;
+  return { ...sonar, pullRequest };
 }
 
 // The night's one PR, always inside --pr-repo. Opened after the first push, found again on later batches.

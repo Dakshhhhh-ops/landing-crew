@@ -406,6 +406,7 @@ for (const [how, extra, repairs] of [
   [', which commits by itself,', { FAKE_TIRION_STAGES: 'commit' }, 1],
   [', whose first repair the Verifier refuses,', { FAKE_TIRION_BAD_GATE_REPAIR: 'b01' }, 2],
   [', whose repair passes its tests only when run again,', { UNSTABLE_IN_REPAIR: '1' }, 1],
+  [', which reads the rule and issue through SonarQube\'s MCP server,', { FAKE_TIRION_MCP: 'show_rule,show_rule,search_sonar_issues_in_projects' }, 1],
 ]) test(`SonarQube findings go back to Tirion${how} and are scanned again; a batch that still fails is reverted`, async () => {
   const n = setup(extra.UNSTABLE_IN_REPAIR ? { 'app.test.ts': "import './app';\n" } : {});
   // b01's related tests: the first check passes, the repair's first run fails and its second passes
@@ -459,6 +460,13 @@ writeFileSync(d + '/report-task.txt', 'ceTaskId=T\\n');`);
   assert.ok(n.clean());
   assert.doesNotMatch(n.g(['log', '--format=%s']).stdout, /^mine$/m, "Tirion's own commit was taken apart");
   assert.doesNotMatch(out, /secret-token/);
+  // the fake session calls only the MCP tools its prompt names; the night reads them back from the session export
+  const used = extra.FAKE_TIRION_MCP ? [{ tool: 'show_rule', count: 2 }, { tool: 'search_sonar_issues_in_projects', count: 1 }] : [];
+  // one gate repair in every case: a later repair the Verifier asks for is not the Gate's
+  assert.deepEqual(b01.gateRepairs.map((r) => r.sonarMcp.calls), [used]);
+  const gateLine = readFileSync(join(n.runs, 'night0', 'morning-report.md'), 'utf8').split('\n').find((l) => l.startsWith('- b01: passed'));
+  assert.ok(gateLine.endsWith(used.length ? "; repair 1: Tirion read the rule and issue through SonarQube's MCP server: show_rule x2, search_sonar_issues_in_projects x1"
+    : "did not use SonarQube's MCP server (`none in the session export`)"), gateLine);
   if (extra.UNSTABLE_IN_REPAIR) {
     assert.deepEqual(b01.unstableRepairs.map((u) => u.files), [['src/app.test.ts']]);
     assert.match(readFileSync(join(n.runs, 'night0', 'morning-report.md'), 'utf8'), /- \[ \] b01: `src\/app\.test\.ts` failed once and passed when run again/);
