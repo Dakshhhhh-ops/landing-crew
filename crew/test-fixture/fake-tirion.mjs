@@ -7,10 +7,18 @@
 // FAKE_TIRION_KILLS_CREW=<marker file>: the first repair kills the crew that started it, then ends.
 // FAKE_TIRION_BAD_FIRST=<batch>: its first edit does not compile; the repair is right.
 // FAKE_TIRION_BAD_GATE_REPAIR=<batch>: its first repair after a SonarQube finding does not compile.
+// FAKE_TIRION_MCP=<tool>,<tool>: a repair after a SonarQube finding calls these sonarqube MCP tools, those its prompt names.
+// `sessions export <id> --json --output <file>` writes the tool events of that session, as the real one does.
 import { spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const argv = process.argv.slice(2);
+const eventsFile = `${process.env.FAKE_TIRION_LOG}.events.jsonl`;
+if (argv[0] === 'sessions' && argv[1] === 'export') {
+  const events = existsSync(eventsFile) ? readFileSync(eventsFile, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];
+  writeFileSync(argv[argv.indexOf('--output') + 1], JSON.stringify({ events: events.filter((e) => e.session === argv[2]) }));
+  process.exit(0);
+}
 const arg = (k) => argv[argv.indexOf(k) + 1];
 const prompt = arg('--prompt') === '-' ? readFileSync(0, 'utf8') : arg('--prompt');
 const batch = /batch (b\d+)/.exec(prompt)?.[1] ?? 'skeptic'; // the Skeptic sends its prompt on stdin
@@ -78,6 +86,10 @@ else if (mode === 'stall') {
     if (process.env.FAKE_TIRION_STAGES) process.on('exit', () => spawnSync(process.env.GIT_EXE ?? 'git', process.env.FAKE_TIRION_STAGES === 'commit' ? ['commit', '-qam', 'mine'] : ['add', '-A']));
     const broken = process.env.FAKE_TIRION_BAD_GATE_REPAIR === batch ? "\nexport const broken: number = 'x';\n" : '';
     writeFileSync(f, prompt.includes('SonarQube found') ? `${src}// tidied\n${broken}` : src);
+  }
+  const tools = prompt.includes('SonarQube found') ? (process.env.FAKE_TIRION_MCP ?? '').split(',').filter((t) => t && prompt.includes(`mcp__sonarqube__${t}`)) : [];
+  for (const tool of ['read_slice', ...tools.map((t) => `mcp__sonarqube__${t}`)]) {
+    appendFileSync(eventsFile, `${JSON.stringify({ session, kind: 'tool_started', ts_unix_ms: Date.now(), payload: { tool } })}\n`);
   }
   finish(0);
 }

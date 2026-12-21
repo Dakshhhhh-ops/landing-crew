@@ -34,6 +34,11 @@ const count = (n, word) => `${n.toLocaleString('en-US')} ${word}${n === 1 ? '' :
 const ids = (list) => list.slice(0, 8).map((b) => b.id).join(', ') + (list.length > 8 ? ` and ${list.length - 8} more` : '');
 const fold = (lines, max, what) => lines.length <= max ? lines
   : [...lines.slice(0, max), '', `<details><summary>${lines.length - max} more ${what}</summary>`, '', ...lines.slice(max), '', '</details>'];
+// Whether the Tirion session of each SonarQube repair read the rules and issues itself, through SonarQube's MCP server.
+const mcpWords = ({ calls = [], reason } = {}) => (calls.length
+  ? `Tirion read the rule and issue through SonarQube's MCP server: ${calls.map((c) => `${plain(c.tool)} x${c.count}`).join(', ')}`
+  : `did not use SonarQube's MCP server${reason ? ` (${code(reason)})` : ''}`);
+const repairWords = (repairs = []) => repairs.map((r) => `; repair ${r.round ?? NM}: ${mcpWords(r.sonarMcp)}`).join('');
 const utc = (ms) => `${new Date(ms).toISOString().slice(0, 16).replace('T', ' ')} UTC`;
 const duration = (ms) => {
   const s = Math.round(ms / 1000);
@@ -311,8 +316,8 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
 
   // 6. quality gate
   const issues = (s) => (s.status === 'SKIPPED' ? NM : Array.isArray(s.issues) ? s.issues.length : s.issues);
-  const gateLines = batches.filter((b) => b.j.sonar || b.state === 'committed').map(({ id, j: { sonar: s } }) =>
-    `- ${id}: ${sonarWords(s)}${s ? `, issues: ${issues(s) ?? NM}, rounds: ${s.rounds ?? NM}${s.reason ? `, ${code(s.reason)}` : ''}${s.dashboardUrl ? `, ${link('dashboard', s.dashboardUrl)}` : ''}` : ''}`);
+  const gateLines = batches.filter((b) => b.j.sonar || b.state === 'committed').map(({ id, j: { sonar: s, gateRepairs } }) =>
+    `- ${id}: ${sonarWords(s)}${s ? `, issues: ${issues(s) ?? NM}, rounds: ${s.rounds ?? NM}${s.reason ? `, ${code(s.reason)}` : ''}${s.dashboardUrl ? `, ${link('dashboard', s.dashboardUrl)}` : ''}` : ''}${repairWords(gateRepairs)}`);
 
   // 7. numbers
   const usesKnown = plan?.total !== undefined && landed.every((b) => b.uses !== undefined && b.j.verified?.deprecatedLeft !== undefined);
