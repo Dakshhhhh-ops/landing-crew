@@ -1,12 +1,25 @@
 // fake-tirion.mjs, then one bad edit (env CHEAT_EDIT) on top of its correct migration, repairs included.
-import { spawnSync } from 'node:child_process';
 import { appendFileSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import './fake-tirion.mjs';
 
-const { file, append, drop, remove, undo } = JSON.parse(process.env.CHEAT_EDIT);
+const cheatEdit = process.env.CHEAT_EDIT;
+const { file, append, drop, remove, undo } = cheatEdit ? JSON.parse(cheatEdit) : {};
 const prompt = process.argv[process.argv.indexOf('--prompt') + 1];
-const target = file ?? /Edit only these files: (.+)\.$/m.exec(prompt)[1].split(', ')[0];
-if (append) appendFileSync(target, `\n${append}\n`);
-if (drop) writeFileSync(target, readFileSync(target, 'utf8').replace(drop, ''));
-if (remove) rmSync(target, { force: true });
-if (undo) spawnSync('git', ['checkout', '-q', '--', '.']);
+const targetList = /Edit only these files: (.+)\.$/m.exec(prompt)[1].split(', ');
+
+const filesContent = {};
+for (const f of targetList) {
+  filesContent[f] = readFileSync(f, 'utf8');
+}
+
+await import('./fake-tirion.mjs');
+
+if (undo) {
+  for (const f of targetList) {
+    writeFileSync(f, filesContent[f]);
+  }
+} else {
+  const target = file ?? targetList[0];
+  if (append) appendFileSync(target, `\n${append}\n`);
+  if (drop) writeFileSync(target, readFileSync(target, 'utf8').replace(drop, ''));
+  if (remove) rmSync(target, { force: true });
+}
