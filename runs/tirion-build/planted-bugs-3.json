@@ -1,0 +1,23 @@
+[
+  {
+    "started": "2026-12-21T10:52:46.237Z",
+    "minutes": 4.4,
+    "session": "sess_d27c8d1c8e72e21c",
+    "resumed": true,
+    "model": "gemini-2.5-flash",
+    "exit": 1,
+    "outcome": "incomplete",
+    "tokens": {
+      "input": 557533,
+      "output": 20836
+    },
+    "changed": [
+      "?? evaluation/planted-bugs.mjs",
+      "?? evaluation/planted-bugs.test.mjs",
+      "?? runs/gate-demo-console.log",
+      "?? runs/gate-demo-run.sh",
+      "?? runs/gate-demo/"
+    ],
+    "prompt": "Review of evaluation/planted-bugs.mjs. The published table must be true, and these faults would make it false. Rewrite the file in one go:\n1. `import.meta.url === \\`file://...\\`` is never true on Windows. Use `if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url))`.\n2. One function `runChecks(checkout, bug, outFile)` returns { types, lint, behaviour, tests }, each { failed, reason }, used for the baseline and for every bug. Use the imported `shAsync(cmd, cwd, undefined, env)`, which resolves to { code, all }: `await Promise.all` for types (`pnpm -s typecheck:server`), lint (`pnpm -s exec eslint \"<file>\"`) and behaviour, then tests alone with env `testEnv({ testFilesAtOnce: 4, testPrivateDir: 'CONFIG_DIRECTORY' })`. Remove spawnSync for these. `failed` is code !== 0. `reason` is the last 300 characters of `all` when it failed.\n3. Behaviour: delete the output file first, run `node crew/behaviour/scout.mjs \"<checkout>\" \"<file>\"` with cwd process.cwd(). When the code is not 0, the scenarios could not run: failed. Otherwise failed when `hits` has an id that is not in the baseline ids.\n4. Baseline first, saved in results.json under `baseline`: for every distinct file in the bug list run lint, plus types, behaviour and the related tests of all bug files together, on the unchanged checkout. If types, lint or tests fail there, stop with an error that says which: then nothing it reports about a bug could be trusted.\n5. A bug that cannot be applied stops the run with an error; never skip it silently.\n6. Put the file back in a `finally` block with `git checkout -- <file>`, and after it check that `git status --porcelain` is empty, else stop with an error.\n7. SonarQube: export a pure function `bugLines(appliedText, bug)` that finds the text of `replace` in the edited text with indexOf and returns [firstLine, lastLine] (1-based; count the newlines before it and inside it). A bug is caught by SonarQube when an issue has the same file and a line in that range. For the bug \"relation-not-loaded\" the replacement ends with a newline; do not count the line after it. Work out this column when writing the table, not inside the bug loop, so that a second run with --sonar fills it in for finished bugs. The rule and message go in the reason.\n8. Results: `caught` is true or false; for tests with no related test file show \"no tests\". In the table write the check's result as \"caught\", \"missed\", \"no tests\" or \"not run\". The total counts bugs with at least one \"caught\".\n9. Merge the two imports from ../crew/night.mjs. Remove odd leftovers (the same condition in both branches of an if).\nUpdate evaluation/planted-bugs.test.mjs: add tests for bugLines (a one-line replacement in the middle of a line, a replacement of several lines) and check that a missed bug's row says \"missed\". Then run only: node --test evaluation/planted-bugs.test.mjs\nDo not run the evaluation. Do not run git add or git commit.\n"
+  }
+]
