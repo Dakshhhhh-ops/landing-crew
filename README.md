@@ -1,6 +1,8 @@
 # Landing Crew
 
-Dependency bots open upgrade PRs. Landing Crew finishes them overnight: it migrates the code, catches behaviour that changed without a compile error, checks every change before it lands, and leaves one PR and a report to read in the morning.
+**Landing Crew finishes the breaking upgrades that survive the codemod, the compiler and the tests.** Dependency bots open upgrade PRs and leave them red. This crew migrates the code overnight, compares the app's answers before and after, checks every change before it lands, and leaves one PR and a report to read in the morning.
+
+Evidence: [built with Tirion](docs/built-with-tirion.md) · [SonarQube rejections and repairs](docs/sonar-repair-evidence.md) · [recovery after a kill](docs/recovery-evidence.md) · [the same upgrade, three ways](docs/migration-verification.md)
 
 **In five lines**
 
