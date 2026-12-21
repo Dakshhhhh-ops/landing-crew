@@ -1,0 +1,21 @@
+{
+  "unit": "behaviour change",
+  "hits": [
+    {
+      "id": "media-delete-without-permission",
+      "file": "server/routes/media.ts",
+      "line": 176,
+      "symbol": "media-delete-without-permission",
+      "group": "media_request.id:number>number|media_request.mediaId:number>number|media_request.modifiedById:number>object|media_request.modifiedById:object>number|media_request.requestedById:number>number|media_request.status:number>number|media_request.type:string>string|media.id:number>number|media.mediaAddedAt:string>string|media.mediaType:string>string|media.status:number>number|media.tmdbId:number>number|media.tvdbId:number>object|media.tvdbId:object>number|result.body:object>string|result.status:number>number|state.media_request:object>undefined|state.media:object>undefined|state.watchlist:object>undefined",
+      "behaviour": {
+        "id": "media-delete-without-permission",
+        "kind": "silent",
+        "seerrSource": "server/routes/media.ts:176",
+        "old": "result.status = 403; result.body = {\"status\":403,\"error\":\"You do not have permission to access this endpoint\"}; state.media.0.id = 1; state.media.0.mediaType = \"movie\"; state.media.0.tmdbId = 101; state.media.0.tvdbId = null; and 31 more",
+        "new": "result.status = 204; result.body = \"\"; state.media.0.id = 2; state.media.0.mediaType = \"tv\"; state.media.0.tmdbId = 102; state.media.0.tvdbId = 900; and 31 more"
+      },
+      "problem": "DELETE /media/1 changed. Before the upgrade: result.status = 403; result.body = {\"status\":403,\"error\":\"You do not have permission to access this endpoint\"}; state.media.0.id = 1; state.media.0.mediaType = \"movie\"; state.media.0.tmdbId = 101; state.media.0.tvdbId = null; and 31 more. Now: result.status = 204; result.body = \"\"; state.media.0.id = 2; state.media.0.mediaType = \"tv\"; state.media.0.tmdbId = 102; state.media.0.tvdbId = 900; and 31 more. Make it behave as before."
+    }
+  ],
+  "needsHuman": []
+}

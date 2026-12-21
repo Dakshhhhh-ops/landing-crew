@@ -1,0 +1,21 @@
+{
+  "unit": "behaviour change",
+  "hits": [
+    {
+      "id": "user-quota-series-default",
+      "file": "server/entity/User.ts",
+      "line": 326,
+      "symbol": "user-quota-series-default",
+      "group": "body.tv.days:number>object",
+      "behaviour": {
+        "id": "user-quota-series-default",
+        "kind": "silent",
+        "seerrSource": "server/entity/User.ts:326",
+        "old": "result.body.tv.days = 30",
+        "new": "result.body.tv.days = null"
+      },
+      "problem": "The call behaves differently after the upgrade. Before the upgrade: result.body.tv.days = 30. Now: result.body.tv.days = null. Make it behave as before."
+    }
+  ],
+  "needsHuman": []
+}

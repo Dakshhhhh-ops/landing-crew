@@ -1,0 +1,21 @@
+{
+  "unit": "behaviour change",
+  "hits": [
+    {
+      "id": "user-watchlist-of-two",
+      "file": "server/routes/user/index.ts",
+      "line": 1003,
+      "symbol": "user-watchlist-of-two",
+      "group": "body.results:undefined>object|result.body.totalResults:number>number",
+      "behaviour": {
+        "id": "user-watchlist-of-two",
+        "kind": "silent",
+        "seerrSource": "server/routes/user/index.ts:1003",
+        "old": "result.body.totalResults = 1; result.body.results.1 = missing",
+        "new": "result.body.totalResults = 2; result.body.results.1 = {\"ratingKey\":\"\",\"title\":\"x\",\"id\":2,\"mediaType\":\"movie\",\"tmdbId\":103,\"createdAt\":\"2024-01-01T00:00:00.000Z\",\"updatedAt\":\"2024-01-01T00:00:00.000Z\",\"requestedBy\":{\"permissions\":32,\"warnings\":[],\"id\":3,\""
+      },
+      "problem": "GET /user/2/watchlist changed. Before the upgrade: result.body.totalResults = 1; result.body.results.1 = missing. Now: result.body.totalResults = 2; result.body.results.1 = {\"ratingKey\":\"\",\"title\":\"x\",\"id\":2,\"mediaType\":\"movie\",\"tmdbId\":103,\"createdAt\":\"2024-01-01T00:00:00.000Z\",\"updatedAt\":\"2024-01-01T00:00:00.000Z\",\"requestedBy\":{\"permissions\":32,\"warnings\":[],\"id\":3,\". Make it behave as before."
+    }
+  ],
+  "needsHuman": []
+}

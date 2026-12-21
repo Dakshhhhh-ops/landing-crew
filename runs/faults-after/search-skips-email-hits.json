@@ -1,0 +1,21 @@
+{
+  "unit": "behaviour change",
+  "hits": [
+    {
+      "id": "user-search-by-email",
+      "file": "server/routes/user/index.ts",
+      "line": 73,
+      "symbol": "user-search-by-email",
+      "group": "body.pageInfo.pages:number>number|body.pageInfo.results:number>number|body.results:object>undefined",
+      "behaviour": {
+        "id": "user-search-by-email",
+        "kind": "silent",
+        "seerrSource": "server/routes/user/index.ts:73",
+        "old": "result.body.pageInfo.pages = 1; result.body.pageInfo.results = 1; result.body.results.0 = {\"permissions\":32,\"warnings\":[],\"id\":3,\"email\":\"u3@x.dev\",\"plexUsername\":null,\"jellyfinUsername\":\"Carol\",\"username\":null,\"recoveryLinkExpirationDate\":null,\"userType\":2,\"plexId\":null,\"jellyfinUserId\":\"",
+        "new": "result.body.pageInfo.pages = 0; result.body.pageInfo.results = 0; result.body.results.0 = missing"
+      },
+      "problem": "GET /user?q=u3%40x.dev changed. Before the upgrade: result.body.pageInfo.pages = 1; result.body.pageInfo.results = 1; result.body.results.0 = {\"permissions\":32,\"warnings\":[],\"id\":3,\"email\":\"u3@x.dev\",\"plexUsername\":null,\"jellyfinUsername\":\"Carol\",\"username\":null,\"recoveryLinkExpirationDate\":null,\"userType\":2,\"plexId\":null,\"jellyfinUserId\":\". Now: result.body.pageInfo.pages = 0; result.body.pageInfo.results = 0; result.body.results.0 = missing. Make it behave as before."
+    }
+  ],
+  "needsHuman": []
+}
