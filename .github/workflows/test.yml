@@ -14,12 +14,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # the last three together are every test in crew/night.test.mjs
+        # plug-test and the next two together are every test in crew/night.test.mjs
         run:
           - npm test
           - npm run plug-test
           - node --test --test-name-pattern="^parallel" crew/night.test.mjs
           - node --test --test-skip-pattern="^(plug|parallel)" crew/night.test.mjs
+          - node --test crew/cheats.test.mjs
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

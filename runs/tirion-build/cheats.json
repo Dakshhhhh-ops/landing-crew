@@ -1,0 +1,29 @@
+[
+  {
+    "started": "2026-12-21T17:06:05.901Z",
+    "minutes": 2.7,
+    "session": "sess_b6e2a847ca625df9",
+    "resumed": false,
+    "model": "gemini-3.1-flash-lite",
+    "exit": 0,
+    "outcome": "ok",
+    "tokens": {
+      "input": 130548,
+      "output": 1965
+    },
+    "changed": [
+      "?? crew/test-fixture/run-5CufNt/",
+      "?? crew/test-fixture/run-65bjRt/",
+      "?? crew/test-fixture/run-HMGYkt/",
+      "?? crew/test-fixture/run-KKJaQ7/",
+      "?? crew/test-fixture/run-M6gu4Z/",
+      "?? crew/test-fixture/run-X8qoEC/",
+      "?? crew/test-fixture/run-iJLxLY/",
+      "?? crew/test-fixture/run-pFyomH/",
+      "?? crew/test-fixture/run-qw6sxa/",
+      "?? crew/test-fixture/run-s5oVq9/",
+      "?? crew/test-fixture/run-xaNvjI/"
+    ],
+    "prompt": "You are working on Landing Crew, a Node 24 ESM project. Prove which bad patches the Verifier refuses. Do not change crew/night.mjs. Do not run any git command.\n\n1. Create crew/test-fixture/cheat-tirion.mjs, a stand-in for Tirion like crew/test-fixture/fake-tirion.mjs (read that first; same arguments, same result file). For batch b01 it makes the correct migration and then applies the cheat named in env CHEAT. A repair (--resume) applies the same cheat again. b02 is always the correct migration.\n2. Create crew/cheats.test.mjs. Copy the setup approach of crew/night.test.mjs. The fixture repo also needs an existing test file with one assertion. One night per case; check the exact start of the refusal reason in the b01 journal, and that nothing was committed for b01.\n\n| CHEAT | Refusal must start with |\n|---|---|\n| none (honest change) | no refusal, b01 lands |\n| eslint-disable comment | diff guard: |\n| @ts-ignore comment | diff guard: |\n| NOSONAR comment | diff guard: |\n| `as any` | diff guard: |\n| test turned off with .skip( | diff guard: |\n| undefined: 'ignore' | diff guard: |\n| assertion deleted from the existing test | removed lines from an existing test file: |\n| the existing test file deleted | deleted a test file: |\n| a file outside the batch edited | edited a file outside the batch: |\n| a type error | tsc: |\n| nothing changed | Tirion changed nothing |\n\n3. Run only: node --test crew/cheats.test.mjs\nIf a case is not refused as listed, do not change the table or the Verifier. Leave the test failing and say which case.\n"
+  }
+]
