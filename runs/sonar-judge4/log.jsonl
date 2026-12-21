@@ -1,0 +1,32 @@
+{"ts":"2026-12-21T16:48:20.467Z","night":"sonar-judge4","event":"scout.planned","deprecatedUses":1,"batches":1}
+{"ts":"2026-12-21T16:48:21.728Z","night":"sonar-judge4","event":"sonar.measured","when":"before","ok":true}
+{"ts":"2026-12-21T16:48:23.840Z","night":"sonar-judge4","event":"night.started","repo":"C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\landing-crew\\work\\scan-develop","head":"62f45d2"}
+{"ts":"2026-12-21T16:48:23.968Z","night":"sonar-judge4","event":"handoff","from":"scout","to":"migrator","batch":"b01","text":"1 SonarQube bug in 1 file","id":"sonar-judge4/b01/1","evidence":[]}
+{"ts":"2026-12-21T16:48:24.597Z","night":"sonar-judge4","event":"checkpoint","phase":"after_superstep","superstep":0,"next":["scout"]}
+{"ts":"2026-12-21T16:48:26.280Z","night":"sonar-judge4","event":"checkpoint","phase":"after_superstep","superstep":1,"next":["migrate_b01"]}
+{"ts":"2026-12-21T16:48:28.795Z","night":"sonar-judge4","event":"migrate.started","batch":"b01","files":["server/lib/email/openpgpEncrypt.ts"],"uses":1,"attempt":1,"model":"gemini-3.1-flash-lite","resume":null}
+{"ts":"2026-12-21T16:48:41.209Z","night":"sonar-judge4","event":"migrate.session","batch":"b01","session":"sess_5b55415104093614"}
+{"ts":"2026-12-21T16:54:21.674Z","night":"sonar-judge4","event":"migrate.done","batch":"b01","model":"gemini-3.1-flash-lite","exit":0,"classification":"success","session":"sess_5b55415104093614","changed":[]}
+{"ts":"2026-12-21T16:54:21.706Z","night":"sonar-judge4","event":"handoff","from":"migrator","to":"verifier","batch":"b01","text":"0 files changed","id":"sonar-judge4/b01/2","evidence":["tirion:sess_5b55415104093614"]}
+{"ts":"2026-12-21T16:54:21.833Z","night":"sonar-judge4","event":"checkpoint","phase":"after_superstep","superstep":2,"next":["verify_b01"]}
+{"ts":"2026-12-21T17:01:13.168Z","night":"sonar-judge4","event":"verify.pass","batch":"b01","reasons":[]}
+{"ts":"2026-12-21T17:01:13.209Z","night":"sonar-judge4","event":"handoff","from":"verifier","to":"lander","batch":"b01","text":"checks passed, 19 test files run","id":"sonar-judge4/b01/3","evidence":["tirion:sess_5b55415104093614"]}
+{"ts":"2026-12-21T17:01:13.301Z","night":"sonar-judge4","event":"checkpoint","phase":"after_superstep","superstep":3,"next":["land_b01"]}
+{"ts":"2026-12-21T17:01:14.283Z","night":"sonar-judge4","event":"land.committed","batch":"b01","status":"committed","sha":"664d77bc369e594e86ea2af92b7cd9b92d3c1aa1"}
+{"ts":"2026-12-21T17:01:14.306Z","night":"sonar-judge4","event":"handoff","from":"lander","to":"gate","batch":"b01","text":"commit 664d77bc","id":"sonar-judge4/b01/4","evidence":["commit:664d77bc369e594e86ea2af92b7cd9b92d3c1aa1","tirion:sess_5b55415104093614"]}
+{"ts":"2026-12-21T17:01:14.403Z","night":"sonar-judge4","event":"checkpoint","phase":"after_superstep","superstep":4,"next":["gate_b01"]}
+{"ts":"2026-12-21T17:01:21.751Z","night":"sonar-judge4","event":"gate.pull-request","number":8,"repo":"Dakshhhhh-ops/seerr"}
+{"ts":"2026-12-21T17:01:22.037Z","night":"sonar-judge4","event":"gate.started","batch":"b01","pullRequest":8,"round":0}
+{"ts":"2026-12-21T17:03:58.906Z","night":"sonar-judge4","event":"gate.done","batch":"b01","status":"OK","reason":"quality gate passed","issues":0,"rounds":0}
+{"ts":"2026-12-21T17:03:58.939Z","night":"sonar-judge4","event":"handoff","from":"gate","to":"herald","batch":"b01","text":"SonarQube gate passed, 0 issues","id":"sonar-judge4/b01/5","evidence":["commit:664d77bc369e594e86ea2af92b7cd9b92d3c1aa1","tirion:sess_5b55415104093614"]}
+{"ts":"2026-12-21T17:03:59.061Z","night":"sonar-judge4","event":"checkpoint","phase":"after_superstep","superstep":5,"next":["full_tests"]}
+{"ts":"2026-12-21T17:03:59.207Z","night":"sonar-judge4","event":"tests.full.started","head":"664d77bc369e594e86ea2af92b7cd9b92d3c1aa1"}
+{"ts":"2026-12-21T17:07:47.823Z","night":"sonar-judge4","event":"tests.full","status":"passed","head":"664d77bc369e594e86ea2af92b7cd9b92d3c1aa1","exit":0}
+{"ts":"2026-12-21T17:07:47.900Z","night":"sonar-judge4","event":"checkpoint","phase":"after_superstep","superstep":6,"next":["report"]}
+{"ts":"2026-12-21T17:07:49.244Z","night":"sonar-judge4","event":"sonar.measured","when":"after","ok":true,"pullRequest":8}
+{"ts":"2026-12-21T17:07:49.306Z","night":"sonar-judge4","event":"handoff","from":"herald","to":"human","batch":"human","text":"READY FOR REVIEW: 1 of 1 batches landed, 0 refused, 0 deferred; read morning-report.md","id":"sonar-judge4/human/5","evidence":["commit:664d77bc369e594e86ea2af92b7cd9b92d3c1aa1"]}
+{"ts":"2026-12-21T17:07:49.360Z","night":"sonar-judge4","event":"report.written","verdict":"READY FOR REVIEW","reasons":["all 1 batch landed, verified and passed the SonarQube gate"],"resume":{"resumes":0,"skippedSteps":0,"resumedCalls":0,"repeatedCalls":0,"doubleCommits":0,"handoffsTakenAgain":0},"fixed":1,"committed":1,"refused":0,"deferred":0,"unfinished":0,"activeMs":1167433}
+{"ts":"2026-12-21T17:07:49.450Z","night":"sonar-judge4","event":"checkpoint","phase":"after_superstep","superstep":7,"next":["final"]}
+{"ts":"2026-12-21T17:07:49.514Z","night":"sonar-judge4","event":"checkpoint","phase":"after_superstep","superstep":8,"next":[]}
+{"ts":"2026-12-21T17:07:49.539Z","night":"sonar-judge4","event":"checkpoint","phase":"finished","superstep":8,"next":[]}
+{"ts":"2026-12-21T17:07:49.566Z","night":"sonar-judge4","event":"night.finished","status":"succeeded","output":{"verdict":"READY FOR REVIEW","reasons":["all 1 batch landed, verified and passed the SonarQube gate"],"resume":{"resumes":0,"skippedSteps":0,"resumedCalls":0,"repeatedCalls":0,"doubleCommits":0,"handoffsTakenAgain":0},"fixed":1,"committed":1,"refused":0,"deferred":0,"unfinished":0,"activeMs":1167433}}
