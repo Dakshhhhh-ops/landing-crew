@@ -1,0 +1,17 @@
+[
+  {
+    "started": "2026-12-21T01:38:07.129Z",
+    "minutes": 8.4,
+    "session": "sess_f0ba9da2141898e0",
+    "resumed": true,
+    "model": "gpt-6-luna",
+    "exit": 1,
+    "outcome": "incomplete",
+    "tokens": {
+      "input": 394451,
+      "output": 9703
+    },
+    "changed": [],
+    "prompt": "Your new test fails only because of its own regular expression: in crew/night.test.mjs, in the test \"a SonarQube scan that never finishes stops the night, and the next start scans again and lands\", `.split(/\\\\r?\\\\n/)` is double-escaped and splits nothing. Use `.split(/\\r?\\n/)`. The change in crew/night.mjs is right; do not touch it, but add one short comment above the scan loop that says why: a batch may not pass without a SonarQube result, so after three unfinished scans the night stops and the watchdog's next start scans again.\nThen run once: node --test --test-name-pattern=\"never finishes\" crew/night.test.mjs\nIf it passes you are done. Do not run git add or git commit: a person reviews and commits.\n"
+  }
+]
