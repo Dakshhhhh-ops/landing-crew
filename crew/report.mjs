@@ -128,7 +128,8 @@ export function resumeStats(events, handoffs = []) {
     else if (b.call === 'succeeded' && !b.asked) repeatedCalls++;
     Object.assign(b, { call: 'running', asked: false });
   }
-  const commits = Map.groupBy(events.filter((e) => e.event === 'land.committed' && e.status === 'committed'), (e) => e.batch);
+  // a repair SonarQube asked for is a commit of its own; only the same commit again is repeated work
+  const commits = Map.groupBy(events.filter((e) => e.event === 'land.committed' && e.status === 'committed'), (e) => `${e.batch}/${e.repair ?? 0}`);
   return {
     resumes: resumes.length,
     skippedSteps: resumes.reduce((n, e) => n + (e.skipping ?? []).filter((s) => s !== 'input').length, 0),

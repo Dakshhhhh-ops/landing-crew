@@ -1,0 +1,21 @@
+[
+  {
+    "started": "2026-12-21T15:11:18.246Z",
+    "minutes": 2.7,
+    "session": "sess_31f033b1454608ae",
+    "resumed": false,
+    "model": "gemini-3.5-flash-lite",
+    "exit": 1,
+    "outcome": "incomplete",
+    "tokens": {
+      "input": 440825,
+      "output": 3507
+    },
+    "changed": [
+      "M crew/night.mjs",
+      " M crew/sonar-gate.mjs",
+      " M crew/test-fixture/fake-tirion.mjs"
+    ],
+    "prompt": "You are working on Landing Crew, a Node 24 ESM project. The README promises at most 2 repairs after a SonarQube rejection. In practice Tirion gets one: if the Verifier refuses that repair, the batch is reverted at once and Tirion never hears why. Give it the second repair, with the Verifier's reasons. The total stays at most MAX_REPAIRS after a batch has landed, counted together for the gate and the Verifier. Make exactly these changes.\n\ncrew/night.mjs\n1. Directly after the function roundsBy add:\n// Repairs a batch had since it landed, whoever asked for them: the Gate and the Verifier share MAX_REPAIRS.\nasync function repairsSinceLanding(cfg, batchId) {\n  const chain = await mailbox(cfg).chain(batchId);\n  const now = chain.slice(chain.findLastIndex((d) => d.message.from.id === 'scout'));\n  const landed = now.findIndex((d) => d.message.from.id === 'lander' && d.message.to.id === 'gate');\n  return landed < 0 ? 0 : now.slice(landed).filter((d) => d.message.to.id === 'migrator').length;\n}\n2. In `verifier`, replace the line starting `if (repairing) return { to: 'gate', text: `repair rejected` with\n  if (repairing) {\n    const repairs = await repairsSinceLanding(cfg, batchId);\n    return repairs < MAX_REPAIRS\n      ? { to: 'migrator', text: what, job: 'repair', round: repairs + 1, reasons, session }\n      : { to: 'gate', text: `repair rejected, ${what}`, reasons, session };\n  }\n3. In `gate`, replace `const rounds = await roundsBy(cfg, batchId, 'gate');` with `const rounds = await repairsSinceLanding(cfg, batchId);`.\n4. In `migrator`, change `if (sender === 'gate') return { to: 'gate', text: 'no model could take the repair'` so its condition is `if (sender === 'gate' || j.landed?.status === 'committed')`.\n\ncrew/sonar-gate.mjs\n5. In tirionFixPrompt the last line becomes 'Do not run builds, tests or linters, and do not stage or commit; the crew verifies and commits your change itself.'\n\ncrew/test-fixture/fake-tirion.mjs\n6. Add FAKE_TIRION_BAD_GATE_REPAIR=<batch>, with one line in the comment at the top: its first repair for SonarQube does not compile. In the last branch, where the file is written, replace\n    writeFileSync(f, prompt.includes('SonarQube found') ? `${src}// tidied\\n` : src);\nwith\n    const broken = process.env.FAKE_TIRION_BAD_GATE_REPAIR === batch ? \"\\nexport const broken: number = 'x';\\n\" : '';\n    writeFileSync(f, prompt.includes('SonarQube found') ? `${src}// tidied\\n${broken}` : src);\n\ncrew/night.test.mjs\n7. In the test 'SonarQube findings go back to Tirion...' replace its first line with\nfor (const [how, extra, repairs] of [\n  ['', {}, 1],\n  [', which commits by itself,', { FAKE_TIRION_STAGES: 'commit' }, 1],\n  [', whose first repair the Verifier refuses,', { FAKE_TIRION_BAD_GATE_REPAIR: 'b01' }, 2],\n]) test(`SonarQube findings go back to Tirion${how} and are scanned again; a batch that still fails is reverted`, async () => {\nIn its `const env`, replace `...(stages && { FAKE_TIRION_STAGES: stages })` with `...extra`. Change the b01 assertion to `['OK', repairs, 2]`, and the assertion on calls for b01 to expect `[false, ...Array(repairs).fill(true)]`. Do not re-indent the test.\n\nThen run only: node --check crew/night.mjs && node --test crew/sonar-gate.test.mjs && node --test --test-name-pattern=\"SonarQube findings\" crew/night.test.mjs\nDo not run git add or git commit: a person reviews and commits.\n"
+  }
+]

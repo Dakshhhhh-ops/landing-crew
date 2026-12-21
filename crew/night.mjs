@@ -257,6 +257,14 @@ async function handOut(cfg) {
   }
 }
 
+// Repairs a batch had since it landed, whoever asked for them: the Gate and the Verifier share MAX_REPAIRS.
+async function repairsSinceLanding(cfg, batchId) {
+  const chain = await mailbox(cfg).chain(batchId);
+  const now = chain.slice(chain.findLastIndex((d) => d.message.from.id === 'scout'));
+  const landed = now.findIndex((d) => d.message.from.id === 'lander' && d.message.to.id === 'gate');
+  return landed < 0 ? 0 : now.slice(landed).filter((d) => d.message.to.id === 'migrator').length;
+}
+
 // How often a role already sent this batch back since Scout last handed it out.
 async function roundsBy(cfg, batchId, role) {
   const chain = await mailbox(cfg).chain(batchId);
@@ -518,6 +526,13 @@ async function waitForOldTirion(cfg) {
   for (const until = Date.now() + (cfg.tirionTimeout + 120) * 1000; alive(old) && Date.now() < until;) await sleep(1000);
 }
 
+// The lines of a landed batch that no test runs, from the coverage file SonarQube was given.
+function uncoveredLines(cfg, batchId, j) {
+  const lcov = join(cfg.runDir, 'batches', `${batchId}.merged.lcov`);
+  if (!existsSync(lcov)) return [];
+  return changedLineCoverage(git(cfg, `diff -U0 ${j.baseSha} ${j.landed.sha}`).out, currentRecords(readFileSync(lcov, 'utf8'), (f) => !isTest(f))).uncovered;
+}
+
 // The Migrator's turn: a fresh batch from Scout, or something the Verifier or the Gate sent back.
 export async function migrator(cfg, batchId, work, d) {
   const j = readJournal(cfg, batchId);
@@ -529,12 +544,12 @@ export async function migrator(cfg, batchId, work, d) {
   const sender = d.message.from.id;
   const batch = batchOf(cfg, batchId);
   if (j.repaired?.id !== d.id) {
-    const text = sender === 'gate' ? tirionFixPrompt(work.issues, [...new Set([...batch.files, ...work.issues.map((i) => i.file)])], work.conditions, besideTests(batch.files)) : repairPrompt(cfg, work.reasons, batch);
+    const text = sender === 'gate' ? tirionFixPrompt(work.issues, [...new Set([...batch.files, ...work.issues.map((i) => i.file)])], work.conditions, besideTests(batch.files), uncoveredLines(cfg, batchId, j)) : repairPrompt(cfg, work.reasons, batch);
     j.repaired = { id: d.id, ok: await repair(cfg, batch, j, text) };
     saveJournal(cfg, j);
   }
   if (j.repaired.ok) return { to: 'verifier', text: `repair ${work.round} done`, session: j.sessionId };
-  if (sender === 'gate') return { to: 'gate', text: 'no model could take the repair', session: j.sessionId };
+  if (sender === 'gate' || j.landed?.status === 'committed') return { to: 'gate', text: 'no model could take the repair', session: j.sessionId };
   return { to: 'lander', text: `refused: no model could take the repair of: ${work.reasons.join('; ')}`, reasons: work.reasons, session: j.sessionId };
 }
 
@@ -569,7 +584,12 @@ export async function verifier(cfg, batchId, work, d) {
   const { ok, reasons, tests } = await check(cfg, batchId, d.id, { repairing });
   if (ok) return { to: 'lander', text: `checks passed${tests?.files.length ? `, ${tests.files.length} test file${tests.files.length === 1 ? '' : 's'} run` : ', no related tests'}`, ok, repair: repairing, session };
   const what = `${reasons.length} check${reasons.length === 1 ? '' : 's'} failed: ${reasons.join('; ')}`;
-  if (repairing) return { to: 'gate', text: `repair rejected, ${what}`, reasons, session };
+  if (repairing) {
+    const repairs = await repairsSinceLanding(cfg, batchId);
+    return repairs < MAX_REPAIRS
+      ? { to: 'migrator', text: what, job: 'repair', round: repairs + 1, reasons, session }
+      : { to: 'gate', text: `repair rejected, ${what}`, reasons, session };
+  }
   const rounds = await roundsBy(cfg, batchId, 'verifier');
   if (rounds >= MAX_REPAIRS) return { to: 'lander', text: `refused after ${rounds} repairs, ${what}`, reasons, session };
   const j = readJournal(cfg, batchId);
@@ -770,7 +790,7 @@ export async function gate(cfg, batchId, work, d) {
   if (!cfg.gate) return save({ status: 'SKIPPED', reason: 'no --pr-repo: this batch was NOT scanned by SonarQube' }, 'landed, not scanned by SonarQube');
   const branch = git(cfg, 'branch --show-current').out.trim();
   rollback(cfg); // a repair that was rejected leaves uncommitted edits
-  const rounds = await roundsBy(cfg, batchId, 'gate');
+  const rounds = await repairsSinceLanding(cfg, batchId);
   if (d.message.from.id === 'lander') {
     if (j.scan?.id !== d.id) {
       let sonar;

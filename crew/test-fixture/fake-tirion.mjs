@@ -6,6 +6,7 @@
 // FAKE_TIRION_LEAVES_STAGED=<file>: with BAD_FIRST, stages a bad line in this file; the repair takes it back in the working tree only.
 // FAKE_TIRION_KILLS_CREW=<marker file>: the first repair kills the crew that started it, then ends.
 // FAKE_TIRION_BAD_FIRST=<batch>: its first edit does not compile; the repair is right.
+// FAKE_TIRION_BAD_GATE_REPAIR=<batch>: its first repair after a SonarQube finding does not compile.
 import { spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 
@@ -75,7 +76,8 @@ else if (mode === 'stall') {
       .replace(/import \{([^}]*)\}/g, (_, names) => `import { ${[...new Set(names.split(',').map((n) => n.trim()).filter(Boolean))].join(', ')} }`)
       .replace(/relations: \[([^\]]*)\]/g, (_, list) => `relations: { ${list.split(',').map((s) => `${s.trim().replace(/'/g, '')}: true`).join(', ')} }`);
     if (process.env.FAKE_TIRION_STAGES) process.on('exit', () => spawnSync(process.env.GIT_EXE ?? 'git', process.env.FAKE_TIRION_STAGES === 'commit' ? ['commit', '-qam', 'mine'] : ['add', '-A']));
-    writeFileSync(f, prompt.includes('SonarQube found') ? `${src}// tidied\n` : src);
+    const broken = process.env.FAKE_TIRION_BAD_GATE_REPAIR === batch ? "\nexport const broken: number = 'x';\n" : '';
+    writeFileSync(f, prompt.includes('SonarQube found') ? `${src}// tidied\n${broken}` : src);
   }
   finish(0);
 }

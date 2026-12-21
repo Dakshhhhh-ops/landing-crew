@@ -1,0 +1,21 @@
+[
+  {
+    "started": "2026-12-21T15:34:36.985Z",
+    "minutes": 15.1,
+    "session": "sess_35c26b6e7944dfe6",
+    "resumed": false,
+    "model": "gemini-3.5-flash-lite",
+    "exit": 143,
+    "outcome": "incomplete",
+    "tokens": {
+      "input": 496211,
+      "output": 2022
+    },
+    "changed": [
+      "M crew/night.mjs",
+      " M crew/sonar-gate.mjs",
+      " M crew/sonar-gate.test.mjs"
+    ],
+    "prompt": "You are working on Landing Crew, a Node 24 ESM project. When SonarQube's quality gate fails on new_coverage, the repair prompt gives Tirion only the percentage. Name the lines no test runs, which the crew already knows from its coverage file. Edit exactly the files named below. Do not run commands, do not stage or commit.\n\ncrew/sonar-gate.mjs\n1. In `tirionFixPrompt`, change the parameter list from `(issues, files, conditions = [], testFiles = [])` to `(issues, files, conditions = [], testFiles = [], uncovered = [])`.\n2. In that function, directly after the line that starts `...(coverage ? [`new_coverage is the share of your new lines that tests run.` add this line:\n    ...(coverage && uncovered.length ? [`No test runs these lines of your change yet: ${uncovered.join(', ')}.`] : []),\n3. In the comment above the function, append `; uncovered: the changed lines no test runs, as file:line`.\n\ncrew/night.mjs\n4. Directly above the comment `// The Migrator's turn: a fresh batch from Scout,` add:\n// The lines of a landed batch that no test runs, from the coverage file SonarQube was given.\nfunction uncoveredLines(cfg, batchId, j) {\n  const lcov = join(cfg.runDir, 'batches', `${batchId}.merged.lcov`);\n  if (!existsSync(lcov)) return [];\n  return changedLineCoverage(git(cfg, `diff -U0 ${j.baseSha} ${j.landed.sha}`).out, currentRecords(readFileSync(lcov, 'utf8'), (f) => !isTest(f))).uncovered;\n}\n\n5. In `migrator`, in the line that calls `tirionFixPrompt(...)`, replace `work.conditions, besideTests(batch.files))` with `work.conditions, besideTests(batch.files), uncoveredLines(cfg, batchId, j))`.\n\ncrew/sonar-gate.test.mjs\n6. In the test 'a failed coverage condition with no issues asks for tests in the file beside the change', add ['a.ts:4', 'a.ts:7'] as the fifth argument of tirionFixPrompt, and add this assertion after the others:\n  assert.match(p, /No test runs these lines of your change yet: a\\.ts:4, a\\.ts:7\\./);\n\ncrew/night.test.mjs\n7. In the test whose title starts `SonarQube findings go back to Tirion`, change nothing.\n"
+  }
+]
