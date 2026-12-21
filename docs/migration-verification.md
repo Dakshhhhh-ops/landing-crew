@@ -34,6 +34,27 @@ All on commit `8a328633` in a fresh clone. Raw output: [runs/final-check/](../ru
 | Does an existing database survive? | 14 of 14 tables and 8 of 8 queries the same, no migration needed |
 | Is the new code clean? | SonarQube: passed, 0 issues, 96.7% coverage on new code |
 
+## Did it get slower?
+
+No. `node crew/behaviour/speed.mjs <repo on 0.3> <repo on 1.1> <out.json>` compares both versions. Raw output: [speed.json](../runs/final-check/speed.json).
+
+**Database queries.** The 38 scenarios send 442 queries before the upgrade and 337 after it, and none sends more. 93 of the 105 saved queries are counts: TypeORM 0.3 sent a separate query for the number of requests of a user or seasons of a request, and the new code counts inside the main query. Most of the others come from a request with a missing `mediaId`, which is now refused before it reaches the database.
+
+**Time in milliseconds**, 300 runs of each read, on a database with about 200 media items and 200 requests:
+
+| Read | Half are under, before | after | 95% are under, before | after |
+|---|---|---|---|---|
+| users with their settings | 2.26 | 0.72 | 5.28 | 1.2 |
+| media with requests and seasons | 9.1 | 3.77 | 12.8 | 5.47 |
+| a page of requests | 6.23 | 2.89 | 9.31 | 4.02 |
+| issues with comments | 3.8 | 1.37 | 6.74 | 1.93 |
+| blocklist rows without a user | 1.81 | 0.41 | 4.12 | 0.85 |
+| media counted by status | 0.45 | 0.1 | 1.16 | 0.15 |
+| requests counted by status | 0.6 | 0.09 | 8.7 | 0.18 |
+| the watchlist | 4.03 | 1.47 | 9.1 | 2.27 |
+
+The database driver changed together with TypeORM, so this does not show which of the two made it faster. It ran on a laptop that was also doing other work; the two versions took turns, three rounds each. It is not a test of a large database or of many users at once.
+
 ## What this does not prove
 
 - Only SQLite. seerr also supports Postgres, and we did not run it there.
