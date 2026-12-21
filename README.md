@@ -10,6 +10,16 @@ Dependency bots open upgrade PRs. Landing Crew finishes them overnight: it migra
 4. **The catch:** it compares the app's answers before and after the upgrade, and found a bug that compiles fine: a 412 that turned into a 409.
 5. **The finish:** that run ended NOT READY. [Shift 3](#shift-3-finishing-the-upgrade) fixed what was left. The final code passes [every check in a clean copy](#the-final-check), and a person still has to review and merge it.
 
+## Judge's 2-minute tour
+
+| Question | Shortest proof |
+|---|---|
+| Does SonarQube really stop Tirion's or our work? | It rejected our own [PR #1](https://github.com/Dakshhhhh-ops/landing-crew/pull/1) with Reliability D and Security B ([failed commit](https://github.com/Dakshhhhh-ops/landing-crew/commit/b34df86)). Tirion fixed the findings ([session record](runs/tirion-build/own-gate.json)) and the [next scan](https://github.com/Dakshhhhh-ops/landing-crew/commit/1451031) passed 8 minutes after the first. Nothing was planted. This was while building the crew, not inside a night. What happened inside the nights: [When SonarQube says no](#when-sonarqube-says-no). |
+| Does Omega survive a pulled plug? | [A real kill](#pull-the-plug) in the middle of a Tirion edit, resumed in the same session. `npm run plug-test` repeats it with a stand-in for Tirion, no keys needed. |
+| Do the tools work as one crew? | Follow one night's issues from Tirion to the commit and SonarQube: [journeys](docs/journeys/shift2-behaviour.md). |
+| Would a team leave it running? | [6 hours unattended](#the-6-hour-run), a spending cap, and it never merges. We also [planted ten bugs](#ten-planted-bugs-7-caught) to test the checks and publish the three they missed. |
+| What do I read in the morning? | [A morning report](runs/shift3-behaviour/morning-report.md): proven, not proven, your decision. Its verdict was wrong once, and [we say how](#shift-3-finishing-the-upgrade). |
+
 A bot such as Renovate can open that PR and run a codemod, but it does not fix what the codemod misses. The PR goes red and waits. That is where this crew starts.
 
 First target: [seerr-team/seerr#3660](https://github.com/seerr-team/seerr/pull/3660), TypeORM 0.3.31 to 1.1.4, with 76 TypeScript errors in 18 files. All work happens in a fork, never upstream.
