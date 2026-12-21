@@ -61,6 +61,7 @@ import { waitForNetwork } from './network.mjs';
 import { classify, ledgerEntries, providerState, reserve, routesOf, settle } from './providers.mjs';
 import { nightCost } from './costs.mjs';
 import { renderReport } from './report.mjs';
+import { discordMessage, sendToDiscord } from './discord.mjs';
 import { toSonar } from './sonar-external.mjs';
 import { nightTrace } from './trace.mjs';
 import { sonarGate, sonarMeasures, sonarRule, tirionFixPrompt } from './sonar-gate.mjs';
@@ -896,9 +897,16 @@ export async function report(cfg) {
   const step = (await box.all()).filter((d) => d.message.to.id !== 'human').length;
   await box.send('herald', 'human', 'human', `${summary.verdict}: ${summary.committed} of ${plan.batches.length} batches landed, ${summary.refused} refused, ${summary.deferred} deferred; read morning-report.md`, { verdict: summary.verdict, sha: meta.headSha }, undefined, step);
   for (const d of inbox) await box.finish(d, 'in the morning report');
-  writeFileSync(join(cfg.runDir, 'morning-report.md'), (await render()).markdown);
+  const finalReport = await render();
+  writeFileSync(join(cfg.runDir, 'morning-report.md'), finalReport.markdown);
   writeFileSync(join(cfg.runDir, 'morning-comic.svg'), renderComic({ night: cfg.night, plan, journals, events, meta, handoffs: await box.timeline() }));
   log(cfg, 'report.written', summary);
+  const webhook = process.env.DISCORD_WEBHOOK_URL;
+  if (webhook && !events.some((e) => e.event === 'report.sent' && e.sha === meta.headSha && e.verdict === summary.verdict)) {
+    const ok = await sendToDiscord(webhook, discordMessage({ night: cfg.night, summary, boxes: finalReport.boxes }));
+    if (ok) log(cfg, 'report.sent', { sha: meta.headSha, verdict: summary.verdict, ok: true });
+    else log(cfg, 'report.not-sent', { sha: meta.headSha });
+  }
   return summary;
 }
 

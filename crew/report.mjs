@@ -274,12 +274,15 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   const base = meta.baseSha ?? events.find((e) => e.event === 'night.started')?.head;
   const r = resumeStats(events, handoffs);
   const resumeLine = r.resumes ? `Omega resumed this night ${count(r.resumes, 'time')} and skipped ${count(r.skippedSteps, 'finished step')}. Repeated work: ${count(r.repeatedCalls, 'finished Tirion call')} run again, ${count(r.doubleCommits, 'batch')} committed twice. ${count(r.resumedCalls, 'Tirion call')} cut off by a stop resumed in ${r.resumedCalls === 1 ? 'its' : 'their'} own session; ${count(r.handoffsTakenAgain, 'handoff')} taken up again.` : 'The night ran without a stop.';
+  const compiled = landed.filter(({ j }) => j.verified?.ok && j.verified.tscErrors === 0);
+  const testsPassed = landed.filter((b) => tested(b) && b.j.verified.tests.exit === 0);
+  const fixedDifferences = differences.filter((s) => s.state === 'fixed');
   const proven = [
-    landed.filter(({ j }) => j.verified?.ok && j.verified.tscErrors === 0).length && `- ${count(landed.filter(({ j }) => j.verified?.ok && j.verified.tscErrors === 0).length, 'batch')} landed with 0 TypeScript errors on record`,
-    landed.filter((b) => tested(b) && b.j.verified.tests.exit === 0).length && `- ${count(landed.filter((b) => tested(b) && b.j.verified.tests.exit === 0).length, 'batch')} landed with their related tests passing`,
+    compiled.length && `- ${count(compiled.length, 'batch')} landed with 0 TypeScript errors on record`,
+    testsPassed.length && `- ${count(testsPassed.length, 'batch')} landed with their related tests passing`,
     gate('OK').length && `- ${count(gate('OK').length, 'batch')} passed the SonarQube gate`,
     suite.status === 'passed' && '- The full test suite passed on the final commit',
-    differences.filter((s) => s.state === 'fixed').length && `- ${count(differences.filter((s) => s.state === 'fixed').length, 'behaviour difference')} fixed`,
+    fixedDifferences.length && `- ${count(fixedDifferences.length, 'behaviour difference')} fixed`,
   ].filter(Boolean);
   if (!proven.length) proven.push('Nothing.');
   const notProven = [
