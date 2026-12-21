@@ -187,10 +187,15 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
 
   // 2. decisions
   const quota = notLanded.filter((b) => b.failure?.quota && b.state !== 'deferred');
-  const byHand = refused.filter((b) => !b.failure?.quota);
+  const byHand = refused.filter((b) => !b.failure?.quota && !b.j.verified?.tests?.unfinished);
   const stopped = [...unfinished, ...notStarted].filter((b) => !b.failure?.quota);
   const untested = landed.filter((b) => !tested(b));
   const uncompared = landed.filter((b) => !b.j.behaviour?.length);
+  // passed only when run again, in the check or in a SonarQube repair: listed for a person, never counted as proof
+  const unstableFiles = ({ j }) => [...new Set([...(j.verified?.tests?.unstable ? j.verified.tests.files : []), ...(j.unstableRepairs ?? []).flatMap((r) => r.files)])];
+  const unstable = landed.filter((b) => unstableFiles(b).length);
+  // stopped at the time limit twice: refused, but that says nothing about the change
+  const unfinishedTests = refused.filter((b) => b.j.verified?.tests?.unfinished);
   const decisions = [
     ...openDifferences.map((s) => s.state === 'incomplete' ? `${s.batch.id}: the behaviour check ${code(s.id)} has no full old/new result. Rerun it or accept the risk?`
       : s.decision ? `${code(s.id)} (${code(s.seerrSource)}): ${plain(s.decision)}` : `${s.batch.id}: is the new behaviour of ${code(s.id)} acceptable?`),
@@ -203,6 +208,8 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
     stopped.length && `${ids(stopped)}: resume the night to finish?`,
     landed.length && suite.status === 'failed' && `the full test suite failed (exit ${suite.exit ?? 'not recorded'}) on the final commit. Find the batch that broke it before merging.`,
     landed.length && !['passed', 'failed'].includes(suite.status) && `the full test suite was not run (${code(suite.reason ?? 'no reason recorded')}). Run it before merging.`,
+    unfinishedTests.length && `${ids(unfinishedTests)}: the related tests did not finish in time, twice, so the change was never judged. Run the night again when the machine is less busy, or give it a longer --test-limit?`,
+    ...unstable.map((b) => `${b.id}: ${unstableFiles(b).map((f) => code(f)).join(', ')} failed once and passed when run again. Is the test unstable, or is it the change?`),
     untested.length && `${ids(untested)}: landed without a test run${untested.every((b) => b.j.verified?.tests) ? ' (no related tests)' : ''}. Review these by hand.`,
     uncompared.length && `${ids(uncompared)}: landed without an old/new behaviour comparison. Is that enough for these files?`,
   ].filter(Boolean).map((d) => `- [ ] ${d}`);
@@ -276,7 +283,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   const r = resumeStats(events, handoffs);
   const resumeLine = r.resumes ? `Omega resumed this night ${count(r.resumes, 'time')} and skipped ${count(r.skippedSteps, 'finished step')}. Repeated work: ${count(r.repeatedCalls, 'finished Tirion call')} run again, ${count(r.doubleCommits, 'batch')} committed twice. ${count(r.resumedCalls, 'Tirion call')} cut off by a stop resumed in ${r.resumedCalls === 1 ? 'its' : 'their'} own session; ${count(r.handoffsTakenAgain, 'handoff')} taken up again.` : 'The night ran without a stop.';
   const compiled = landed.filter(({ j }) => j.verified?.ok && j.verified.tscErrors === 0);
-  const testsPassed = landed.filter((b) => tested(b) && b.j.verified.tests.exit === 0);
+  const testsPassed = landed.filter((b) => tested(b) && b.j.verified.tests.exit === 0 && !unstable.includes(b));
   const fixedDifferences = differences.filter((s) => s.state === 'fixed');
   const proven = [
     compiled.length && `- ${count(compiled.length, 'batch')} landed with 0 TypeScript errors on record`,
@@ -289,6 +296,8 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   const notProven = [
     ...blockers.map((b) => `- ${b[0].toUpperCase()}${b.slice(1)}`),
     untested.length && `- ${count(untested.length, 'batch')} landed without a test run: ${ids(untested)}`,
+    unfinishedTests.length && `- ${count(unfinishedTests.length, 'batch')} refused because the related tests did not finish in time, which says nothing about the change: ${ids(unfinishedTests)}`,
+    unstable.length && `- ${count(unstable.length, 'batch')} landed with related tests that failed once and passed when run again: ${ids(unstable)}`,
     uncompared.length && `- ${count(uncompared.length, 'batch')} landed without a behaviour comparison: ${ids(uncompared)}`,
     landed.length && !['passed', 'failed'].includes(suite.status) && '- The full test suite was not run',
   ].filter(Boolean);

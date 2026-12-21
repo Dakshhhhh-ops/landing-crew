@@ -128,6 +128,31 @@ test('missing tests and behaviour checks are shown for a decision, not passed', 
   assert.match(r.markdown, /tests: not measured, SonarQube: passed, behaviour: not measured/);
 });
 
+test('tests that passed only when run again are shown for a decision and never count as proof', () => {
+  const flaky = good('b02', { verified: { ok: true, reasons: [], tscErrors: 0, deprecatedLeft: 0, tests: { files: ['src/b02.test.ts'], exit: 0, unstable: true, firstFailure: 'exit 1: boom' } } });
+  const r = render([good('b01'), flaky]);
+  assert.equal(r.summary.verdict, render([good('b01'), good('b02')]).summary.verdict);
+  assert.ok(r.boxes.proven.includes('- 1 batch landed with their related tests passing'));
+  assert.ok(r.boxes.notProven.includes('- 1 batch landed with related tests that failed once and passed when run again: b02'));
+  assert.ok(r.boxes.decisions.includes('- [ ] b02: `src/b02.test.ts` failed once and passed when run again. Is the test unstable, or is it the change?'));
+});
+
+test('tests that passed only when run again in a SonarQube repair are listed for the batch too', () => {
+  const r = render([good('b01'), good('b02', { unstableRepairs: [{ files: ['src/b02.test.ts'], firstFailure: 'exit 1: boom' }] })]);
+  assert.ok(r.boxes.proven.includes('- 1 batch landed with their related tests passing'));
+  assert.ok(r.boxes.notProven.includes('- 1 batch landed with related tests that failed once and passed when run again: b02'));
+  assert.ok(r.boxes.decisions.includes('- [ ] b02: `src/b02.test.ts` failed once and passed when run again. Is the test unstable, or is it the change?'));
+});
+
+test('tests that did not finish in time are not blamed on the change, and never land', () => {
+  const stopped = { verified: { ok: false, reasons: ['tests did not finish'], tests: { files: ['src/b02.test.ts'], exit: null, unfinished: true } }, landed: { status: 'refused', reasons: ['tests did not finish'] } };
+  const r = render([good('b01'), { id: 'b02', attempts: 1, ...stopped }]);
+  assert.equal(r.summary.verdict, 'NOT READY');
+  assert.ok(r.boxes.notProven.includes('- 1 batch refused because the related tests did not finish in time, which says nothing about the change: b02'));
+  assert.ok(r.boxes.decisions.some((line) => line.startsWith('- [ ] b02: the related tests did not finish in time, twice')));
+  assert.ok(!r.boxes.decisions.some((line) => line.includes('migrate by hand')));
+});
+
 test('a paused night does not count its gaps as unattended work', () => {
   const r = render([good('b01'), good('b02')], { events: [
     ev(0, 'night.started'), ev(30, 'checkpoint'), // 30 min of work, then killed

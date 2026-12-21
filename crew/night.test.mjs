@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { FileSubagentSessionStore } from '@future-agi/omega-core/subagents';
-import { prompt, sh } from './night.mjs';
+import { prompt, sh, shAsync } from './night.mjs';
 import { SPEND_CAP_USD, classify, reservationUsd, routesOf } from './providers.mjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
@@ -331,9 +331,42 @@ test('a source-only batch runs the tests that import it, says so when none do, a
 
   n.g(['reset', '-q', '--hard', 'HEAD~2']);
   const bad = n.run({ night: 'night1', more, env: { TEST_LOG, RELATED_EXIT: '1', FULL_EXIT: '1' } });
-  assert.deepEqual(n.journal('b01', 'night1').landed, { status: 'refused', reasons: ['tests failed (exit 1): src/app.test.ts'] });
+  assert.equal(n.journal('b01', 'night1').landed.status, 'refused');
+  assert.match(n.journal('b01', 'night1').landed.reasons.join(), /^tests failed \(exit 1\): src\/app\.test\.ts; src\/app\.test\.ts already failed before this change, at [0-9a-f]{8}$/);
   assert.equal(bad.status, 1, 'a failing full suite is not a clean night');
   assert.equal(n.log('night1').at(-1).status, 'full test suite failed');
+});
+
+test('related tests that fail run once more; failing twice, they run once on the code from before the batch, beside the untouched change', () => {
+  const night = (runs) => {
+    const n = setup({ 'app.test.ts': "import './app';\n" });
+    const runner = join(n.dir, 'runner.mjs');
+    // RUNS: the exit code of each test run in turn; every run records where it ran and Tirion's app.ts at that moment
+    writeFileSync(runner, "import { appendFileSync, existsSync, readFileSync } from 'node:fs';\nconst done = existsSync(process.env.TEST_LOG) ? readFileSync(process.env.TEST_LOG, 'utf8').trim().split('\\n').length : 0;\nappendFileSync(process.env.TEST_LOG, JSON.stringify({ files: process.argv.slice(2), before: process.cwd().endsWith('.landing-crew-before'), app: readFileSync(process.env.APP, 'utf8') }) + '\\n');\nconst code = JSON.parse(process.env.RUNS)[done] ?? 0;\nif (code) console.log('boom ' + done);\nprocess.exit(code);\n");
+    const TEST_LOG = join(n.dir, 'tests.jsonl');
+    const r = n.run({ more: ['--test', `"${process.execPath}" "${runner}"`], env: { TEST_LOG, APP: join(n.repo, 'src', 'app.ts'), RUNS: JSON.stringify(runs) } });
+    assert.equal(r.status, 0, r.all);
+    assert.equal(n.journal('b01').landed.status, 'committed');
+    assert.ok(n.clean());
+    return { ...n, runs: lines(TEST_LOG) };
+  };
+  const migrated = (app) => app.includes('exists();') && !/\bexist\(/.test(app);
+
+  const flaky = night([1, 0]);
+  assert.deepEqual(flaky.journal('b01').verified.tests, { files: ['src/app.test.ts'], exit: 0, unstable: true, firstFailure: 'exit 1: boom 0' });
+  assert.ok(flaky.log().some((l) => l.event === 'verify.unstable-tests' && l.batch === 'b01' && l.files.join() === 'src/app.test.ts'));
+  assert.deepEqual(flaky.runs.map((x) => x.before), [false, false, false], 'one extra run, then the full suite');
+  assert.ok(flaky.journal('b01').repairReasons === undefined);
+
+  const broken = night([1, 1, 0]);
+  assert.deepEqual(broken.journal('b01').repairReasons[0], ['tests failed (exit 1): src/app.test.ts\nboom 1']);
+  const old = broken.runs[2];
+  assert.deepEqual([old.before, old.files], [true, ['src/app.test.ts']]);
+  assert.ok(migrated(old.app), "Tirion's change stays in the working tree while the old code is tested");
+
+  const already = night([1, 1, 1]);
+  assert.match(already.journal('b01').repairReasons[0].join(), /^tests failed \(exit 1\): src\/app\.test\.ts; src\/app\.test\.ts already failed before this change, at [0-9a-f]{8}\nboom 1$/);
+  assert.equal(already.runs.filter((x) => x.before).length, 1);
 });
 
 test('a rejected change goes back to the same Tirion session, then lands; a hopeless one is refused after two repairs', () => {
@@ -359,8 +392,13 @@ for (const [how, extra, repairs] of [
   ['', {}, 1],
   [', which commits by itself,', { FAKE_TIRION_STAGES: 'commit' }, 1],
   [', whose first repair the Verifier refuses,', { FAKE_TIRION_BAD_GATE_REPAIR: 'b01' }, 2],
+  [', whose repair passes its tests only when run again,', { UNSTABLE_IN_REPAIR: '1' }, 1],
 ]) test(`SonarQube findings go back to Tirion${how} and are scanned again; a batch that still fails is reverted`, async () => {
-  const n = setup();
+  const n = setup(extra.UNSTABLE_IN_REPAIR ? { 'app.test.ts': "import './app';\n" } : {});
+  // b01's related tests: the first check passes, the repair's first run fails and its second passes
+  const runner = join(n.dir, 'runner.mjs');
+  writeFileSync(runner, "import { appendFileSync, existsSync, readFileSync } from 'node:fs';\nconst related = process.argv.length > 2;\nconst done = existsSync(process.env.TEST_LOG) ? readFileSync(process.env.TEST_LOG, 'utf8').trim().split('\\n').length : 0;\nif (related) appendFileSync(process.env.TEST_LOG, 'run\\n');\nprocess.exit(related && done === 1 ? 1 : 0);\n");
+  const tests = extra.UNSTABLE_IN_REPAIR ? ['--test', `"${process.execPath}" "${runner}"`] : [];
   const remote = join(n.dir, 'remote.git');
   n.g(['init', '-q', '--bare', remote]);
   n.g(['remote', 'add', 'fork', remote]);
@@ -386,8 +424,8 @@ writeFileSync(d + '/report-task.txt', 'ceTaskId=T\\n');`);
     res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(body));
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
-  const env = { ...n.env, SONAR_TOKEN: 'secret-token', SONAR_PROJECT_KEY: 'k', SONAR_ORGANIZATION: 'o', SONAR_HOST_URL: `http://127.0.0.1:${server.address().port}`, SONAR_SCANNER_CMD: `"${process.execPath}" "${scanner}"`, ...extra };
-  const child = spawn(process.execPath, n.argsFor({ more: ['--pr-repo', 'me/fork', '--pr', '7', '--push-remote', 'fork'] }), { env });
+  const env = { ...n.env, TEST_LOG: join(n.dir, 'tests.txt'), SONAR_TOKEN: 'secret-token', SONAR_PROJECT_KEY: 'k', SONAR_ORGANIZATION: 'o', SONAR_HOST_URL: `http://127.0.0.1:${server.address().port}`, SONAR_SCANNER_CMD: `"${process.execPath}" "${scanner}"`, ...extra };
+  const child = spawn(process.execPath, n.argsFor({ more: ['--pr-repo', 'me/fork', '--pr', '7', '--push-remote', 'fork', ...tests] }), { env });
   let out = '';
   for (const s of [child.stdout, child.stderr]) s.on('data', (d) => { out += d; });
   const code = await new Promise((r) => child.on('close', r));
@@ -408,6 +446,10 @@ writeFileSync(d + '/report-task.txt', 'ceTaskId=T\\n');`);
   assert.ok(n.clean());
   assert.doesNotMatch(n.g(['log', '--format=%s']).stdout, /^mine$/m, "Tirion's own commit was taken apart");
   assert.doesNotMatch(out, /secret-token/);
+  if (extra.UNSTABLE_IN_REPAIR) {
+    assert.deepEqual(b01.unstableRepairs.map((u) => u.files), [['src/app.test.ts']]);
+    assert.match(readFileSync(join(n.runs, 'night0', 'morning-report.md'), 'utf8'), /- \[ \] b01: `src\/app\.test\.ts` failed once and passed when run again/);
+  }
 });
 
 test('a SonarQube scan that never finishes stops the night, and the next start scans again and lands', async () => {
@@ -538,12 +580,49 @@ test('a changed line that no test runs is sent back for a test; the new test fil
   assert.ok(never.clean());
 });
 
-test('a command that hangs is stopped, with the reason in its output', () => {
+const alive = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } };
+
+test('a command that hangs is stopped, with the reason in its output, and so is everything it started', async () => {
   const started = Date.now();
   const r = sh('node -e "require(\'child_process\').spawnSync(\'node\',[\'-e\',\'setTimeout(()=>{},60000)\'],{stdio:\'inherit\'})"', process.cwd(), 2000);
   assert.ok(Date.now() - started < 30_000);
   assert.notEqual(r.code, 0);
   assert.match(r.all, /still running after 2 s/);
+
+  const hang = `"${process.execPath}" -e "const c = require('child_process').spawn(process.execPath, ['-e', 'setTimeout(() => {}, 60000)'], { stdio: 'ignore' }); console.log(c.pid); setTimeout(() => {}, 60000)"`;
+  for (const run of [sh, shAsync]) {
+    const t = await run(hang, process.cwd(), 3000);
+    assert.deepEqual([t.code, t.stopped], [null, true]);
+    const pid = Number(t.out.trim());
+    assert.ok(pid > 0, t.all);
+    for (let i = 0; i < 25 && alive(pid); i += 1) await new Promise((done) => setTimeout(done, 200));
+    assert.equal(alive(pid), false, `${run.name}: the child the command started was ended too`);
+  }
+});
+
+test('related tests stopped at the limit run once more; stopped twice, the batch is refused without a repair round or a run on the old code', () => {
+  const n = setup({ 'app.test.ts': "import './app';\n" });
+  const runner = join(n.dir, 'hang.mjs');
+  const PIDS = join(n.dir, 'pids.txt');
+  // related tests hang, with a child of their own; the full suite (no files) ends at once
+  writeFileSync(runner, "import { spawn } from 'node:child_process';\nimport { appendFileSync } from 'node:fs';\nif (process.argv.length > 2) {\n  const child = spawn(process.execPath, ['-e', 'setTimeout(() => {}, 120000)'], { stdio: 'ignore' });\n  appendFileSync(process.env.PIDS, child.pid + ' ' + Date.now() + '\\n');\n  setTimeout(() => {}, 120000);\n}\n");
+  const r = n.run({ more: ['--test', `"${process.execPath}" "${runner}"`, '--test-limit', '3'], env: { PIDS } });
+  const j = n.journal('b01');
+  assert.equal(j.landed.status, 'refused', r.all);
+  assert.match(j.landed.reasons.join(), /^tests did not finish: stopped twice after 3 s: src\/app\.test\.ts\. This says nothing about the change/);
+  assert.equal(j.verified.tests.unfinished, true);
+  assert.equal(j.repairReasons, undefined);
+  assert.deepEqual(n.calls().map((c) => c.batch), ['b01', 'b02'], 'Tirion is not asked to repair it');
+  const runs = readFileSync(PIDS, 'utf8').trim().split('\n').map((l) => l.split(' ').map(Number));
+  assert.equal(runs.length, 2, 'run once more, and not on the code from before the batch');
+  // a stop that left the tests' children running would wait for their 120 s
+  assert.ok(runs[1][1] - runs[0][1] < 60_000, `the second run started ${runs[1][1] - runs[0][1]} ms after the first`);
+  assert.deepEqual(runs.map(([pid]) => pid).filter(alive), [], 'nothing the tests started is left');
+  const report = readFileSync(join(n.runs, 'night0', 'morning-report.md'), 'utf8');
+  assert.match(report, /1 batch refused because the related tests did not finish in time, which says nothing about the change: b01/);
+  assert.match(report, /- \[ \] b01: the related tests did not finish in time, twice/);
+  assert.equal(n.commits().length, 1, 'only b02 landed');
+  assert.ok(n.clean());
 });
 
 test('a SonarQube-bug batch gets the rule text in its prompt; other prompts do not change', () => {

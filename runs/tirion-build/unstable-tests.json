@@ -1,0 +1,46 @@
+[
+  {
+    "started": "2026-12-21T19:48:42.872Z",
+    "minutes": 36.1,
+    "session": "sess_28207c2613c84c97",
+    "resumed": false,
+    "model": "claude-opus-5-5",
+    "provider": "Claude plan, through Tirion",
+    "exit": 0,
+    "outcome": "completed",
+    "tokens": {
+      "input": 2302815,
+      "output": 21367
+    },
+    "changed": [
+      "M crew/night.mjs",
+      " M crew/night.test.mjs",
+      " M crew/report.mjs",
+      " M crew/report.test.mjs"
+    ],
+    "prompt": "Landing Crew's Verifier (crew/night.mjs, function check, the part with relatedTests) refuses a batch when the related tests fail. A test that fails now and then would send good work back and blame the upgrade.\n\nAdd this:\n1. When the related tests fail, run exactly the same test command once more on the unchanged working tree.\n2. If the second run passes, the batch may go on, but the test is reported as unstable: log an event 'verify.unstable-tests' with the batch and the test files, and keep it in the saved tests result (tests.unstable = true, with the last part of the first failure). Coverage has to be taken from the run that passed.\n3. If the second run fails too, find out if the batch is to blame: put Tirion's change aside safely, run the same test files on the code from before the batch, then bring the change back byte for byte. New test files made by the batch do not exist there, so leave them out. If the same files also fail there, still refuse the batch, but say in the reason that they already failed before this change. A kill at any moment must not lose the change or leave the old code in place: the night can be killed and resumed, so look at how rollback, adopt, savePatch and the journals work and pick the safest way, for example a separate git worktree at the commit from before the batch, like the lane does, which never touches the working tree.\n4. The morning report (crew/report.mjs) lists unstable tests under 'Not proven' and under 'Your decision', so a person sees them. They never make the verdict better.\n5. Only one extra run, and one run on the old code. Nothing is skipped or muted.\n\nRules for this repository:\n- Read the code you touch first and follow its style: small functions, few comments that say why, plain words in messages. No new dependency.\n- The smallest complete change. Do not refactor or reformat other code.\n- Add tests with node:test in the existing test file for that module, in its style. A test must fail without your change: check that once, and never print an expected result from a stand-in instead of measuring it.\n- SonarQube must pass: no nested ternaries, no unused code, no regular expressions that can backtrack badly, low complexity per function, and no test without an assertion.\n- Do not commit, push, use the network, or change anything outside this folder. Do not touch runs/ or docs/certificate/. Another night is running on this machine, so run single test files, not the whole suite.\n- At the end say what you changed, which tests you ran with their real result, and what you did not check.\n"
+  },
+  {
+    "started": "2026-12-21T20:26:25.756Z",
+    "minutes": 24.2,
+    "session": "sess_28207c2613c84c97",
+    "resumed": true,
+    "model": "claude-opus-5-5",
+    "provider": "Claude plan, through Tirion",
+    "exit": 0,
+    "outcome": "completed",
+    "tokens": {
+      "input": 3736408,
+      "output": 34559
+    },
+    "changed": [
+      "M crew/night.mjs",
+      " M crew/night.test.mjs",
+      " M crew/report.mjs",
+      " M crew/report.test.mjs",
+      "?? crew/limit.mjs",
+      "?? {}"
+    ],
+    "prompt": "Your change was reviewed. Two things are left, both in crew/night.mjs:\n\n1. When SonarQube sends a landed batch back and the repair is checked, the result is saved in j.checked and not in j.verified. If the tests are unstable in that check, the morning report never mentions it. Keep it, so the report lists it for the batch like the other case, and test that.\n\n2. A real night just showed this: the related tests were stopped after COMMAND_LIMIT (45 minutes) because the laptop was overloaded. The same tests take 11 minutes normally. The Verifier reported 'tests failed (exit null)', Tirion got the blame and lost a repair round, and on Windows the test processes went on in the background after the stop, because spawnSync only ends the shell and not what it started.\n   a. Stopping a command at the limit must end everything it started, in sh as well as in shAsync, which already does it.\n   b. A command stopped at the limit is not a verdict on Tirion's change. Do not run the tests on the old code for it, and do not send it to Tirion as something to repair. Run it once more. If it is stopped again, the batch is refused without using a repair round, with a reason that says the tests did not finish and that this says nothing about the change, and the report lists it under 'Not proven' and 'Your decision'. It never lands unchecked.\n   Test both with a short limit, and check that no child process is left.\n\nThe same rules as before apply.\n"
+  }
+]
