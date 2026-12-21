@@ -58,12 +58,12 @@ It also wrote the benchmark of 22 December and what the benchmark showed was mis
 
 ## How much of it, counted
 
-Counted from git on 22 December 2026, 01:00 IST. A commit counts as Tirion's if it is in the first table above, small edits by others included.
+Counted from git on 22 December 2026, 04:38 IST, on `main` after PR #31. A commit counts as Tirion's if it is in the first table above, small edits by others included. Lines on `main` are counted with `git blame` over every `.js`, `.mjs` and `.cjs` file outside `docs/`; the same count gave 1,122 of 7,063 (16%) at `c06fb0d`, the `main` of the earlier count.
 
 | Code | Tirion | Everyone else |
 |---|---|---|
 | seerr's upgrade, `.ts` lines added on the branch | 2,080 | 0, and 15 lines removed by hand |
-| Landing Crew, `.js` lines on `main` today, tests included | 1,030 of 6,467 (16%) | 5,437 (84%) |
-| Landing Crew, `.js` lines added since 21 December | 1,173 in 23 commits | 2,923 in 26 commits |
+| Landing Crew, `.js` lines on `main` today, tests included | 2,687 of 9,044 (30%) | 6,357 (70%) |
+| Landing Crew, `.js` lines added since 21 December | 2,809 in 34 commits | 3,475 in 34 commits, none of them after 01:00 IST on 22 December except a 1-line fixture fix and a merge |
 
 Until 22 December the README said that Tirion wrote most of the changes to Landing Crew since 21 December. That was wrong.
