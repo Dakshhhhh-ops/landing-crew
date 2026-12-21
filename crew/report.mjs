@@ -217,15 +217,12 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   const stopped = [...unfinished, ...notStarted].filter((b) => !b.failure?.quota);
   const untested = landed.filter((b) => !tested(b));
   const uncompared = landed.filter((b) => !b.j.behaviour?.length);
-<<<<<<< HEAD
   // passed only when run again, in the check or in a SonarQube repair: listed for a person, never counted as proof
   const unstableFiles = ({ j }) => [...new Set([...(j.verified?.tests?.unstable ? j.verified.tests.files : []), ...(j.unstableRepairs ?? []).flatMap((r) => r.files)])];
   const unstable = landed.filter((b) => unstableFiles(b).length);
   // stopped at the time limit twice: refused, but that says nothing about the change
   const unfinishedTests = refused.filter((b) => b.j.verified?.tests?.unfinished);
-=======
   const howToCheck = (s) => (Object.hasOwn(reproductions, s.id) ? ` How to check it: [${plain(s.id)}.md](<${reproductions[s.id]}>)` : '');
->>>>>>> origin/main
   const decisions = [
     ...openDifferences.map((s) => (s.state === 'incomplete' ? `${s.batch.id}: the behaviour check ${code(s.id)} has no full old/new result. Rerun it or accept the risk?`
       : s.decision ? `${code(s.id)} (${code(s.seerrSource)}): ${plain(s.decision)}` : `${s.batch.id}: is the new behaviour of ${code(s.id)} acceptable?`) + howToCheck(s)),
