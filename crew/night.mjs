@@ -902,7 +902,16 @@ export function fullTests(cfg) {
 // ---------- Skeptic (--skeptic): a read-only Tirion session proposes requests; code compares the answers before and after ----------
 const skepticPath = (cfg) => join(cfg.runDir, 'skeptic.json');
 // skeptic.mjs takes only paths inside the folder it runs in
-const commonDir = (...dirs) => dirs.map((d) => resolve(d).split(sep)).reduce((a, b) => a.slice(0, [...a, null].findIndex((x, i) => x !== b[i]))).join(sep);
+export const commonDir = (first, ...rest) => {
+  const parts = resolve(first).split(sep);
+  const shared = rest.reduce((n, dir) => {
+    const other = resolve(dir).split(sep);
+    let i = 0;
+    while (i < n && parts[i] === other[i]) i++;
+    return i;
+  }, parts.length);
+  return parts.slice(0, shared).join(sep);
+};
 
 function askSkeptic(cfg, diff, model) {
   const out = join(cfg.runDir, 'skeptic.answer.json');
