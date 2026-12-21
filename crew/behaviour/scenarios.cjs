@@ -3,6 +3,7 @@
 // `needs` names input the seerr UI never sends.
 const at = '2024-01-01 00:00:00.000';
 const PENDING = 2, PROCESSING = 3, PARTIAL = 4, AVAILABLE = 5, BLOCKLISTED = 6; // MediaStatus
+const CREATE_ISSUES = 4194304; // Permission
 
 async function seed(insert) {
   const user = (id, permissions, extra) => insert('user', { id, email: `u${id}@x.dev`, permissions, avatar: 'a', userType: 2, createdAt: at, updatedAt: at, ...extra });
@@ -177,6 +178,37 @@ const scenarios = [
       const schema = await fresh.query('SELECT name, sql FROM sqlite_master ORDER BY name');
       const drift = (await fresh.driver.createSchemaBuilder().log()).upQueries.map((q) => q.query);
       return { ran: ran.map((m) => m.name), schema, drift };
+    },
+  },
+  // Written after three planted bugs got past every check (docs/evaluation-results.md).
+  {
+    ...http('issue-comment-edit-by-someone-else', 'server/routes/issueComment.ts:79', 'PUT', '/issueComment/2', { message: 'taken over' }, 2),
+    // user 2 may create issues, but comment 2 belongs to user 1
+    prepare: ({ dataSource }) => dataSource.query('UPDATE user SET permissions = ? WHERE id = 2', [32 | CREATE_ISSUES]),
+  },
+  {
+    id: 'issue-notification-season', seerrSource: 'server/subscriber/IssueSubscriber.ts:55',
+    prepare({ seerr }) {
+      const show = { id: 102, name: 'show', first_air_date: '2020-01-01', poster_path: '/p.jpg' };
+      Object.defineProperty(seerr('@server/api/themoviedb').default.prototype, 'getTvShow', { get: () => async () => show, set() {}, configurable: true });
+    },
+    async run({ call, seerr }) {
+      const sent = [];
+      seerr('@server/lib/notifications').default.registerAgents([{ shouldSend: () => true, send: async (type, { subject, extra }) => { sent.push({ type, subject, extra }); } }]);
+      const { status } = await call('POST', '/issue', { issueType: 1, message: 'm', mediaId: 2, problemSeason: 2, problemEpisode: 5 });
+      await new Promise((r) => setTimeout(r, 30)); // the subscriber does not wait for its own notification
+      return { status, sent };
+    },
+  },
+  {
+    id: 'user-quota-series-default', seerrSource: 'server/entity/User.ts:326',
+    // user 3 has no quota of its own
+    prepare: ({ dataSource }) => dataSource.query('UPDATE media_request SET createdAt = CURRENT_TIMESTAMP WHERE requestedById = 3'),
+    async run({ call, getSettings }) {
+      const { main } = getSettings();
+      const before = main.defaultQuotas;
+      main.defaultQuotas = { movie: {}, tv: { quotaLimit: 5, quotaDays: 30 } };
+      try { return await call('GET', '/user/3/quota'); } finally { main.defaultQuotas = before; }
     },
   },
 ];
