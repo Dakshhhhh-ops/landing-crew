@@ -1,0 +1,779 @@
+{
+  "workflowRunId": "workflow_run_edcb9742-a768-451f-9eb6-20e306e27e8f",
+  "checkpoint": {
+    "id": "workflow_checkpoint_c7532dea-3fc3-40eb-9188-e1fed656866c",
+    "phase": "finished",
+    "superstep": 8,
+    "createdAt": "2026-12-21T16:27:58.581Z",
+    "completedNodeIds": [
+      "input",
+      "scout",
+      "migrate_b01",
+      "verify_b01",
+      "land_b01",
+      "gate_b01",
+      "full_tests",
+      "report",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout",
+      "migrate_b01",
+      "verify_b01",
+      "land_b01",
+      "gate_b01",
+      "full_tests",
+      "report",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-scout",
+      "scout-migrate-b01",
+      "migrate-b01-verify-b01",
+      "verify-b01-land-b01",
+      "land-b01-gate-b01",
+      "gate-b01-full-tests",
+      "full-tests-report",
+      "report-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "night": "sonar-judge3"
+      },
+      "nodes": {
+        "input": {
+          "night": "sonar-judge3"
+        },
+        "scout": {
+          "id": "tool_call_7ccc14aa-da57-4c10-af4f-80bda22ef527",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "total": 1,
+            "batches": 1
+          },
+          "metadata": {
+            "durationMs": 1,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "migrate_b01": {
+          "id": "tool_call_20925454-1118-451b-bfd9-a79888ea5453",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 5
+          },
+          "metadata": {
+            "durationMs": 784586,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 31780000
+            }
+          }
+        },
+        "verify_b01": {
+          "id": "tool_call_9b217ab0-f009-4903-b7b4-15e5806d9c77",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 10
+          },
+          "metadata": {
+            "durationMs": 214845,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 36260000
+            }
+          }
+        },
+        "land_b01": {
+          "id": "tool_call_3b0b60b6-bec7-41fa-a5fe-e294c5db76c5",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "refused",
+              "reasons": [
+                "edited a file outside the batch: src/hooks/useDiscover.ts",
+                "edited a file outside the batch: src/hooks/useScrollRestoration.ts",
+                "edited a file outside the batch: src/hooks/useSearchInput.ts",
+                "edited a file outside the batch: src/pages/_app.tsx",
+                "lint failed (exit 2): Oops! Something went wrong! :(\n\nESLint: 9.39.3\n\nNo files matching the pattern \"src/hooks/useScrollRestoration.ts\" were found.\nPlease check for typing mistakes in the pattern."
+              ]
+            },
+            "sonar": null,
+            "handoffs": 11
+          },
+          "metadata": {
+            "durationMs": 501,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId"
+            }
+          }
+        },
+        "gate_b01": {
+          "id": "tool_call_b3963370-ebc9-4ff3-9c61-341d3f3d1b72",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "refused",
+              "reasons": [
+                "edited a file outside the batch: src/hooks/useDiscover.ts",
+                "edited a file outside the batch: src/hooks/useScrollRestoration.ts",
+                "edited a file outside the batch: src/hooks/useSearchInput.ts",
+                "edited a file outside the batch: src/pages/_app.tsx",
+                "lint failed (exit 2): Oops! Something went wrong! :(\n\nESLint: 9.39.3\n\nNo files matching the pattern \"src/hooks/useScrollRestoration.ts\" were found.\nPlease check for typing mistakes in the pattern."
+              ]
+            },
+            "sonar": null,
+            "handoffs": 11
+          },
+          "metadata": {
+            "durationMs": 12,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 36260000
+            }
+          }
+        },
+        "full_tests": {
+          "id": "tool_call_9aea4a85-d9c7-4b81-9cad-ce654488df48",
+          "name": "full_tests",
+          "ok": true,
+          "content": {
+            "status": "not run",
+            "head": "62f45d2b1fd4b697697d2b0af81c4d9f548fad6d",
+            "exit": null,
+            "reason": "nothing landed"
+          },
+          "metadata": {
+            "durationMs": 71,
+            "annotations": {
+              "idempotent": true,
+              "timeoutMs": 3600000
+            }
+          }
+        },
+        "report": {
+          "id": "tool_call_61849980-d212-49bb-924b-14a55f436390",
+          "name": "report",
+          "ok": true,
+          "content": {
+            "verdict": "NOTHING LANDED",
+            "reasons": [
+              "1 batch refused"
+            ],
+            "resume": {
+              "resumes": 0,
+              "skippedSteps": 0,
+              "resumedCalls": 9,
+              "repeatedCalls": 0,
+              "doubleCommits": 0,
+              "handoffsTakenAgain": 0
+            },
+            "fixed": 0,
+            "committed": 0,
+            "refused": 1,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 986926
+          },
+          "metadata": {
+            "durationMs": 899,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "final": {
+          "verdict": "NOTHING LANDED",
+          "reasons": [
+            "1 batch refused"
+          ],
+          "resume": {
+            "resumes": 0,
+            "skippedSteps": 0,
+            "resumedCalls": 9,
+            "repeatedCalls": 0,
+            "doubleCommits": 0,
+            "handoffsTakenAgain": 0
+          },
+          "fixed": 0,
+          "committed": 0,
+          "refused": 1,
+          "deferred": 0,
+          "unfinished": 0,
+          "activeMs": 986926
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-21T16:11:16.869Z",
+          "endedAt": "2026-12-21T16:11:16.886Z",
+          "input": {
+            "night": "sonar-judge3"
+          },
+          "output": {
+            "night": "sonar-judge3"
+          }
+        },
+        {
+          "nodeId": "scout",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-21T16:11:16.915Z",
+          "endedAt": "2026-12-21T16:11:16.981Z",
+          "input": {
+            "night": "sonar-judge3"
+          },
+          "output": {
+            "id": "tool_call_7ccc14aa-da57-4c10-af4f-80bda22ef527",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 1,
+              "batches": 1
+            },
+            "metadata": {
+              "durationMs": 1,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_7ccc14aa-da57-4c10-af4f-80bda22ef527",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 1,
+              "batches": 1
+            },
+            "metadata": {
+              "durationMs": 1,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-21T16:11:17.005Z",
+          "endedAt": "2026-12-21T16:24:21.653Z",
+          "input": {
+            "id": "tool_call_7ccc14aa-da57-4c10-af4f-80bda22ef527",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 1,
+              "batches": 1
+            },
+            "metadata": {
+              "durationMs": 1,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_20925454-1118-451b-bfd9-a79888ea5453",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 784586,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 31780000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_20925454-1118-451b-bfd9-a79888ea5453",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 784586,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 31780000
+              }
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-21T16:24:21.681Z",
+          "endedAt": "2026-12-21T16:27:56.596Z",
+          "input": {
+            "id": "tool_call_20925454-1118-451b-bfd9-a79888ea5453",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 784586,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 31780000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_9b217ab0-f009-4903-b7b4-15e5806d9c77",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 10
+            },
+            "metadata": {
+              "durationMs": 214845,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_9b217ab0-f009-4903-b7b4-15e5806d9c77",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 10
+            },
+            "metadata": {
+              "durationMs": 214845,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "land_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-21T16:27:56.623Z",
+          "endedAt": "2026-12-21T16:27:57.189Z",
+          "input": {
+            "id": "tool_call_9b217ab0-f009-4903-b7b4-15e5806d9c77",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 10
+            },
+            "metadata": {
+              "durationMs": 214845,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_3b0b60b6-bec7-41fa-a5fe-e294c5db76c5",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "edited a file outside the batch: src/hooks/useDiscover.ts",
+                  "edited a file outside the batch: src/hooks/useScrollRestoration.ts",
+                  "edited a file outside the batch: src/hooks/useSearchInput.ts",
+                  "edited a file outside the batch: src/pages/_app.tsx",
+                  "lint failed (exit 2): Oops! Something went wrong! :(\n\nESLint: 9.39.3\n\nNo files matching the pattern \"src/hooks/useScrollRestoration.ts\" were found.\nPlease check for typing mistakes in the pattern."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 11
+            },
+            "metadata": {
+              "durationMs": 501,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_3b0b60b6-bec7-41fa-a5fe-e294c5db76c5",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "edited a file outside the batch: src/hooks/useDiscover.ts",
+                  "edited a file outside the batch: src/hooks/useScrollRestoration.ts",
+                  "edited a file outside the batch: src/hooks/useSearchInput.ts",
+                  "edited a file outside the batch: src/pages/_app.tsx",
+                  "lint failed (exit 2): Oops! Something went wrong! :(\n\nESLint: 9.39.3\n\nNo files matching the pattern \"src/hooks/useScrollRestoration.ts\" were found.\nPlease check for typing mistakes in the pattern."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 11
+            },
+            "metadata": {
+              "durationMs": 501,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "gate_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-21T16:27:57.219Z",
+          "endedAt": "2026-12-21T16:27:57.323Z",
+          "input": {
+            "id": "tool_call_3b0b60b6-bec7-41fa-a5fe-e294c5db76c5",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "edited a file outside the batch: src/hooks/useDiscover.ts",
+                  "edited a file outside the batch: src/hooks/useScrollRestoration.ts",
+                  "edited a file outside the batch: src/hooks/useSearchInput.ts",
+                  "edited a file outside the batch: src/pages/_app.tsx",
+                  "lint failed (exit 2): Oops! Something went wrong! :(\n\nESLint: 9.39.3\n\nNo files matching the pattern \"src/hooks/useScrollRestoration.ts\" were found.\nPlease check for typing mistakes in the pattern."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 11
+            },
+            "metadata": {
+              "durationMs": 501,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_b3963370-ebc9-4ff3-9c61-341d3f3d1b72",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "edited a file outside the batch: src/hooks/useDiscover.ts",
+                  "edited a file outside the batch: src/hooks/useScrollRestoration.ts",
+                  "edited a file outside the batch: src/hooks/useSearchInput.ts",
+                  "edited a file outside the batch: src/pages/_app.tsx",
+                  "lint failed (exit 2): Oops! Something went wrong! :(\n\nESLint: 9.39.3\n\nNo files matching the pattern \"src/hooks/useScrollRestoration.ts\" were found.\nPlease check for typing mistakes in the pattern."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 11
+            },
+            "metadata": {
+              "durationMs": 12,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_b3963370-ebc9-4ff3-9c61-341d3f3d1b72",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "edited a file outside the batch: src/hooks/useDiscover.ts",
+                  "edited a file outside the batch: src/hooks/useScrollRestoration.ts",
+                  "edited a file outside the batch: src/hooks/useSearchInput.ts",
+                  "edited a file outside the batch: src/pages/_app.tsx",
+                  "lint failed (exit 2): Oops! Something went wrong! :(\n\nESLint: 9.39.3\n\nNo files matching the pattern \"src/hooks/useScrollRestoration.ts\" were found.\nPlease check for typing mistakes in the pattern."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 11
+            },
+            "metadata": {
+              "durationMs": 12,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "full_tests",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-21T16:27:57.357Z",
+          "endedAt": "2026-12-21T16:27:57.497Z",
+          "input": {
+            "id": "tool_call_b3963370-ebc9-4ff3-9c61-341d3f3d1b72",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "edited a file outside the batch: src/hooks/useDiscover.ts",
+                  "edited a file outside the batch: src/hooks/useScrollRestoration.ts",
+                  "edited a file outside the batch: src/hooks/useSearchInput.ts",
+                  "edited a file outside the batch: src/pages/_app.tsx",
+                  "lint failed (exit 2): Oops! Something went wrong! :(\n\nESLint: 9.39.3\n\nNo files matching the pattern \"src/hooks/useScrollRestoration.ts\" were found.\nPlease check for typing mistakes in the pattern."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 11
+            },
+            "metadata": {
+              "durationMs": 12,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_9aea4a85-d9c7-4b81-9cad-ce654488df48",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "not run",
+              "head": "62f45d2b1fd4b697697d2b0af81c4d9f548fad6d",
+              "exit": null,
+              "reason": "nothing landed"
+            },
+            "metadata": {
+              "durationMs": 71,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_9aea4a85-d9c7-4b81-9cad-ce654488df48",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "not run",
+              "head": "62f45d2b1fd4b697697d2b0af81c4d9f548fad6d",
+              "exit": null,
+              "reason": "nothing landed"
+            },
+            "metadata": {
+              "durationMs": 71,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "report",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-21T16:27:57.533Z",
+          "endedAt": "2026-12-21T16:27:58.505Z",
+          "input": {
+            "id": "tool_call_9aea4a85-d9c7-4b81-9cad-ce654488df48",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "not run",
+              "head": "62f45d2b1fd4b697697d2b0af81c4d9f548fad6d",
+              "exit": null,
+              "reason": "nothing landed"
+            },
+            "metadata": {
+              "durationMs": 71,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_61849980-d212-49bb-924b-14a55f436390",
+            "name": "report",
+            "ok": true,
+            "content": {
+              "verdict": "NOTHING LANDED",
+              "reasons": [
+                "1 batch refused"
+              ],
+              "resume": {
+                "resumes": 0,
+                "skippedSteps": 0,
+                "resumedCalls": 9,
+                "repeatedCalls": 0,
+                "doubleCommits": 0,
+                "handoffsTakenAgain": 0
+              },
+              "fixed": 0,
+              "committed": 0,
+              "refused": 1,
+              "deferred": 0,
+              "unfinished": 0,
+              "activeMs": 986926
+            },
+            "metadata": {
+              "durationMs": 899,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_61849980-d212-49bb-924b-14a55f436390",
+            "name": "report",
+            "ok": true,
+            "content": {
+              "verdict": "NOTHING LANDED",
+              "reasons": [
+                "1 batch refused"
+              ],
+              "resume": {
+                "resumes": 0,
+                "skippedSteps": 0,
+                "resumedCalls": 9,
+                "repeatedCalls": 0,
+                "doubleCommits": 0,
+                "handoffsTakenAgain": 0
+              },
+              "fixed": 0,
+              "committed": 0,
+              "refused": 1,
+              "deferred": 0,
+              "unfinished": 0,
+              "activeMs": 986926
+            },
+            "metadata": {
+              "durationMs": 899,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 8,
+          "startedAt": "2026-12-21T16:27:58.535Z",
+          "endedAt": "2026-12-21T16:27:58.550Z",
+          "input": {
+            "verdict": "NOTHING LANDED",
+            "reasons": [
+              "1 batch refused"
+            ],
+            "resume": {
+              "resumes": 0,
+              "skippedSteps": 0,
+              "resumedCalls": 9,
+              "repeatedCalls": 0,
+              "doubleCommits": 0,
+              "handoffsTakenAgain": 0
+            },
+            "fixed": 0,
+            "committed": 0,
+            "refused": 1,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 986926
+          },
+          "output": {
+            "verdict": "NOTHING LANDED",
+            "reasons": [
+              "1 batch refused"
+            ],
+            "resume": {
+              "resumes": 0,
+              "skippedSteps": 0,
+              "resumedCalls": 9,
+              "repeatedCalls": 0,
+              "doubleCommits": 0,
+              "handoffsTakenAgain": 0
+            },
+            "fixed": 0,
+            "committed": 0,
+            "refused": 1,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 986926
+          }
+        }
+      ],
+      "toolJournalRunId": "workflow_lineage_52ac3afa-4e0d-4a8a-936e-f767d7288842"
+    },
+    "graphFingerprint": "149afe3aa3607f95418e9e6880af5e165e2bf6da581039021f3871b6343ba67f"
+  }
+}

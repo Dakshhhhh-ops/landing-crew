@@ -1,0 +1,6 @@
+{
+  "typescript:S6544": {
+    "name": "Promises should not be misused",
+    "text": "Promises need to be resolved or awaited to return the expected value, otherwise, they return the promise object. Unresolved promises: Forgetting to await a promise is a frequent mistake. There are places where the use of a promise object is confusing or unclear because the developer forgot to resolve it. This rule forbids returning promises where another type is expected such as in: conditionals..."
+  }
+}
