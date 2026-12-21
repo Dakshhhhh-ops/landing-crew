@@ -1,0 +1,226 @@
+{
+  "id": "b04",
+  "attempts": 2,
+  "startSha": "2d56aa331cfc4b8a39f689bc788e83c9a869470f",
+  "sessionId": "sess_2932761181acd912",
+  "usage": {
+    "input": 272489,
+    "output": 1345,
+    "requests": 18
+  },
+  "sessionUsage": {
+    "id": "sess_2932761181acd912",
+    "input": 272489,
+    "output": 1345,
+    "requests": 18
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_2932761181acd912",
+    "changedFiles": [],
+    "usage": {
+      "input": 272489,
+      "output": 1345,
+      "requests": 18
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "sonar-judge2/b04/6",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "diff guard: const errorLogged: any[] = [];",
+        "diff guard: t.mock.method(logger, 'error', (msg: string, meta: any) => {"
+      ],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": null
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/api/jellyfin.test.ts",
+        "server/entity/MediaRequest.test.ts",
+        "server/lib/availabilitySync.test.ts",
+        "server/lib/scanners/baseScanner.test.ts",
+        "server/lib/scanners/jellyfin/jellyfin.test.ts",
+        "server/lib/scanners/plex/plex.test.ts",
+        "server/lib/scanners/radarr/radarr.test.ts",
+        "server/lib/scanners/sonarr/sonarr.test.ts",
+        "server/lib/watchlistsync.test.ts",
+        "server/routes/auth.test.ts",
+        "server/routes/blocklist.test.ts",
+        "server/routes/issue.test.ts",
+        "server/routes/media.test.ts",
+        "server/routes/mediaInfo.test.ts",
+        "server/routes/request.test.ts",
+        "server/routes/user/index.test.ts",
+        "server/routes/user/usersettings.test.ts",
+        "server/subscriber/MediaSubscriber.test.ts",
+        "server/utils/seedTestDb.test.ts"
+      ],
+      "exit": 0
+    }
+  },
+  "baseSha": "2d56aa331cfc4b8a39f689bc788e83c9a869470f",
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "SonarQube quality gate failed: new_coverage 4.5 (limit 80)"
+    ]
+  },
+  "scan": {
+    "id": "sonar-judge2/b04/4",
+    "sonar": {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 4.5 (limit 80)",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "ERROR",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "4.5"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "issues": [],
+      "analysisId": "1ae3e090-0c2a-44d6-9393-4f00afc58f4e",
+      "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=7",
+      "rounds": 0
+    }
+  },
+  "gateHistory": [
+    {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 4.5 (limit 80)",
+      "issues": [],
+      "analysisId": "1ae3e090-0c2a-44d6-9393-4f00afc58f4e"
+    }
+  ],
+  "repaired": {
+    "id": "sonar-judge2/b04/5",
+    "ok": true
+  },
+  "sonar": {
+    "status": "ERROR",
+    "reason": "quality gate failed: new_coverage 4.5 (limit 80)",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "ERROR",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "4.5"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "1ae3e090-0c2a-44d6-9393-4f00afc58f4e",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=7",
+    "rounds": 1
+  }
+}

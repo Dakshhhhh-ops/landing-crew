@@ -1,0 +1,657 @@
+{
+  "version": 1,
+  "sessions": [
+    {
+      "protocol": "omega-agent-mailbox-session/v0",
+      "id": "landing-crew-sonar-judge",
+      "fingerprint": "6457de83e79fbb70694a11b7aa96c6f6eebf6e05d422581147f7b49e149ef280",
+      "status": "open",
+      "objective": "Finish the typeorm migration in 1 batches",
+      "createdAt": "2026-12-21T14:18:42.605Z",
+      "updatedAt": "2026-12-21T14:26:38.107Z",
+      "participants": [
+        {
+          "endpoint": {
+            "id": "gate",
+            "kind": "workflow_node",
+            "name": "gate"
+          },
+          "role": "reviewer",
+          "capabilities": [
+            "SonarQube quality gate"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "herald",
+            "kind": "workflow_node",
+            "name": "herald"
+          },
+          "role": "observer",
+          "capabilities": [
+            "morning report"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "human",
+            "kind": "human",
+            "name": "human"
+          },
+          "role": "human",
+          "capabilities": [
+            "reviews and merges"
+          ],
+          "metadata": {
+            "runs": "a person"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "lander",
+            "kind": "workflow_node",
+            "name": "lander"
+          },
+          "role": "integrator",
+          "capabilities": [
+            "commits or rolls back"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "migrator",
+            "kind": "subagent",
+            "name": "migrator"
+          },
+          "role": "worker",
+          "capabilities": [
+            "edits code",
+            "repairs what was sent back"
+          ],
+          "metadata": {
+            "runs": "Tirion"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "scout",
+            "kind": "workflow_node",
+            "name": "scout"
+          },
+          "role": "main",
+          "capabilities": [
+            "plans the batches"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "verifier",
+            "kind": "workflow_node",
+            "name": "verifier"
+          },
+          "role": "reviewer",
+          "capabilities": [
+            "type check",
+            "lint",
+            "related tests",
+            "coverage",
+            "diff guard"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        }
+      ],
+      "policy": {
+        "requireAcknowledgement": true
+      },
+      "evidenceRefs": []
+    }
+  ],
+  "deliveries": [
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "sonar-judge/b01/1",
+      "fingerprint": "39599ece3f92a2c02403ff1ede08c404b48ca0e78f0e30c3426cff7a1de97f99",
+      "sessionId": "landing-crew-sonar-judge",
+      "sequence": 1,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_b852d46c-eb90-4e66-aa3b-73ea663390ce",
+        "taskId": "b01",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "job": "migrate",
+          "files": [
+            "server/job/schedule.ts"
+          ]
+        },
+        "contentSummary": "13 SonarQube bugs in 1 file",
+        "timestamp": "2026-12-21T14:18:42.636Z"
+      },
+      "createdAt": "2026-12-21T14:18:42.636Z",
+      "updatedAt": "2026-12-21T14:21:17.519Z",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "migrator",
+        "kind": "subagent",
+        "name": "migrator"
+      },
+      "claimedAt": "2026-12-21T14:18:42.889Z",
+      "claimExpiresAt": "2026-12-21T14:23:42.889Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "at": "2026-12-21T14:21:17.519Z",
+        "summary": "answered by sonar-judge/b01/2",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "sonar-judge/b01/2",
+      "fingerprint": "0edaedbcc6b2d3192b6e1edd17ac10114d1aa5baeb927e3abb05351297e916d9",
+      "sessionId": "landing-crew-sonar-judge",
+      "sequence": 2,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_2a695410-5872-42be-b2b9-0bdec520b4ff",
+        "taskId": "b01",
+        "from": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "to": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "files": [],
+          "session": "sess_f8886f26ea3ae4d2"
+        },
+        "contentSummary": "0 files changed",
+        "timestamp": "2026-12-21T14:21:17.500Z"
+      },
+      "createdAt": "2026-12-21T14:21:17.500Z",
+      "updatedAt": "2026-12-21T14:22:02.486Z",
+      "parentDeliveryId": "sonar-judge/b01/1",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "verifier",
+        "kind": "workflow_node",
+        "name": "verifier"
+      },
+      "claimedAt": "2026-12-21T14:21:17.638Z",
+      "claimExpiresAt": "2026-12-21T14:26:17.638Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "at": "2026-12-21T14:22:02.486Z",
+        "summary": "answered by sonar-judge/b01/3",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_f8886f26ea3ae4d2"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "sonar-judge/b01/3",
+      "fingerprint": "4922c0817c6bc1305b75c7127aa0f3ab0e55024fe37dea16dfd483d2a887a4b3",
+      "sessionId": "landing-crew-sonar-judge",
+      "sequence": 3,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_61128dbf-e7fc-426e-9f0b-a0200f35df5d",
+        "taskId": "b01",
+        "from": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "job": "repair",
+          "round": 1,
+          "reasons": [
+            "diff guard: } catch (e: any) {",
+            "tsc: 2 errors: server/job/schedule.ts(252,41): error TS2339: Property 'catch' does not exist on type 'void'.\r | server/job/schedule.ts(252,48): error TS7006: Parameter 'e' implicitly has an 'any' type.\r",
+            "still broken: server/job/schedule.ts:294 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+            "still broken: server/job/schedule.ts:295 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+            "still broken: server/job/schedule.ts:298 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+          ],
+          "session": "sess_f8886f26ea3ae4d2"
+        },
+        "contentSummary": "5 checks failed: diff guard: } catch (e: any) {; tsc: 2 errors: server/job/schedule.ts(252,41): error TS2339: Property 'catch' does not exist on type 'void'. | ...",
+        "timestamp": "2026-12-21T14:22:02.467Z"
+      },
+      "createdAt": "2026-12-21T14:22:02.467Z",
+      "updatedAt": "2026-12-21T14:23:14.349Z",
+      "parentDeliveryId": "sonar-judge/b01/2",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "migrator",
+        "kind": "subagent",
+        "name": "migrator"
+      },
+      "claimedAt": "2026-12-21T14:22:02.505Z",
+      "claimExpiresAt": "2026-12-21T14:27:02.505Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "at": "2026-12-21T14:23:14.349Z",
+        "summary": "answered by sonar-judge/b01/4",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_f8886f26ea3ae4d2",
+        "check:diff guard: } catch (e: any) {",
+        "check:tsc: 2 errors: server/job/schedule.ts(252,41): error TS2339: Property 'catch' do...",
+        "check:still broken: server/job/schedule.ts:294 typescript:S9383: Promises must be awai...",
+        "check:still broken: server/job/schedule.ts:295 typescript:S9383: Promises must be awai...",
+        "check:still broken: server/job/schedule.ts:298 typescript:S9383: Promises must be awai..."
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "sonar-judge/b01/4",
+      "fingerprint": "c37a6fcf91e2a101fe900dfa3504b22744f1ef1a59137d2deb7a4f5a832e0fbf",
+      "sessionId": "landing-crew-sonar-judge",
+      "sequence": 4,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_c62f0ba4-31d5-46d6-8a9b-f9a575e59a70",
+        "taskId": "b01",
+        "from": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "to": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "session": "sess_f8886f26ea3ae4d2"
+        },
+        "contentSummary": "repair 1 done",
+        "timestamp": "2026-12-21T14:23:14.329Z"
+      },
+      "createdAt": "2026-12-21T14:23:14.329Z",
+      "updatedAt": "2026-12-21T14:23:31.754Z",
+      "parentDeliveryId": "sonar-judge/b01/3",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "verifier",
+        "kind": "workflow_node",
+        "name": "verifier"
+      },
+      "claimedAt": "2026-12-21T14:23:14.372Z",
+      "claimExpiresAt": "2026-12-21T14:28:14.372Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "at": "2026-12-21T14:23:31.754Z",
+        "summary": "answered by sonar-judge/b01/5",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_f8886f26ea3ae4d2"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "sonar-judge/b01/5",
+      "fingerprint": "2e203cba8e5dda9342b21447ad22b9887b783e736a8ebead183871fc6894ac7e",
+      "sessionId": "landing-crew-sonar-judge",
+      "sequence": 5,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_35b73f98-15cf-46da-9941-1122b713c73e",
+        "taskId": "b01",
+        "from": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "job": "repair",
+          "round": 2,
+          "reasons": [
+            "tsc: 1 errors: server/job/schedule.ts(252,41): error TS2339: Property 'catch' does not exist on type 'void'.\r"
+          ],
+          "session": "sess_f8886f26ea3ae4d2"
+        },
+        "contentSummary": "1 check failed: tsc: 1 errors: server/job/schedule.ts(252,41): error TS2339: Property 'catch' does not exist on type 'void'.",
+        "timestamp": "2026-12-21T14:23:31.732Z"
+      },
+      "createdAt": "2026-12-21T14:23:31.732Z",
+      "updatedAt": "2026-12-21T14:26:18.860Z",
+      "parentDeliveryId": "sonar-judge/b01/4",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "migrator",
+        "kind": "subagent",
+        "name": "migrator"
+      },
+      "claimedAt": "2026-12-21T14:23:31.777Z",
+      "claimExpiresAt": "2026-12-21T14:28:31.777Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "at": "2026-12-21T14:26:18.860Z",
+        "summary": "answered by sonar-judge/b01/6",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_f8886f26ea3ae4d2",
+        "check:tsc: 1 errors: server/job/schedule.ts(252,41): error TS2339: Property 'catch' do..."
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "sonar-judge/b01/6",
+      "fingerprint": "7c57523568420bb43e7a9e84cf42200744361ef7d135994b792f15b303fad43e",
+      "sessionId": "landing-crew-sonar-judge",
+      "sequence": 6,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_d0ae93cf-1a04-4282-9790-767a9f323ffd",
+        "taskId": "b01",
+        "from": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "to": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "session": "sess_f8886f26ea3ae4d2"
+        },
+        "contentSummary": "repair 2 done",
+        "timestamp": "2026-12-21T14:26:18.842Z"
+      },
+      "createdAt": "2026-12-21T14:26:18.842Z",
+      "updatedAt": "2026-12-21T14:26:36.117Z",
+      "parentDeliveryId": "sonar-judge/b01/5",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "verifier",
+        "kind": "workflow_node",
+        "name": "verifier"
+      },
+      "claimedAt": "2026-12-21T14:26:18.879Z",
+      "claimExpiresAt": "2026-12-21T14:31:18.879Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "at": "2026-12-21T14:26:36.117Z",
+        "summary": "answered by sonar-judge/b01/7",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_f8886f26ea3ae4d2"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "sonar-judge/b01/7",
+      "fingerprint": "5b39c701d856fd5a2590f760728ac39c5abc416bbb78555199d88892400d2f50",
+      "sessionId": "landing-crew-sonar-judge",
+      "sequence": 7,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_4c6fc762-28f4-48cf-b436-0d44e5b63d8b",
+        "taskId": "b01",
+        "from": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "to": {
+          "id": "lander",
+          "kind": "workflow_node",
+          "name": "lander"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "reasons": [
+            "still broken: server/job/schedule.ts:288 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+            "still broken: server/job/schedule.ts:289 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+            "still broken: server/job/schedule.ts:292 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+          ],
+          "session": "sess_f8886f26ea3ae4d2"
+        },
+        "contentSummary": "refused after 2 repairs, 3 checks failed: still broken: server/job/schedule.ts:288 typescript:S9383: Promises must be awaited, end with a call to .catch, end wi...",
+        "timestamp": "2026-12-21T14:26:36.095Z"
+      },
+      "createdAt": "2026-12-21T14:26:36.095Z",
+      "updatedAt": "2026-12-21T14:26:36.669Z",
+      "parentDeliveryId": "sonar-judge/b01/6",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "lander",
+        "kind": "workflow_node",
+        "name": "lander"
+      },
+      "claimedAt": "2026-12-21T14:26:36.253Z",
+      "claimExpiresAt": "2026-12-21T14:31:36.253Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "lander",
+          "kind": "workflow_node",
+          "name": "lander"
+        },
+        "at": "2026-12-21T14:26:36.669Z",
+        "summary": "answered by sonar-judge/b01/8",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_f8886f26ea3ae4d2",
+        "check:still broken: server/job/schedule.ts:288 typescript:S9383: Promises must be awai...",
+        "check:still broken: server/job/schedule.ts:289 typescript:S9383: Promises must be awai...",
+        "check:still broken: server/job/schedule.ts:292 typescript:S9383: Promises must be awai..."
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "sonar-judge/b01/8",
+      "fingerprint": "e9ad80e0d0b643760ea9cd0674d74190000acfe44b8b47bb6c045703aa99d7f0",
+      "sessionId": "landing-crew-sonar-judge",
+      "sequence": 8,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_74335034-e464-4ce7-8ab0-cda4dfa7e965",
+        "taskId": "b01",
+        "from": {
+          "id": "lander",
+          "kind": "workflow_node",
+          "name": "lander"
+        },
+        "to": {
+          "id": "herald",
+          "kind": "workflow_node",
+          "name": "herald"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "status": "refused",
+          "reasons": [
+            "still broken: server/job/schedule.ts:288 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+            "still broken: server/job/schedule.ts:289 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+            "still broken: server/job/schedule.ts:292 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+          ],
+          "session": "sess_f8886f26ea3ae4d2"
+        },
+        "contentSummary": "refused, nothing committed: still broken: server/job/schedule.ts:288 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to ....",
+        "timestamp": "2026-12-21T14:26:36.635Z"
+      },
+      "createdAt": "2026-12-21T14:26:36.635Z",
+      "updatedAt": "2026-12-21T14:26:38.107Z",
+      "parentDeliveryId": "sonar-judge/b01/7",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "herald",
+        "kind": "workflow_node",
+        "name": "herald"
+      },
+      "claimedAt": "2026-12-21T14:26:37.069Z",
+      "claimExpiresAt": "2026-12-21T14:31:37.069Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "herald",
+          "kind": "workflow_node",
+          "name": "herald"
+        },
+        "at": "2026-12-21T14:26:38.107Z",
+        "summary": "in the morning report",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_f8886f26ea3ae4d2",
+        "check:still broken: server/job/schedule.ts:288 typescript:S9383: Promises must be awai...",
+        "check:still broken: server/job/schedule.ts:289 typescript:S9383: Promises must be awai...",
+        "check:still broken: server/job/schedule.ts:292 typescript:S9383: Promises must be awai..."
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "sonar-judge/human/8",
+      "fingerprint": "ac4c570f356b25fd4a28923f89429094991dbd48bd6a03b0451a7d9dae165227",
+      "sessionId": "landing-crew-sonar-judge",
+      "sequence": 9,
+      "status": "queued",
+      "message": {
+        "id": "msg_b21e3509-6c1f-4344-adf1-1ab3efc8e9f7",
+        "taskId": "human",
+        "from": {
+          "id": "herald",
+          "kind": "workflow_node",
+          "name": "herald"
+        },
+        "to": {
+          "id": "human",
+          "kind": "human",
+          "name": "human"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "human",
+          "verdict": "NOTHING LANDED",
+          "sha": "62f45d2b1fd4b697697d2b0af81c4d9f548fad6d"
+        },
+        "contentSummary": "NOTHING LANDED: 0 of 1 batches landed, 1 refused, 0 deferred; read morning-report.md",
+        "timestamp": "2026-12-21T14:26:38.088Z"
+      },
+      "createdAt": "2026-12-21T14:26:38.088Z",
+      "updatedAt": "2026-12-21T14:26:38.088Z",
+      "threadId": "human",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": [
+        "commit:62f45d2b1fd4b697697d2b0af81c4d9f548fad6d"
+      ]
+    }
+  ]
+}

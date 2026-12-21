@@ -1,0 +1,236 @@
+{
+  "id": "b05",
+  "attempts": 4,
+  "startSha": "0a1b594c9f658386800f81d53055ef44c5bbd7c3",
+  "sessionId": "sess_926a2891c4aa277e",
+  "usage": {
+    "input": 286845,
+    "output": 1765,
+    "requests": 22
+  },
+  "sessionUsage": {
+    "id": "sess_926a2891c4aa277e",
+    "input": 286845,
+    "output": 1765,
+    "requests": 22
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_926a2891c4aa277e",
+    "changedFiles": [],
+    "usage": {
+      "input": 286845,
+      "output": 1765,
+      "requests": 22
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "sonar-judge2/b05/12",
+    "result": {
+      "ok": true,
+      "reasons": [],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": {
+        "files": [
+          "server/lib/refreshToken.test.ts"
+        ],
+        "exit": 0
+      }
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/lib/refreshToken.test.ts"
+      ],
+      "exit": 0
+    }
+  },
+  "repairReasons": [
+    [
+      "tsc: 4 errors: server/lib/refreshToken.test.ts(6,1): error TS2582: Cannot find name 'describe'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha`.\r | server/lib/refreshToken.test.ts(7,3): error TS2582: Cannot find name 'it'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha`.\r | server/lib/refreshToken.test.ts(8,30): error TS2552: Cannot find name 'RefreshToken'. Did you mean 'refreshToken'?\r | server/lib/refreshToken.test.ts(10,5): error TS2304: Cannot find name 'expect'.\r",
+      "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\landing-crew\\work\\scan-develop\\server\\lib\\refreshToken.test.ts\n  1:8   error  'PlexTvAPI' is defined but never used      @typescript-eslint/no-unused-vars\n  2:10  error  'getRepository' is defined but never used  @typescript-eslint/no-unused-vars\n  3:10  error  'User' is defined but never used           @typescript-eslint/no-unused-vars\n  4:8   error  'logger' is defined but never used         @typescript-eslint/no-unused-vars\n\n✖ 4 problems (4 errors, 0 warnings)"
+    ]
+  ],
+  "repaired": {
+    "id": "sonar-judge2/b05/11",
+    "ok": true
+  },
+  "baseSha": "0a1b594c9f658386800f81d53055ef44c5bbd7c3",
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "SonarQube quality gate failed: new_coverage 37.5 (limit 80)"
+    ]
+  },
+  "scan": {
+    "id": "sonar-judge2/b05/14",
+    "sonar": {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 37.5 (limit 80)",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "ERROR",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "37.5"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "issues": [],
+      "analysisId": "e2c5a7f8-c643-4de5-b951-19efe82830ba",
+      "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=7",
+      "rounds": 2
+    }
+  },
+  "gateHistory": [
+    {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 4.5 (limit 80)",
+      "issues": [],
+      "analysisId": "99cd0dbf-96f3-413a-bbec-b1f805acbf29"
+    },
+    {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 4.5 (limit 80)",
+      "issues": [],
+      "analysisId": "22b0146b-e972-491e-8075-eb7a9a7ad369"
+    },
+    {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 37.5 (limit 80)",
+      "issues": [],
+      "analysisId": "e2c5a7f8-c643-4de5-b951-19efe82830ba"
+    }
+  ],
+  "sonar": {
+    "status": "ERROR",
+    "reason": "quality gate failed: new_coverage 37.5 (limit 80)",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "ERROR",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "37.5"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "e2c5a7f8-c643-4de5-b951-19efe82830ba",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=7",
+    "rounds": 2
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "b03",
+  "attempts": 4,
+  "startSha": "2d56aa331cfc4b8a39f689bc788e83c9a869470f",
+  "sessionId": "sess_372c2d3200dd84ce",
+  "usage": {
+    "input": 407402,
+    "output": 2336,
+    "requests": 29
+  },
+  "sessionUsage": {
+    "id": "sess_372c2d3200dd84ce",
+    "input": 407402,
+    "output": 2336,
+    "requests": 29
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_372c2d3200dd84ce",
+    "changedFiles": [],
+    "usage": {
+      "input": 407402,
+      "output": 2336,
+      "requests": 29
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "sonar-judge2/b03/6",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "still broken: server/lib/imageproxy.ts:74 typescript:S1751: Invalid loop. Its body allows only one iteration."
+      ],
+      "tscErrors": 0,
+      "deprecatedLeft": 1,
+      "tests": null
+    }
+  },
+  "verified": {
+    "ok": false,
+    "reasons": [
+      "still broken: server/lib/imageproxy.ts:74 typescript:S1751: Invalid loop. Its body allows only one iteration."
+    ],
+    "tscErrors": 0,
+    "deprecatedLeft": 1,
+    "tests": null
+  },
+  "repairReasons": [
+    [
+      "still broken: server/lib/imageproxy.ts:74 typescript:S1751: Invalid loop. Its body allows only one iteration."
+    ],
+    [
+      "still broken: server/lib/imageproxy.ts:74 typescript:S1751: Invalid loop. Its body allows only one iteration."
+    ]
+  ],
+  "repaired": {
+    "id": "sonar-judge2/b03/5",
+    "ok": true
+  },
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "still broken: server/lib/imageproxy.ts:74 typescript:S1751: Invalid loop. Its body allows only one iteration."
+    ]
+  }
+}

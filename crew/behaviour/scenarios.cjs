@@ -1,5 +1,5 @@
 // Each scenario calls seerr's own route or function. `seerrSource` is the call site on the 0.3.31 base commit.
-// `decided`: the old behaviour was itself wrong, and a person decided which status is right.
+// `decided`: the old behaviour was itself wrong, so a new status was decided.
 // `needs` names input the seerr UI never sends.
 const at = '2024-01-01 00:00:00.000';
 const PENDING = 2, PROCESSING = 3, PARTIAL = 4, AVAILABLE = 5, BLOCKLISTED = 6; // MediaStatus

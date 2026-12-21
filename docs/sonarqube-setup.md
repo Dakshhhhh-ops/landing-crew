@@ -22,6 +22,12 @@ Keep the token out of chat, commits and screenshots. If it leaks, revoke it on t
 
 - **Free about 500 MB of disk.** The first scan downloads about 96 MB (the scanner engine and a Java runtime) into `~/.sonar`, then unpacks it. Java does not need to be installed.
 - **Scan `develop` once.** Pull requests are compared with the last scan of the main branch. The first main-branch scan says "not computed", which is expected.
+- **Say which files are tests.** Set this in the shell that starts the crew. Without it, SonarQube counts test files as product code, and repeated test setup fails the duplication rule:
+
+  ```bash
+  export SONAR_SCANNER_JSON_PARAMS='{"sonar.sources":"server,src","sonar.tests":"server,src","sonar.test.inclusions":"**/*.test.ts,**/*.test.tsx,server/test/**","sonar.exclusions":"**/*.test.ts,**/*.test.tsx,server/test/**"}'
+  ```
+- **Make the check required.** In the fork, protect `develop` and require "SonarCloud Code Analysis". A failed scan then blocks the merge.
 - **Open the night's pull request inside the fork**, from the night branch into `develop`. Don't open it against the upstream project. The free plan scans only the main branch and pull requests into it.
 
 Sources: [plans](https://docs.sonarsource.com/sonarqube-cloud/administering-sonarcloud/managing-subscription/subscription-plans), [importing from GitHub](https://docs.sonarsource.com/sonarqube-cloud/administering-sonarcloud/managing-organization/creating-organization/importing-github-organization), [automatic analysis](https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/automatic-analysis), [tokens](https://docs.sonarsource.com/sonarqube-cloud/managing-your-account/managing-tokens), [pull requests](https://docs.sonarsource.com/sonarqube-cloud/improving/pull-request-analysis), [quality gates](https://docs.sonarsource.com/sonarqube-cloud/standards/managing-quality-gates/introduction-to-quality-gates).

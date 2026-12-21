@@ -1,0 +1,228 @@
+{
+  "id": "b02",
+  "attempts": 2,
+  "startSha": "36bcf6af99e3d2a95c990de04e3a9cbba8b8a9f4",
+  "sessionId": "sess_f580418e10ea6c64",
+  "usage": {
+    "input": 386106,
+    "output": 5023,
+    "requests": 32
+  },
+  "sessionUsage": {
+    "id": "sess_f580418e10ea6c64",
+    "input": 386106,
+    "output": 5023,
+    "requests": 32
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_f580418e10ea6c64",
+    "changedFiles": [
+      "server/lib/email/openpgpEncrypt.ts"
+    ],
+    "usage": {
+      "input": 386106,
+      "output": 5023,
+      "requests": 32
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "sonar-judge2/b02/6",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "Tirion changed nothing",
+        "tsc: 8 errors: server/lib/email/openpgpEncrypt.test.ts(5,8): error TS1192: Module '\"C:/Users/daksh/OneDrive/Desktop/nightshift/landing-crew/work/scan-develop/server/lib/email/openpgpEncrypt\"' has no default export.\r | server/lib/email/openpgpEncrypt.test.ts(18,42): error TS2339: Property 'toArmor' does not exist on type 'string'.\r | server/lib/email/openpgpEncrypt.test.ts(27,27): error TS7006: Parameter 'chunk' implicitly has an 'any' type.\r | server/lib/email/openpgpEncrypt.test.ts(35,30): error TS7006: Parameter 'err' implicitly has an 'any' type.\r | server/lib/email/openpgpEncrypt.test.ts(62,27): error TS7006: Parameter 'chunk' implicitly has an 'any' type.\r | server/lib/email/openpgpEncrypt.test.ts(70,30): error TS7006: Parameter 'err' implicitly has an 'any' type.\r | server/lib/email/openpgpEncrypt.test.ts(90,27): error TS7006: Parameter 'chunk' implicitly has an 'any' type.\r | server/lib/email/openpgpEncrypt.test.ts(98,30): error TS7006: Parameter 'err' implicitly has an 'any' type.\r"
+      ],
+      "tscErrors": 8,
+      "deprecatedLeft": 0,
+      "tests": null
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/api/jellyfin.test.ts",
+        "server/entity/MediaRequest.test.ts",
+        "server/lib/availabilitySync.test.ts",
+        "server/lib/scanners/baseScanner.test.ts",
+        "server/lib/scanners/jellyfin/jellyfin.test.ts",
+        "server/lib/scanners/plex/plex.test.ts",
+        "server/lib/scanners/radarr/radarr.test.ts",
+        "server/lib/scanners/sonarr/sonarr.test.ts",
+        "server/lib/watchlistsync.test.ts",
+        "server/routes/auth.test.ts",
+        "server/routes/blocklist.test.ts",
+        "server/routes/issue.test.ts",
+        "server/routes/media.test.ts",
+        "server/routes/mediaInfo.test.ts",
+        "server/routes/request.test.ts",
+        "server/routes/user/index.test.ts",
+        "server/routes/user/usersettings.test.ts",
+        "server/subscriber/MediaSubscriber.test.ts",
+        "server/utils/seedTestDb.test.ts"
+      ],
+      "exit": 0
+    }
+  },
+  "baseSha": "36bcf6af99e3d2a95c990de04e3a9cbba8b8a9f4",
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "SonarQube quality gate failed: new_coverage 30.0 (limit 80)"
+    ]
+  },
+  "scan": {
+    "id": "sonar-judge2/b02/4",
+    "sonar": {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 30.0 (limit 80)",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "ERROR",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "30.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "issues": [],
+      "analysisId": "a09cd012-63d5-479c-ad72-05493f4fa4b2",
+      "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=7",
+      "rounds": 0
+    }
+  },
+  "gateHistory": [
+    {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 30.0 (limit 80)",
+      "issues": [],
+      "analysisId": "a09cd012-63d5-479c-ad72-05493f4fa4b2"
+    }
+  ],
+  "repaired": {
+    "id": "sonar-judge2/b02/5",
+    "ok": true
+  },
+  "sonar": {
+    "status": "ERROR",
+    "reason": "quality gate failed: new_coverage 30.0 (limit 80)",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "ERROR",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "30.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "a09cd012-63d5-479c-ad72-05493f4fa4b2",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=7",
+    "rounds": 1
+  }
+}
