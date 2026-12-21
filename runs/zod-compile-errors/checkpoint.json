@@ -1,0 +1,769 @@
+{
+  "workflowRunId": "workflow_run_6a603d93-461c-45fe-9800-3849f2ecb470",
+  "checkpoint": {
+    "id": "workflow_checkpoint_3b11569f-6dcd-4f33-9512-65e42c2c0935",
+    "phase": "finished",
+    "superstep": 8,
+    "createdAt": "2026-12-21T19:12:08.116Z",
+    "completedNodeIds": [
+      "input",
+      "scout",
+      "migrate_b01",
+      "verify_b01",
+      "land_b01",
+      "gate_b01",
+      "full_tests",
+      "report",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout",
+      "migrate_b01",
+      "verify_b01",
+      "land_b01",
+      "gate_b01",
+      "full_tests",
+      "report",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-scout",
+      "scout-migrate-b01",
+      "migrate-b01-verify-b01",
+      "verify-b01-land-b01",
+      "land-b01-gate-b01",
+      "gate-b01-full-tests",
+      "full-tests-report",
+      "report-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "night": "zod-compile-errors"
+      },
+      "nodes": {
+        "input": {
+          "night": "zod-compile-errors"
+        },
+        "scout": {
+          "id": "tool_call_58a6a2ad-bf8b-4e0d-a41f-e0e310acba7f",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "total": 8,
+            "batches": 1
+          },
+          "metadata": {
+            "durationMs": 2,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "migrate_b01": {
+          "id": "tool_call_a9dce0ef-2c41-4651-8695-5d924acb53ed",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 2
+          },
+          "metadata": {
+            "durationMs": 95878,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 24060000
+            }
+          }
+        },
+        "verify_b01": {
+          "id": "tool_call_00cac0fe-6379-4a7c-a853-0f42c00b53db",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 7
+          },
+          "metadata": {
+            "durationMs": 513554,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 36260000
+            }
+          }
+        },
+        "land_b01": {
+          "id": "tool_call_12200eab-88ab-4ef7-b398-41d8fd1a9834",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "refused",
+              "reasons": [
+                "tsc: 1 errors: src/tools/asset.ts(337,13): error TS1005: ',' expected.\r",
+                "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-zod\\work\\zod-target-v4\\src\\tools\\asset.ts\n  337:12  error  Parsing error: ',' expected\n\n✖ 1 problem (1 error, 0 warnings)",
+                "newly broken: src/tools/asset.ts:337 TS1005: ',' expected."
+              ]
+            },
+            "sonar": null,
+            "handoffs": 8
+          },
+          "metadata": {
+            "durationMs": 412,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId"
+            }
+          }
+        },
+        "gate_b01": {
+          "id": "tool_call_98a3c739-ce12-4d6c-ba6e-01dda105ff13",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "refused",
+              "reasons": [
+                "tsc: 1 errors: src/tools/asset.ts(337,13): error TS1005: ',' expected.\r",
+                "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-zod\\work\\zod-target-v4\\src\\tools\\asset.ts\n  337:12  error  Parsing error: ',' expected\n\n✖ 1 problem (1 error, 0 warnings)",
+                "newly broken: src/tools/asset.ts:337 TS1005: ',' expected."
+              ]
+            },
+            "sonar": null,
+            "handoffs": 8
+          },
+          "metadata": {
+            "durationMs": 10,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 61720000
+            }
+          }
+        },
+        "full_tests": {
+          "id": "tool_call_fc2291fd-289c-4df2-9723-ddc5a572b356",
+          "name": "full_tests",
+          "ok": true,
+          "content": {
+            "status": "not run",
+            "head": "c7a41ff5fe0b97edd8f11075c1df6423c73e4cf3",
+            "exit": null,
+            "reason": "nothing landed"
+          },
+          "metadata": {
+            "durationMs": 78,
+            "annotations": {
+              "idempotent": true,
+              "timeoutMs": 3600000
+            }
+          }
+        },
+        "report": {
+          "id": "tool_call_0dee2846-b1a6-4ed2-8364-3ec7958c4cd1",
+          "name": "report",
+          "ok": true,
+          "content": {
+            "verdict": "NOTHING LANDED",
+            "reasons": [
+              "Tirion failed with exit 1 (1 of 1 batch)",
+              "1 batch refused"
+            ],
+            "resume": {
+              "resumes": 0,
+              "skippedSteps": 0,
+              "resumedCalls": 0,
+              "repeatedCalls": 0,
+              "doubleCommits": 0,
+              "handoffsTakenAgain": 0
+            },
+            "fixed": 0,
+            "committed": 0,
+            "refused": 1,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 611038
+          },
+          "metadata": {
+            "durationMs": 214,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "final": {
+          "verdict": "NOTHING LANDED",
+          "reasons": [
+            "Tirion failed with exit 1 (1 of 1 batch)",
+            "1 batch refused"
+          ],
+          "resume": {
+            "resumes": 0,
+            "skippedSteps": 0,
+            "resumedCalls": 0,
+            "repeatedCalls": 0,
+            "doubleCommits": 0,
+            "handoffsTakenAgain": 0
+          },
+          "fixed": 0,
+          "committed": 0,
+          "refused": 1,
+          "deferred": 0,
+          "unfinished": 0,
+          "activeMs": 611038
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-21T19:01:57.072Z",
+          "endedAt": "2026-12-21T19:01:57.096Z",
+          "input": {
+            "night": "zod-compile-errors"
+          },
+          "output": {
+            "night": "zod-compile-errors"
+          }
+        },
+        {
+          "nodeId": "scout",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-21T19:01:57.152Z",
+          "endedAt": "2026-12-21T19:01:57.262Z",
+          "input": {
+            "night": "zod-compile-errors"
+          },
+          "output": {
+            "id": "tool_call_58a6a2ad-bf8b-4e0d-a41f-e0e310acba7f",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 8,
+              "batches": 1
+            },
+            "metadata": {
+              "durationMs": 2,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_58a6a2ad-bf8b-4e0d-a41f-e0e310acba7f",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 8,
+              "batches": 1
+            },
+            "metadata": {
+              "durationMs": 2,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-21T19:01:57.300Z",
+          "endedAt": "2026-12-21T19:03:33.264Z",
+          "input": {
+            "id": "tool_call_58a6a2ad-bf8b-4e0d-a41f-e0e310acba7f",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 8,
+              "batches": 1
+            },
+            "metadata": {
+              "durationMs": 2,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_a9dce0ef-2c41-4651-8695-5d924acb53ed",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 95878,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_a9dce0ef-2c41-4651-8695-5d924acb53ed",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 95878,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-21T19:03:33.301Z",
+          "endedAt": "2026-12-21T19:12:06.931Z",
+          "input": {
+            "id": "tool_call_a9dce0ef-2c41-4651-8695-5d924acb53ed",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 95878,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_00cac0fe-6379-4a7c-a853-0f42c00b53db",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 7
+            },
+            "metadata": {
+              "durationMs": 513554,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_00cac0fe-6379-4a7c-a853-0f42c00b53db",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 7
+            },
+            "metadata": {
+              "durationMs": 513554,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "land_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-21T19:12:06.960Z",
+          "endedAt": "2026-12-21T19:12:07.439Z",
+          "input": {
+            "id": "tool_call_00cac0fe-6379-4a7c-a853-0f42c00b53db",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 7
+            },
+            "metadata": {
+              "durationMs": 513554,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_12200eab-88ab-4ef7-b398-41d8fd1a9834",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "tsc: 1 errors: src/tools/asset.ts(337,13): error TS1005: ',' expected.\r",
+                  "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-zod\\work\\zod-target-v4\\src\\tools\\asset.ts\n  337:12  error  Parsing error: ',' expected\n\n✖ 1 problem (1 error, 0 warnings)",
+                  "newly broken: src/tools/asset.ts:337 TS1005: ',' expected."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 412,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_12200eab-88ab-4ef7-b398-41d8fd1a9834",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "tsc: 1 errors: src/tools/asset.ts(337,13): error TS1005: ',' expected.\r",
+                  "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-zod\\work\\zod-target-v4\\src\\tools\\asset.ts\n  337:12  error  Parsing error: ',' expected\n\n✖ 1 problem (1 error, 0 warnings)",
+                  "newly broken: src/tools/asset.ts:337 TS1005: ',' expected."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 412,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "gate_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-21T19:12:07.471Z",
+          "endedAt": "2026-12-21T19:12:07.558Z",
+          "input": {
+            "id": "tool_call_12200eab-88ab-4ef7-b398-41d8fd1a9834",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "tsc: 1 errors: src/tools/asset.ts(337,13): error TS1005: ',' expected.\r",
+                  "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-zod\\work\\zod-target-v4\\src\\tools\\asset.ts\n  337:12  error  Parsing error: ',' expected\n\n✖ 1 problem (1 error, 0 warnings)",
+                  "newly broken: src/tools/asset.ts:337 TS1005: ',' expected."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 412,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_98a3c739-ce12-4d6c-ba6e-01dda105ff13",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "tsc: 1 errors: src/tools/asset.ts(337,13): error TS1005: ',' expected.\r",
+                  "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-zod\\work\\zod-target-v4\\src\\tools\\asset.ts\n  337:12  error  Parsing error: ',' expected\n\n✖ 1 problem (1 error, 0 warnings)",
+                  "newly broken: src/tools/asset.ts:337 TS1005: ',' expected."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 10,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 61720000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_98a3c739-ce12-4d6c-ba6e-01dda105ff13",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "tsc: 1 errors: src/tools/asset.ts(337,13): error TS1005: ',' expected.\r",
+                  "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-zod\\work\\zod-target-v4\\src\\tools\\asset.ts\n  337:12  error  Parsing error: ',' expected\n\n✖ 1 problem (1 error, 0 warnings)",
+                  "newly broken: src/tools/asset.ts:337 TS1005: ',' expected."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 10,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 61720000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "full_tests",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-21T19:12:07.597Z",
+          "endedAt": "2026-12-21T19:12:07.738Z",
+          "input": {
+            "id": "tool_call_98a3c739-ce12-4d6c-ba6e-01dda105ff13",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "tsc: 1 errors: src/tools/asset.ts(337,13): error TS1005: ',' expected.\r",
+                  "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-zod\\work\\zod-target-v4\\src\\tools\\asset.ts\n  337:12  error  Parsing error: ',' expected\n\n✖ 1 problem (1 error, 0 warnings)",
+                  "newly broken: src/tools/asset.ts:337 TS1005: ',' expected."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 10,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 61720000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_fc2291fd-289c-4df2-9723-ddc5a572b356",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "not run",
+              "head": "c7a41ff5fe0b97edd8f11075c1df6423c73e4cf3",
+              "exit": null,
+              "reason": "nothing landed"
+            },
+            "metadata": {
+              "durationMs": 78,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_fc2291fd-289c-4df2-9723-ddc5a572b356",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "not run",
+              "head": "c7a41ff5fe0b97edd8f11075c1df6423c73e4cf3",
+              "exit": null,
+              "reason": "nothing landed"
+            },
+            "metadata": {
+              "durationMs": 78,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "report",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-21T19:12:07.766Z",
+          "endedAt": "2026-12-21T19:12:08.047Z",
+          "input": {
+            "id": "tool_call_fc2291fd-289c-4df2-9723-ddc5a572b356",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "not run",
+              "head": "c7a41ff5fe0b97edd8f11075c1df6423c73e4cf3",
+              "exit": null,
+              "reason": "nothing landed"
+            },
+            "metadata": {
+              "durationMs": 78,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_0dee2846-b1a6-4ed2-8364-3ec7958c4cd1",
+            "name": "report",
+            "ok": true,
+            "content": {
+              "verdict": "NOTHING LANDED",
+              "reasons": [
+                "Tirion failed with exit 1 (1 of 1 batch)",
+                "1 batch refused"
+              ],
+              "resume": {
+                "resumes": 0,
+                "skippedSteps": 0,
+                "resumedCalls": 0,
+                "repeatedCalls": 0,
+                "doubleCommits": 0,
+                "handoffsTakenAgain": 0
+              },
+              "fixed": 0,
+              "committed": 0,
+              "refused": 1,
+              "deferred": 0,
+              "unfinished": 0,
+              "activeMs": 611038
+            },
+            "metadata": {
+              "durationMs": 214,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_0dee2846-b1a6-4ed2-8364-3ec7958c4cd1",
+            "name": "report",
+            "ok": true,
+            "content": {
+              "verdict": "NOTHING LANDED",
+              "reasons": [
+                "Tirion failed with exit 1 (1 of 1 batch)",
+                "1 batch refused"
+              ],
+              "resume": {
+                "resumes": 0,
+                "skippedSteps": 0,
+                "resumedCalls": 0,
+                "repeatedCalls": 0,
+                "doubleCommits": 0,
+                "handoffsTakenAgain": 0
+              },
+              "fixed": 0,
+              "committed": 0,
+              "refused": 1,
+              "deferred": 0,
+              "unfinished": 0,
+              "activeMs": 611038
+            },
+            "metadata": {
+              "durationMs": 214,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 8,
+          "startedAt": "2026-12-21T19:12:08.075Z",
+          "endedAt": "2026-12-21T19:12:08.089Z",
+          "input": {
+            "verdict": "NOTHING LANDED",
+            "reasons": [
+              "Tirion failed with exit 1 (1 of 1 batch)",
+              "1 batch refused"
+            ],
+            "resume": {
+              "resumes": 0,
+              "skippedSteps": 0,
+              "resumedCalls": 0,
+              "repeatedCalls": 0,
+              "doubleCommits": 0,
+              "handoffsTakenAgain": 0
+            },
+            "fixed": 0,
+            "committed": 0,
+            "refused": 1,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 611038
+          },
+          "output": {
+            "verdict": "NOTHING LANDED",
+            "reasons": [
+              "Tirion failed with exit 1 (1 of 1 batch)",
+              "1 batch refused"
+            ],
+            "resume": {
+              "resumes": 0,
+              "skippedSteps": 0,
+              "resumedCalls": 0,
+              "repeatedCalls": 0,
+              "doubleCommits": 0,
+              "handoffsTakenAgain": 0
+            },
+            "fixed": 0,
+            "committed": 0,
+            "refused": 1,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 611038
+          }
+        }
+      ],
+      "toolJournalRunId": "workflow_lineage_ecd5426c-0b4a-4d8b-b775-abc8d3dc130b"
+    },
+    "graphFingerprint": "95e3139ee6faa5d6c42604294684383dafde9ad306561ee329c7aef5b28f03f3"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "package": "zod",
+  "replacements": {
+    "passthrough": ".passthrough() is deprecated. Rewrite z.object({...}).passthrough() as z.looseObject({...}) with the same shape. Keep everything chained after it, such as .partial(), .optional() and .describe(). Unknown keys must still be kept.",
+    "uuid": "z.string().uuid() is deprecated, and in Zod 4 it is stricter than before: it checks the variant bits of the UUID. To accept the same ids as in Zod 3, replace it with z.guid(), not z.uuid(). Keep .describe().",
+    "url": "z.string().url() is deprecated. Replace it with z.url().",
+    "finite": "z.number().finite() does nothing in Zod 4, because z.number() no longer accepts Infinity. Remove the .finite() call and keep the rest of the chain.",
+    "ZodTypeAny": "ZodTypeAny is deprecated. Use z.ZodType.",
+    "record": "z.record() with one argument is no longer supported. Add the key schema: z.record(valueSchema) becomes z.record(z.string(), valueSchema).",
+    "any": "A z.any() or z.unknown() key of an object is no longer optional. Where the key could be left out in Zod 3, write z.any().optional().",
+    "int": ".int() now accepts safe integers only, from Number.MIN_SAFE_INTEGER to Number.MAX_SAFE_INTEGER."
+  }
+}

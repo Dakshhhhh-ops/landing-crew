@@ -1,0 +1,3 @@
+$ git grep -nE "(typeorm|sqlite3|better-sqlite3)":  8a3286334b66d1ed7c02c471488b76670cd5c898 -- package.json
+8a3286334b66d1ed7c02c471488b76670cd5c898:package.json:96:    "better-sqlite3": "13.2.0",
+8a3286334b66d1ed7c02c471488b76670cd5c898:package.json:100:    "typeorm": "1.1.4",

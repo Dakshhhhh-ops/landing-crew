@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, afterEach, before, beforeEach, test } from 'node:test';
-import { sonarGate, sonarMeasures, sonarRule, tirionFixPrompt } from './sonar-gate.mjs';
+import { coverageOf, mayRepairAgain, sonarGate, sonarMeasures, sonarRule, tirionFixPrompt } from './sonar-gate.mjs';
 
 const dir = mkdtempSync(join(tmpdir(), 'sonar gate test '));
 const TOKEN = 'test-token-123';
@@ -184,4 +184,17 @@ test('measures of main or a pull request; a rule as plain text; null when SonarQ
   assert.deepEqual([seen.at(-1).query, seen.at(-1).auth], [{ key: 'typescript:S1751', organization: 'o' }, `Bearer ${TOKEN}`]);
   routes['/api/measures/component'] = () => [403, {}];
   assert.equal(await sonarMeasures({ token: TOKEN, projectKey: 'k', hostUrl }), null);
+});
+
+test('two repairs for anything, up to four while only coverage is missing and it rises', () => {
+  const scan = (coverage, more = {}) => coverageOf({ issues: [], conditions: [{ metricKey: 'new_coverage', status: 'ERROR', actualValue: String(coverage) }], ...more });
+  assert.equal(mayRepairAgain(1, [scan(26)]), true);
+  assert.equal(mayRepairAgain(2, [scan(26), scan(37.3), scan(55)]), true);
+  assert.equal(mayRepairAgain(3, [scan(37.3), scan(55), scan(70)]), true);
+  assert.equal(mayRepairAgain(4, [scan(55), scan(70), scan(79)]), false, 'never a fifth');
+  assert.equal(mayRepairAgain(2, [scan(4.5), scan(4.5), scan(4.5)]), false, 'no progress');
+  assert.equal(mayRepairAgain(2, [scan(26), scan(55, { issues: [{ rule: 'S1' }] })]), false, 'an issue is left');
+  const rating = { metricKey: 'new_security_rating', status: 'ERROR', actualValue: '2' };
+  assert.equal(mayRepairAgain(2, [scan(26), scan(55, { conditions: [{ metricKey: 'new_coverage', status: 'ERROR', actualValue: '55' }, rating] })]), false, 'another condition fails');
+  assert.deepEqual(coverageOf({ issues: [], conditions: [] }), { coverage: null, onlyCoverage: false });
 });

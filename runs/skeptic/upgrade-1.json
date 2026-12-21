@@ -1,0 +1,64 @@
+{
+  "session": "sess_273f4f2ea88a4b50",
+  "model": "gemini-3.1-flash-lite",
+  "tried": 3,
+  "refused": 0,
+  "counterexamples": [],
+  "proposals": [
+    {
+      "id": "skeptic-1",
+      "why": "The change adds a check for `req.body.mediaId` in the `POST` route for issues, but the original code lacked this check. Sending a request without `mediaId` should now result in a 400 error instead of a 500.",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/issue",
+          "body": {
+            "issueType": 1,
+            "message": "test"
+          },
+          "user": 2
+        }
+      ]
+    },
+    {
+      "id": "skeptic-2",
+      "why": "The code for `blocklistRoutes` changed from `error.driverError.errno === 19` to `isSqliteConstraintError(error)`. Sending a duplicate blocklist request should now trigger the 412 status code consistently.",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/blocklist",
+          "body": {
+            "tmdbId": 104,
+            "mediaType": "movie"
+          },
+          "user": 1
+        },
+        {
+          "method": "POST",
+          "url": "/blocklist",
+          "body": {
+            "tmdbId": 104,
+            "mediaType": "movie"
+          },
+          "user": 1
+        }
+      ]
+    },
+    {
+      "id": "skeptic-3",
+      "why": "The `settings/discover.ts` route logic for finding an `existingSlider` was changed to only perform a `findOne` if `slider.id` is defined. Sending an update with a missing or undefined ID should bypass the `findOne` check.",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/settings/discover",
+          "body": [
+            {
+              "enabled": true
+            }
+          ],
+          "user": 1
+        }
+      ]
+    }
+  ]
+}

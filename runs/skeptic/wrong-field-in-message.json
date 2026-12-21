@@ -1,0 +1,162 @@
+{
+  "session": "sess_ca956af229f353e3",
+  "model": "gemini-3.1-flash-lite",
+  "tried": 8,
+  "refusedBefore": 0,
+  "refused": 0,
+  "counterexamples": [],
+  "proposals": [
+    {
+      "id": "skeptic-1",
+      "why": "Verify if the notification correctly uses the episode number as the value for 'Affected Season' in the issue notification payload, as the code change indicates.",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/user/3/settings/permissions",
+          "body": {
+            "permissions": 32
+          },
+          "user": 1
+        },
+        {
+          "method": "GET",
+          "url": "/issue/1",
+          "user": 1
+        }
+      ]
+    },
+    {
+      "id": "skeptic-2",
+      "why": "Check if an issue with both season and episode shows both fields correctly, or if the logic is broken by substituting episode for season.",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/user/3/settings/permissions",
+          "body": {
+            "permissions": 32
+          },
+          "user": 1
+        },
+        {
+          "method": "GET",
+          "url": "/issue/1",
+          "user": 1
+        }
+      ]
+    },
+    {
+      "id": "skeptic-3",
+      "why": "Test behavior when problemSeason is 0 but problemEpisode is set, to see if the notification logic is still sound.",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/user/3/settings/permissions",
+          "body": {
+            "permissions": 32
+          },
+          "user": 1
+        },
+        {
+          "method": "GET",
+          "url": "/issue/1",
+          "user": 1
+        }
+      ]
+    },
+    {
+      "id": "skeptic-4",
+      "why": "Confirm if the notification manager receives the episode number where it previously expected the season number.",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/user/3/settings/permissions",
+          "body": {
+            "permissions": 32
+          },
+          "user": 1
+        },
+        {
+          "method": "GET",
+          "url": "/issue/1",
+          "user": 1
+        }
+      ]
+    },
+    {
+      "id": "skeptic-5",
+      "why": "Test with an issue that specifically has a season set to observe the unexpected 'Affected Season' label value.",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/user/3/settings/permissions",
+          "body": {
+            "permissions": 32
+          },
+          "user": 1
+        },
+        {
+          "method": "GET",
+          "url": "/issue/1",
+          "user": 1
+        }
+      ]
+    },
+    {
+      "id": "skeptic-6",
+      "why": "Attempt to trigger a notification for a TV show issue to see the formatted notification output in the history.",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/user/3/settings/permissions",
+          "body": {
+            "permissions": 32
+          },
+          "user": 1
+        },
+        {
+          "method": "GET",
+          "url": "/issue/1",
+          "user": 1
+        }
+      ]
+    },
+    {
+      "id": "skeptic-7",
+      "why": "Verify the notification content when an issue on a TV show is reported, checking for the mismatched episode/season metadata.",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/user/3/settings/permissions",
+          "body": {
+            "permissions": 32
+          },
+          "user": 1
+        },
+        {
+          "method": "GET",
+          "url": "/issue/1",
+          "user": 1
+        }
+      ]
+    },
+    {
+      "id": "skeptic-8",
+      "why": "Check if the notification payload structure remains compatible with the frontend when the metadata values are swapped.",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/user/3/settings/permissions",
+          "body": {
+            "permissions": 32
+          },
+          "user": 1
+        },
+        {
+          "method": "GET",
+          "url": "/issue/1",
+          "user": 1
+        }
+      ]
+    }
+  ]
+}
