@@ -394,6 +394,61 @@ writeFileSync(d + '/report-task.txt', 'ceTaskId=T\\n');`);
   assert.doesNotMatch(out, /secret-token/);
 });
 
+test('a SonarQube scan that never finishes stops the night, and the next start scans again and lands', async () => {
+  const n = setup();
+  const remote = join(n.dir, 'remote.git');
+  n.g(['init', '-q', '--bare', remote]);
+  n.g(['remote', 'add', 'fork', remote]);
+  const scanner = join(n.dir, 'scanner.mjs');
+  const scanLog = join(n.dir, 'scans.txt');
+  writeFileSync(scanner, `import { appendFileSync } from 'node:fs';
+const params = JSON.parse(process.env.SONAR_SCANNER_JSON_PARAMS);
+const batch = params['sonar.externalIssuesReportPaths'].split(/[\\\\/]/).at(-1).replace('.sonar.json', '');
+appendFileSync(process.env.SCAN_LOG, batch + '\\n');
+process.exit(1);`);
+  const server = createServer((req, res) => {
+    const { pathname } = new URL(req.url, 'http://x');
+    const body = {
+      '/api/ce/task': { task: { status: 'SUCCESS', analysisId: 'A' } },
+      '/api/qualitygates/project_status': { projectStatus: { status: 'OK', conditions: [] } },
+      '/api/issues/search': { issues: [], paging: { total: 0 } },
+      '/api/measures/component': { component: { measures: [{ metric: 'bugs', value: '1' }] } },
+    }[pathname] ?? {};
+    res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(body));
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const env = { ...n.env, SCAN_LOG: scanLog, SONAR_TOKEN: 'secret-token', SONAR_PROJECT_KEY: 'k', SONAR_ORGANIZATION: 'o', SONAR_HOST_URL: `http://127.0.0.1:${server.address().port}`, SONAR_SCANNER_CMD: `"${process.execPath}" "${scanner}"` };
+  const args = n.argsFor({ more: ['--pr-repo', 'me/fork', '--pr', '7', '--push-remote', 'fork', '--scan-retry-wait', '0'] });
+  const run = () => new Promise((resolve) => {
+    const child = spawn(process.execPath, args, { env });
+    let out = '';
+    for (const s of [child.stdout, child.stderr]) s.on('data', (d) => { out += d; });
+    child.on('close', (code) => resolve({ code, out }));
+  });
+  try {
+    const first = await run();
+    assert.equal(first.code, 1, first.out);
+    assert.ok(existsSync(scanLog), first.out);
+    assert.deepEqual(readFileSync(scanLog, 'utf8').trim().split(/\r?\n/), ['b01', 'b01', 'b01']);
+    const b01 = n.journal('b01');
+    assert.equal(b01.sonar, undefined);
+    assert.equal(b01.scan, undefined);
+    assert.equal(n.calls().some((c) => c.batch === 'b02'), false, 'b02 was not migrated');
+
+    writeFileSync(scanner, `import { mkdirSync, writeFileSync } from 'node:fs';
+const d = JSON.parse(process.env.SONAR_SCANNER_JSON_PARAMS)['sonar.working.directory'];
+mkdirSync(d, { recursive: true });
+writeFileSync(d + '/report-task.txt', 'ceTaskId=T\\n');`);
+    const second = await run();
+    assert.equal(second.code, 0, second.out);
+    assert.equal(n.journal('b01').sonar.status, 'OK');
+    assert.equal(n.journal('b02').sonar.status, 'OK');
+  } finally {
+    server.close();
+    server.closeAllConnections();
+  }
+});
+
 test('work that Tirion staged or committed by itself is still checked and landed once', () => {
   for (const how of ['add', 'commit']) {
     const n = setup();
