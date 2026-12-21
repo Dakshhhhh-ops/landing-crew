@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert';
-import { applyBug, bugLines, renderResults } from './planted-bugs.mjs';
+import { rmSync, writeFileSync, existsSync, mkdtempSync } from 'node:fs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { applyBug, bugLines, renderResults, clearOld } from './planted-bugs.mjs';
 
 test('applyBug finds and replaces uniquely, handling CRLF', () => {
   const sample = 'line 1\r\nline 2\r\nline 3\r\n';
@@ -50,4 +53,20 @@ test('renderResults shows missed bugs as missed and correct total', () => {
   assert.ok(rendered.includes('1 of 2 caught'));
   assert.ok(rendered.includes('bug1'));
   assert.ok(rendered.includes('| bug1 | a.ts | missed | missed | no tests | missed | not run |'));
+});
+
+test('a rerun starts without the old output', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'planted-bugs-test-'));
+  try {
+    const outFile = join(tmp, 'old-hits.json');
+    writeFileSync(outFile, 'some content');
+    assert.ok(existsSync(outFile));
+    clearOld(outFile);
+    assert.strictEqual(existsSync(outFile), false);
+    // call clearOld again and assert it does not throw
+    clearOld(outFile);
+    assert.strictEqual(existsSync(outFile), false);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
 });

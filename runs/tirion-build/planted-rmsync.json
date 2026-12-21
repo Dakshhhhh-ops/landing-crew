@@ -1,0 +1,20 @@
+[
+  {
+    "started": "2026-12-21T14:08:32.294Z",
+    "minutes": 2.6,
+    "session": "sess_acdb8b611d4b6c2f",
+    "resumed": false,
+    "model": "gemini-3.5-flash-lite",
+    "exit": 0,
+    "outcome": "ok",
+    "tokens": {
+      "input": 76245,
+      "output": 1184
+    },
+    "changed": [
+      "M evaluation/planted-bugs.mjs",
+      " M evaluation/planted-bugs.test.mjs"
+    ],
+    "prompt": "You are working on Landing Crew, a Node 24 ESM project. evaluation/planted-bugs.mjs calls rmSync in runChecks but does not import it, so a second run over old output would crash with a ReferenceError.\nMake exactly these changes:\n1. evaluation/planted-bugs.mjs: add rmSync to the import from 'node:fs'. Move the removal out of runChecks into a small exported function, placed directly above runChecks:\nexport function clearOld(outFile) {\n  rmSync(outFile, { force: true });\n}\nIn runChecks replace the whole `if (existsSync(outFile)) { rmSync(outFile, { force: true }); }` block with `clearOld(outFile);`. Keep everything else.\n2. evaluation/planted-bugs.test.mjs: add one test 'a rerun starts without the old output': make a temporary directory, write a file old-hits.json in it, call clearOld on it, assert it no longer exists, call clearOld again and assert it does not throw, then remove the directory. Use node:fs, node:os and node:path like a normal Node test and reuse the imports the file already has.\nThen run only: node --test evaluation/planted-bugs.test.mjs\nDo not run git add or git commit: a person reviews and commits.\n"
+  }
+]
