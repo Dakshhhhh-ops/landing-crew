@@ -1,0 +1,265 @@
+{
+  "id": "b10",
+  "attempts": 2,
+  "startSha": "5d00debd49fa13ff2a4e702d25401f64570677bb",
+  "sessionId": "sess_2dcc927f2516f1a3",
+  "usage": {
+    "input": 217577,
+    "output": 3688,
+    "requests": 13
+  },
+  "sessionUsage": {
+    "id": "sess_2dcc927f2516f1a3",
+    "input": 217577,
+    "output": 3688,
+    "requests": 13
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    },
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_2dcc927f2516f1a3",
+    "changedFiles": [
+      "server/lib/notifications/index.ts"
+    ],
+    "usage": {
+      "input": 217577,
+      "output": 3688,
+      "requests": 13
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "shift2-sonar-bugs/b10/4",
+    "result": {
+      "ok": true,
+      "reasons": [],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": {
+        "files": [
+          "server/api/jellyfin.test.ts",
+          "server/entity/MediaRequest.test.ts",
+          "server/job/schedule.test.ts",
+          "server/lib/availabilitySync.test.ts",
+          "server/lib/notifications/index.test.ts",
+          "server/lib/scanners/baseScanner.test.ts",
+          "server/lib/scanners/jellyfin/jellyfin.test.ts",
+          "server/lib/scanners/plex/plex.test.ts",
+          "server/lib/scanners/radarr/radarr.test.ts",
+          "server/lib/scanners/sonarr/sonarr.test.ts",
+          "server/lib/watchlistsync.test.ts",
+          "server/routes/auth.test.ts",
+          "server/routes/blocklist.test.ts",
+          "server/routes/discover.test.ts",
+          "server/routes/issue.test.ts",
+          "server/routes/media.test.ts",
+          "server/routes/mediaInfo.test.ts",
+          "server/routes/request.test.ts",
+          "server/routes/user/index.test.ts",
+          "server/routes/user/usersettings.test.ts",
+          "server/subscriber/MediaSubscriber.test.ts",
+          "server/utils/seedTestDb.test.ts"
+        ],
+        "exit": 0,
+        "changedLines": {
+          "total": 8,
+          "uncovered": []
+        }
+      }
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/api/jellyfin.test.ts",
+        "server/entity/MediaRequest.test.ts",
+        "server/job/schedule.test.ts",
+        "server/lib/availabilitySync.test.ts",
+        "server/lib/notifications/index.test.ts",
+        "server/lib/scanners/baseScanner.test.ts",
+        "server/lib/scanners/jellyfin/jellyfin.test.ts",
+        "server/lib/scanners/plex/plex.test.ts",
+        "server/lib/scanners/radarr/radarr.test.ts",
+        "server/lib/scanners/sonarr/sonarr.test.ts",
+        "server/lib/watchlistsync.test.ts",
+        "server/routes/auth.test.ts",
+        "server/routes/blocklist.test.ts",
+        "server/routes/discover.test.ts",
+        "server/routes/issue.test.ts",
+        "server/routes/media.test.ts",
+        "server/routes/mediaInfo.test.ts",
+        "server/routes/request.test.ts",
+        "server/routes/user/index.test.ts",
+        "server/routes/user/usersettings.test.ts",
+        "server/subscriber/MediaSubscriber.test.ts",
+        "server/utils/seedTestDb.test.ts"
+      ],
+      "exit": 0,
+      "changedLines": {
+        "total": 8,
+        "uncovered": []
+      }
+    }
+  },
+  "repairReasons": [
+    [
+      "no test runs these changed lines: server/lib/notifications/index.ts:111, server/lib/notifications/index.ts:112, server/lib/notifications/index.ts:113, server/lib/notifications/index.ts:114, server/lib/notifications/index.ts:115, server/lib/notifications/index.ts:116, server/lib/notifications/index.ts:117, server/lib/notifications/index.ts:118. Add tests that run them and check the result, in server/lib/notifications/index.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+    ]
+  ],
+  "repaired": {
+    "id": "shift2-sonar-bugs/b10/3",
+    "ok": true
+  },
+  "baseSha": "5d00debd49fa13ff2a4e702d25401f64570677bb",
+  "landed": {
+    "status": "committed",
+    "sha": "bb4d2b9a55bb70cc6fef5392c2727874959e58dc"
+  },
+  "scan": {
+    "id": "shift2-sonar-bugs/b10/6",
+    "sonar": {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "98.4"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "issues": [],
+      "analysisId": "d63223ff-ab60-4e75-84d1-54ceed91c08c",
+      "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=5",
+      "rounds": 0
+    }
+  },
+  "gateHistory": [
+    {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "issues": [],
+      "analysisId": "d63223ff-ab60-4e75-84d1-54ceed91c08c"
+    }
+  ],
+  "sonar": {
+    "status": "OK",
+    "reason": "quality gate passed",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "98.4"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "d63223ff-ab60-4e75-84d1-54ceed91c08c",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=5",
+    "rounds": 0
+  }
+}

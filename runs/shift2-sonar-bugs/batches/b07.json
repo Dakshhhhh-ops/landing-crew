@@ -1,0 +1,272 @@
+{
+  "id": "b07",
+  "attempts": 3,
+  "startSha": "cb92ce06da53b3ea4e580619225214ae79178ae6",
+  "sessionId": "sess_d59284d44e8cc509",
+  "usage": {
+    "input": 548817,
+    "output": 9058,
+    "requests": 30
+  },
+  "sessionUsage": {
+    "id": "sess_d59284d44e8cc509",
+    "input": 548817,
+    "output": 9058,
+    "requests": 30
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    },
+    {
+      "model": "gpt-6-luna",
+      "outcome": "incomplete"
+    },
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_d59284d44e8cc509",
+    "changedFiles": [
+      "server/lib/downloadtracker.ts"
+    ],
+    "usage": {
+      "input": 548817,
+      "output": 9058,
+      "requests": 30
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "shift2-sonar-bugs/b07/6",
+    "result": {
+      "ok": true,
+      "reasons": [],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": {
+        "files": [
+          "server/api/jellyfin.test.ts",
+          "server/entity/MediaRequest.test.ts",
+          "server/job/schedule.test.ts",
+          "server/lib/availabilitySync.test.ts",
+          "server/lib/downloadtracker.test.ts",
+          "server/lib/scanners/baseScanner.test.ts",
+          "server/lib/scanners/jellyfin/jellyfin.test.ts",
+          "server/lib/scanners/plex/plex.test.ts",
+          "server/lib/scanners/radarr/radarr.test.ts",
+          "server/lib/scanners/sonarr/sonarr.test.ts",
+          "server/lib/watchlistsync.test.ts",
+          "server/routes/auth.test.ts",
+          "server/routes/blocklist.test.ts",
+          "server/routes/discover.test.ts",
+          "server/routes/issue.test.ts",
+          "server/routes/media.test.ts",
+          "server/routes/mediaInfo.test.ts",
+          "server/routes/request.test.ts",
+          "server/routes/user/index.test.ts",
+          "server/routes/user/usersettings.test.ts",
+          "server/subscriber/MediaSubscriber.test.ts",
+          "server/utils/seedTestDb.test.ts"
+        ],
+        "exit": 0,
+        "changedLines": {
+          "total": 24,
+          "uncovered": []
+        }
+      }
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/api/jellyfin.test.ts",
+        "server/entity/MediaRequest.test.ts",
+        "server/job/schedule.test.ts",
+        "server/lib/availabilitySync.test.ts",
+        "server/lib/downloadtracker.test.ts",
+        "server/lib/scanners/baseScanner.test.ts",
+        "server/lib/scanners/jellyfin/jellyfin.test.ts",
+        "server/lib/scanners/plex/plex.test.ts",
+        "server/lib/scanners/radarr/radarr.test.ts",
+        "server/lib/scanners/sonarr/sonarr.test.ts",
+        "server/lib/watchlistsync.test.ts",
+        "server/routes/auth.test.ts",
+        "server/routes/blocklist.test.ts",
+        "server/routes/discover.test.ts",
+        "server/routes/issue.test.ts",
+        "server/routes/media.test.ts",
+        "server/routes/mediaInfo.test.ts",
+        "server/routes/request.test.ts",
+        "server/routes/user/index.test.ts",
+        "server/routes/user/usersettings.test.ts",
+        "server/subscriber/MediaSubscriber.test.ts",
+        "server/utils/seedTestDb.test.ts"
+      ],
+      "exit": 0,
+      "changedLines": {
+        "total": 24,
+        "uncovered": []
+      }
+    }
+  },
+  "repairReasons": [
+    [
+      "no test runs these changed lines: server/lib/downloadtracker.ts:63, server/lib/downloadtracker.ts:64, server/lib/downloadtracker.ts:65, server/lib/downloadtracker.ts:66, server/lib/downloadtracker.ts:67, server/lib/downloadtracker.ts:68, server/lib/downloadtracker.ts:69, server/lib/downloadtracker.ts:70, server/lib/downloadtracker.ts:71, server/lib/downloadtracker.ts:72, server/lib/downloadtracker.ts:73, server/lib/downloadtracker.ts:74, server/lib/downloadtracker.ts:152, server/lib/downloadtracker.ts:153, server/lib/downloadtracker.ts:154, server/lib/downloadtracker.ts:155, server/lib/downloadtracker.ts:156, server/lib/downloadtracker.ts:157, server/lib/downloadtracker.ts:236, server/lib/downloadtracker.ts:237, server/lib/downloadtracker.ts:238, server/lib/downloadtracker.ts:239, server/lib/downloadtracker.ts:240, server/lib/downloadtracker.ts:241. Add tests that run them and check the result, in server/lib/downloadtracker.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+    ],
+    [
+      "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\landing-crew\\work\\seerr-up\\server\\lib\\downloadtracker.test.ts\n  12:21  error  Array type using 'Array<T>' is forbidden. Use 'T[]' instead  @typescript-eslint/array-type\n\n✖ 1 problem (1 error, 0 warnings)\n  1 error and 0 warnings potentially fixable with the `--fix` option."
+    ]
+  ],
+  "repaired": {
+    "id": "shift2-sonar-bugs/b07/5",
+    "ok": true
+  },
+  "baseSha": "cb92ce06da53b3ea4e580619225214ae79178ae6",
+  "landed": {
+    "status": "committed",
+    "sha": "942e57cf4cb729aa619850dfb11522717353fba7"
+  },
+  "scan": {
+    "id": "shift2-sonar-bugs/b07/8",
+    "sonar": {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "98.2"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "issues": [],
+      "analysisId": "742c5595-641f-4481-9628-50f37da31a14",
+      "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=5",
+      "rounds": 0
+    }
+  },
+  "gateHistory": [
+    {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "issues": [],
+      "analysisId": "742c5595-641f-4481-9628-50f37da31a14"
+    }
+  ],
+  "sonar": {
+    "status": "OK",
+    "reason": "quality gate passed",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "98.2"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "742c5595-641f-4481-9628-50f37da31a14",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=5",
+    "rounds": 0
+  }
+}

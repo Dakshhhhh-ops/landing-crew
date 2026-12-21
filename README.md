@@ -16,7 +16,7 @@ First target: [seerr-team/seerr#3660](https://github.com/seerr-team/seerr/pull/3
 
 ![The morning comic of the deprecations night: nine batches, each one a panel of real handoffs from Scout to Tirion, the Verifier, the Lander and the Gate](runs/shift2-deprecations/morning-comic.svg)
 
-Every morning report comes with a comic of the night, drawn by code from the real handoffs: one panel per batch, and a stamp for what happened to it. This is the deprecations night of the 6-hour shift. Two batches were sent back to Tirion for missing tests and landed after one repair. The [behaviour night](runs/shift2-behaviour/morning-comic.svg) shows a refused batch.
+The morning report comes with a comic of the night, drawn by code from the real handoffs: one panel per batch, and a stamp for what happened to it. This is the deprecations night of the 6-hour shift. Two batches were sent back to Tirion for missing tests and landed after one repair. The [behaviour night](runs/shift2-behaviour/morning-comic.svg) shows a refused batch. We added the comic after the 6-hour run, so the shift2 reports are still the originals and their comics were drawn afterwards from the same logs.
 
 ## What it found
 
@@ -72,7 +72,7 @@ The id of an answer follows from the id it answers, so a restarted night can see
 | A trace of the whole night | Omega `FileTraceSink`, in `runs/<night>/trace.json` |
 | Our own code | The roles' rules, the stall rule for Tirion's provider retries, the spend cap, the locks |
 
-Every morning report counts what resuming saved: how many times Omega resumed the night, how many finished steps it skipped, and how many Tirion calls or commits were repeated. In shift2, Omega resumed the nights 11 times and skipped 360 finished steps; 2 Tirion calls cut off by a kill were resumed in their own sessions, and 0 calls or commits were repeated. Details, with line numbers: [docs/omega.md](docs/omega.md).
+The morning report counts what resuming saved (added after shift2, so its numbers here come from the same counter run on its logs): how many times Omega resumed the night, how many finished steps it skipped, and how many Tirion calls or commits were repeated. In shift2, Omega resumed the nights 11 times and skipped 360 finished steps; 2 Tirion calls cut off by a kill were resumed in their own sessions, and 0 calls or commits were repeated. Details, with line numbers: [docs/omega.md](docs/omega.md).
 
 One limit we found: a step that was running at a kill keeps only its `started` record in Omega's journal, even after the resumed night finishes it. Our per-batch journal covers that.
 
@@ -171,9 +171,9 @@ If the shift ends before it is done, [crew/watchdog.mjs](crew/watchdog.mjs) writ
 | Deprecations | 9 of 9 batches landed, all 72 deprecated uses gone | [READY FOR REVIEW](runs/shift2-deprecations/morning-report.md) |
 | Compile errors | 1 of 1 landed; 2 errors were left after the bump, 76 without phase 1 | [READY FOR REVIEW](runs/shift2-compile-errors/morning-report.md) |
 | Behaviour | 2 of 3 landed, 1 refused | [NOT READY](runs/shift2-behaviour/morning-report.md) |
-| SonarQube bugs | 5 of 16 batches through the gate at the 6-hour mark, 13 of 47 bugs fixed; the run went on after that | |
+| SonarQube bugs | 15 of 16 landed, 1 refused, 44 of 47 bugs fixed. At the 6-hour mark it was 5 batches and 13 bugs; the rest came after | [NOT READY](runs/shift2-sonar-bugs/morning-report.md) |
 
-Every gate that finished passed with 0 open issues. One scan, for b09 of the SonarQube bugs, broke off on a network error; the next one, after b10, covered the same PR and passed. Also, seerr's whole test suite passed after each of the first three phases. Four of the deprecation batches had landed before these 6 hours began, so 13 landed inside them.
+Every gate that finished passed with 0 open issues. One scan, for b09 of the SonarQube bugs, broke off on a network error; the next one, after b10, covered the same PR and passed. Also, seerr's whole test suite passed after each of the four phases. Four of the deprecation batches had landed before these 6 hours began, so 13 landed inside them.
 
 What did not work:
 

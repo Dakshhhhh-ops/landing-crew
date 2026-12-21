@@ -1,0 +1,241 @@
+{
+  "id": "b06",
+  "attempts": 2,
+  "startSha": "4302bb97adb9605de7bd2d727601abbde5384cbe",
+  "sessionId": "sess_dfb56a7a9c865462",
+  "usage": {
+    "input": 529457,
+    "output": 10665,
+    "requests": 21
+  },
+  "sessionUsage": {
+    "id": "sess_dfb56a7a9c865462",
+    "input": 529457,
+    "output": 10665,
+    "requests": 21
+  },
+  "lastExit": {
+    "exit": 1,
+    "classification": "incomplete"
+  },
+  "modelsTried": [
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    },
+    {
+      "model": "gpt-6-luna",
+      "outcome": "incomplete"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_dfb56a7a9c865462",
+    "changedFiles": [
+      "server/job/schedule.ts"
+    ],
+    "usage": {
+      "input": 529457,
+      "output": 10665,
+      "requests": 21
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "shift2-sonar-bugs/b06/4",
+    "result": {
+      "ok": true,
+      "reasons": [],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": {
+        "files": [
+          "server/job/schedule.test.ts",
+          "server/routes/auth.test.ts",
+          "server/routes/blocklist.test.ts",
+          "server/routes/discover.test.ts",
+          "server/routes/issue.test.ts",
+          "server/routes/media.test.ts",
+          "server/routes/mediaInfo.test.ts",
+          "server/routes/request.test.ts",
+          "server/routes/user/index.test.ts",
+          "server/routes/user/usersettings.test.ts"
+        ],
+        "exit": 0,
+        "changedLines": {
+          "total": 78,
+          "uncovered": []
+        }
+      }
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/job/schedule.test.ts",
+        "server/routes/auth.test.ts",
+        "server/routes/blocklist.test.ts",
+        "server/routes/discover.test.ts",
+        "server/routes/issue.test.ts",
+        "server/routes/media.test.ts",
+        "server/routes/mediaInfo.test.ts",
+        "server/routes/request.test.ts",
+        "server/routes/user/index.test.ts",
+        "server/routes/user/usersettings.test.ts"
+      ],
+      "exit": 0,
+      "changedLines": {
+        "total": 78,
+        "uncovered": []
+      }
+    }
+  },
+  "repairReasons": [
+    [
+      "no test runs these changed lines: server/job/schedule.ts:55, server/job/schedule.ts:56, server/job/schedule.ts:57, server/job/schedule.ts:58, server/job/schedule.ts:59, server/job/schedule.ts:60, server/job/schedule.ts:78, server/job/schedule.ts:79, server/job/schedule.ts:80, server/job/schedule.ts:81, server/job/schedule.ts:82, server/job/schedule.ts:83, server/job/schedule.ts:99, server/job/schedule.ts:100, server/job/schedule.ts:101, server/job/schedule.ts:102, server/job/schedule.ts:103, server/job/schedule.ts:104, server/job/schedule.ts:144, server/job/schedule.ts:145, server/job/schedule.ts:146, server/job/schedule.ts:147, server/job/schedule.ts:148, server/job/schedule.ts:149, server/job/schedule.ts:167, server/job/schedule.ts:168, server/job/schedule.ts:169, server/job/schedule.ts:170, server/job/schedule.ts:171, server/job/schedule.ts:172, server/job/schedule.ts:188, server/job/schedule.ts:189, server/job/schedule.ts:190, server/job/schedule.ts:191, server/job/schedule.ts:192, server/job/schedule.ts:193, server/job/schedule.ts:208, server/job/schedule.ts:209, server/job/schedule.ts:210, server/job/schedule.ts:211, server/job/schedule.ts:212, server/job/schedule.ts:213, server/job/schedule.ts:230, server/job/schedule.ts:231, server/job/schedule.ts:232, server/job/schedule.ts:233, server/job/schedule.ts:234, server/job/schedule.ts:235, server/job/schedule.ts:267, server/job/schedule.ts:268, server/job/schedule.ts:269, server/job/schedule.ts:270, server/job/schedule.ts:271, server/job/schedule.ts:272, server/job/schedule.ts:288, server/job/schedule.ts:289, server/job/schedule.ts:290, server/job/schedule.ts:291, server/job/schedule.ts:292, server/job/schedule.ts:293, server/job/schedule.ts:294, server/job/schedule.ts:295, server/job/schedule.ts:296, server/job/schedule.ts:297, server/job/schedule.ts:298, server/job/schedule.ts:299, server/job/schedule.ts:302, server/job/schedule.ts:303, server/job/schedule.ts:304, server/job/schedule.ts:305, server/job/schedule.ts:306, server/job/schedule.ts:307, server/job/schedule.ts:321, server/job/schedule.ts:322, server/job/schedule.ts:323, server/job/schedule.ts:324, server/job/schedule.ts:325, server/job/schedule.ts:326. Add tests that run them and check the result, in server/job/schedule.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+    ]
+  ],
+  "repaired": {
+    "id": "shift2-sonar-bugs/b06/3",
+    "ok": true
+  },
+  "baseSha": "4302bb97adb9605de7bd2d727601abbde5384cbe",
+  "landed": {
+    "status": "committed",
+    "sha": "cb92ce06da53b3ea4e580619225214ae79178ae6"
+  },
+  "scan": {
+    "id": "shift2-sonar-bugs/b06/6",
+    "sonar": {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "98.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "issues": [],
+      "analysisId": "c95a55ee-6c5d-4460-a958-914c9da1569f",
+      "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=5",
+      "rounds": 0
+    }
+  },
+  "gateHistory": [
+    {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "issues": [],
+      "analysisId": "c95a55ee-6c5d-4460-a958-914c9da1569f"
+    }
+  ],
+  "sonar": {
+    "status": "OK",
+    "reason": "quality gate passed",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "98.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "c95a55ee-6c5d-4460-a958-914c9da1569f",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=5",
+    "rounds": 0
+  }
+}

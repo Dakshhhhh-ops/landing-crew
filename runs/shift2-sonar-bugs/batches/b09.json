@@ -1,0 +1,154 @@
+{
+  "id": "b09",
+  "attempts": 3,
+  "startSha": "77e7b18e7a8ced0f0fba35a99738d870bb09761a",
+  "sessionId": "sess_799359ca7f7adb01",
+  "usage": {
+    "input": 628447,
+    "output": 24040,
+    "requests": 34
+  },
+  "sessionUsage": {
+    "id": "sess_799359ca7f7adb01",
+    "input": 628447,
+    "output": 24040,
+    "requests": 34
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    },
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    },
+    {
+      "model": "gpt-6-luna",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_799359ca7f7adb01",
+    "changedFiles": [
+      "server/lib/imageproxy.ts"
+    ],
+    "usage": {
+      "input": 628447,
+      "output": 24040,
+      "requests": 34
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "shift2-sonar-bugs/b09/6",
+    "result": {
+      "ok": true,
+      "reasons": [],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": {
+        "files": [
+          "server/job/schedule.test.ts",
+          "server/lib/imageproxy.test.ts",
+          "server/routes/auth.test.ts",
+          "server/routes/blocklist.test.ts",
+          "server/routes/discover.test.ts",
+          "server/routes/imageproxy.test.ts",
+          "server/routes/issue.test.ts",
+          "server/routes/media.test.ts",
+          "server/routes/mediaInfo.test.ts",
+          "server/routes/request.test.ts",
+          "server/routes/user/index.test.ts",
+          "server/routes/user/usersettings.test.ts"
+        ],
+        "exit": 0,
+        "changedLines": {
+          "total": 15,
+          "uncovered": []
+        }
+      }
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/job/schedule.test.ts",
+        "server/lib/imageproxy.test.ts",
+        "server/routes/auth.test.ts",
+        "server/routes/blocklist.test.ts",
+        "server/routes/discover.test.ts",
+        "server/routes/imageproxy.test.ts",
+        "server/routes/issue.test.ts",
+        "server/routes/media.test.ts",
+        "server/routes/mediaInfo.test.ts",
+        "server/routes/request.test.ts",
+        "server/routes/user/index.test.ts",
+        "server/routes/user/usersettings.test.ts"
+      ],
+      "exit": 0,
+      "changedLines": {
+        "total": 15,
+        "uncovered": []
+      }
+    }
+  },
+  "repairReasons": [
+    [
+      "still broken: server/lib/imageproxy.ts:74 typescript:S1751: Invalid loop. Its body allows only one iteration."
+    ],
+    [
+      "no test runs these changed lines: server/lib/imageproxy.ts:74, server/lib/imageproxy.ts:75, server/lib/imageproxy.ts:76, server/lib/imageproxy.ts:77, server/lib/imageproxy.ts:78, server/lib/imageproxy.ts:99, server/lib/imageproxy.ts:100, server/lib/imageproxy.ts:232, server/lib/imageproxy.ts:233, server/lib/imageproxy.ts:234, server/lib/imageproxy.ts:235, server/lib/imageproxy.ts:236, server/lib/imageproxy.ts:237. Add tests that run them and check the result, in server/lib/imageproxy.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+    ]
+  ],
+  "repaired": {
+    "id": "shift2-sonar-bugs/b09/5",
+    "ok": true
+  },
+  "baseSha": "77e7b18e7a8ced0f0fba35a99738d870bb09761a",
+  "landed": {
+    "status": "committed",
+    "sha": "5d00debd49fa13ff2a4e702d25401f64570677bb"
+  },
+  "scan": {
+    "id": "shift2-sonar-bugs/b09/8",
+    "sonar": {
+      "status": "ERROR",
+      "reason": "SonarQube check did not finish: scanner exited 1: k.internal.net.http.common.SSLFlowDelegate$Reader.errorCommon(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.common.SubscriberWrapper.onError(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$ReadSubscription.signalCompletion(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$InternalReadSubscription.read(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.SocketTube$SocketFlowTask.run(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$InternalReadSubscription.signalError(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.SocketTube.signalClosed(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.PlainHttpConnection.close(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.AsyncSSLConnection.close(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.Exchange$ConnectionAborter.closeConnection(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.Exchange$ConnectionAborter.closeConnection(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.Exchange.cancel(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.MultiExchange.cancel(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.PlainHttpConnection$ConnectTimerEvent.handle(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.HttpClientImpl.purgeTimeoutsAndReturnNextDeadline(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(Unknown Source)\r\nCaused by: java.net.ConnectException: HTTP connect timed out\r\n\t... 39 common frames omitted\r\n[ERROR] Bootstrapper: An error occurred: Error: Scanner engine failed with code 1",
+      "conditions": [],
+      "issues": [],
+      "analysisId": null,
+      "dashboardUrl": null,
+      "rounds": 0
+    }
+  },
+  "gateHistory": [
+    {
+      "status": "ERROR",
+      "reason": "SonarQube check did not finish: scanner exited 1: k.internal.net.http.common.SSLFlowDelegate$Reader.errorCommon(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.common.SubscriberWrapper.onError(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$ReadSubscription.signalCompletion(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$InternalReadSubscription.read(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.SocketTube$SocketFlowTask.run(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$InternalReadSubscription.signalError(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.SocketTube.signalClosed(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.PlainHttpConnection.close(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.AsyncSSLConnection.close(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.Exchange$ConnectionAborter.closeConnection(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.Exchange$ConnectionAborter.closeConnection(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.Exchange.cancel(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.MultiExchange.cancel(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.PlainHttpConnection$ConnectTimerEvent.handle(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.HttpClientImpl.purgeTimeoutsAndReturnNextDeadline(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(Unknown Source)\r\nCaused by: java.net.ConnectException: HTTP connect timed out\r\n\t... 39 common frames omitted\r\n[ERROR] Bootstrapper: An error occurred: Error: Scanner engine failed with code 1",
+      "issues": [],
+      "analysisId": null
+    }
+  ],
+  "sonar": {
+    "status": "ERROR",
+    "reason": "SonarQube check did not finish: scanner exited 1: k.internal.net.http.common.SSLFlowDelegate$Reader.errorCommon(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.common.SubscriberWrapper.onError(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$ReadSubscription.signalCompletion(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$InternalReadSubscription.read(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.SocketTube$SocketFlowTask.run(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$InternalReadSubscription.signalError(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.SocketTube.signalClosed(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.PlainHttpConnection.close(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.AsyncSSLConnection.close(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.Exchange$ConnectionAborter.closeConnection(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.Exchange$ConnectionAborter.closeConnection(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.Exchange.cancel(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.MultiExchange.cancel(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.PlainHttpConnection$ConnectTimerEvent.handle(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.HttpClientImpl.purgeTimeoutsAndReturnNextDeadline(Unknown Source)\r\n\tat java.net.http/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(Unknown Source)\r\nCaused by: java.net.ConnectException: HTTP connect timed out\r\n\t... 39 common frames omitted\r\n[ERROR] Bootstrapper: An error occurred: Error: Scanner engine failed with code 1",
+    "conditions": [],
+    "issues": [],
+    "analysisId": null,
+    "dashboardUrl": null,
+    "rounds": 0
+  }
+}
