@@ -20,7 +20,7 @@ export const SHOP = {
 };
 export const SHOP_ARGS = ['--test', `"${process.execPath}" --test`, '--coverage', '--experimental-test-coverage --test-reporter spec --test-reporter-destination stdout --test-reporter lcov --test-reporter-destination {file}'];
 
-export async function cheatNight(dir, { edits, files = {}, args = [] }) {
+export async function cheatNight(dir, { edits, files = {}, args = [], starts = 1 }) {
   const repo = join(dir, 'repo');
   const runs = join(dir, 'runs');
   cpSync(fixture, repo, { recursive: true });
@@ -32,7 +32,8 @@ export async function cheatNight(dir, { edits, files = {}, args = [] }) {
   g('init', '-q'); g('add', '-A'); g('commit', '-qm', 'fixture');
   const tsc = `"${process.execPath}" "${join(crew, '..', 'node_modules', 'typescript', 'bin', 'tsc')}" -p tsconfig.json --noEmit`;
   const { NODE_TEST_CONTEXT, ...env } = process.env; // as if started from a shell, not from inside a test run
-  const all = await new Promise((done) => execFile(process.execPath, [join(crew, 'night.mjs'), '--repo', repo, '--night', 'n', '--tsconfig', 'tsconfig.json', '--pkg', 'fakeorm', '--tsc', tsc, '--runs', runs, '--batch-size', '5', '--guide', join(fixture, 'fakeorm-guide.json'), '--retry-backoff', '0.01', ...args], {
+  let all = '';
+  for (let i = 0; i < starts; i += 1) all += await new Promise((done) => execFile(process.execPath, [join(crew, 'night.mjs'), '--repo', repo, '--night', 'n', '--tsconfig', 'tsconfig.json', '--pkg', 'fakeorm', '--tsc', tsc, '--runs', runs, '--batch-size', '5', '--guide', join(fixture, 'fakeorm-guide.json'), '--retry-backoff', '0.01', ...args], {
     encoding: 'utf8',
     env: { ...env, TIRION_CMD: `${process.execPath}|${join(fixture, 'cheat-tirion.mjs')}`, CHEAT_EDIT: JSON.stringify(edits), FAKE_TIRION_LOG: join(dir, 'calls.jsonl'), LANDING_CREW_SPEND_FILE: join(dir, 'spend.json'), OPENAI_API_KEY: 'not-a-key', LANDING_CREW_PING: 'data:,online' },
   }, (_, out, err) => done(out + err)));

@@ -217,6 +217,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
     `TypeScript errors: ${j.verified?.tscErrors ?? NM}`,
     `${unit}s left: ${j.verified?.deprecatedLeft ?? NM}`,
     `tests: ${j.verified?.tests && !tested({ j }) ? `**not tested** (${code(j.verified.tests.reason ?? 'no reason recorded')})` : j.verified?.tests ? `${j.verified.tests.exit === 0 ? 'passed' : '**failed**'}${j.verified.tests.files ? ` (${count(j.verified.tests.files.length, 'file')})` : ''}` : NM}`,
+    ...(j.verified?.proof ? [`regression test: ${plain(j.verified.proof)}`] : []),
     `SonarQube: ${sonarWords(j.sonar)}`,
     `behaviour: ${j.behaviour?.length ? count(j.behaviour.length, 'check') : NM}`,
   ].join(', ');
@@ -290,6 +291,9 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
     ...blockers.map((b) => `- ${b[0].toUpperCase()}${b.slice(1)}`),
     untested.length && `- ${count(untested.length, 'batch')} landed without a test run: ${ids(untested)}`,
     uncompared.length && `- ${count(uncompared.length, 'batch')} landed without a behaviour comparison: ${ids(uncompared)}`,
+    ...landed.flatMap((b) => (b.j.verified?.warnings ?? []).map((w) => `- ${b.id}: ${plain(w)}`)),
+    ...landed.filter((b) => b.j.verified?.proof?.startsWith('passes without')).map((b) => `- ${b.id}: its new or changed tests also pass without the fix (weak test)`),
+    ...landed.filter((b) => b.j.landed.differs).map((b) => `- ${b.id}: the commit is not exactly what was checked (a commit hook reformats files); differs in ${b.j.landed.differs.map((f) => code(f)).join(', ')}`),
     landed.length && !['passed', 'failed'].includes(suite.status) && '- The full test suite was not run',
   ].filter(Boolean);
   if (!notProven.length) notProven.push('Nothing on record.');
