@@ -1,0 +1,40 @@
+[
+  {
+    "started": "2026-12-21T10:44:23.556Z",
+    "minutes": 0.3,
+    "session": "sess_b943f142865ee0de",
+    "resumed": false,
+    "model": "gpt-6-luna",
+    "exit": 1,
+    "outcome": "incomplete",
+    "tokens": {
+      "input": 11042,
+      "output": null
+    },
+    "changed": [
+      "?? runs/gate-demo-console.log",
+      "?? runs/gate-demo-run.sh",
+      "?? runs/gate-demo/"
+    ],
+    "prompt": "You are working on Landing Crew, a Node 24 ESM project. Write a small, clearly labelled evaluation: which known bugs do the crew's own checks catch, and which do they miss?\n\nevaluation/planted-bugs.json already exists: ten bugs, each with id, file, find, replace, bug. The list was fixed before any check ran. Do not change it.\n\nWrite evaluation/planted-bugs.mjs. Usage: `node evaluation/planted-bugs.mjs <clean seerr checkout> <out dir> [--sonar <issues.json>]`\n1. For the checkout as it is (the baseline) and then for each bug alone: apply the edit (read the file, turn \\r\\n into \\n, the `find` text must occur exactly once or stop with an error), run the checks, and put the file back with `git checkout -- <file>` in a finally block. Refuse to start when `git status --porcelain` of the checkout is not empty.\n2. Checks, all with the checkout as the working directory and each with its own yes/no and a short reason:\n   - `types`: `pnpm -s typecheck:server` fails\n   - `lint`: `pnpm -s exec eslint \"<file>\"` fails\n   - `tests`: `pnpm -s test <related test files>` fails; the files come from `relatedTests({ repo, tsconfig: 'server/tsconfig.json' }, [bug.file])` in crew/night.mjs. No related test: result is \"no related tests\", which is a miss.\n   - `behaviour`: run `node crew/behaviour/scout.mjs <checkout> <temp file>` from the project root; caught when `hits` has an id that the baseline did not have. If the scenarios cannot run at all, that is also caught, with the reason.\n   Import and use `shAsync` and `testEnv` from crew/night.mjs; testEnv({ testFilesAtOnce: 4, testPrivateDir: 'CONFIG_DIRECTORY' }) gives the environment that runs test files side by side.\n   For one bug, run types, lint and behaviour at the same time, then tests alone. Run every check even when an earlier one already caught the bug, because the table shows each check on its own.\n3. `--sonar` file: an array of SonarQube issues { file, line, rule, message } from one scan of all ten bugs together. A bug is caught when an issue is in its file on the line of the bug, counted by finding `replace` in the file text after the edit (first line of the replacement to its last line). Without the file, the column says \"not run\".\n4. After each bug, save `<out dir>/results.json`; a second start skips the bugs that already have a result, so a stop loses nothing. At the end write `<out dir>/results.md`: a first line \"Evaluation with bugs planted on purpose. Not part of any night run.\", the total (\"N of 10 caught\"), a table with one row per bug and one column per check (caught / missed), the missed bugs first in a list with what they would have broken, and the date and commit of the checkout.\n5. Export two pure functions and test them in evaluation/planted-bugs.test.mjs: `applyBug(text, bug)` (throws unless found exactly once, handles \\r\\n) and `renderResults(...)` (a missed bug is shown as missed, the total is right). Importing the module must not start a run.\n\nRules: no new dependency, smallest code, same style as the crew files (short comments that say why). Do not touch other files. Do not run the evaluation itself, it takes an hour. Run only: node --test evaluation/planted-bugs.test.mjs\nDo not run git add or git commit: a person reviews and commits.\n"
+  },
+  {
+    "started": "2026-12-21T10:46:16.250Z",
+    "minutes": 4.1,
+    "session": "sess_d27c8d1c8e72e21c",
+    "resumed": false,
+    "model": "gemini-3.6-flash",
+    "exit": 1,
+    "outcome": "quota",
+    "tokens": {
+      "input": null,
+      "output": null
+    },
+    "changed": [
+      "?? runs/gate-demo-console.log",
+      "?? runs/gate-demo-run.sh",
+      "?? runs/gate-demo/"
+    ],
+    "prompt": "You are working on Landing Crew, a Node 24 ESM project. Write a small, clearly labelled evaluation: which known bugs do the crew's own checks catch, and which do they miss?\n\nevaluation/planted-bugs.json already exists: ten bugs, each with id, file, find, replace, bug. The list was fixed before any check ran. Do not change it.\n\nWrite evaluation/planted-bugs.mjs. Usage: `node evaluation/planted-bugs.mjs <clean seerr checkout> <out dir> [--sonar <issues.json>]`\n1. For the checkout as it is (the baseline) and then for each bug alone: apply the edit (read the file, turn \\r\\n into \\n, the `find` text must occur exactly once or stop with an error), run the checks, and put the file back with `git checkout -- <file>` in a finally block. Refuse to start when `git status --porcelain` of the checkout is not empty.\n2. Checks, all with the checkout as the working directory and each with its own yes/no and a short reason:\n   - `types`: `pnpm -s typecheck:server` fails\n   - `lint`: `pnpm -s exec eslint \"<file>\"` fails\n   - `tests`: `pnpm -s test <related test files>` fails; the files come from `relatedTests({ repo, tsconfig: 'server/tsconfig.json' }, [bug.file])` in crew/night.mjs. No related test: result is \"no related tests\", which is a miss.\n   - `behaviour`: run `node crew/behaviour/scout.mjs <checkout> <temp file>` from the project root; caught when `hits` has an id that the baseline did not have. If the scenarios cannot run at all, that is also caught, with the reason.\n   Import and use `shAsync` and `testEnv` from crew/night.mjs; testEnv({ testFilesAtOnce: 4, testPrivateDir: 'CONFIG_DIRECTORY' }) gives the environment that runs test files side by side.\n   For one bug, run types, lint and behaviour at the same time, then tests alone. Run every check even when an earlier one already caught the bug, because the table shows each check on its own.\n3. `--sonar` file: an array of SonarQube issues { file, line, rule, message } from one scan of all ten bugs together. A bug is caught when an issue is in its file on the line of the bug, counted by finding `replace` in the file text after the edit (first line of the replacement to its last line). Without the file, the column says \"not run\".\n4. After each bug, save `<out dir>/results.json`; a second start skips the bugs that already have a result, so a stop loses nothing. At the end write `<out dir>/results.md`: a first line \"Evaluation with bugs planted on purpose. Not part of any night run.\", the total (\"N of 10 caught\"), a table with one row per bug and one column per check (caught / missed), the missed bugs first in a list with what they would have broken, and the date and commit of the checkout.\n5. Export two pure functions and test them in evaluation/planted-bugs.test.mjs: `applyBug(text, bug)` (throws unless found exactly once, handles \\r\\n) and `renderResults(...)` (a missed bug is shown as missed, the total is right). Importing the module must not start a run.\n\nRules: no new dependency, smallest code, same style as the crew files (short comments that say why). Do not touch other files. Do not run the evaluation itself, it takes an hour. Run only: node --test evaluation/planted-bugs.test.mjs\nDo not run git add or git commit: a person reviews and commits.\n"
+  }
+]
