@@ -211,6 +211,40 @@ const scenarios = [
       try { return await call('GET', '/user/3/quota'); } finally { main.defaultQuotas = before; }
     },
   },
+  // Written after faults of the second list (evaluation/faults.json) got past every check.
+  http('request-count', 'server/routes/request.ts:346', 'GET', '/request/count'),
+  http('user-search-by-email', 'server/routes/user/index.ts:73', 'GET', '/user?q=u3@x.dev'),
+  {
+    ...http('user-quota-used-up', 'server/entity/User.ts:373', 'GET', '/user/2/quota'),
+    async prepare({ dataSource }) {
+      await dataSource.query('UPDATE media_request SET createdAt = CURRENT_TIMESTAMP WHERE requestedById = 2');
+      await dataSource.query('UPDATE user SET movieQuotaLimit = 1 WHERE id = 2');
+    },
+  },
+  {
+    ...http('user-watchlist-of-two', 'server/routes/user/index.ts:1003', 'GET', '/user/2/watchlist'),
+    prepare: ({ insert }) => insert('watchlist', { id: 2, ratingKey: '', mediaType: 'movie', title: 'x', tmdbId: 103, requestedById: 3, mediaId: 3, createdAt: at, updatedAt: at }),
+  },
+  { id: 'media-with-issues', seerrSource: 'server/entity/Media.ts:102', run: ({ seerr }) => seerr('@server/entity/Media').default.getMedia(103, 'movie') },
+  {
+    id: 'media-available-keeps-4k-request', seerrSource: 'server/subscriber/MediaSubscriber.ts:27',
+    prepare: ({ insert }) => insert('media_request', { id: 5, mediaId: 1, type: 'movie', status: 1, requestedById: 3, is4k: 1, createdAt: at, updatedAt: at }),
+    async run({ seerr }) {
+      const media = await repo(seerr, 'Media').findOne({ where: { id: 1 } });
+      media.status = AVAILABLE;
+      return repo(seerr, 'Media').save(media);
+    },
+  },
+  {
+    ...http('admin-edited-by-manager', 'server/routes/user/index.ts:518', 'PUT', '/user/3', { username: 'x', permissions: 2 }, 2),
+    async prepare({ dataSource }) {
+      await dataSource.query('UPDATE user SET permissions = 2 WHERE id = 3'); // ADMIN
+      await dataSource.query('UPDATE user SET permissions = 8 WHERE id = 2'); // MANAGE_USERS
+    },
+  },
+  http('request-of-someone-else', 'server/routes/request.ts:442', 'GET', '/request/3', undefined, 2),
+  http('media-delete-without-permission', 'server/routes/media.ts:176', 'DELETE', '/media/1', undefined, 2),
+  http('request-retry-not-failed', 'server/routes/request.ts:745', 'POST', '/request/3/retry'),
 ];
 
 module.exports = { seed, scenarios };
