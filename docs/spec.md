@@ -1,4 +1,6 @@
-# Landing Crew v3.1
+# Landing Crew v3.1 (the plan from 17 December)
+
+> This is the first plan, kept for history. Parts of it were never built: no Pinner subagent, no Stryker mutants, and the crew does not run the codemod. The README describes what exists.
 
 **Pitch:** Seerr (13.5k stars) can't move to TypeORM 1.0: its code breaks in 76 places and the migration has sat unfinished for 48 days. Landing Crew migrates the code overnight. First it clears the deprecated calls on the current version. Then Tirion migrates every remaining call site. Each fix is proven by a test that passes on the old version, fails on the new one, and passes after the fix. SonarQube gates every batch and logs each issue it catches in Tirion's own code. In the morning a human approves one green PR and reads what the crew refused to do.
 
