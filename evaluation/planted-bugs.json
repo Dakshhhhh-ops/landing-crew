@@ -1,0 +1,12 @@
+[
+  { "id": "undefined-id", "file": "server/routes/settings/discover.ts", "find": "slider.id === undefined", "replace": "slider.id === null", "bug": "A new slider has no id, so the lookup runs with `id: undefined`. TypeORM 0.3 ignored that, 1.1 throws." },
+  { "id": "old-error-code", "file": "server/routes/blocklist.ts", "find": "if (isSqliteConstraintError(error)) {", "replace": "if (error.driverError.errno === 19) {", "bug": "Looks for the old driver's error number, which the new driver does not set. A duplicate gives the wrong answer." },
+  { "id": "relation-not-loaded", "file": "server/entity/MediaRequest.ts", "find": "season.request, {\n    eager: true,\n", "replace": "season.request, {\n", "bug": "The seasons of a request are no longer loaded with it." },
+  { "id": "inverted-filter", "file": "server/entity/User.ts", "find": "status: Not(MediaRequestStatus.DECLINED),", "replace": "status: MediaRequestStatus.DECLINED,", "bug": "The film quota counts only declined requests, so nobody ever reaches it." },
+  { "id": "paging-off-by-one", "file": "server/routes/request.ts", "find": ".skip(skip)", "replace": ".skip(skip + 1)", "bug": "Every page of requests misses its first row." },
+  { "id": "missing-owner-check", "file": "server/routes/issueComment.ts", "find": "if (comment.user.id !== req.user?.id) {", "replace": "if (!comment.user) {", "bug": "Anyone who may create issues can edit other people's comments." },
+  { "id": "wrong-field-in-message", "file": "server/subscriber/IssueSubscriber.ts", "find": "value: entity.problemSeason.toString(),", "replace": "value: entity.problemEpisode.toString(),", "bug": "The notification shows the episode number as the season." },
+  { "id": "misspelled-column", "file": "server/routes/media.ts", "find": "mediaAddedAt: 'DESC',", "replace": "mediaAdded: 'DESC',", "bug": "Sorts by a column that does not exist." },
+  { "id": "missing-await", "file": "server/routes/user/index.ts", "find": "await userRepository.delete(user.id);", "replace": "userRepository.delete(user.id);", "bug": "The answer says the user is deleted before it happened, and an error is lost." },
+  { "id": "copy-paste-operand", "file": "server/entity/User.ts", "find": "this.tvQuotaDays ?? defaultQuotas.tv.quotaDays", "replace": "this.tvQuotaDays ?? this.tvQuotaDays", "bug": "The default number of days for the series quota is never used." }
+]
