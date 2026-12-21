@@ -1,6 +1,7 @@
-// Loaded with --import by the plug tests: kills the whole crew at chosen moments of Omega's mailbox, each once.
-// KILL_AT: JSON list of "<before|after>-<claim|answer> <role> <batch>". KILL_LOG: file with the kills that happened.
+// Loaded with --import by the plug tests: kills the whole crew at chosen moments of Omega's mailbox and receipt store, each once.
+// KILL_AT: JSON list of "<before|after>-<claim|answer> <role> <batch>" or "<before|after>-receipt <receipt id>". KILL_LOG: file with the kills that happened.
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
+import { FileOmegaProofReceiptStore } from '@future-agi/omega-core';
 import { FileAgentMailboxStore } from '@future-agi/omega-core/agent-mailbox';
 
 const plan = JSON.parse(process.env.KILL_AT);
@@ -13,12 +14,13 @@ const dieAt = async (moment) => {
   await new Promise(() => {});
 };
 const box = FileAgentMailboxStore.prototype;
-for (const [method, name, who] of [
-  ['claimNextDelivery', 'claim', (filter) => `${filter.toId} ${filter.threadId}`],
-  ['appendDelivery', 'answer', ({ message }) => `${message.from.id} ${message.taskId}`],
+for (const [store, method, name, who] of [
+  [box, 'claimNextDelivery', 'claim', (filter) => `${filter.toId} ${filter.threadId}`],
+  [box, 'appendDelivery', 'answer', ({ message }) => `${message.from.id} ${message.taskId}`],
+  [FileOmegaProofReceiptStore.prototype, 'save', 'receipt', ({ id }) => id],
 ]) {
-  const real = box[method];
-  box[method] = async function killable(...args) {
+  const real = store[method];
+  store[method] = async function killable(...args) {
     await dieAt(`before-${name} ${who(args[0])}`);
     const result = await real.apply(this, args);
     await dieAt(`after-${name} ${who(args[0])}`);

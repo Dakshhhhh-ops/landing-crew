@@ -1,7 +1,12 @@
 // Recounts the README's main figures from the published runs and fails when one does not match.
 // Usage: npm run check-claims
-import { readFileSync } from 'node:fs';
+// With `receipts <run dir> <repo>`: checks a night's Omega proof receipts against its batch journals and git instead.
+import { spawnSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { basename, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { FileOmegaProofReceiptStore } from '@future-agi/omega-core';
+import { receiptsPath } from '../crew/night.mjs';
 
 const fromRepo = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const NIGHTS = ['deprecations', 'compile-errors', 'behaviour', 'sonar-bugs'].map((n) => `runs/shift2-${n}`);
@@ -47,7 +52,48 @@ export function claims(read = fromRepo) {
   ];
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+const readJson = (path) => (existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : {});
+const isFinal = (j) => Boolean(j.sonar) || j.landed?.status === 'refused';
+const inGit = (repo, sha) => spawnSync('git', ['cat-file', '-e', `${sha}^{commit}`], { cwd: repo }).status === 0;
+
+// [holds, what is wrong when it does not], for one receipt against its batch's journal
+const RECEIPT_RULES = [
+  [({ j }) => isFinal(j), ({ j }) => `the journal has no final state (${j.landed?.status ?? 'not landed'})`],
+  [({ r, j }) => r.metadata?.session === (j.sessionId ?? null), ({ r, j }) => `session ${r.metadata?.session} in the receipt, ${j.sessionId} in the journal`],
+  [({ r, j }) => r.metadata?.status === j.landed?.status, ({ r, j }) => `status ${r.metadata?.status} in the receipt, ${j.landed?.status} in the journal`],
+  [({ r, j }) => r.subject.ref === (j.landed?.sha ?? j.landed?.reverted), ({ r, j }) => `commit ${r.subject.ref} in the receipt, ${j.landed?.sha ?? j.landed?.reverted} in the journal`],
+  [({ r, repo }) => !r.subject.ref || inGit(repo, r.subject.ref), ({ r }) => `commit ${r.subject.ref} is not in git`],
+];
+
+function receiptProblems(id, j, receipts, repo) {
+  if (!receipts.length) return isFinal(j) ? [`${id}: no receipt, the journal says ${j.landed.status}`] : [];
+  if (receipts.length > 1) return [`${id}: ${receipts.length} receipts`];
+  const at = { r: receipts[0], j, repo };
+  return RECEIPT_RULES.filter(([holds]) => !holds(at)).map(([, wrong]) => `${id}: ${wrong(at)}`);
+}
+
+/** Every receipt of a night that is missing or does not match its journal or git, one line each; none when all match. */
+export async function receiptMismatches(runDir, repo) {
+  const night = basename(runDir);
+  let records;
+  // Omega refuses to read a store whose receipt no longer matches its fingerprint
+  try { records = await new FileOmegaProofReceiptStore(receiptsPath(runDir)).list(); } catch (error) { return [`the receipts cannot be read: ${error.message}`]; }
+  if (!existsSync(join(runDir, 'plan.json'))) throw new Error(`no plan.json in ${runDir}: not a night's run folder`);
+  const ids = readJson(join(runDir, 'plan.json')).batches.map((b) => b.id);
+  const of = (id) => records.filter((x) => x.receipt.subject?.id === `${night}/${id}`).map((x) => x.receipt);
+  const strays = records.filter((x) => !ids.some((id) => x.receipt.subject?.id === `${night}/${id}`)).map((x) => `${x.id}: no batch of this night`);
+  return [...ids.flatMap((id) => receiptProblems(id, readJson(join(runDir, 'batches', `${id}.json`)), of(id), repo)), ...strays];
+}
+
+const isMain = import.meta.url === pathToFileURL(process.argv[1]).href;
+if (isMain && process.argv[2] === 'receipts') {
+  const [runDir, repo] = process.argv.slice(3);
+  if (!runDir || !repo) throw new Error('usage: node evaluation/check-claims.mjs receipts <run dir> <repo>');
+  const wrong = await receiptMismatches(resolve(runDir), resolve(repo));
+  for (const line of wrong) console.log(`MISMATCH  ${line}`);
+  if (wrong.length) process.exitCode = 1;
+  else console.log(`OK        every receipt in ${runDir} matches its journal and git`);
+} else if (isMain) {
   for (const [name, claim, counted] of claims()) {
     const ok = claim === String(counted);
     if (!ok) process.exitCode = 1;

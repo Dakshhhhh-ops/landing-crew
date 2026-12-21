@@ -8,8 +8,10 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { FileOmegaProofReceiptStore } from '@future-agi/omega-core';
 import { FileSubagentSessionStore } from '@future-agi/omega-core/subagents';
-import { prompt, sh } from './night.mjs';
+import { receiptMismatches } from '../evaluation/check-claims.mjs';
+import { prompt, receiptsPath, sh } from './night.mjs';
 import { SPEND_CAP_USD, classify, reservationUsd, routesOf } from './providers.mjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
@@ -536,6 +538,33 @@ test('a changed line that no test runs is sent back for a test; the new test fil
   never.run({ more: ['--test', `${test} --`, '--coverage', '{file}'] });
   assert.equal(never.journal('b01').landed.status, 'refused');
   assert.ok(never.clean());
+});
+
+test('a landed and a refused batch get one Omega proof receipt each, also when the night is killed right after saving one', async () => {
+  const n = setup();
+  // b02 (src/other.ts) never compiles once Tirion has changed it, so it is refused after two repairs
+  const tsc = join(n.dir, 'tsc.mjs');
+  writeFileSync(tsc, "import { readFileSync } from 'node:fs';\nif (readFileSync('src/other.ts', 'utf8').includes('exists')) { console.log('src/other.ts(2,1): error TS2322: refused on purpose'); process.exit(1); }\n");
+  const plan = ['after-receipt lc-night0-b01', 'after-receipt lc-night0-b02'];
+  const killed = join(n.dir, 'killed.txt');
+  const env = { ...n.env, KILL_AT: JSON.stringify(plan), KILL_LOG: killed };
+  const start = () => spawnSync(process.execPath, ['--import', pathToFileURL(join(here, 'test-fixture', 'kill-at.mjs')).href, ...n.argsFor({ tscCmd: `"${process.execPath}" "${tsc}"` })], { env, encoding: 'utf8' });
+  let r = start();
+  for (let starts = 1; r.status !== 0 && starts < 5; starts += 1) r = start();
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.deepEqual(readFileSync(killed, 'utf8').trim().split('\n'), plan, 'killed once after each save');
+
+  const runDir = join(n.runs, 'night0');
+  const records = await new FileOmegaProofReceiptStore(receiptsPath(runDir)).list();
+  assert.deepEqual(records.map((x) => x.id), ['lc-night0-b01', 'lc-night0-b02']);
+  const [landed, refused] = records.map((x) => x.receipt);
+  const sha = n.journal('b01').landed.sha;
+  assert.deepEqual([landed.status, landed.subject, landed.metadata.session, landed.metadata.status], ['passed', { kind: 'batch', id: 'night0/b01', ref: sha }, 'sess_fakeb01', 'committed']);
+  assert.deepEqual(landed.checks.map((c) => `${c.id} ${c.status}`), ['tsc passed', 'deprecated-uses passed', 'related-tests skipped', 'verifier passed', 'sonarqube skipped']);
+  assert.match(landed.checks.at(-1).assertions[0], /SKIPPED: no --pr-repo/);
+  assert.deepEqual([refused.status, refused.subject, refused.metadata.session, refused.metadata.status], ['failed', { kind: 'batch', id: 'night0/b02' }, 'sess_fakeb02', 'refused']);
+  assert.deepEqual(refused.checks.map((c) => `${c.id} ${c.status}`), ['tsc failed', 'deprecated-uses passed', 'related-tests skipped', 'verifier failed', 'sonarqube skipped']);
+  assert.deepEqual(await receiptMismatches(runDir, n.repo), []);
 });
 
 test('a command that hangs is stopped, with the reason in its output', () => {
