@@ -1,9 +1,9 @@
 // A shell command with a time limit that, at the limit, ends everything it started and not only the shell.
-// night.mjs runs it as a script for its blocking sh: spawnSync's own timeout would leave the shell's children running.
-// Usage: node crew/limit.mjs <limit ms> <command>
+// spawnSync's own timeout would leave the shell's children running, so the blocking form waits for a worker thread
+// that runs the same non-blocking one (crew/limit-worker.mjs).
 import { spawn, spawnSync } from 'node:child_process';
-import { join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import { MessageChannel, SHARE_ENV, Worker, receiveMessageOnPort } from 'node:worker_threads';
 
 export const stoppedNote = (limit) => `\nstopped: still running after ${Math.round(limit / 1000)} s`;
 
@@ -28,9 +28,18 @@ export const runLimited = (cmd, cwd, limit, env) => new Promise((done) => {
   child.on('close', (code) => finish(code));
 });
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const r = await runLimited(process.argv[3], process.cwd(), Number(process.argv[2]), process.env);
-  process.stdout.write(r.out);
-  process.stderr.write(r.err);
-  process.exitCode = r.code ?? 1;
-}
+// runLimited, blocking: this thread sleeps until the worker has the result.
+export const runLimitedSync = (cmd, cwd, limit, env) => {
+  const flag = new Int32Array(new SharedArrayBuffer(4));
+  const { port1, port2 } = new MessageChannel();
+  const worker = new Worker(new URL('./limit-worker.mjs', import.meta.url), {
+    workerData: { cmd, cwd, limit, env, port: port2, flag }, transferList: [port2],
+    env: SHARE_ENV, // the real process.env: a worker's own copy is case-sensitive on Windows and misses SystemRoot for taskkill
+  });
+  // a worker that cannot even start never signals; give up a minute after the limit
+  Atomics.wait(flag, 0, 0, limit + 60_000);
+  const r = receiveMessageOnPort(port1)?.message;
+  port1.close();
+  void worker.terminate();
+  return r ?? { code: null, out: '', err: 'the command could not be run', all: 'the command could not be run', stopped: false };
+};

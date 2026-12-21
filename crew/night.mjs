@@ -61,7 +61,7 @@ import {
 import { addedLines, changedLineCoverage, currentRecords } from './coverage.mjs';
 import { renderComic } from './comic.mjs';
 import { downgrades, guardReasons, onlyLoaded, proofVerdict, testsFailed } from './guards.mjs';
-import { runLimited, stoppedNote } from './limit.mjs';
+import { runLimited, runLimitedSync } from './limit.mjs';
 import { Mailbox } from './handoffs.mjs';
 import { alive, takeLock } from './lock.mjs';
 import { waitForNetwork } from './network.mjs';
@@ -156,10 +156,9 @@ const COMMAND_LIMIT = 45 * 60_000;
 const PROOF_LIMIT = 10 * 60_000;
 // Through crew/limit.mjs, so a stop at the limit ends what the command started too, not only its shell.
 export const sh = (cmd, cwd, limit = COMMAND_LIMIT, env = {}) => {
-  const r = spawnSync(process.execPath, [join(HERE, 'limit.mjs'), String(limit), cmd], { cwd, env: { ...withoutSecrets(), ...env }, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
-  const stopped = (r.stderr ?? '').endsWith(stoppedNote(limit));
-  // out = stdout only (git file lists); all = stdout + stderr (tool output to scan)
-  return { code: stopped ? null : r.status, out: r.stdout ?? '', all: `${r.stdout ?? ''}${r.stderr ?? ''}`, stopped };
+  const r = runLimitedSync(cmd, cwd, limit, { ...withoutSecrets(), ...env });
+  // out = stdout only (git file lists); all = stdout + stderr (tool output to scan); a command that could not start or died by a signal: 1
+  return { code: r.stopped ? null : r.code ?? 1, out: r.out, all: r.all, stopped: r.stopped };
 };
 // The same as sh, without blocking: with --parallel, Tirion's lane must keep running while the tests do.
 export const shAsync = (cmd, cwd, limit = COMMAND_LIMIT, env = {}) => runLimited(cmd, cwd, limit, { ...withoutSecrets(), ...env });
