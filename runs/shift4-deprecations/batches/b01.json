@@ -1,0 +1,138 @@
+{
+  "id": "b01",
+  "attempts": 4,
+  "startSha": "a60e1da63d94d28c417141ce49eeb25faaaf4b5a",
+  "sessionId": "sess_a6aff4969585d76a",
+  "usage": {
+    "input": 415732,
+    "output": 2141,
+    "requests": 15
+  },
+  "sessionUsage": {
+    "id": "sess_a6aff4969585d76a",
+    "requests": 15,
+    "input": 415732,
+    "output": 2141
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "quota"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_a6aff4969585d76a",
+    "changedFiles": [
+      "server/entity/MediaRequest.ts",
+      "server/entity/User.ts",
+      "server/routes/movie.ts",
+      "server/routes/tv.ts"
+    ],
+    "usage": {
+      "input": 415732,
+      "output": 2141,
+      "requests": 15
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "shift4-deprecations/b01/4",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "tests failed (exit null): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts\no\n  ✔ omits the requesting user’s email and plexId (12389.9888ms)\n  ✔ keeps the request fields the UI renders (11471.4763ms)\n  ✔ hides issues from a viewer without an issue permission (10588.732ms)\n  ✔ returns issues without contents to a viewer with MANAGE_ISSUES (10879.7575ms)\n  ✔ returns issues without contents to a viewer with VIEW_ISSUES (11188.0042ms)\n  ✔ returns issues without contents to a viewer with CREATE_ISSUES (10426.9172ms)\n✔ GET /movie/:id mediaInfo (90000.3546ms)\n▶ GET /tv/:id mediaInfo\n  ✔ omits the requesting user’s email and plexId (9991.8981ms)\n  ✔ keeps the request fields the UI renders (9638.9073ms)\n  ✔ hides issues from a viewer without an issue permission (8990.3066ms)\n  ✔ returns issues without contents to a viewer with MANAGE_ISSUES (9435.3593ms)\n  ✔ returns issues without contents to a viewer with VIEW_ISSUES (10240.7123ms)\n  ✔ returns issues without contents to a viewer with CREATE_ISSUES (9884.9949ms)\n✔ GET /tv/:id mediaInfo (58302.4573ms)\n▶ DELETE /request/:requestId\n  ✔ allows the owner to delete their own pending request (10860.5747ms)\n  ✔ allows an admin to delete any pending request (7308.1218ms)\n  ✔ prevents a non-owner non-admin from deleting a pending request (7124.2313ms)\n  ✔ prevents the owner from deleting an approved request (7702.6539ms)\n  ✔ returns 404 for a non-existent request (6330.4181ms)\n  ✔ deletes a request once when two deletes race (8163.6523ms)\n✔ DELETE /request/:requestId (58386.2933ms)\n\nstopped: still running after 2700 s"
+      ],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": {
+        "files": [
+          "server/api/jellyfin.test.ts",
+          "server/entity/MediaRequest.test.ts",
+          "server/lib/availabilitySync.test.ts",
+          "server/lib/scanners/baseScanner.test.ts",
+          "server/lib/scanners/jellyfin/jellyfin.test.ts",
+          "server/lib/scanners/plex/plex.test.ts",
+          "server/lib/scanners/radarr/radarr.test.ts",
+          "server/lib/scanners/sonarr/sonarr.test.ts",
+          "server/lib/watchlistsync.test.ts",
+          "server/routes/auth.test.ts",
+          "server/routes/blocklist.test.ts",
+          "server/routes/issue.test.ts",
+          "server/routes/media.test.ts",
+          "server/routes/mediaInfo.test.ts",
+          "server/routes/request.test.ts",
+          "server/routes/user/index.test.ts",
+          "server/routes/user/usersettings.test.ts",
+          "server/subscriber/MediaSubscriber.test.ts",
+          "server/utils/seedTestDb.test.ts"
+        ],
+        "exit": null
+      }
+    }
+  },
+  "verified": {
+    "ok": false,
+    "reasons": [
+      "tests failed (exit null): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts\no\n  ✔ omits the requesting user’s email and plexId (12389.9888ms)\n  ✔ keeps the request fields the UI renders (11471.4763ms)\n  ✔ hides issues from a viewer without an issue permission (10588.732ms)\n  ✔ returns issues without contents to a viewer with MANAGE_ISSUES (10879.7575ms)\n  ✔ returns issues without contents to a viewer with VIEW_ISSUES (11188.0042ms)\n  ✔ returns issues without contents to a viewer with CREATE_ISSUES (10426.9172ms)\n✔ GET /movie/:id mediaInfo (90000.3546ms)\n▶ GET /tv/:id mediaInfo\n  ✔ omits the requesting user’s email and plexId (9991.8981ms)\n  ✔ keeps the request fields the UI renders (9638.9073ms)\n  ✔ hides issues from a viewer without an issue permission (8990.3066ms)\n  ✔ returns issues without contents to a viewer with MANAGE_ISSUES (9435.3593ms)\n  ✔ returns issues without contents to a viewer with VIEW_ISSUES (10240.7123ms)\n  ✔ returns issues without contents to a viewer with CREATE_ISSUES (9884.9949ms)\n✔ GET /tv/:id mediaInfo (58302.4573ms)\n▶ DELETE /request/:requestId\n  ✔ allows the owner to delete their own pending request (10860.5747ms)\n  ✔ allows an admin to delete any pending request (7308.1218ms)\n  ✔ prevents a non-owner non-admin from deleting a pending request (7124.2313ms)\n  ✔ prevents the owner from deleting an approved request (7702.6539ms)\n  ✔ returns 404 for a non-existent request (6330.4181ms)\n  ✔ deletes a request once when two deletes race (8163.6523ms)\n✔ DELETE /request/:requestId (58386.2933ms)\n\nstopped: still running after 2700 s"
+    ],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/api/jellyfin.test.ts",
+        "server/entity/MediaRequest.test.ts",
+        "server/lib/availabilitySync.test.ts",
+        "server/lib/scanners/baseScanner.test.ts",
+        "server/lib/scanners/jellyfin/jellyfin.test.ts",
+        "server/lib/scanners/plex/plex.test.ts",
+        "server/lib/scanners/radarr/radarr.test.ts",
+        "server/lib/scanners/sonarr/sonarr.test.ts",
+        "server/lib/watchlistsync.test.ts",
+        "server/routes/auth.test.ts",
+        "server/routes/blocklist.test.ts",
+        "server/routes/issue.test.ts",
+        "server/routes/media.test.ts",
+        "server/routes/mediaInfo.test.ts",
+        "server/routes/request.test.ts",
+        "server/routes/user/index.test.ts",
+        "server/routes/user/usersettings.test.ts",
+        "server/subscriber/MediaSubscriber.test.ts",
+        "server/utils/seedTestDb.test.ts"
+      ],
+      "exit": null
+    }
+  },
+  "repairReasons": [
+    [
+      "tsc: 4 errors: server/entity/MediaRequest.ts(559,4): error TS2304: Cannot find name 'VirtualColumn'.\r | server/entity/MediaRequest.ts(560,13): error TS7006: Parameter 'alias' implicitly has an 'any' type.\r | server/entity/User.ts(118,4): error TS2304: Cannot find name 'VirtualColumn'.\r | server/entity/User.ts(119,13): error TS7006: Parameter 'alias' implicitly has an 'any' type.\r",
+      "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr\\server\\entity\\MediaRequest.ts\n  31:3  error  'RelationCount' is defined but never used  @typescript-eslint/no-unused-vars\n\nC:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr\\server\\entity\\User.ts\n  25:3  error  'RelationCount' is defined but never used  @typescript-eslint/no-unused-vars\n\n✖ 2 problems (2 errors, 0 warnings)"
+    ],
+    [
+      "tests failed (exit null): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts\no\n  ✔ omits the requesting user’s email and plexId (12389.9888ms)\n  ✔ keeps the request fields the UI renders (11471.4763ms)\n  ✔ hides issues from a viewer without an issue permission (10588.732ms)\n  ✔ returns issues without contents to a viewer with MANAGE_ISSUES (10879.7575ms)\n  ✔ returns issues without contents to a viewer with VIEW_ISSUES (11188.0042ms)\n  ✔ returns issues without contents to a viewer with CREATE_ISSUES (10426.9172ms)\n✔ GET /movie/:id mediaInfo (90000.3546ms)\n▶ GET /tv/:id mediaInfo\n  ✔ omits the requesting user’s email and plexId (9991.8981ms)\n  ✔ keeps the request fields the UI renders (9638.9073ms)\n  ✔ hides issues from a viewer without an issue permission (8990.3066ms)\n  ✔ returns issues without contents to a viewer with MANAGE_ISSUES (9435.3593ms)\n  ✔ returns issues without contents to a viewer with VIEW_ISSUES (10240.7123ms)\n  ✔ returns issues without contents to a viewer with CREATE_ISSUES (9884.9949ms)\n✔ GET /tv/:id mediaInfo (58302.4573ms)\n▶ DELETE /request/:requestId\n  ✔ allows the owner to delete their own pending request (10860.5747ms)\n  ✔ allows an admin to delete any pending request (7308.1218ms)\n  ✔ prevents a non-owner non-admin from deleting a pending request (7124.2313ms)\n  ✔ prevents the owner from deleting an approved request (7702.6539ms)\n  ✔ returns 404 for a non-existent request (6330.4181ms)\n  ✔ deletes a request once when two deletes race (8163.6523ms)\n✔ DELETE /request/:requestId (58386.2933ms)\n\nstopped: still running after 2700 s"
+    ]
+  ],
+  "repaired": {
+    "id": "shift4-deprecations/b01/5",
+    "ok": true
+  }
+}

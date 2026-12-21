@@ -1,0 +1,797 @@
+{
+  "version": 1,
+  "sessions": [
+    {
+      "protocol": "omega-agent-mailbox-session/v0",
+      "id": "landing-crew-shift4-deprecations",
+      "fingerprint": "42f915de851b3403158a00d3022801f43ecca38914ca6be9217eac6f3be183a1",
+      "status": "open",
+      "objective": "Finish the typeorm migration in 9 batches",
+      "createdAt": "2026-12-21T19:16:49.104Z",
+      "updatedAt": "2026-12-21T20:25:16.998Z",
+      "participants": [
+        {
+          "endpoint": {
+            "id": "gate",
+            "kind": "workflow_node",
+            "name": "gate"
+          },
+          "role": "reviewer",
+          "capabilities": [
+            "SonarQube quality gate"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "herald",
+            "kind": "workflow_node",
+            "name": "herald"
+          },
+          "role": "observer",
+          "capabilities": [
+            "morning report"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "human",
+            "kind": "human",
+            "name": "human"
+          },
+          "role": "human",
+          "capabilities": [
+            "reviews and merges"
+          ],
+          "metadata": {
+            "runs": "a person"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "lander",
+            "kind": "workflow_node",
+            "name": "lander"
+          },
+          "role": "integrator",
+          "capabilities": [
+            "commits or rolls back"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "migrator",
+            "kind": "subagent",
+            "name": "migrator"
+          },
+          "role": "worker",
+          "capabilities": [
+            "edits code",
+            "repairs what was sent back"
+          ],
+          "metadata": {
+            "runs": "Tirion"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "scout",
+            "kind": "workflow_node",
+            "name": "scout"
+          },
+          "role": "main",
+          "capabilities": [
+            "plans the batches"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "verifier",
+            "kind": "workflow_node",
+            "name": "verifier"
+          },
+          "role": "reviewer",
+          "capabilities": [
+            "type check",
+            "lint",
+            "related tests",
+            "coverage",
+            "diff guard"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        }
+      ],
+      "policy": {
+        "requireAcknowledgement": true
+      },
+      "evidenceRefs": []
+    }
+  ],
+  "deliveries": [
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift4-deprecations/b01/1",
+      "fingerprint": "04ed26092a2605cc0dd8ec0c23dc3372980e2df672be3738b0713aa09532971e",
+      "sessionId": "landing-crew-shift4-deprecations",
+      "sequence": 1,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_b860eae4-14ce-4e46-80bd-e45c10f83356",
+        "taskId": "b01",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "job": "migrate",
+          "files": [
+            "server/entity/MediaRequest.ts",
+            "server/entity/User.ts",
+            "server/routes/movie.ts",
+            "server/routes/tv.ts"
+          ]
+        },
+        "contentSummary": "5 deprecated uses in 4 files",
+        "timestamp": "2026-12-21T19:16:49.953Z"
+      },
+      "createdAt": "2026-12-21T19:16:49.953Z",
+      "updatedAt": "2026-12-21T19:19:19.632Z",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "migrator",
+        "kind": "subagent",
+        "name": "migrator"
+      },
+      "claimedAt": "2026-12-21T19:16:54.146Z",
+      "claimExpiresAt": "2026-12-21T19:21:54.146Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "at": "2026-12-21T19:19:19.632Z",
+        "summary": "answered by shift4-deprecations/b01/2",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift4-deprecations/b02/1",
+      "fingerprint": "514c46eaf38e5bd5b2b7b617020cbc13abe0d6ef494d86a5733306ea3a8c89d2",
+      "sessionId": "landing-crew-shift4-deprecations",
+      "sequence": 2,
+      "status": "queued",
+      "message": {
+        "id": "msg_68055e03-ffed-4a14-a32c-bbc3ab6a56d6",
+        "taskId": "b02",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b02",
+          "job": "migrate",
+          "files": [
+            "server/routes/user/usersettings.ts"
+          ]
+        },
+        "contentSummary": "6 deprecated uses in 1 file",
+        "timestamp": "2026-12-21T19:16:50.364Z"
+      },
+      "createdAt": "2026-12-21T19:16:50.364Z",
+      "updatedAt": "2026-12-21T19:16:50.364Z",
+      "threadId": "b02",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift4-deprecations/b03/1",
+      "fingerprint": "5ca916f8a1282317f6b09c6645bdb2ef785a4d5b64d76ae22cbf377ef095f5ee",
+      "sessionId": "landing-crew-shift4-deprecations",
+      "sequence": 3,
+      "status": "queued",
+      "message": {
+        "id": "msg_c12a12e6-36d8-4477-a415-e698f06845a9",
+        "taskId": "b03",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b03",
+          "job": "migrate",
+          "files": [
+            "server/lib/availabilitySync.test.ts"
+          ]
+        },
+        "contentSummary": "28 deprecated uses in 1 file",
+        "timestamp": "2026-12-21T19:16:50.764Z"
+      },
+      "createdAt": "2026-12-21T19:16:50.759Z",
+      "updatedAt": "2026-12-21T19:16:50.759Z",
+      "threadId": "b03",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift4-deprecations/b04/1",
+      "fingerprint": "ea741e1d6b313cbae2edc5772060b6bd7c7445ed3055d8f9c04b0a485ecc2d30",
+      "sessionId": "landing-crew-shift4-deprecations",
+      "sequence": 4,
+      "status": "queued",
+      "message": {
+        "id": "msg_720909f0-9bc0-4664-8258-0c35ccf6e4d1",
+        "taskId": "b04",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b04",
+          "job": "migrate",
+          "files": [
+            "server/lib/availabilitySync.ts",
+            "server/lib/scanners/jellyfin/index.ts",
+            "server/lib/scanners/jellyfin/jellyfin.test.ts"
+          ]
+        },
+        "contentSummary": "5 deprecated uses in 3 files",
+        "timestamp": "2026-12-21T19:16:51.054Z"
+      },
+      "createdAt": "2026-12-21T19:16:51.054Z",
+      "updatedAt": "2026-12-21T19:16:51.054Z",
+      "threadId": "b04",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift4-deprecations/b05/1",
+      "fingerprint": "61611544c78d4d4a2686f7ee1cbc248063fb99b1c28e7d82aa52ca7e1cca7fad",
+      "sessionId": "landing-crew-shift4-deprecations",
+      "sequence": 5,
+      "status": "queued",
+      "message": {
+        "id": "msg_4e06cb0a-aebb-4818-90ab-21cc8eb21a36",
+        "taskId": "b05",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b05",
+          "job": "migrate",
+          "files": [
+            "server/lib/scanners/plex/plex.test.ts"
+          ]
+        },
+        "contentSummary": "2 deprecated uses in 1 file",
+        "timestamp": "2026-12-21T19:16:51.553Z"
+      },
+      "createdAt": "2026-12-21T19:16:51.553Z",
+      "updatedAt": "2026-12-21T19:16:51.553Z",
+      "threadId": "b05",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift4-deprecations/b06/1",
+      "fingerprint": "fecc3cf5f06260928eb3267bf8a6517d9fd78dc723bd5943c2c2e5dab4266ff3",
+      "sessionId": "landing-crew-shift4-deprecations",
+      "sequence": 6,
+      "status": "queued",
+      "message": {
+        "id": "msg_c2439033-1068-46b2-9d12-5365dedeb017",
+        "taskId": "b06",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b06",
+          "job": "migrate",
+          "files": [
+            "server/lib/scanners/sonarr/sonarr.test.ts"
+          ]
+        },
+        "contentSummary": "15 deprecated uses in 1 file",
+        "timestamp": "2026-12-21T19:16:51.719Z"
+      },
+      "createdAt": "2026-12-21T19:16:51.719Z",
+      "updatedAt": "2026-12-21T19:16:51.719Z",
+      "threadId": "b06",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift4-deprecations/b07/1",
+      "fingerprint": "3d85fb74e2b5a4eccbcdbd5126967d5e9e1e4e0bd1091814b3bd32dc29e60bfe",
+      "sessionId": "landing-crew-shift4-deprecations",
+      "sequence": 7,
+      "status": "queued",
+      "message": {
+        "id": "msg_23230813-3fac-43bc-bb5c-80c3d3e521ae",
+        "taskId": "b07",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b07",
+          "job": "migrate",
+          "files": [
+            "server/lib/settings/migrations/0002_migrate_apitokens.ts",
+            "server/routes/discover.ts",
+            "server/routes/settings/index.ts"
+          ]
+        },
+        "contentSummary": "5 deprecated uses in 3 files",
+        "timestamp": "2026-12-21T19:16:51.869Z"
+      },
+      "createdAt": "2026-12-21T19:16:51.868Z",
+      "updatedAt": "2026-12-21T19:16:51.868Z",
+      "threadId": "b07",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift4-deprecations/b08/1",
+      "fingerprint": "5502b2bab5f538337391e27f54092d4ba1694e427e70a75ea9f0a9f12f55c527",
+      "sessionId": "landing-crew-shift4-deprecations",
+      "sequence": 8,
+      "status": "queued",
+      "message": {
+        "id": "msg_78e24ce6-21b1-4361-b21b-5fefa03070a3",
+        "taskId": "b08",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b08",
+          "job": "migrate",
+          "files": [
+            "server/routes/user/index.ts"
+          ]
+        },
+        "contentSummary": "3 deprecated uses in 1 file",
+        "timestamp": "2026-12-21T19:16:52.001Z"
+      },
+      "createdAt": "2026-12-21T19:16:52.001Z",
+      "updatedAt": "2026-12-21T19:16:52.001Z",
+      "threadId": "b08",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift4-deprecations/b09/1",
+      "fingerprint": "d92aab08af8c8d3f3abc55c6ff4bb41906536181ff333b4b00416d4bc136eb44",
+      "sessionId": "landing-crew-shift4-deprecations",
+      "sequence": 9,
+      "status": "queued",
+      "message": {
+        "id": "msg_9dd90170-52d4-4a8e-9480-ac2cf23925c1",
+        "taskId": "b09",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b09",
+          "job": "migrate",
+          "files": [
+            "server/routes/user/usersettings.test.ts"
+          ]
+        },
+        "contentSummary": "3 deprecated uses in 1 file",
+        "timestamp": "2026-12-21T19:16:52.122Z"
+      },
+      "createdAt": "2026-12-21T19:16:52.122Z",
+      "updatedAt": "2026-12-21T19:16:52.122Z",
+      "threadId": "b09",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift4-deprecations/b01/2",
+      "fingerprint": "3c89afb74749400b22e9ea165ac60ab388bdd16f464f43d8e724f9529830dce8",
+      "sessionId": "landing-crew-shift4-deprecations",
+      "sequence": 10,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_c9c71f49-4ddf-4bf8-a311-5a069d7a8678",
+        "taskId": "b01",
+        "from": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "to": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "files": [
+            "server/entity/MediaRequest.ts",
+            "server/entity/User.ts",
+            "server/routes/movie.ts",
+            "server/routes/tv.ts"
+          ],
+          "session": "sess_a6aff4969585d76a"
+        },
+        "contentSummary": "4 files changed",
+        "timestamp": "2026-12-21T19:19:19.586Z"
+      },
+      "createdAt": "2026-12-21T19:19:19.586Z",
+      "updatedAt": "2026-12-21T19:22:52.603Z",
+      "parentDeliveryId": "shift4-deprecations/b01/1",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "verifier",
+        "kind": "workflow_node",
+        "name": "verifier"
+      },
+      "claimedAt": "2026-12-21T19:19:20.134Z",
+      "claimExpiresAt": "2026-12-21T19:24:20.134Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "at": "2026-12-21T19:22:52.603Z",
+        "summary": "answered by shift4-deprecations/b01/3",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_a6aff4969585d76a"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift4-deprecations/b01/3",
+      "fingerprint": "0cefc8d212261a87c0aa97eaf52805b5ea580f27632dc47c474bee8d44e170f0",
+      "sessionId": "landing-crew-shift4-deprecations",
+      "sequence": 11,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_1d3613b0-6b2b-460f-9233-3ce6e2fb89ec",
+        "taskId": "b01",
+        "from": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "job": "repair",
+          "round": 1,
+          "reasons": [
+            "tsc: 4 errors: server/entity/MediaRequest.ts(559,4): error TS2304: Cannot find name 'VirtualColumn'.\r | server/entity/MediaRequest.ts(560,13): error TS7006: Parameter 'alias' implicitly has an 'any' type.\r | server/entity/User.ts(118,4): error TS2304: Cannot find name 'VirtualColumn'.\r | server/entity/User.ts(119,13): error TS7006: Parameter 'alias' implicitly has an 'any' type.\r",
+            "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr\\server\\entity\\MediaRequest.ts\n  31:3  error  'RelationCount' is defined but never used  @typescript-eslint/no-unused-vars\n\nC:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr\\server\\entity\\User.ts\n  25:3  error  'RelationCount' is defined but never used  @typescript-eslint/no-unused-vars\n\n✖ 2 problems (2 errors, 0 warnings)"
+          ],
+          "session": "sess_a6aff4969585d76a"
+        },
+        "contentSummary": "2 checks failed: tsc: 4 errors: server/entity/MediaRequest.ts(559,4): error TS2304: Cannot find name 'VirtualColumn'. | server/entity/MediaRequest.ts(560,13): e...",
+        "timestamp": "2026-12-21T19:22:52.434Z"
+      },
+      "createdAt": "2026-12-21T19:22:52.431Z",
+      "updatedAt": "2026-12-21T19:24:01.628Z",
+      "parentDeliveryId": "shift4-deprecations/b01/2",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "migrator",
+        "kind": "subagent",
+        "name": "migrator"
+      },
+      "claimedAt": "2026-12-21T19:22:52.826Z",
+      "claimExpiresAt": "2026-12-21T19:27:52.826Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "at": "2026-12-21T19:24:01.628Z",
+        "summary": "answered by shift4-deprecations/b01/4",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_a6aff4969585d76a",
+        "check:tsc: 4 errors: server/entity/MediaRequest.ts(559,4): error TS2304: Cannot find n...",
+        "check:lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\..."
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift4-deprecations/b01/4",
+      "fingerprint": "ad467099e0c27fa40e77bceea764b6ea6be112b6e251651c5b527e41383f03a1",
+      "sessionId": "landing-crew-shift4-deprecations",
+      "sequence": 12,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_df17d30e-1dec-45c4-a153-8a9f11604268",
+        "taskId": "b01",
+        "from": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "to": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "session": "sess_a6aff4969585d76a"
+        },
+        "contentSummary": "repair 1 done",
+        "timestamp": "2026-12-21T19:24:01.434Z"
+      },
+      "createdAt": "2026-12-21T19:24:01.434Z",
+      "updatedAt": "2026-12-21T20:23:24.562Z",
+      "parentDeliveryId": "shift4-deprecations/b01/3",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "verifier",
+        "kind": "workflow_node",
+        "name": "verifier"
+      },
+      "claimedAt": "2026-12-21T19:24:01.914Z",
+      "claimExpiresAt": "2026-12-21T19:29:01.914Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "at": "2026-12-21T20:23:24.562Z",
+        "summary": "answered by shift4-deprecations/b01/5",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_a6aff4969585d76a"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift4-deprecations/b01/5",
+      "fingerprint": "4aad039d84b089baf0cd9fd955c19da60c07a9599d5d2bee8872dfff9d6c07b1",
+      "sessionId": "landing-crew-shift4-deprecations",
+      "sequence": 13,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_20a9a993-2d22-42ea-add0-80a8e60547c1",
+        "taskId": "b01",
+        "from": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "job": "repair",
+          "round": 2,
+          "reasons": [
+            "tests failed (exit null): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts\no\n  ✔ omits the requesting user’s email and plexId (12389.9888ms)\n  ✔ keeps the request fields the UI renders (11471.4763ms)\n  ✔ hides issues from a viewer without an issue permission (10588.732ms)\n  ✔ returns issues without contents to a viewer with MANAGE_ISSUES (10879.7575ms)\n  ✔ returns issues without contents to a viewer with VIEW_ISSUES (11188.0042ms)\n  ✔ returns issues without contents to a viewer with CREATE_ISSUES (10426.9172ms)\n✔ GET /movie/:id mediaInfo (90000.3546ms)\n▶ GET /tv/:id mediaInfo\n  ✔ omits the requesting user’s email and plexId (9991.8981ms)\n  ✔ keeps the request fields the UI renders (9638.9073ms)\n  ✔ hides issues from a viewer without an issue permission (8990.3066ms)\n  ✔ returns issues without contents to a viewer with MANAGE_ISSUES (9435.3593ms)\n  ✔ returns issues without contents to a viewer with VIEW_ISSUES (10240.7123ms)\n  ✔ returns issues without contents to a viewer with CREATE_ISSUES (9884.9949ms)\n✔ GET /tv/:id mediaInfo (58302.4573ms)\n▶ DELETE /request/:requestId\n  ✔ allows the owner to delete their own pending request (10860.5747ms)\n  ✔ allows an admin to delete any pending request (7308.1218ms)\n  ✔ prevents a non-owner non-admin from deleting a pending request (7124.2313ms)\n  ✔ prevents the owner from deleting an approved request (7702.6539ms)\n  ✔ returns 404 for a non-existent request (6330.4181ms)\n  ✔ deletes a request once when two deletes race (8163.6523ms)\n✔ DELETE /request/:requestId (58386.2933ms)\n\nstopped: still running after 2700 s"
+          ],
+          "session": "sess_a6aff4969585d76a"
+        },
+        "contentSummary": "1 check failed: tests failed (exit null): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scann...",
+        "timestamp": "2026-12-21T20:23:24.132Z"
+      },
+      "createdAt": "2026-12-21T20:23:24.122Z",
+      "updatedAt": "2026-12-21T20:25:15.792Z",
+      "parentDeliveryId": "shift4-deprecations/b01/4",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "migrator",
+        "kind": "subagent",
+        "name": "migrator"
+      },
+      "claimedAt": "2026-12-21T20:23:26.000Z",
+      "claimExpiresAt": "2026-12-21T20:28:26.000Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "at": "2026-12-21T20:25:15.792Z",
+        "summary": "answered by shift4-deprecations/b01/6",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_a6aff4969585d76a",
+        "check:tests failed (exit null): server/api/jellyfin.test.ts, server/entity/MediaReques..."
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift4-deprecations/b01/6",
+      "fingerprint": "51de3e893377cf4c55727a685330f478155ecb3f0f88f41b566667027287ce05",
+      "sessionId": "landing-crew-shift4-deprecations",
+      "sequence": 14,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_70cc7bd3-4a75-4a9e-8a00-805b12824d4a",
+        "taskId": "b01",
+        "from": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "to": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "session": "sess_a6aff4969585d76a"
+        },
+        "contentSummary": "repair 2 done",
+        "timestamp": "2026-12-21T20:25:15.420Z"
+      },
+      "createdAt": "2026-12-21T20:25:15.420Z",
+      "updatedAt": "2026-12-21T20:25:16.998Z",
+      "parentDeliveryId": "shift4-deprecations/b01/5",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "verifier",
+        "kind": "workflow_node",
+        "name": "verifier"
+      },
+      "claimedAt": "2026-12-21T20:25:16.540Z",
+      "claimExpiresAt": "2026-12-21T20:30:16.540Z",
+      "acknowledgement": {
+        "status": "received",
+        "by": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "at": "2026-12-21T20:25:16.998Z",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_a6aff4969585d76a"
+      ]
+    }
+  ]
+}

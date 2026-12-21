@@ -1,0 +1,189 @@
+{
+  "workflowRunId": "workflow_run_0d092bc0-621b-422b-b7cb-439866797e11",
+  "checkpoint": {
+    "id": "workflow_checkpoint_4edb09ce-0664-4df5-88d6-3f7bf43d62a7",
+    "phase": "after_superstep",
+    "superstep": 2,
+    "createdAt": "2026-12-21T19:19:19.829Z",
+    "completedNodeIds": [
+      "input",
+      "scout",
+      "migrate_b01"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout",
+      "migrate_b01"
+    ],
+    "matchedEdgeIds": [
+      "input-scout",
+      "scout-migrate-b01",
+      "migrate-b01-verify-b01"
+    ],
+    "nextNodeIds": [
+      "verify_b01"
+    ],
+    "state": {
+      "input": {
+        "night": "shift4-deprecations"
+      },
+      "nodes": {
+        "input": {
+          "night": "shift4-deprecations"
+        },
+        "scout": {
+          "id": "tool_call_34b213a0-de9f-4ca9-b226-6406e29e4fc2",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "total": 72,
+            "batches": 9
+          },
+          "metadata": {
+            "durationMs": 6,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "migrate_b01": {
+          "id": "tool_call_508ee653-3ab1-4ba7-b596-7f7a0129860a",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 2
+          },
+          "metadata": {
+            "durationMs": 145749,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 24060000
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-21T19:16:52.304Z",
+          "endedAt": "2026-12-21T19:16:52.369Z",
+          "input": {
+            "night": "shift4-deprecations"
+          },
+          "output": {
+            "night": "shift4-deprecations"
+          }
+        },
+        {
+          "nodeId": "scout",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-21T19:16:52.700Z",
+          "endedAt": "2026-12-21T19:16:53.289Z",
+          "input": {
+            "night": "shift4-deprecations"
+          },
+          "output": {
+            "id": "tool_call_34b213a0-de9f-4ca9-b226-6406e29e4fc2",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 72,
+              "batches": 9
+            },
+            "metadata": {
+              "durationMs": 6,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_34b213a0-de9f-4ca9-b226-6406e29e4fc2",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 72,
+              "batches": 9
+            },
+            "metadata": {
+              "durationMs": 6,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-21T19:16:53.513Z",
+          "endedAt": "2026-12-21T19:19:19.794Z",
+          "input": {
+            "id": "tool_call_34b213a0-de9f-4ca9-b226-6406e29e4fc2",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 72,
+              "batches": 9
+            },
+            "metadata": {
+              "durationMs": 6,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_508ee653-3ab1-4ba7-b596-7f7a0129860a",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 145749,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_508ee653-3ab1-4ba7-b596-7f7a0129860a",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 145749,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "attempts": 1
+        }
+      ],
+      "toolJournalRunId": "workflow_lineage_4b35fbb2-bb2b-4f29-9f41-5d0a6d2bff47"
+    },
+    "graphFingerprint": "5d5c913405ab85ac2d1db522bcec062425d56bfb8f5f23ab8d64c6a4af88a71c"
+  }
+}
