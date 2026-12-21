@@ -132,7 +132,7 @@ export async function sonarRule({ token, organization, hostUrl = 'https://sonarc
   try {
     const { rule } = await getJson(`${hostUrl.replace(/\/$/, '')}/api/rules/show?${query}`, token, Date.now() + 60_000);
     const html = rule.htmlDesc ?? rule.descriptionSections?.[0]?.content ?? '';
-    const text = html.replace(/<h\d>Why is this an issue\?<\/h\d>/i, '').replace(/<[^>]*>/g, ' ')
+    const text = html.replace(/<h\d>Why is this an issue\?<\/h\d>/i, '').replace(/<[^<>]*>/g, ' ')
       .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')
       .replace(/\s+/g, ' ').trim();
     return { name: rule.name, text: text.length > 400 ? `${text.slice(0, 400).replace(/\s\S*$/, '')}...` : text };

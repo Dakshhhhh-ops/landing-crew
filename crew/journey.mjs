@@ -33,7 +33,7 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? '' : word.endsWith('ch') ? 
 
 // Run folders hold tool output and test fixtures: keep e-mail addresses and anything key-shaped off the page.
 const SECRET = /\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{20,}|sq[pau]_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{30,}|xox[abp]-[A-Za-z0-9-]{10,})\b/g;
-const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+const EMAIL = /[A-Za-z0-9._%+-]{1,64}@(?:[A-Za-z0-9-]{1,63}\.){1,8}[A-Za-z]{2,24}/g; // lengths capped at what an address may have, so a long line stays fast
 export function scrub(text) {
   let found = 0;
   const out = text.replace(SECRET, () => { found += 1; return '<redacted>'; }).replace(EMAIL, () => { found += 1; return '<email>'; });

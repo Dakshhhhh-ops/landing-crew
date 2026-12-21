@@ -26,7 +26,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       # the tests commit to throwaway fixture repos; a fresh runner has no git identity
       - run: |
           git config --global user.name "landing-crew test"

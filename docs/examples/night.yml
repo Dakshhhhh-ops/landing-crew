@@ -36,7 +36,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
 
       # The spend cap only holds if the ledger outlives the runner.
       - uses: actions/cache/restore@v4
