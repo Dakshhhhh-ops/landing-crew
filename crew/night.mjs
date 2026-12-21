@@ -46,12 +46,14 @@ import { fileURLToPath } from 'node:url';
 import {
   AgentWorkflowRunner,
   FileOmegaDurableTaskJournalStore,
+  FileOmegaProofReceiptStore,
   FileSubagentSessionStore,
   LocalSandbox,
   OmegaRuntime,
   ProviderRegistry,
   SubagentSupervisor,
   ToolRegistry,
+  createOmegaEvidenceProofReceipt,
   defineWorkflow,
   inputStep,
   outputStep,
@@ -910,7 +912,7 @@ export async function gate(cfg, batchId, work, d) {
     revertBatch(cfg, j, d, sonar.reason);
     const push = await pushBranch(cfg, branch);
     if (push.code !== 0) throw new Error(`push of the revert failed for ${batchId}: ${tail(push)}`);
-    j.landed = { status: 'refused', reasons: [`SonarQube ${sonar.reason}`] };
+    j.landed = { status: 'refused', reasons: [`SonarQube ${sonar.reason}`], reverted: j.landed.sha }; // the receipt names the commit the gate judged
     saveJournal(cfg, j);
     log(cfg, 'gate.reverted', { batch: batchId, reason: sonar.reason });
   }
@@ -981,6 +983,60 @@ function pullRequestOf(cfg, branch) {
   log(cfg, 'gate.pull-request', { number, repo: prRepo });
   cfg.pullRequestSeen = number;
   return number;
+}
+
+// ---------- Proof receipts: one Omega receipt per batch that landed and was gated, or was refused ----------
+export const receiptsPath = (runDir) => join(runDir, 'proof-receipts.json');
+export const receiptId = (night, batchId) => `lc-${night}-${batchId}`;
+const isFinal = (j) => Boolean(j.sonar) || j.landed?.status === 'refused';
+const checkStatus = (ran, ok) => {
+  if (!ran) return 'skipped';
+  return ok ? 'passed' : 'failed';
+};
+
+function verifierChecks(v) {
+  if (!v) return [{ id: 'verifier', status: 'skipped', assertions: ['the Verifier did not check this batch'] }];
+  return [
+    { id: 'tsc', status: checkStatus(Number.isInteger(v.tscErrors), v.tscErrors === 0), assertions: [`tsc errors: ${v.tscErrors ?? 'not counted'}`] },
+    { id: 'deprecated-uses', status: checkStatus(Number.isInteger(v.deprecatedLeft), v.deprecatedLeft === 0), assertions: [`left in the batch: ${v.deprecatedLeft ?? 'not counted'}`] },
+    { id: 'related-tests', status: checkStatus(Number.isInteger(v.tests?.exit), v.tests?.exit === 0), assertions: [v.tests ? `${v.tests.files.length} test files, exit ${v.tests.exit ?? 'none'}` : 'not run'] },
+    { id: 'verifier', status: v.ok ? 'passed' : 'failed', assertions: v.reasons.length ? v.reasons : ['every check passed'] },
+  ];
+}
+
+const SONAR_STATUS = { OK: 'passed', SKIPPED: 'skipped' };
+function gateCheck(sonar) {
+  if (!sonar) return { id: 'sonarqube', status: 'skipped', assertions: ['not scanned: refused before it landed'] };
+  const failed = sonar.conditions?.some((c) => c.status === 'ERROR');
+  return {
+    id: 'sonarqube',
+    status: SONAR_STATUS[sonar.status] ?? (failed ? 'failed' : 'warning'),
+    assertions: [`quality gate ${sonar.status}${sonar.reason ? `: ${sonar.reason}` : ''}`],
+    metadata: { issues: sonar.issues?.length ?? 0, rounds: sonar.rounds ?? 0 },
+  };
+}
+
+function batchReceipt(cfg, j) {
+  const commit = j.landed.sha ?? j.landed.reverted;
+  return createOmegaEvidenceProofReceipt({
+    surface: 'landing-crew-batch',
+    subject: { kind: 'batch', id: `${cfg.night}/${j.id}`, ...(commit && { ref: commit }) },
+    ...(j.landed.status === 'refused' && { status: 'failed' }),
+    checks: [...verifierChecks(j.verified), gateCheck(j.sonar)],
+    evidenceRefs: { journal: [`batches/${j.id}.json`] },
+    metadata: { night: cfg.night, batch: j.id, session: j.sessionId ?? null, status: j.landed.status, reasons: j.landed.reasons ?? [] },
+  });
+}
+
+// Saved once: a night killed after the save and started again finds the receipt and keeps it.
+export async function storeReceipt(cfg, batchId) {
+  const j = readJournal(cfg, batchId);
+  if (!isFinal(j)) return;
+  const store = new FileOmegaProofReceiptStore(receiptsPath(cfg.runDir));
+  const id = receiptId(cfg.night, batchId);
+  if (await store.get(id)) return;
+  const record = await store.save({ id, receipt: batchReceipt(cfg, j), source: `landing-crew ${cfg.night}` });
+  log(cfg, 'receipt.saved', { batch: batchId, id, status: record.status });
 }
 
 // ---------- the whole test suite, once, on everything that landed ----------
@@ -1234,6 +1290,7 @@ function createRunner(cfg) {
   // One step of the night: these roles answer the batch's deliveries until the next one belongs to a later step.
   const turnIn = (where, ...names) => async ({ batchId }) => {
     await mailbox(cfg).work(batchId, Object.fromEntries(names.map((n) => [n, (work, d) => crew[n](where, batchId, work, d)])));
+    await storeReceipt(cfg, batchId);
     const j = readJournal(cfg, batchId);
     return { landed: j.landed ?? null, sonar: j.sonar?.status ?? null, handoffs: (await mailbox(cfg).chain(batchId)).length };
   };
