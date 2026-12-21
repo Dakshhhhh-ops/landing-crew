@@ -12,6 +12,7 @@ import paths from '../paths.cjs';
 import { cases } from './cases.mjs';
 
 const BASELINE = fileURLToPath(new URL('zod3.json', import.meta.url));
+const LIST_SOURCE = 'src/tools/entity.ts:15'; // the first of the two z.custom() values in a tool input
 const sha256 = (text) => createHash('sha256').update(text).digest('hex');
 
 // refused: turned away before the tool ran. wording: refused before and after, only the text differs.
@@ -44,12 +45,13 @@ async function answers(repo) {
     calls[id] = { refused: Boolean(r.isError), text: r.content[0].text, sent };
   }
   // what the server tells an AI client about each tool's input
-  const { tools } = await client.listTools();
+  const { tools, error } = await client.listTools().catch((e) => ({ tools: [], error: e.message }));
   await client.close();
   return {
     zod: JSON.parse(readFileSync(join(repo, 'node_modules/zod/package.json'), 'utf8')).version,
     calls,
     toolSchemas: Object.fromEntries(tools.map((t) => [t.name, t.inputSchema])),
+    ...(error && { listError: error }),
   };
 }
 
@@ -73,7 +75,7 @@ async function compare(repo, out) {
     if (!kind) continue;
     const d = differences({ result: before.calls[id] }, { result: after.calls[id] });
     const [file, line] = source.split(':');
-    const behaviour = { id, kind: 'silent', source, old: d.old, new: d.new };
+    const behaviour = { id, kind: 'silent', seerrSource: source, old: d.old, new: d.new };
     if (kind === 'wording') { needsHuman.push({ ...behaviour, decision: 'Still refused, but Zod words the error differently. Keep the old text or accept the new one?' }); continue; }
     hits.push({
       id, file, line: Number(line), symbol: id, behaviour,
@@ -81,9 +83,17 @@ async function compare(repo, out) {
     });
   }
   const names = Object.keys(before.toolSchemas);
-  const changedToolSchemas = names.filter((n) => !isDeepStrictEqual(before.toolSchemas[n], after.toolSchemas[n]));
+  if (after.listError) {
+    const now = `tools/list fails with "${after.listError}", so a client sees no tools`;
+    const [file, line] = LIST_SOURCE.split(':');
+    hits.unshift({
+      id: 'tool-list', file, line: Number(line), symbol: 'tool-list', behaviour: { id: 'tool-list', kind: 'loud', seerrSource: LIST_SOURCE, old: `${names.length} tools listed`, new: now },
+      problem: `The server can no longer list its tools. Before: ${names.length} tools listed. Now: ${now}. Find every schema that cannot be written as JSON Schema and give it one that can, without changing which inputs it accepts.`,
+    });
+  }
+  const changedToolSchemas = after.listError ? null : names.filter((n) => !isDeepStrictEqual(before.toolSchemas[n], after.toolSchemas[n]));
   writeFileSync(out, JSON.stringify({ unit: 'behaviour change', hits, needsHuman, zod: after.zod, answers: after.calls, changedToolSchemas }, null, 2));
-  console.log(`zod ${before.zod} -> ${after.zod}: ${cases.length} cases, ${hits.length} to fix, ${needsHuman.length} with new wording only; ${changedToolSchemas.length} of ${names.length} published tool schemas differ -> ${out}`);
+  console.log(`zod ${before.zod} -> ${after.zod}: ${cases.length} cases, ${hits.length} to fix, ${needsHuman.length} with new wording only; ${changedToolSchemas ? `${changedToolSchemas.length} of ${names.length} published tool schemas differ` : 'the tool list fails'} -> ${out}`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
