@@ -11,6 +11,8 @@ Measured on 21 and 22 December 2026 on seerr commit `8a328633`, the finished Typ
 | Ten planted bugs | 7 of 10 caught | the 3 missed ones, run again: 3 of 3 caught |
 | 24 new faults | 9 detected, 15 missed, 0 inconclusive | the 15 missed ones, run again: 13 detected, 2 missed |
 
+The last 2 were also detected after two more checks (written by Tirion on 22 December, [record](../runs/tirion-build/last-guards.json)). The table below keeps the earlier results.
+
 The first column is the honest measurement. The second one only shows that an added check works: each of those checks was written after we had seen the miss it is for.
 
 ## A blind spot this found in our own Verifier
