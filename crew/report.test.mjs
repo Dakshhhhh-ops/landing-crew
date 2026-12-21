@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
 import { test } from 'node:test';
+import { checkRoutes, impactMap } from './impact.mjs';
 import { renderReport, resumeStats } from './report.mjs';
 
 const SHA = 'a1b2c3d4e5f60718293a4b5c6d7e8f9012345678';
@@ -213,6 +215,39 @@ test('a Skeptic difference blocks READY and asks for a decision; finding nothing
   assert.match(notRun.markdown, /## Skeptic\nNot run: `gemini-a-flash: quota`\./);
   assert.ok(notRun.boxes.notProven.includes('- The Skeptic did not run: `gemini-a-flash: quota`'));
   assert.doesNotMatch(render([good('b01'), good('b02')]).markdown, /Skeptic/, 'without --skeptic the report does not change');
+});
+
+test('routes the changed files reach that no scenario checks are listed closest first, with a question per file', () => {
+  const ts = createRequire(import.meta.url)('typescript');
+  const puts = Array.from({ length: 10 }, (_, i) => `userRoutes.put('/p${i}', (_req, res) => res.end());`);
+  const map = impactMap(ts, {
+    'server/lib/db.ts': "import { DataSource } from 'fakeorm';\nexport const db = new DataSource();\n",
+    'server/routes/user.ts': [
+      "import { Router } from 'express';",
+      "import { db } from '../lib/db';",
+      'export const userRoutes = Router();',
+      "userRoutes.get('/:id', (_req, res) => res.json(db));",
+      "userRoutes.delete('/:id', (_req, res) => res.json(db));",
+      ...puts,
+    ].join('\n'),
+    'server/routes/status.ts': "import { Router } from 'express';\nimport { db } from '../lib/db';\nexport const statusRoutes = Router();\nstatusRoutes.get('/status', (_req, res) => res.json(db));\n",
+    'server/index.ts': "import express from 'express';\nimport { userRoutes } from './routes/user';\nimport { statusRoutes } from './routes/status';\nconst app = express();\napp.use('/api/v1/user', userRoutes);\napp.use('/api/v1', statusRoutes);\n",
+  }, 'fakeorm');
+  const impact = checkRoutes(map, [{ id: 'get-user', requests: [{ method: 'GET', url: '/user/1' }] }]);
+  const plan = { pkg: 'fakeorm', batches: [{ id: 'b01', files: ['server/lib/db.ts'] }, { id: 'b02', files: ['server/routes/user.ts'] }] };
+  const r = render([good('b01'), good('b02')], { plan, impact });
+  const lines = r.markdown.split('## Not checked\n')[1].split('\n\n')[0].split('\n').filter((line) => line.startsWith('- '));
+  assert.equal(lines.length, 11);
+  assert.equal(lines[0], '- `DELETE /api/v1/user/:id` `server/routes/user.ts:5`, in `server/routes/user.ts` (b02)');
+  assert.equal(lines[10], '- and 2 more');
+  assert.ok(!lines.some((line) => line.includes('GET /api/v1/user/:id')), 'a checked route is not listed');
+  assert.ok(!lines.some((line) => line.includes('/status')), 'a route reached only through b01 comes after those of b02');
+  assert.ok(r.boxes.decisions.includes('- [ ] b02 changed `server/routes/user.ts`; nobody checked `DELETE /api/v1/user/:id` or 10 other routes it reaches after the upgrade. Try it once before merging.'));
+  assert.ok(r.boxes.decisions.includes('- [ ] b01 changed `server/lib/db.ts`; nobody checked `GET /api/v1/status` or 11 other routes it reaches after the upgrade. Try it once before merging.'));
+
+  const missing = render([good('b01'), good('b02')], { impact: { error: 'no package in plan.json' } });
+  assert.match(missing.markdown, /## Not checked\nThe impact map could not be made for this repository: `no package in plan\.json`\.\n\n/);
+  assert.ok(!missing.boxes.decisions.some((line) => line.includes('nobody checked')));
 });
 
 test('the resume counter tells a resumed cut-off call from repeated work', () => {

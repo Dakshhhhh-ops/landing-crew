@@ -8,6 +8,7 @@ import paths from './paths.cjs';
 import { nightCost } from './costs.mjs';
 import { ledgerEntries } from './providers.mjs';
 import { Mailbox } from './handoffs.mjs';
+import { impactOfRepo } from './impact.mjs';
 import { isDeepStrictEqual, stripVTControlCharacters } from 'node:util';
 
 const NM = 'not measured';
@@ -133,6 +134,36 @@ function skepticParts(s) {
   };
 }
 
+// Routes a changed file reaches, on the import path crew/impact.mjs found for each route, that no scenario checks.
+// hops: imports between the route's file and the changed file.
+function uncheckedReach(reached, landed) {
+  const changed = landed.flatMap((b) => b.files.map((file) => ({ batch: b.id, file })));
+  return reached.filter((r) => r.checkedBy.length === 0)
+    .flatMap((route) => changed.map((c) => ({ ...c, route, hops: route.reach.chain.indexOf(c.file) })))
+    .filter((u) => u.hops >= 0).toSorted((a, b) => a.hops - b.hops);
+}
+
+const routeName = (r) => `${r.method.toUpperCase()} ${r.path}`;
+const firstOfEach = (list, key) => [...Map.groupBy(list, key).values()].map((group) => ({ ...group[0], others: group.length - 1 }));
+
+// impact: the checkRoutes result for this night's repo, or { error } when it could not be made; no section without it
+function notChecked(impact, landed) {
+  if (!impact) return { lines: [], decisions: [] };
+  if (impact.error) return { lines: [`The impact map could not be made for this repository: ${code(impact.error)}.`], decisions: [] };
+  const pairs = uncheckedReach(impact.reached, landed);
+  const routes = firstOfEach(pairs, (u) => u.route);
+  const where = (u) => (u.hops ? `${count(u.hops, 'import')} from` : 'in');
+  const lines = routes.slice(0, 10).map((u) => `- ${code(routeName(u.route))} ${code(`${u.route.file}:${u.route.line}`)}, ${where(u)} ${code(u.file)} (${u.batch})`);
+  if (routes.length > 10) lines.push(`- and ${routes.length - 10} more`);
+  const intro = routes.length ? 'Routes the changed files reach through imports that no behaviour scenario sends a request to, closest first.' : 'Every route the changed files reach is checked by a behaviour scenario.';
+  const others = (u) => (u.others ? ` or ${count(u.others, 'other route')} it reaches` : '');
+  return {
+    lines: [intro, ...lines],
+    decisions: firstOfEach(pairs, (u) => `${u.batch} ${u.file}`).map((u) =>
+      `${u.batch} changed ${code(u.file)}; nobody checked ${code(routeName(u.route))}${others(u)} after the upgrade. Try it once before merging.`),
+  };
+}
+
 // ---------- the report ----------
 // What Omega's resume saved, counted from the log and the mailbox rather than claimed. Every handoff to the Migrator
 // asks for one Tirion call. A call started with no new request after one that succeeded is repeated work; a call
@@ -164,7 +195,7 @@ export function resumeStats(events, handoffs = []) {
 }
 
 // reproductions: scenario id -> path of its crew/reproduce.mjs file, relative to the report
-export function renderReport({ night, plan, journals = [], events = [], meta = {}, handoffs = [], reproductions = {} }) {
+export function renderReport({ night, plan, journals = [], events = [], meta = {}, handoffs = [], reproductions = {}, impact }) {
   const byId = new Map(journals.map((j) => [j.id, j]));
   const planned = plan?.batches ?? [];
   const extra = journals.filter((j) => !planned.some((b) => b.id === j.id)).map((j) => ({ id: j.id }));
@@ -217,6 +248,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   const stopped = [...unfinished, ...notStarted].filter((b) => !b.failure?.quota);
   const untested = landed.filter((b) => !tested(b));
   const uncompared = landed.filter((b) => !b.j.behaviour?.length);
+  const unchecked = notChecked(impact, landed);
   // passed only when run again, in the check or in a SonarQube repair: listed for a person, never counted as proof
   const unstableFiles = ({ j }) => [...new Set([...(j.verified?.tests?.unstable ? j.verified.tests.files : []), ...(j.unstableRepairs ?? []).flatMap((r) => r.files)])];
   const unstable = landed.filter((b) => unstableFiles(b).length);
@@ -240,6 +272,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
     ...unstable.map((b) => `${b.id}: ${unstableFiles(b).map((f) => code(f)).join(', ')} failed once and passed when run again. Is the test unstable, or is it the change?`),
     untested.length && `${ids(untested)}: landed without a test run${untested.every((b) => b.j.verified?.tests) ? ' (no related tests)' : ''}. Review these by hand.`,
     uncompared.length && `${ids(uncompared)}: landed without an old/new behaviour comparison. Is that enough for these files?`,
+    ...unchecked.decisions,
   ].filter(Boolean).map((d) => `- [ ] ${d}`);
 
   // 3. landed
@@ -358,6 +391,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
     '## Your decision',
     ...foldedDecisions,
     '',
+    ...(unchecked.lines.length ? ['## Not checked', ...unchecked.lines, ''] : []),
     '## Landed',
     ...(landedLines.length ? fold(landedLines, 10, 'landed batches') : ['None.']),
     '',
@@ -405,6 +439,17 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   };
 }
 
+// The night's repo, as it is now, and its package; when either is missing the report says so in one line.
+export async function impactFor(repo, pkg) {
+  if (!pkg) return { error: 'no package in plan.json' };
+  if (!repo || !existsSync(repo)) return { error: `the repository of this night is not on this machine (${repo ?? 'not in the log'})` };
+  try {
+    return (await impactOfRepo(repo, pkg)).result;
+  } catch (e) {
+    return { error: e.message };
+  }
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   if (!process.argv[2]) { console.error('usage: node crew/report.mjs <runDir> [folder written by crew/reproduce.mjs]'); process.exit(2); }
   const dir = paths.insideProject(process.argv[2]);
@@ -425,7 +470,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   };
   const reproductions = Object.fromEntries(optional(reproduced, readdirSync, []).filter((f) => /^[\w-]{1,100}\.md$/.test(f))
     .map((f) => [f.slice(0, -3), relative(dir, join(reproduced, f)).replaceAll('\\', '/')]));
-  const run = { night, plan: optional(join(dir, 'plan.json'), json, null), journals, events, meta, reproductions, handoffs: existsSync(join(dir, 'mailbox.json')) ? await new Mailbox(dir, night).timeline() : [] };
+  const plan = optional(join(dir, 'plan.json'), json, null);
+  const impact = await impactFor(events.find((e) => e.event === 'night.started')?.repo, plan?.pkg);
+  const run = { night, plan, journals, events, meta, reproductions, impact, handoffs: existsSync(join(dir, 'mailbox.json')) ? await new Mailbox(dir, night).timeline() : [] };
   writeFileSync(join(dir, 'morning-report.md'), renderReport(run).markdown);
   // imported here so comic.mjs, which reads this module, is not part of an import cycle
   const { renderComic } = await import('./comic.mjs');
