@@ -90,6 +90,7 @@ test('plug: a night killed mid-batch resumes without redoing or re-committing fi
   assert.match(commits, /Tirion-Session: sess_fakeb02/);
   assert.match(readFileSync(join(runs, 'night0', 'morning-report.md'), 'utf8'), /2 of 2 batches landed/);
   assert.match(report, /\| Planned deprecated uses \| 3 \| 0 \|/);
+  assert.match(report, /^## Not checked\n(Routes the changed files|Every route the changed files|The impact map could not be made)/m);
   assert.match(report, /^# NOT READY: .*SonarQube gate did not run/, 'a night without SonarQube is never called ready');
   assert.equal(g(['status', '--porcelain']).stdout.trim(), '', 'working tree is clean');
 });
