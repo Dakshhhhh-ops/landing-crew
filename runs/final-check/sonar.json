@@ -1,0 +1,58 @@
+{
+  "head": "8a3286334b66d1ed7c02c471488b76670cd5c898",
+  "status": "OK",
+  "reason": "quality gate passed",
+  "conditions": [
+    {
+      "status": "OK",
+      "metricKey": "new_reliability_rating",
+      "comparator": "GT",
+      "periodIndex": 1,
+      "errorThreshold": "1",
+      "actualValue": "1"
+    },
+    {
+      "status": "OK",
+      "metricKey": "new_security_rating",
+      "comparator": "GT",
+      "periodIndex": 1,
+      "errorThreshold": "1",
+      "actualValue": "1"
+    },
+    {
+      "status": "OK",
+      "metricKey": "new_maintainability_rating",
+      "comparator": "GT",
+      "periodIndex": 1,
+      "errorThreshold": "1",
+      "actualValue": "1"
+    },
+    {
+      "status": "OK",
+      "metricKey": "new_coverage",
+      "comparator": "LT",
+      "periodIndex": 1,
+      "errorThreshold": "80",
+      "actualValue": "96.7"
+    },
+    {
+      "status": "OK",
+      "metricKey": "new_duplicated_lines_density",
+      "comparator": "GT",
+      "periodIndex": 1,
+      "errorThreshold": "3",
+      "actualValue": "0.1"
+    },
+    {
+      "status": "OK",
+      "metricKey": "new_security_hotspots_reviewed",
+      "comparator": "LT",
+      "periodIndex": 1,
+      "errorThreshold": "100",
+      "actualValue": "100.0"
+    }
+  ],
+  "issues": [],
+  "analysisId": "f986d4cc-fbdd-4836-8a41-36b659d7413f",
+  "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=5"
+}

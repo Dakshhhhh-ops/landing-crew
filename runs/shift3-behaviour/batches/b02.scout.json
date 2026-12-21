@@ -1,0 +1,36 @@
+{
+  "unit": "behaviour change",
+  "hits": [
+    {
+      "id": "user-delete",
+      "file": "server/routes/user/index.ts",
+      "line": 658,
+      "symbol": "user-delete",
+      "group": "seasons.id:number>undefined",
+      "behaviour": {
+        "id": "user-delete",
+        "kind": "silent",
+        "seerrSource": "server/routes/user/index.ts:658",
+        "old": "result.body.requests.0.seasons.0.id = 2",
+        "new": "result.body.requests.0.seasons.0.id = missing"
+      },
+      "problem": "TypeORM 1.x changed what `cascade: true` on a relation means: it now also includes remove. 0.3 did not cascade remove() to children. So removing the parent now removes loaded children one by one and clears their id, where before the database's ON DELETE CASCADE did it. Before the upgrade: result.body.requests.0.seasons.0.id = 2. Now: result.body.requests.0.seasons.0.id = missing. Make it behave as before."
+    },
+    {
+      "id": "request-approve-without-tvdb-id",
+      "file": "server/subscriber/MediaRequestSubscriber.ts",
+      "line": 663,
+      "symbol": "request-approve-without-tvdb-id",
+      "group": "seasons.id:number>undefined",
+      "behaviour": {
+        "id": "request-approve-without-tvdb-id",
+        "kind": "silent",
+        "seerrSource": "server/subscriber/MediaRequestSubscriber.ts:663",
+        "old": "result.body.seasons.0.id = 2",
+        "new": "result.body.seasons.0.id = missing"
+      },
+      "problem": "TypeORM 1.x changed what `cascade: true` on a relation means: it now also includes remove. 0.3 did not cascade remove() to children. So removing the parent now removes loaded children one by one and clears their id, where before the database's ON DELETE CASCADE did it. Before the upgrade: result.body.seasons.0.id = 2. Now: result.body.seasons.0.id = missing. Make it behave as before."
+    }
+  ],
+  "needsHuman": []
+}
