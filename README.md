@@ -2,6 +2,14 @@
 
 Dependency bots open upgrade PRs. Landing Crew finishes them overnight: it migrates the code, catches behaviour that changed without a compile error, checks every change before it lands, and leaves one PR and a report to read in the morning.
 
+**In five lines**
+
+1. **The job:** seerr's stuck upgrade from TypeORM 0.3 to 1.1, a major version with 76 compile errors.
+2. **The crew:** Tirion writes every fix. Omega runs the night and the handoffs. SonarQube scans the PR after every landed batch.
+3. **The run:** [6 hours without a stop](#the-6-hour-run), then more. 27 of 29 batches landed and 18 of the 29 were sent back at least once first.
+4. **The catch:** it compares the app's answers before and after the upgrade, and found a bug that compiles fine: a 412 that turned into a 409.
+5. **What is left:** 2 batches were refused and 3 behaviour differences are open. The report says NOT READY, and a person decides.
+
 A bot such as Renovate opens a major-version PR and, where an admin allows it, can run your codemod before committing. It does not decide how to fix the code a codemod misses, and it leaves checking behaviour to your CI. So the PR goes red and waits. That waiting PR is where this crew starts.
 
 First target: [seerr-team/seerr#3660](https://github.com/seerr-team/seerr/pull/3660), TypeORM 0.3.31 to 1.1.4. On that upgrade seerr has 76 TypeScript errors in 18 files. All work happens in a fork, never upstream.
@@ -64,7 +72,7 @@ The id of an answer follows from the id it answers, so a restarted night can see
 | A trace of the whole night | Omega `FileTraceSink`, in `runs/<night>/trace.json` |
 | Our own code | The roles' rules, the stall rule for Tirion's provider retries, the spend cap, the locks |
 
-Every morning report counts what resuming saved: how many times Omega resumed the night, how many finished steps it skipped, and how many Tirion calls or commits were repeated. So far in shift2, Omega resumed the nights 7 times and skipped 163 finished steps; 2 Tirion calls cut off by a kill were resumed in their own sessions, and 0 calls or commits were repeated. Details, with line numbers: [docs/omega.md](docs/omega.md).
+Every morning report counts what resuming saved: how many times Omega resumed the night, how many finished steps it skipped, and how many Tirion calls or commits were repeated. In shift2, Omega resumed the nights 11 times and skipped 360 finished steps; 2 Tirion calls cut off by a kill were resumed in their own sessions, and 0 calls or commits were repeated. Details, with line numbers: [docs/omega.md](docs/omega.md).
 
 One limit we found: a step that was running at a kill keeps only its `started` record in Omega's journal, even after the resumed night finishes it. Our per-batch journal covers that.
 
@@ -129,6 +137,10 @@ node --env-file=.env crew/night.mjs \
 
 - It uses the free Gemini Flash tier by default. `--config-set luna` picks a paid Tirion config set, under the cap.
 - Without `--pr-repo` nothing is pushed and the report says that the gate did not run.
+- `--test-files-at-once 4` runs test files side by side. `--parallel 2` lets Tirion edit the next batch in a second checkout while this one is tested; batches still land in order. The shift did not use `--parallel`.
+- `--coverage-judge sonarqube` leaves the coverage rule to SonarQube. A gate that fails on coverage alone then also goes back to Tirion.
+- `npm run costs -- runs/<night>` shows what a night cost. `node crew/journey.mjs runs/<night>` writes the path of each issue through the crew ([example](docs/journeys/shift2-behaviour.md)).
+- To leave it running overnight: [docs/run-overnight.md](docs/run-overnight.md).
 - Another package needs a short replacement guide in [crew/migrations/](crew/migrations/).
 - All options are at the top of [crew/night.mjs](crew/night.mjs). SonarQube setup: [docs/sonarqube-setup.md](docs/sonarqube-setup.md).
 
@@ -161,13 +173,14 @@ If the shift ends before it is done, [crew/watchdog.mjs](crew/watchdog.mjs) writ
 | Behaviour | 2 of 3 landed, 1 refused | [NOT READY](runs/shift2-behaviour/morning-report.md) |
 | SonarQube bugs | 5 of 16 batches through the gate at the 6-hour mark, 13 of 47 bugs fixed; the run went on after that | |
 
-Every batch that landed passed SonarQube with 0 open issues, and seerr's whole test suite passed after each of the first three phases. Four of the deprecation batches had landed before these 6 hours began, so 13 landed inside them.
+Every gate that finished passed with 0 open issues. One scan, for b09 of the SonarQube bugs, broke off on a network error; the next one, after b10, covered the same PR and passed. Also, seerr's whole test suite passed after each of the first three phases. Four of the deprecation batches had landed before these 6 hours began, so 13 landed inside them.
 
 What did not work:
 
 - **The upgrade is not finished.** The behaviour phase recorded 6 differences and 3 are unresolved. Approving a request for a show without a TVDB id still loses the season id after two repairs, so the Lander refused that batch. The fix for deleting a user was in the same batch and did not land either. Two others were bugs before the upgrade, so a person has to decide what is right.
-- One landed fix, in `settings/discover.ts`, has no test. The report asks a person to read it.
-- 11 of the 19 batches tried so far were sent back at least once, mostly because no test ran the changed lines. Once Tirion deleted lines from an existing test file; the Verifier sent it back.
+- **Batch b15 of the SonarQube bugs was refused**, with 3 bugs in `IssueSubscriber.ts`. The last of its two repairs broke a lint rule that needed one word (`import type`). The limit is two repairs, so it did not land.
+- Four landed batches have no related test: b01 of the behaviour phase, and b05, b13 and b14 of the SonarQube bugs. The type check, ESLint and the full suite cover them, and the reports ask a person to read them.
+- 18 of the 29 batches were sent back at least once, mostly because no test ran the changed lines. Once Tirion deleted lines from an existing test file; the Verifier sent it back.
 
 The same shift had stopped four times before those 6 hours, and none of that time is counted: it died with the terminal that had started it (20 December, about 00:02 IST), we stopped it by hand (04:05), we force-killed it in the middle of a Tirion call to test the watchdog (17:09, running again after 31 seconds), and the whole process tree ended without an error at 17:59, most likely because its console window was closed. It resumed at the next unfinished step each time.
 
