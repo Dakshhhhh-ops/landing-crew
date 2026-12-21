@@ -256,7 +256,7 @@ The raw output is in [runs/final-check/](runs/final-check/). Run the database ch
 
 ### Ten planted bugs: 7 caught
 
-To see where the checks are blind, we put ten bugs we chose beforehand into the final code, one at a time. The behaviour comparison caught 6, and for 4 of those nothing else noticed. SonarQube caught 1 that nothing else saw. seerr's own related tests caught none.
+To see where the checks are blind, we put ten bugs we chose beforehand into the final code, one at a time. The behaviour comparison caught 6, and SonarQube 1 that nothing else saw. seerr's own tests failed for 4 of those 6, but its test runner ends with exit code 0 even when tests fail, and our check only read that code. It reads the printed count now. A second list of 24 faults, with its misses, is in [docs/evaluation-results.md](docs/evaluation-results.md).
 
 Three got past everything: a missing owner check (a security hole: anyone who may create issues can edit other people's comments), a wrong field in a notification, and a copy-paste mistake in a default. The full table is in [runs/planted-bugs/](runs/planted-bugs/). Ten hand-made bugs are not a detection rate.
 

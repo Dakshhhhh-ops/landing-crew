@@ -1,0 +1,21 @@
+{
+  "unit": "behaviour change",
+  "hits": [
+    {
+      "id": "request-of-someone-else",
+      "file": "server/routes/request.ts",
+      "line": 442,
+      "symbol": "request-of-someone-else",
+      "group": "result.body.createdAt:undefined>string|result.body.id:undefined>number|result.body.ignoreQuota:undefined>boolean|result.body.is4k:undefined>boolean|result.body.isAutoRequest:undefined>boolean|result.body.languageProfileId:undefined>object|result.body.media:undefined>object|result.body.message:string>undefined|result.body.modifiedBy:undefined>object|result.body.profileId:undefined>object|result.body.requestedBy:undefined>object|result.body.rootFolder:undefined>object|result.body.seasonCount:undefined>number|result.body.seasons:undefined>object|result.body.serverId:undefined>object|result.body.status:undefined>number|result.body.tags:undefined>object|result.body.type:undefined>string|result.body.updatedAt:undefined>string|result.status:number>number",
+      "behaviour": {
+        "id": "request-of-someone-else",
+        "kind": "silent",
+        "seerrSource": "server/routes/request.ts:442",
+        "old": "result.status = 403; result.body.message = \"You do not have permission to view this request.\"; result.body.id = missing; result.body.status = missing; result.body.createdAt = missing; result.body.updatedAt = missing; and 14 more",
+        "new": "result.status = 200; result.body.message = missing; result.body.id = 3; result.body.status = 1; result.body.createdAt = \"2024-01-01T00:00:00.000Z\"; result.body.updatedAt = \"2024-01-01T00:00:00.000Z\"; and 14 more"
+      },
+      "problem": "GET /request/3 changed. Before the upgrade: result.status = 403; result.body.message = \"You do not have permission to view this request.\"; result.body.id = missing; result.body.status = missing; result.body.createdAt = missing; result.body.updatedAt = missing; and 14 more. Now: result.status = 200; result.body.message = missing; result.body.id = 3; result.body.status = 1; result.body.createdAt = \"2024-01-01T00:00:00.000Z\"; result.body.updatedAt = \"2024-01-01T00:00:00.000Z\"; and 14 more. Make it behave as before."
+    }
+  ],
+  "needsHuman": []
+}

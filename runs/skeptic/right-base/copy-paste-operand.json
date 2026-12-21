@@ -1,0 +1,196 @@
+{
+  "session": null,
+  "model": null,
+  "tried": 8,
+  "refusedBefore": 2,
+  "refused": 0,
+  "counterexamples": [
+    {
+      "id": "skeptic-6",
+      "why": "Check for potential divide-by-zero or date calculation errors if `tvQuotaDays` is evaluated as null/undefined unexpectedly.",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/user/3/settings",
+          "body": {
+            "tvQuotaDays": 0
+          },
+          "user": 1
+        },
+        {
+          "method": "GET",
+          "url": "/user/3/quota",
+          "user": 3
+        }
+      ],
+      "kind": "silent",
+      "before": "result.1.body.tv.days = missing",
+      "after": "result.1.body.tv.days = null"
+    },
+    {
+      "id": "skeptic-5",
+      "why": "Test behavior when a user has no quota limits defined at all.",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/user/3/settings",
+          "body": {
+            "tvQuotaLimit": 5,
+            "tvQuotaDays": null
+          },
+          "user": 1
+        },
+        {
+          "method": "GET",
+          "url": "/user/3/quota",
+          "user": 3
+        }
+      ],
+      "kind": "silent",
+      "before": "result.1.body.tv.days = missing",
+      "after": "result.1.body.tv.days = null"
+    }
+  ],
+  "proposals": [
+    {
+      "id": "skeptic-1",
+      "why": "Verify if the changed line `tvQuotaDays = this.tvQuotaDays ?? this.tvQuotaDays` (which is functionally equivalent to `this.tvQuotaDays`) causes issues when `this.tvQuotaDays` is undefined (was previously `defaultQuotas.tv.quotaDays`).",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/user/3/settings/permissions",
+          "body": {
+            "permissions": 32
+          },
+          "user": 1
+        }
+      ]
+    },
+    {
+      "id": "skeptic-2",
+      "why": "Attempt to trigger TV request quota check for user 3 who might have undefined `tvQuotaDays`.",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/request",
+          "body": {
+            "mediaId": 2,
+            "mediaType": "tv",
+            "tvdbId": 900,
+            "seasons": [
+              1
+            ]
+          },
+          "user": 3
+        }
+      ]
+    },
+    {
+      "id": "skeptic-3",
+      "why": "Attempt to get user 2's quota status when `tvQuotaDays` is explicitly set, checking if the logic holds.",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "/user/2/quota",
+          "user": 1
+        }
+      ]
+    },
+    {
+      "id": "skeptic-4",
+      "why": "Check if an invalid quota configuration (e.g., negative or zero) is now handled differently due to the change.",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/user/2/settings",
+          "body": {
+            "tvQuotaDays": -1
+          },
+          "user": 1
+        },
+        {
+          "method": "GET",
+          "url": "/user/2/quota",
+          "user": 2
+        }
+      ]
+    },
+    {
+      "id": "skeptic-5",
+      "why": "Test behavior when a user has no quota limits defined at all.",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/user/3/settings",
+          "body": {
+            "tvQuotaLimit": 5,
+            "tvQuotaDays": null
+          },
+          "user": 1
+        },
+        {
+          "method": "GET",
+          "url": "/user/3/quota",
+          "user": 3
+        }
+      ]
+    },
+    {
+      "id": "skeptic-6",
+      "why": "Check for potential divide-by-zero or date calculation errors if `tvQuotaDays` is evaluated as null/undefined unexpectedly.",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/user/3/settings",
+          "body": {
+            "tvQuotaDays": 0
+          },
+          "user": 1
+        },
+        {
+          "method": "GET",
+          "url": "/user/3/quota",
+          "user": 3
+        }
+      ]
+    },
+    {
+      "id": "skeptic-7",
+      "why": "Verify if requests are correctly counted when `tvQuotaDays` is not provided (relying on defaults).",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/request",
+          "body": {
+            "mediaId": 2,
+            "mediaType": "tv",
+            "tvdbId": 900,
+            "seasons": [
+              2
+            ]
+          },
+          "user": 2
+        }
+      ]
+    },
+    {
+      "id": "skeptic-8",
+      "why": "Check if an admin-overridden quota persists correctly after the change.",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/user/2/settings",
+          "body": {
+            "tvQuotaDays": 30
+          },
+          "user": 1
+        },
+        {
+          "method": "GET",
+          "url": "/user/2/quota",
+          "user": 2
+        }
+      ]
+    }
+  ]
+}

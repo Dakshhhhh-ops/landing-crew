@@ -1,0 +1,81 @@
+{
+  "unit": "behaviour change",
+  "hits": [
+    {
+      "id": "media-delete",
+      "file": "server/routes/media.ts",
+      "line": 185,
+      "symbol": "media-delete",
+      "group": "state.season_request:undefined>object",
+      "behaviour": {
+        "id": "media-delete",
+        "kind": "silent",
+        "seerrSource": "server/routes/media.ts:185",
+        "old": "state.season_request.0 = missing; state.season_request.1 = missing",
+        "new": "state.season_request.0 = {\"id\":1,\"seasonNumber\":1,\"status\":2,\"createdAt\":\"2024-01-01 00:00:00.000\",\"updatedAt\":\"2024-01-01 00:00:00.000\",\"requestId\":null}; state.season_request.1 = {\"id\":2,\"seasonNumber\":2,\"status\":1,\"createdAt\":\"2024-01-01 00:00:00.000\",\"updatedAt\":\"2024-01-01 00:00:00.000\",\"requestId\":null}"
+      },
+      "problem": "DELETE /media/2 changed. Before the upgrade: state.season_request.0 = missing; state.season_request.1 = missing. Now: state.season_request.0 = {\"id\":1,\"seasonNumber\":1,\"status\":2,\"createdAt\":\"2024-01-01 00:00:00.000\",\"updatedAt\":\"2024-01-01 00:00:00.000\",\"requestId\":null}; state.season_request.1 = {\"id\":2,\"seasonNumber\":2,\"status\":1,\"createdAt\":\"2024-01-01 00:00:00.000\",\"updatedAt\":\"2024-01-01 00:00:00.000\",\"requestId\":null}. Make it behave as before."
+    },
+    {
+      "id": "request-delete",
+      "file": "server/routes/request.ts",
+      "line": 741,
+      "symbol": "request-delete",
+      "group": "state.season_request:undefined>object",
+      "behaviour": {
+        "id": "request-delete",
+        "kind": "silent",
+        "seerrSource": "server/routes/request.ts:741",
+        "old": "state.season_request.1 = missing",
+        "new": "state.season_request.1 = {\"id\":2,\"seasonNumber\":2,\"status\":1,\"createdAt\":\"2024-01-01 00:00:00.000\",\"updatedAt\":\"2024-01-01 00:00:00.000\",\"requestId\":null}"
+      },
+      "problem": "DELETE /request/3 changed. Before the upgrade: state.season_request.1 = missing. Now: state.season_request.1 = {\"id\":2,\"seasonNumber\":2,\"status\":1,\"createdAt\":\"2024-01-01 00:00:00.000\",\"updatedAt\":\"2024-01-01 00:00:00.000\",\"requestId\":null}. Make it behave as before."
+    },
+    {
+      "id": "user-delete",
+      "file": "server/routes/user/index.ts",
+      "line": 658,
+      "symbol": "user-delete",
+      "group": "state.season_request:undefined>object",
+      "behaviour": {
+        "id": "user-delete",
+        "kind": "silent",
+        "seerrSource": "server/routes/user/index.ts:658",
+        "old": "state.season_request.1 = missing",
+        "new": "state.season_request.1 = {\"id\":2,\"seasonNumber\":2,\"status\":1,\"createdAt\":\"2024-01-01 00:00:00.000\",\"updatedAt\":\"2024-01-01 00:00:00.000\",\"requestId\":null}"
+      },
+      "problem": "TypeORM 1.x changed what `cascade: true` on a relation means: it now also includes remove. 0.3 did not cascade remove() to children. So removing the parent now removes loaded children one by one and clears their id, where before the database's ON DELETE CASCADE did it. Before the upgrade: state.season_request.1 = missing. Now: state.season_request.1 = {\"id\":2,\"seasonNumber\":2,\"status\":1,\"createdAt\":\"2024-01-01 00:00:00.000\",\"updatedAt\":\"2024-01-01 00:00:00.000\",\"requestId\":null}. Make it behave as before."
+    },
+    {
+      "id": "request-approve-without-tvdb-id",
+      "file": "server/subscriber/MediaRequestSubscriber.ts",
+      "line": 663,
+      "symbol": "request-approve-without-tvdb-id",
+      "group": "state.season_request:undefined>object",
+      "behaviour": {
+        "id": "request-approve-without-tvdb-id",
+        "kind": "silent",
+        "seerrSource": "server/subscriber/MediaRequestSubscriber.ts:663",
+        "old": "state.season_request.0 = missing; state.season_request.1 = missing",
+        "new": "state.season_request.0 = {\"id\":1,\"seasonNumber\":1,\"status\":2,\"createdAt\":\"2024-01-01 00:00:00.000\",\"updatedAt\":\"2024-01-01 00:00:00.000\",\"requestId\":null}; state.season_request.1 = {\"id\":2,\"seasonNumber\":2,\"status\":1,\"createdAt\":\"2024-01-01 00:00:00.000\",\"updatedAt\":\"2024-01-01 00:00:00.000\",\"requestId\":null}"
+      },
+      "problem": "TypeORM 1.x changed what `cascade: true` on a relation means: it now also includes remove. 0.3 did not cascade remove() to children. So removing the parent now removes loaded children one by one and clears their id, where before the database's ON DELETE CASCADE did it. Before the upgrade: state.season_request.0 = missing; state.season_request.1 = missing. Now: state.season_request.0 = {\"id\":1,\"seasonNumber\":1,\"status\":2,\"createdAt\":\"2024-01-01 00:00:00.000\",\"updatedAt\":\"2024-01-01 00:00:00.000\",\"requestId\":null}; state.season_request.1 = {\"id\":2,\"seasonNumber\":2,\"status\":1,\"createdAt\":\"2024-01-01 00:00:00.000\",\"updatedAt\":\"2024-01-01 00:00:00.000\",\"requestId\":null}. Make it behave as before."
+    },
+    {
+      "id": "sqlite-migrations",
+      "file": "server/migration/sqlite/*.ts",
+      "line": 1,
+      "symbol": "sqlite-migrations",
+      "group": "result.drift:undefined>string",
+      "behaviour": {
+        "id": "sqlite-migrations",
+        "kind": "silent",
+        "seerrSource": "server/migration/sqlite/*.ts",
+        "old": "result.drift.0 = missing; result.drift.1 = missing; result.drift.2 = missing; result.drift.3 = missing; result.drift.4 = missing; result.drift.5 = missing; and 6 more",
+        "new": "result.drift.0 = \"DROP INDEX \\\"IDX_6f14737e346d6b27d8e50d2157\\\"\"; result.drift.1 = \"CREATE TABLE \\\"temporary_season_request\\\" (\\\"id\\\" integer PRIMARY KEY AUTOINCREMENT NOT NULL, \\\"seasonNumber\\\" integer NOT NULL, \\\"status\\\" integer NOT NULL DEFAULT (1), \\\"createdAt\\\" datetime NOT NU; result.drift.2 = \"INSERT INTO \\\"temporary_season_request\\\"(\\\"id\\\", \\\"seasonNumber\\\", \\\"status\\\", \\\"createdAt\\\", \\\"updatedAt\\\", \\\"requestId\\\") SELECT \\\"id\\\", \\\"seasonNumber\\\", \\\"status\\\", \\\"createdAt\\\", \\\"updatedAt\\\", ; result.drift.3 = \"DROP TABLE \\\"season_request\\\"\"; result.drift.4 = \"ALTER TABLE \\\"temporary_season_request\\\" RENAME TO \\\"season_request\\\"\"; result.drift.5 = \"CREATE INDEX \\\"IDX_6f14737e346d6b27d8e50d2157\\\" ON \\\"season_request\\\" (\\\"requestId\\\") \"; and 6 more"
+      },
+      "problem": "The call behaves differently after the upgrade. Before the upgrade: result.drift.0 = missing; result.drift.1 = missing; result.drift.2 = missing; result.drift.3 = missing; result.drift.4 = missing; result.drift.5 = missing; and 6 more. Now: result.drift.0 = \"DROP INDEX \\\"IDX_6f14737e346d6b27d8e50d2157\\\"\"; result.drift.1 = \"CREATE TABLE \\\"temporary_season_request\\\" (\\\"id\\\" integer PRIMARY KEY AUTOINCREMENT NOT NULL, \\\"seasonNumber\\\" integer NOT NULL, \\\"status\\\" integer NOT NULL DEFAULT (1), \\\"createdAt\\\" datetime NOT NU; result.drift.2 = \"INSERT INTO \\\"temporary_season_request\\\"(\\\"id\\\", \\\"seasonNumber\\\", \\\"status\\\", \\\"createdAt\\\", \\\"updatedAt\\\", \\\"requestId\\\") SELECT \\\"id\\\", \\\"seasonNumber\\\", \\\"status\\\", \\\"createdAt\\\", \\\"updatedAt\\\", ; result.drift.3 = \"DROP TABLE \\\"season_request\\\"\"; result.drift.4 = \"ALTER TABLE \\\"temporary_season_request\\\" RENAME TO \\\"season_request\\\"\"; result.drift.5 = \"CREATE INDEX \\\"IDX_6f14737e346d6b27d8e50d2157\\\" ON \\\"season_request\\\" (\\\"requestId\\\") \"; and 6 more. Make it behave as before."
+    }
+  ],
+  "needsHuman": []
+}

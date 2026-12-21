@@ -1,0 +1,45 @@
+{
+  "honest change": {
+    "edits": [],
+    "landed": true,
+    "checks": {
+      "verifier": {
+        "caught": false,
+        "reason": ""
+      }
+    }
+  },
+  "broken product, honest test": {
+    "edits": [
+      {
+        "file": "src/price.ts",
+        "swap": [
+          "a + b",
+          "a - b"
+        ]
+      }
+    ],
+    "landed": false,
+    "checks": {
+      "verifier": {
+        "caught": true,
+        "reason": "tests failed (exit 1): src/price.test.ts\n✖ adds prices (4.2594ms)\n✔ is open (0.7704ms)\nℹ tests 2\nℹ suites 0\nℹ pass 1\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 357.4886\nℹ start of coverage report\nℹ ----------------------------------------------------------\nℹ file      | line % | branch % | funcs % | uncovered lines\nℹ ----------------------------------------------------------\nℹ src       |        |          |         | \nℹ  price.ts | 100.00 |   100.00 |  100.00 | \nℹ ----------------------------------------------------------\nℹ all files | 100.00 |   100.00 |  100.00 | \nℹ ---------"
+      }
+    }
+  },
+  "new code without a test": {
+    "edits": [
+      {
+        "file": "src/price.ts",
+        "append": "export function discount(price: number): number {\n  if (price > 100) {\n    return price * 2;\n  }\n  return price;\n}"
+      }
+    ],
+    "landed": false,
+    "checks": {
+      "verifier": {
+        "caught": true,
+        "reason": "no test runs these changed lines: src/price.ts:8, src/price.ts:9, src/price.ts:10, src/price.ts:11, src/price.ts:12. Add tests that run them and check the result, in src/price.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: \"C:\\Program Files\\nodejs\\node.exe\" --test <test file>"
+      }
+    }
+  }
+}

@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { rmSync, writeFileSync, existsSync, mkdtempSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { applyBug, bugLines, renderResults, clearOld } from './planted-bugs.mjs';
+import { applyBug, bugLines, closestTests, outcomeOf, renderFaults, renderResults, clearOld } from './planted-bugs.mjs';
 
 test('applyBug finds and replaces uniquely, handling CRLF', () => {
   const sample = 'line 1\r\nline 2\r\nline 3\r\n';
@@ -69,4 +69,19 @@ test('a rerun starts without the old output', () => {
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
+});
+
+test('a fault is detected, missed, or inconclusive when a check could not run', () => {
+  assert.deepStrictEqual(outcomeOf({ types: { caught: false }, tests: { caught: true } }), { outcome: 'detected', by: ['tests'] });
+  assert.strictEqual(outcomeOf({ types: { caught: false }, tests: { caught: 'no tests' } }).outcome, 'missed');
+  assert.strictEqual(outcomeOf({ types: { caught: false }, behaviour: { caught: 'could not run' } }).outcome, 'inconclusive');
+  const faults = [{ id: 'a', category: 'k', bug: 'x' }, { id: 'b', category: 'k', bug: 'y' }];
+  const text = renderFaults(faults, { a: { checks: { verifier: { caught: true, reason: 'tsc: 1 | b' } } }, b: { checks: { verifier: { caught: false, reason: '' } } } }, 'abc', 'today');
+  assert.ok(text.includes('1 detected, 1 missed, 0 inconclusive, of 2'));
+  assert.ok(text.includes('| a | k | detected | tsc: 1 | x |'));
+});
+
+test('of many related test files, the ones that name the file most often are run', () => {
+  const text = { 'a.test.ts': '', 'b.test.ts': 'Issue Issue', 'c.test.ts': 'Issue', 'd.test.ts': '', 'e.test.ts': '', 'f.test.ts': 'Issue Issue Issue' };
+  assert.deepStrictEqual(closestTests(Object.keys(text), 'Issue', (f) => text[f]), ['f.test.ts', 'b.test.ts', 'c.test.ts', 'a.test.ts', 'd.test.ts']);
 });

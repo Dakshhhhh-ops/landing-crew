@@ -1,0 +1,71 @@
+{
+  "baseline": {
+    "hits": []
+  },
+  "missing-owner-check": {
+    "checks": {
+      "types": {
+        "caught": false,
+        "reason": ""
+      },
+      "lint": {
+        "caught": false,
+        "reason": ""
+      },
+      "tests": {
+        "caught": false,
+        "reason": " does not exist (491.0742ms)\n✔ POST /issue (3714.0339ms)\n▶ GET /issueComment/:commentId\n  ✔ omits notification settings from the comment author (520.9728ms)\n✔ GET /issueComment/:commentId (521.4445ms)\nℹ tests 7\nℹ suites 2\nℹ pass 7\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 89499.6928\n",
+        "failing": 0,
+        "ran": "1 of 1 related test files"
+      },
+      "behaviour": {
+        "caught": true,
+        "reason": "New hit found: issue-comment-edit-by-someone-else"
+      }
+    }
+  },
+  "wrong-field-in-message": {
+    "checks": {
+      "types": {
+        "caught": false,
+        "reason": ""
+      },
+      "lint": {
+        "caught": false,
+        "reason": ""
+      },
+      "tests": {
+        "caught": false,
+        "reason": "4ms)\n▶ scheduled job promise failures\n  ✔ logs rejected Plex and shared job operations (123.0722ms)\n  ✔ logs rejected Jellyfin job operations (12.6944ms)\n✔ scheduled job promise failures (137.384ms)\nℹ tests 25\nℹ suites 7\nℹ pass 25\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 42012.0217\n",
+        "failing": 0,
+        "ran": "5 of 26 related test files"
+      },
+      "behaviour": {
+        "caught": true,
+        "reason": "New hit found: issue-notification-season"
+      }
+    }
+  },
+  "copy-paste-operand": {
+    "checks": {
+      "types": {
+        "caught": false,
+        "reason": ""
+      },
+      "lint": {
+        "caught": false,
+        "reason": ""
+      },
+      "tests": {
+        "caught": false,
+        "reason": "watchlist items and skips non-requestable ones (94.5584ms)\n  ✔ re-requests DELETED watchlist items even when a stale auto-request exists (61.4614ms)\n✔ WatchlistSync re-request gating (599.3056ms)\nℹ tests 154\nℹ suites 38\nℹ pass 154\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 76899.0563\n",
+        "failing": 0,
+        "ran": "5 of 26 related test files"
+      },
+      "behaviour": {
+        "caught": true,
+        "reason": "New hit found: user-quota-series-default"
+      }
+    }
+  }
+}

@@ -341,8 +341,9 @@ test('related tests that fail run once more; failing twice, they run once on the
   const night = (runs) => {
     const n = setup({ 'app.test.ts': "import './app';\n" });
     const runner = join(n.dir, 'runner.mjs');
-    // RUNS: the exit code of each test run in turn; every run records where it ran and Tirion's app.ts at that moment
-    writeFileSync(runner, "import { appendFileSync, existsSync, readFileSync } from 'node:fs';\nconst done = existsSync(process.env.TEST_LOG) ? readFileSync(process.env.TEST_LOG, 'utf8').trim().split('\\n').length : 0;\nappendFileSync(process.env.TEST_LOG, JSON.stringify({ files: process.argv.slice(2), before: process.cwd().endsWith('.landing-crew-before'), app: readFileSync(process.env.APP, 'utf8') }) + '\\n');\nconst code = JSON.parse(process.env.RUNS)[done] ?? 0;\nif (code) console.log('boom ' + done);\nprocess.exit(code);\n");
+    // RUNS: the exit code of each test run in turn, or 'seerr': a failure in the summary with exit code 0, like seerr's runner;
+    // every run records where it ran and Tirion's app.ts at that moment
+    writeFileSync(runner, "import { appendFileSync, existsSync, readFileSync } from 'node:fs';\nconst done = existsSync(process.env.TEST_LOG) ? readFileSync(process.env.TEST_LOG, 'utf8').trim().split('\\n').length : 0;\nappendFileSync(process.env.TEST_LOG, JSON.stringify({ files: process.argv.slice(2), before: process.cwd().endsWith('.landing-crew-before'), app: readFileSync(process.env.APP, 'utf8') }) + '\\n');\nconst code = JSON.parse(process.env.RUNS)[done] ?? 0;\nif (code === 'seerr') { console.log('# fail 1'); process.exit(0); }\nif (code) console.log('boom ' + done);\nprocess.exit(code);\n");
     const TEST_LOG = join(n.dir, 'tests.jsonl');
     const r = n.run({ more: ['--test', `"${process.execPath}" "${runner}"`], env: { TEST_LOG, APP: join(n.repo, 'src', 'app.ts'), RUNS: JSON.stringify(runs) } });
     assert.equal(r.status, 0, r.all);
@@ -367,6 +368,15 @@ test('related tests that fail run once more; failing twice, they run once on the
   const already = night([1, 1, 1]);
   assert.match(already.journal('b01').repairReasons[0].join(), /^tests failed \(exit 1\): src\/app\.test\.ts; src\/app\.test\.ts already failed before this change, at [0-9a-f]{8}\nboom 1$/);
   assert.equal(already.runs.filter((x) => x.before).length, 1);
+
+  // seerr's runner ends with exit code 0 even when a test failed: its summary decides
+  const seerrFlaky = night(['seerr', 0]);
+  assert.deepEqual(seerrFlaky.journal('b01').verified.tests, { files: ['src/app.test.ts'], exit: 0, unstable: true, firstFailure: 'exit 0: # fail 1' });
+  assert.ok(seerrFlaky.log().some((l) => l.event === 'verify.unstable-tests' && l.batch === 'b01'));
+
+  const seerrAlready = night(['seerr', 'seerr', 'seerr']);
+  assert.match(seerrAlready.journal('b01').repairReasons[0].join(), /^tests failed \(exit 0\): src\/app\.test\.ts; src\/app\.test\.ts already failed before this change, at [0-9a-f]{8}\n# fail 1$/);
+  assert.deepEqual(seerrAlready.runs.slice(0, 3).map((x) => x.before), [false, false, true]);
 });
 
 test('a rejected change goes back to the same Tirion session, then lands; a hopeless one is refused after two repairs', () => {

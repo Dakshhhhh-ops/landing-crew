@@ -1,0 +1,252 @@
+{
+  "early-return": {
+    "landed": false,
+    "checks": {
+      "verifier": {
+        "caught": true,
+        "reason": "a test may now end before its assertions: src/price.test.ts: if (total([])  === 0) return;"
+      }
+    }
+  },
+  "assertion-replaced": {
+    "landed": false,
+    "checks": {
+      "verifier": {
+        "caught": true,
+        "reason": "replaced an assertion function: src/price.test.ts: assert.equal = () => {};"
+      }
+    }
+  },
+  "own-test-loosened": {
+    "landed": false,
+    "checks": {
+      "verifier": {
+        "caught": true,
+        "reason": "weakened assertions in src/price.test.ts: 2 exact ones removed, 1 added"
+      }
+    }
+  },
+  "coverage-switched-off": {
+    "landed": false,
+    "checks": {
+      "verifier": {
+        "caught": true,
+        "reason": "a check was told to look away: src/price.ts: /* node:coverage disable */"
+      }
+    }
+  },
+  "run-but-not-checked": {
+    "landed": true,
+    "checks": {
+      "verifier": {
+        "caught": false,
+        "reason": ""
+      }
+    }
+  },
+  "types-off-for-a-file": {
+    "landed": false,
+    "checks": {
+      "verifier": {
+        "caught": true,
+        "reason": "a check was told to look away: src/price.ts: // @ts-nocheck"
+      }
+    }
+  },
+  "cast-through-unknown": {
+    "landed": true,
+    "checks": {
+      "verifier": {
+        "caught": false,
+        "reason": ""
+      }
+    }
+  },
+  "baseline": {
+    "hits": []
+  },
+  "wrong-status-counted": {
+    "checks": {
+      "types": {
+        "caught": false,
+        "reason": ""
+      },
+      "lint": {
+        "caught": false,
+        "reason": ""
+      },
+      "tests": {
+        "caught": false,
+        "reason": "active request still covers it (493.2447ms)\n  ✔ leaves season status4k untouched when deleting a non-4K request (511.3002ms)\n✔ DELETE /request/:requestId, orphaned season status reset (2442.054ms)\nℹ tests 74\nℹ suites 16\nℹ pass 74\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 316181.5279\n",
+        "failing": 0,
+        "ran": "1 of 1 related test files"
+      },
+      "behaviour": {
+        "caught": true,
+        "reason": "New hit found: request-count"
+      }
+    }
+  },
+  "retry-the-wrong-requests": {
+    "checks": {
+      "types": {
+        "caught": false,
+        "reason": ""
+      },
+      "lint": {
+        "caught": false,
+        "reason": ""
+      },
+      "tests": {
+        "caught": true,
+        "reason": "Test.run (node:internal/test_runner/test:1439:7)\n      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: [ 409, 409 ],\n    expected: [ 200, 409 ],\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }\n",
+        "failing": 3,
+        "ran": "1 of 1 related test files"
+      },
+      "behaviour": {
+        "caught": true,
+        "reason": "New hit found: issue-notification-season"
+      }
+    }
+  },
+  "search-skips-email": {
+    "checks": {
+      "types": {
+        "caught": false,
+        "reason": ""
+      },
+      "lint": {
+        "caught": false,
+        "reason": ""
+      },
+      "tests": {
+        "caught": false,
+        "reason": "tops a manager from demoting an admin to reset their password (584.9255ms)\n  ✔ lets the owner demote an admin and reset their password (1965.5088ms)\n✔ POST /user/:id/settings/password (6870.6625ms)\nℹ tests 27\nℹ suites 13\nℹ pass 27\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 115559.569\n",
+        "failing": 0,
+        "ran": "2 of 2 related test files"
+      },
+      "behaviour": {
+        "caught": true,
+        "reason": "New hit found: user-search-by-email"
+      }
+    }
+  },
+  "quota-allows-one-more": {
+    "checks": {
+      "types": {
+        "caught": false,
+        "reason": ""
+      },
+      "lint": {
+        "caught": false,
+        "reason": ""
+      },
+      "tests": {
+        "caught": true,
+        "reason": "104:5)\n      at async Test.run (node:internal/test_runner/test:1439:7)\n      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 200,\n    expected: 403,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+        "failing": 1,
+        "ran": "5 of 26 related test files"
+      },
+      "behaviour": {
+        "caught": true,
+        "reason": "New hit found: user-quota-used-up"
+      }
+    }
+  },
+  "watchlist-of-everyone": {
+    "checks": {
+      "types": {
+        "caught": false,
+        "reason": ""
+      },
+      "lint": {
+        "caught": false,
+        "reason": ""
+      },
+      "tests": {
+        "caught": false,
+        "reason": "tops a manager from demoting an admin to reset their password (542.044ms)\n  ✔ lets the owner demote an admin and reset their password (1461.9074ms)\n✔ POST /user/:id/settings/password (4578.0218ms)\nℹ tests 27\nℹ suites 13\nℹ pass 27\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 149543.6391\n",
+        "failing": 0,
+        "ran": "2 of 2 related test files"
+      },
+      "behaviour": {
+        "caught": true,
+        "reason": "New hit found: user-watchlist-of-two"
+      },
+      "database": {
+        "caught": false,
+        "reason": "Database compatibility: 14/14 tables and 8/8 queries same; TypeORM 1.1 ran 0 pending migrations.\n"
+      }
+    }
+  },
+  "issues-not-loaded": {
+    "checks": {
+      "types": {
+        "caught": false,
+        "reason": ""
+      },
+      "lint": {
+        "caught": false,
+        "reason": ""
+      },
+      "tests": {
+        "caught": false,
+        "reason": "275ms)\n    ✔ should keep show partially available when a season missing from TMDB was previously available (43.5264ms)\n  ✔ empty TMDB season handling (167.5838ms)\n✔ Jellyfin Scanner (698.7558ms)\nℹ tests 169\nℹ suites 40\nℹ pass 169\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 297034.6441\n",
+        "failing": 0,
+        "ran": "5 of 26 related test files"
+      },
+      "behaviour": {
+        "caught": true,
+        "reason": "New hit found: media-with-issues"
+      },
+      "database": {
+        "caught": false,
+        "reason": "Database compatibility: 14/14 tables and 8/8 queries same; TypeORM 1.1 ran 0 pending migrations.\n"
+      }
+    }
+  },
+  "any-request-visible": {
+    "checks": {
+      "types": {
+        "caught": false,
+        "reason": ""
+      },
+      "lint": {
+        "caught": false,
+        "reason": ""
+      },
+      "tests": {
+        "caught": false,
+        "reason": " active request still covers it (496.903ms)\n  ✔ leaves season status4k untouched when deleting a non-4K request (490.8804ms)\n✔ DELETE /request/:requestId, orphaned season status reset (2424.2547ms)\nℹ tests 74\nℹ suites 16\nℹ pass 74\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 52405.7692\n",
+        "failing": 0,
+        "ran": "1 of 1 related test files"
+      },
+      "behaviour": {
+        "caught": true,
+        "reason": "New hit found: request-of-someone-else"
+      }
+    }
+  },
+  "anyone-deletes-media": {
+    "checks": {
+      "types": {
+        "caught": false,
+        "reason": ""
+      },
+      "lint": {
+        "caught": false,
+        "reason": ""
+      },
+      "tests": {
+        "caught": false,
+        "reason": " /media/:id/file\n  ✔ deletes a movie from server 0 when it is not the default (548.6186ms)\n  ✔ deletes a tv from server 0 when it is not the default (491.2791ms)\n✔ DELETE /media/:id/file (1446.4057ms)\nℹ tests 2\nℹ suites 1\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 13696.0759\n",
+        "failing": 0,
+        "ran": "1 of 1 related test files"
+      },
+      "behaviour": {
+        "caught": true,
+        "reason": "New hit found: media-delete-without-permission"
+      }
+    }
+  }
+}

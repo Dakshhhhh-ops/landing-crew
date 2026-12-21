@@ -38,7 +38,7 @@
 // Env: TIRION_CMD (default "tirion"; "|" separates a program from its leading args),
 //      LANDING_CREW_SPEND_FILE (default ~/.landing-crew-spend.json), SKEPTIC_CMD (default node crew/behaviour/skeptic.mjs)
 import { spawnSync } from 'node:child_process';
-import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, parse, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -60,6 +60,7 @@ import {
 } from '@future-agi/omega-core';
 import { addedLines, changedLineCoverage, currentRecords } from './coverage.mjs';
 import { renderComic } from './comic.mjs';
+import { downgrades, guardReasons, onlyLoaded, proofVerdict, testsFailed } from './guards.mjs';
 import { runLimited, stoppedNote } from './limit.mjs';
 import { Mailbox } from './handoffs.mjs';
 import { alive, takeLock } from './lock.mjs';
@@ -152,6 +153,7 @@ export const testEnv = (cfg, nodeOptions = process.env.NODE_OPTIONS ?? '') => cf
 const withoutSecrets = () => Object.fromEntries(Object.entries(process.env).filter(([k]) => !/(_API_KEY|_TOKEN|_WEBHOOK_URL)$/.test(k)));
 // A hung test must not hang the night: seerr's whole suite takes minutes, so nothing honest needs this long.
 const COMMAND_LIMIT = 45 * 60_000;
+const PROOF_LIMIT = 10 * 60_000;
 // Through crew/limit.mjs, so a stop at the limit ends what the command started too, not only its shell.
 export const sh = (cmd, cwd, limit = COMMAND_LIMIT, env = {}) => {
   const r = spawnSync(process.execPath, [join(HERE, 'limit.mjs'), String(limit), cmd], { cwd, env: { ...withoutSecrets(), ...env }, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
@@ -610,9 +612,9 @@ const repairPrompt = (cfg, reasons, batch) => [
 async function testsTwiceIfFailed(cfg, batchId, files, cmd, env) {
   const run = () => shFor(cfg)(cmd, cfg.repo, cfg.testLimit, env);
   const first = await run();
-  if (first.code === 0) return first;
+  if (!testsFailed(first)) return first;
   const again = await run();
-  if (again.code !== 0 || first.stopped) return again;
+  if (testsFailed(again) || first.stopped) return again;
   log(cfg, 'verify.unstable-tests', { batch: batchId, files });
   return { ...again, unstable: { unstable: true, firstFailure: `exit ${first.code}: ${first.all.trim().slice(-1500)}` } };
 }
@@ -621,14 +623,48 @@ async function testsTwiceIfFailed(cfg, batchId, files, cmd, env) {
 // Tirion's change in the working tree is never touched, so a kill at any moment cannot lose it or leave the old code in place.
 async function failedBefore(cfg, sha, files) {
   const before = beforeOf(cfg);
-  try { laneAt(cfg, sha, before); } catch (error) { return `; could not run them on the code from before this change: ${error.message}`; }
+  try { worktreeAt(cfg, before, sha); } catch (error) { return `; could not run them on the code from before this change: ${error.message}`; }
   const there = new Set(list(cfg, `ls-tree -r --name-only ${sha}`));
   const old = files.filter((f) => there.has(f)); // test files the batch made are not there
   if (!old.length) return '';
   const t = await shFor(cfg)(`${cfg.testCmd} ${old.map((f) => `"${f}"`).join(' ')}`, before.repo, cfg.testLimit, testEnv(cfg));
   rollback(before); // in case the tests rewrote a tracked file
   if (t.stopped) return `; on the code from before this change, at ${sha.slice(0, 8)}, they did not finish in time`;
-  return t.code === 0 ? '' : `; ${old.join(', ')} already failed before this change, at ${sha.slice(0, 8)}`;
+  return testsFailed(t) ? `; ${old.join(', ')} already failed before this change, at ${sha.slice(0, 8)}` : '';
+}
+
+// The git tree a commit of these files would have, made in an index of its own.
+function treeOf(cfg, files) {
+  const env = { GIT_INDEX_FILE: join(cfg.runDir, 'check.index') };
+  rmSync(env.GIT_INDEX_FILE, { force: true });
+  sh('git read-tree HEAD', cfg.repo, COMMAND_LIMIT, env);
+  if (files.length) sh(`git add -- ${files.map((f) => `"${f}"`).join(' ')}`, cfg.repo, COMMAND_LIMIT, env);
+  return sh('git write-tree', cfg.repo, COMMAND_LIMIT, env).out.trim();
+}
+
+function packageReasons(cfg, file) {
+  const before = git(cfg, `show "HEAD:${file}"`);
+  if (before.code !== 0 || !existsSync(join(cfg.repo, file))) return [];
+  try { return downgrades(before.out, readFileSync(join(cfg.repo, file), 'utf8')); } catch (error) { return [`cannot read ${file}: ${error.message}`]; }
+}
+
+// Do the batch's new or changed tests fail without its product change? They run in a worktree of their own (<repo>.landing-crew-proof)
+// on the code from before the batch, so a kill can never leave the checked files half undone. A warning, never a refusal.
+async function provesFix(cfg, changed, before) {
+  const tests = changed.filter((f) => /\.(test|spec)\.tsx?$/.test(f) && existsSync(join(cfg.repo, f)));
+  if (!tests.length) return 'not feasible: the batch changed no test';
+  if (changed.every(isTest)) return 'not feasible: the batch changed only tests';
+  const old = new Proxy(cfg, { get: (night, key) => (key === 'repo' ? `${night.repo}.landing-crew-proof` : night[key]) });
+  try {
+    worktreeAt(cfg, old, git(cfg, `rev-parse ${before}`).out.trim());
+    for (const f of tests) {
+      mkdirSync(dirname(join(old.repo, f)), { recursive: true });
+      copyFileSync(join(cfg.repo, f), join(old.repo, f));
+    }
+    return proofVerdict(await shFor(cfg)(`${cfg.testCmd} ${tests.map((f) => `"${f}"`).join(' ')}`, old.repo, PROOF_LIMIT, testEnv(cfg)));
+  } catch (error) {
+    return `not feasible: ${error.message}`;
+  }
 }
 
 async function check(cfg, batchId, deliveryId, { repairing }) {
@@ -646,6 +682,7 @@ async function check(cfg, batchId, deliveryId, { repairing }) {
   const changed = changedFiles(cfg);
   for (const f of newFiles(cfg)) git(cfg, `add -N -- "${f}"`); // so a new file shows up in the diffs below
   const diff = git(cfg, 'diff HEAD -U0').out;
+  const tree = treeOf(cfg, changed); // what is judged from here on; the Lander compares its commit with it
   for (const f of changed.filter((x) => isTest(x) && !batch.files.includes(x))) {
     // a longer import list shows up as a removed line; that is not a removed test
     // in a gate repair, tests this batch added itself may still change
@@ -660,6 +697,8 @@ async function check(cfg, batchId, deliveryId, { repairing }) {
   for (const line of diff.split('\n')) {
     if (line.startsWith('+') && !line.startsWith('+++') && GUARD.test(line)) reasons.push(`diff guard: ${line.slice(1).trim().slice(0, 120)}`);
   }
+
+  reasons.push(...guardReasons(diff, batch.files), ...changed.filter((f) => /(^|\/)package\.json$/.test(f)).flatMap((f) => packageReasons(cfg, f)));
 
   const tsc = await shFor(cfg)(cfg.tscCmd, cfg.repo);
   let tscErrors = (tsc.all.match(/error TS\d+/g) ?? []).length;
@@ -694,6 +733,8 @@ async function check(cfg, batchId, deliveryId, { repairing }) {
   }
 
   let tests = null;
+  let proof;
+  const warnings = [];
   if (cfg.testCmd && !reasons.length) { // an already failed batch is not worth minutes of tests
     try {
       const testFiles = relatedTests(cfg, changed);
@@ -703,8 +744,12 @@ async function check(cfg, batchId, deliveryId, { repairing }) {
         // without source maps, Node reports coverage of TypeScript on the line numbers of the compiled JavaScript
         const maps = cfg.coverage ? { NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ''} --enable-source-maps`.trim() } : {};
         const t = await testsTwiceIfFailed(cfg, batchId, testFiles, `${cfg.testCmd}${coverage} ${testFiles.map((f) => `"${f}"`).join(' ')}`, { ...maps, ...testEnv(cfg, maps.NODE_OPTIONS) });
-        tests = { files: testFiles, exit: t.code, ...t.unstable };
-        if (t.code === 0 && cfg.coverage && cfg.coverageJudge !== 'sonarqube') {
+        const failed = testsFailed(t); // a stop at the limit counts here too, so it gets no coverage or proof
+        tests = { files: testFiles, exit: failed ? t.code || 1 : 0, ...t.unstable };
+        if (!failed && cfg.coverage && existsSync(lcov)) {
+          for (const f of onlyLoaded(readFileSync(lcov, 'utf8'), changed.filter((x) => !isTest(x)))) warnings.push(`${f}: no test calls a function in it; line hits may only come from loading the module`);
+        }
+        if (!failed && cfg.coverage && cfg.coverageJudge !== 'sonarqube') {
           // SonarQube asks for 80% on new code, so find untested changes now and not after they are committed
           const covered = changedLineCoverage(diff, currentRecords(readFileSync(lcov, 'utf8'), (f) => !isTest(f)));
           tests.changedLines = covered;
@@ -712,10 +757,11 @@ async function check(cfg, batchId, deliveryId, { repairing }) {
             reasons.push(`no test runs these changed lines: ${covered.uncovered.join(', ')}. Add tests that run them and check the result, in ${besideTests([...new Set(covered.uncovered.map((x) => x.replace(/:\d+$/, '')))]).join(' and ')} (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: ${cfg.testCmd} <test file>`);
           }
         }
+        if (!failed && !reasons.length) proof = await provesFix(cfg, changed, repairing ? j.baseSha : 'HEAD');
         if (t.stopped) {
           tests.unfinished = true;
           reasons.push(`tests did not finish: stopped twice after ${Math.round(cfg.testLimit / 1000)} s: ${testFiles.join(', ')}. This says nothing about the change; the machine may have been too busy`);
-        } else if (t.code !== 0) reasons.push(`tests failed (exit ${t.code}): ${testFiles.join(', ')}${await failedBefore(cfg, repairing ? j.baseSha : headSha(cfg), testFiles)}\n${t.all.trim().slice(-1500)}`.trim());
+        } else if (failed) reasons.push(`tests failed (exit ${t.code}): ${testFiles.join(', ')}${await failedBefore(cfg, repairing ? j.baseSha : headSha(cfg), testFiles)}\n${t.all.trim().slice(-1500)}`.trim());
       } else {
         tests = { files: [], exit: null, reason: 'no related tests' };
         log(cfg, 'verify.not-tested', { batch: batchId, reason: tests.reason });
@@ -725,8 +771,8 @@ async function check(cfg, batchId, deliveryId, { repairing }) {
     }
   }
 
-  const verified = { ok: reasons.length === 0, reasons, tscErrors, deprecatedLeft: left, tests };
-  log(cfg, verified.ok ? 'verify.pass' : 'verify.fail', { batch: batchId, reasons });
+  const verified = { ok: reasons.length === 0, reasons, tscErrors, deprecatedLeft: left, tests, warnings, proof, tree, files: changed };
+  log(cfg, verified.ok ? 'verify.pass' : 'verify.fail', { batch: batchId, reasons, ...(warnings.length && { warnings }), ...(proof && { proof }) });
   j.checked = { id: deliveryId, result: verified };
   if (!repairing) j.verified = verified;
   else if (tests?.unstable) (j.unstableRepairs ??= []).push({ files: tests.files, firstFailure: tests.firstFailure }); // a later repair's check replaces j.checked
@@ -747,12 +793,20 @@ export function lander(cfg, batchId, work, d) {
 // The delivery that asked for a commit is named in it, so a kill between the commit and the journal cannot make a second one.
 const handoffMark = (d) => `Landing-Crew-Handoff: ${d.id}`;
 const alreadyCommitted = (cfg, d) => git(cfg, 'log -1 --format=%B').out.split('\n').some((l) => l.trim() === handoffMark(d));
+// The repo's own commit hook may reformat files after the check. Then the commit is not what was checked, and the report says so.
+function notAsChecked(cfg, j) {
+  const { tree } = j.checked?.result ?? {};
+  if (!tree || git(cfg, 'log -1 --format=%T').out.trim() === tree) return {};
+  const differs = list(cfg, `diff --name-only ${tree} HEAD`);
+  log(cfg, 'land.differs-from-checked', { batch: j.id, files: differs });
+  return { differs };
+}
 const headSha = (cfg) => git(cfg, 'rev-parse HEAD').out.trim();
 
 function commitChange(cfg, batchId, d, lines) {
   if (alreadyCommitted(cfg, d)) return headSha(cfg);
-  // all inside the batch's scope, or it would not be verified
-  git(cfg, `add -- ${changedFiles(cfg).map((f) => `"${f}"`).join(' ')}`);
+  // all inside the batch's scope, or it would not be verified; a file that a check left behind is not part of it
+  git(cfg, `add -- ${(readJournal(cfg, batchId).checked?.result.files ?? changedFiles(cfg)).map((f) => `"${f}"`).join(' ')}`);
   const msgFile = join(cfg.runDir, 'batches', `${batchId}.msg`);
   writeFileSync(msgFile, [...lines, `Landing-Crew-Batch: ${cfg.night}/${batchId}`, handoffMark(d)].join('\n'));
   const c = git(cfg, `commit -q -F "${msgFile}"`);
@@ -764,6 +818,7 @@ function landRepair(cfg, batchId, j, d) {
   const round = (j.gateHistory ?? []).length;
   j.landed.sha = commitChange(cfg, batchId, d, [`refactor(${cfg.pkg}): fix scan findings in ${batchId}, round ${round}`, '', `Tirion-Session: ${j.sessionId ?? 'unknown'}`]);
   j.verified = j.checked.result;
+  Object.assign(j.landed, { differs: undefined }, notAsChecked(cfg, j));
   saveJournal(cfg, j);
   log(cfg, 'land.committed', { batch: batchId, ...j.landed, repair: round });
   return { to: 'gate', text: `repair commit ${j.landed.sha.slice(0, 8)}`, sha: j.landed.sha, session: j.sessionId };
@@ -782,7 +837,7 @@ function land(cfg, batchId, j, d) {
       '',
       `Tirion-Session: ${j.sessionId ?? 'unknown'}`,
     ]);
-    j.landed = { status: 'committed', sha };
+    j.landed = { status: 'committed', sha, ...notAsChecked(cfg, j) };
   } else {
     // refused or deferred: put the files back exactly as they were
     rollback(cfg);
@@ -915,7 +970,8 @@ export function fullTests(cfg) {
   else {
     log(cfg, 'tests.full.started', { head });
     const t = sh(cfg.testCmd, cfg.repo, COMMAND_LIMIT, testEnv(cfg));
-    result = { status: t.code === 0 ? 'passed' : 'failed', head, exit: t.code, ...(t.code === 0 ? {} : { output: tail(t) }) };
+    const failed = testsFailed(t);
+    result = { status: failed ? 'failed' : 'passed', head, exit: failed ? t.code || 1 : 0, ...(!failed ? {} : { output: tail(t) }) };
     rollback(cfg); // in case the tests rewrote a tracked file
   }
   writeJsonAtomic(fullTestsPath(cfg), result);
@@ -1049,8 +1105,9 @@ const laneOf = (cfg) => (cfg.lane ??= new Proxy(cfg, { get: (night, key) => (key
 // The same for the code from before a batch, where the Verifier runs tests that failed twice: separate, as the lane may be busy.
 const beforeOf = (cfg) => (cfg.before ??= new Proxy(cfg, { get: (night, key) => (key === 'repo' ? `${night.repo}.landing-crew-before` : night[key]) }));
 
-// Put the lane (or another worktree) on a commit of the real branch, with nothing of an earlier batch left in it.
-function laneAt(cfg, sha, lane = laneOf(cfg)) {
+// Put the lane (or another worktree: before, proof) on a commit of the real branch, with nothing of an earlier batch left in it.
+const laneAt = (cfg, sha) => worktreeAt(cfg, laneOf(cfg), sha);
+function worktreeAt(cfg, lane, sha) {
   if (!existsSync(join(lane.repo, '.git'))) {
     git(cfg, 'worktree prune');
     const r = git(cfg, `worktree add -q --detach "${lane.repo}" ${sha}`);

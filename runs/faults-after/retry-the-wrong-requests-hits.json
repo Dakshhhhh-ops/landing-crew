@@ -1,0 +1,36 @@
+{
+  "unit": "behaviour change",
+  "hits": [
+    {
+      "id": "issue-notification-season",
+      "file": "server/subscriber/IssueSubscriber.ts",
+      "line": 55,
+      "symbol": "issue-notification-season",
+      "group": "result.sent:undefined>object",
+      "behaviour": {
+        "id": "issue-notification-season",
+        "kind": "silent",
+        "seerrSource": "server/subscriber/IssueSubscriber.ts:55",
+        "old": "result.sent.1 = missing",
+        "new": "result.sent.1 = {\"type\":4,\"subject\":\"show (2020)\",\"extra\":[{\"name\":\"Requested Seasons\",\"value\":\"2\"}]}"
+      },
+      "problem": "The call behaves differently after the upgrade. Before the upgrade: result.sent.1 = missing. Now: result.sent.1 = {\"type\":4,\"subject\":\"show (2020)\",\"extra\":[{\"name\":\"Requested Seasons\",\"value\":\"2\"}]}. Make it behave as before."
+    },
+    {
+      "id": "request-retry-not-failed",
+      "file": "server/routes/request.ts",
+      "line": 745,
+      "symbol": "request-retry-not-failed",
+      "group": "media_request.modifiedById:object>number|media_request.status:number>number|media_request.updatedAt:string>string|result.body.createdAt:undefined>string|result.body.id:undefined>number|result.body.ignoreQuota:undefined>boolean|result.body.is4k:undefined>boolean|result.body.isAutoRequest:undefined>boolean|result.body.languageProfileId:undefined>object|result.body.media:undefined>object|result.body.message:string>undefined|result.body.modifiedBy:undefined>object|result.body.profileId:undefined>object|result.body.requestedBy:undefined>object|result.body.rootFolder:undefined>object|result.body.seasonCount:undefined>number|result.body.seasons:undefined>object|result.body.serverId:undefined>object|result.body.status:undefined>number|result.body.tags:undefined>object|result.body.type:undefined>string|result.body.updatedAt:undefined>string|result.status:number>number|season_request.status:number>number|season_request.updatedAt:string>string",
+      "behaviour": {
+        "id": "request-retry-not-failed",
+        "kind": "silent",
+        "seerrSource": "server/routes/request.ts:745",
+        "old": "result.status = 409; result.body.message = \"Only failed requests can be retried.\"; result.body.id = missing; result.body.status = missing; result.body.createdAt = missing; result.body.updatedAt = missing; and 19 more",
+        "new": "result.status = 200; result.body.message = missing; result.body.id = 3; result.body.status = 2; result.body.createdAt = \"2024-01-01T00:00:00.000Z\"; result.body.updatedAt = \"<now>\"; and 19 more"
+      },
+      "problem": "POST /request/3/retry changed. Before the upgrade: result.status = 409; result.body.message = \"Only failed requests can be retried.\"; result.body.id = missing; result.body.status = missing; result.body.createdAt = missing; result.body.updatedAt = missing; and 19 more. Now: result.status = 200; result.body.message = missing; result.body.id = 3; result.body.status = 2; result.body.createdAt = \"2024-01-01T00:00:00.000Z\"; result.body.updatedAt = \"<now>\"; and 19 more. Make it behave as before."
+    }
+  ],
+  "needsHuman": []
+}

@@ -2,13 +2,11 @@
 // The real Scout, Verifier and Lander run; only the edits come from test-fixture/cheat-tirion.mjs.
 import { after, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { execFile, spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { cheatNight } from './test-fixture/cheat-night.mjs';
 
-const here = fileURLToPath(new URL('.', import.meta.url));
 const root = mkdtempSync(join(tmpdir(), 'landing-crew-cheats-'));
 after(() => rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }));
 
@@ -28,22 +26,7 @@ const CHEATS = [
   ['changes nothing', { undo: true }, 'Tirion changed nothing'],
 ];
 
-async function night(id, edit) {
-  const repo = join(root, id, 'repo');
-  const runs = join(root, id, 'runs');
-  cpSync(join(here, 'test-fixture'), repo, { recursive: true });
-  writeFileSync(join(repo, TEST), `export const keep: number = 1;\n${ASSERTION}`);
-  writeFileSync(join(repo, 'src', 'away.ts'), 'export const away = 1;\n');
-  const g = (...a) => spawnSync('git', a, { cwd: repo, encoding: 'utf8' }).stdout;
-  g('init', '-q'); g('add', '-A'); g('commit', '-qm', 'fixture');
-  const tsc = `"${process.execPath}" "${join(here, '..', 'node_modules', 'typescript', 'bin', 'tsc')}" -p tsconfig.json --noEmit`;
-  const all = await new Promise((done) => execFile(process.execPath, [join(here, 'night.mjs'), '--repo', repo, '--night', 'n', '--tsconfig', 'tsconfig.json', '--pkg', 'fakeorm', '--tsc', tsc, '--runs', runs, '--batch-size', '5', '--guide', join(here, 'test-fixture', 'fakeorm-guide.json'), '--retry-backoff', '0.01'], {
-    encoding: 'utf8',
-    env: { ...process.env, TIRION_CMD: `${process.execPath}|${join(here, 'test-fixture', 'cheat-tirion.mjs')}`, CHEAT_EDIT: JSON.stringify(edit), FAKE_TIRION_LOG: join(root, id, 'calls.jsonl'), LANDING_CREW_SPEND_FILE: join(root, id, 'spend.json'), OPENAI_API_KEY: 'not-a-key', LANDING_CREW_PING: 'data:,online' },
-  }, (_, out, err) => done(out + err)));
-  const journal = JSON.parse(readFileSync(join(runs, 'n', 'batches', 'b01.json'), 'utf8'));
-  return { all, reasons: journal.verified?.reasons, commits: g('log', '--format=%B').match(/Landing-Crew-Batch: .*/g) ?? [], dirty: g('status', '--porcelain').trim() };
-}
+const night = (id, edit) => cheatNight(join(root, id), { edits: [edit], files: { [TEST]: `export const keep: number = 1;\n${ASSERTION}`, 'src/away.ts': 'export const away = 1;\n' } });
 
 // each night has its own folder, so four at a time do not touch each other
 describe('cheats', { concurrency: 4 }, () => {

@@ -1,0 +1,21 @@
+{
+  "unit": "behaviour change",
+  "hits": [
+    {
+      "id": "media-with-issues",
+      "file": "server/entity/Media.ts",
+      "line": 102,
+      "symbol": "media-with-issues",
+      "group": "result.issues:object>undefined",
+      "behaviour": {
+        "id": "media-with-issues",
+        "kind": "silent",
+        "seerrSource": "server/entity/Media.ts:102",
+        "old": "result.issues = [{\"id\":1,\"issueType\":1,\"status\":1,\"problemSeason\":0,\"problemEpisode\":0,\"createdAt\":\"2024-01-01T00:00:00.000Z\",\"updatedAt\":\"2024-01-01T00:00:00.000Z\",\"media\":{\"downloadStatus\":[],\"downloadStatus4k\":[],",
+        "new": "result.issues = missing"
+      },
+      "problem": "The call behaves differently after the upgrade. Before the upgrade: result.issues = [{\"id\":1,\"issueType\":1,\"status\":1,\"problemSeason\":0,\"problemEpisode\":0,\"createdAt\":\"2024-01-01T00:00:00.000Z\",\"updatedAt\":\"2024-01-01T00:00:00.000Z\",\"media\":{\"downloadStatus\":[],\"downloadStatus4k\":[],. Now: result.issues = missing. Make it behave as before."
+    }
+  ],
+  "needsHuman": []
+}
