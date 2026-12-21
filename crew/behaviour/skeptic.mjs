@@ -25,6 +25,9 @@ export function readProposals(text) {
   return { proposals, refused: all.length - proposals.length };
 }
 
+// An attempt the app already refused before the change, and still refuses, tested nothing behind that refusal.
+export const refusedBefore = (answer) => !answer.error && answer.result.every((r) => r.status >= 400);
+
 // Smallest counterexample first: fewest requests, then shortest.
 export function counterexamples(proposals, before, after) {
   return proposals.map((p) => {
@@ -37,11 +40,12 @@ export function counterexamples(proposals, before, after) {
 
 const question = (diff, seed) => `You are the Skeptic. Another agent changed the code of a web API and says that it still behaves as before. Try to prove that wrong.
 
-Do not edit any file and do not run any command. You may read files. Answer with a JSON list only, at most ${MAX} entries:
+Do not edit any file and do not run any command. You may read files. Answer with a JSON list only, 8 to ${MAX} entries that try different things:
 [{"why": "<what could be different>", "requests": [{"method": "POST", "url": "/issue/1/comment", "body": {}, "user": 2}]}]
 
 - Each entry is one attempt on a fresh database: 1 to 3 requests, sent in order. Fewer is better.
 - url starts after /api/v1. user is who sends it: 1 is the admin, 2 and 3 are normal users. Leave body out when there is none.
+- Users 2 and 3 are allowed very little. When a route needs a permission, let the admin give it first: POST /user/3/settings/permissions with {"permissions": <number>}; the numbers are in server/lib/permissions.ts. Read the changed route to see which one it needs.
 - Aim at the changed lines: wrong or missing input, somebody who may not do this, empty and duplicate rows, paging, deleted parents. A request that also failed before the change is no proof.
 
 The database is filled like this before every attempt:
@@ -90,8 +94,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     writeFileSync(list, JSON.stringify(proposals));
     const [old, now] = await Promise.all([answers('production', before, list, tmp), answers('worktree', after, list, tmp)]);
     const found = counterexamples(proposals, old, now);
-    writeFileSync(out, JSON.stringify({ session: asked.session, model: asked.model, tried: proposals.length, refused, counterexamples: found, proposals }, null, 2));
-    console.log(`${proposals.length} attempts, ${found.length} answered differently -> ${out}`);
+    const refusedAlready = proposals.filter((p) => refusedBefore(old[p.id]) && !found.some((f) => f.id === p.id)).length;
+    writeFileSync(out, JSON.stringify({ session: asked.session, model: asked.model, tried: proposals.length, refusedBefore: refusedAlready, refused, counterexamples: found, proposals }, null, 2));
+    console.log(`${proposals.length} attempts, ${found.length} answered differently, ${refusedAlready} were refused before the change too -> ${out}`);
     for (const c of found) console.log(`${c.requests.map((r) => `${r.method} ${r.url} (user ${r.user})`).join(', then ')}\n  before: ${c.before}\n  after:  ${c.after}`);
   } finally { rmSync(tmp, { recursive: true, force: true, maxRetries: 5 }); }
 }

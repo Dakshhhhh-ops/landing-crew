@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { counterexamples, readProposals } from './skeptic.mjs';
+import { counterexamples, readProposals, refusedBefore } from './skeptic.mjs';
 
 const get = (url, more) => ({ method: 'GET', url, ...more });
 
@@ -29,4 +29,9 @@ test('the answers decide, not the Skeptic, and the smallest proof comes first', 
   const found = counterexamples(proposals, { long: answer(200), claimed: answer(200), short: answer(403) }, { long: answer(500), claimed: answer(200), short: answer(200) });
   assert.deepEqual(found.map((f) => f.id), ['short', 'long']);
   assert.deepEqual([found[0].before, found[0].after], ['result.0.status = 403', 'result.0.status = 200']);
+});
+
+test('an attempt that was refused all along is counted as such', () => {
+  assert.equal(refusedBefore({ result: [{ status: 403 }, { status: 404 }] }), true);
+  assert.equal(refusedBefore({ result: [{ status: 204 }, { status: 403 }] }), false);
 });
