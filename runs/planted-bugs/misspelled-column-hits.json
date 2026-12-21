@@ -1,0 +1,21 @@
+{
+  "unit": "behaviour change",
+  "hits": [
+    {
+      "id": "media-list",
+      "file": "server/routes/media.ts",
+      "line": 78,
+      "symbol": "media-list",
+      "group": "result.body.message:undefined>string|result.body.pageInfo:object>undefined|result.body.results:object>undefined|result.status:number>number",
+      "behaviour": {
+        "id": "media-list",
+        "kind": "loud",
+        "seerrSource": "server/routes/media.ts:78",
+        "old": "result.status = 200; result.body.pageInfo = {\"pages\":1,\"pageSize\":5,\"results\":2,\"page\":1}; result.body.results = [{\"downloadStatus\":[],\"downloadStatus4k\":[],\"id\":5,\"mediaType\":\"tv\",\"tmdbId\":105,\"tvdbId\":null,\"imdbId\":null,\"status\":4,\"status4k\":1,\"createdAt\":\"2024-01-01T00:00:00.000Z\",\"updatedAt\":\"2024-01-01T00:0; result.body.message = missing",
+        "new": "result.status = 500; result.body.pageInfo = missing; result.body.results = missing; result.body.message = \"Property \\\"mediaAdded\\\" was not found in \\\"Media\\\". Make sure your query is correct.\""
+      },
+      "problem": "GET /media?filter=allavailable&sort=mediaAdded&take=5 changed. Before the upgrade: result.status = 200; result.body.pageInfo = {\"pages\":1,\"pageSize\":5,\"results\":2,\"page\":1}; result.body.results = [{\"downloadStatus\":[],\"downloadStatus4k\":[],\"id\":5,\"mediaType\":\"tv\",\"tmdbId\":105,\"tvdbId\":null,\"imdbId\":null,\"status\":4,\"status4k\":1,\"createdAt\":\"2024-01-01T00:00:00.000Z\",\"updatedAt\":\"2024-01-01T00:0; result.body.message = missing. Now: result.status = 500; result.body.pageInfo = missing; result.body.results = missing; result.body.message = \"Property \\\"mediaAdded\\\" was not found in \\\"Media\\\". Make sure your query is correct.\". Make it behave as before."
+    }
+  ],
+  "needsHuman": []
+}

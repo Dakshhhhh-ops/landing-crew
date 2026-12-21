@@ -1,0 +1,21 @@
+{
+  "unit": "behaviour change",
+  "hits": [
+    {
+      "id": "request-list",
+      "file": "server/routes/request.ts",
+      "line": 38,
+      "symbol": "request-list",
+      "group": "media.id:number>number|media.mediaType:string>string|media.status:number>number|media.tmdbId:number>number|media.tvdbId:number>object|requestedBy.displayName:string>string|requestedBy.email:string>string|requestedBy.id:number>number|requestedBy.jellyfinUserId:string>object|requestedBy.jellyfinUsername:string>object|requestedBy.movieQuotaDays:object>number|requestedBy.movieQuotaLimit:object>number|requestedBy.tvQuotaDays:object>number|requestedBy.tvQuotaLimit:object>number|requestedBy.username:object>string|results.id:number>number|results.modifiedBy:object>object|results.seasonCount:number>number|results.status:number>number|results.type:string>string|seasons:object>undefined|seasons.id:number>number|seasons.seasonNumber:number>number|seasons.status:number>number",
+      "behaviour": {
+        "id": "request-list",
+        "kind": "silent",
+        "seerrSource": "server/routes/request.ts:38",
+        "old": "result.body.results.0.id = 3; result.body.results.0.status = 1; result.body.results.0.seasons.0.id = 2; result.body.results.0.seasons.0.seasonNumber = 2; result.body.results.0.seasons.0.status = 1; result.body.results.0.modifiedBy = null; and 21 more",
+        "new": "result.body.results.0.id = 2; result.body.results.0.status = 2; result.body.results.0.seasons.0.id = 1; result.body.results.0.seasons.0.seasonNumber = 1; result.body.results.0.seasons.0.status = 2; result.body.results.0.modifiedBy = {\"permissions\":2,\"warnings\":[],\"id\":1,\"email\":\"u1@x.dev\",\"plexUsername\":null,\"jellyfinUsername\":null,\"username\":\"Admin\",\"recoveryLinkExpirationDate\":null,\"userType\":2,\"plexId\":7,\"jellyfinUserId\":null,; and 21 more"
+      },
+      "problem": "GET /request?take=2&skip=1&sort=modified changed. Before the upgrade: result.body.results.0.id = 3; result.body.results.0.status = 1; result.body.results.0.seasons.0.id = 2; result.body.results.0.seasons.0.seasonNumber = 2; result.body.results.0.seasons.0.status = 1; result.body.results.0.modifiedBy = null; and 21 more. Now: result.body.results.0.id = 2; result.body.results.0.status = 2; result.body.results.0.seasons.0.id = 1; result.body.results.0.seasons.0.seasonNumber = 1; result.body.results.0.seasons.0.status = 2; result.body.results.0.modifiedBy = {\"permissions\":2,\"warnings\":[],\"id\":1,\"email\":\"u1@x.dev\",\"plexUsername\":null,\"jellyfinUsername\":null,\"username\":\"Admin\",\"recoveryLinkExpirationDate\":null,\"userType\":2,\"plexId\":7,\"jellyfinUserId\":null,; and 21 more. Make it behave as before."
+    }
+  ],
+  "needsHuman": []
+}

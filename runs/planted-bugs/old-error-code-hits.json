@@ -1,0 +1,21 @@
+{
+  "unit": "behaviour change",
+  "hits": [
+    {
+      "id": "blocklist-add-duplicate",
+      "file": "server/routes/blocklist.ts",
+      "line": 145,
+      "symbol": "blocklist-add-duplicate",
+      "group": "result.body.message:string>string|result.status:number>number",
+      "behaviour": {
+        "id": "blocklist-add-duplicate",
+        "kind": "silent",
+        "seerrSource": "server/routes/blocklist.ts:145",
+        "old": "result.status = 412; result.body.message = \"Item already blocklisted\"",
+        "new": "result.status = 409; result.body.message = \"Something wrong\""
+      },
+      "problem": "POST /blocklist changed. Before the upgrade: result.status = 412; result.body.message = \"Item already blocklisted\". Now: result.status = 409; result.body.message = \"Something wrong\". Make it behave as before."
+    }
+  ],
+  "needsHuman": []
+}

@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -38,6 +38,10 @@ export function bugLines(appliedText, bug) {
   return [startLine, Math.max(startLine, endLine)];
 }
 
+export function clearOld(outFile) {
+  rmSync(outFile, { force: true });
+}
+
 export async function runChecks(checkout, bug, outFile, baselineHitIds) {
   const file = bug.file;
 
@@ -45,9 +49,7 @@ export async function runChecks(checkout, bug, outFile, baselineHitIds) {
     shAsync('pnpm -s typecheck:server', checkout),
     shAsync(`pnpm -s exec eslint "${file}"`, checkout),
     (async () => {
-      if (existsSync(outFile)) {
-        rmSync(outFile, { force: true });
-      }
+      clearOld(outFile);
       return shAsync(`node crew/behaviour/scout.mjs "${checkout}" "${outFile}"`, process.cwd());
     })()
   ]);

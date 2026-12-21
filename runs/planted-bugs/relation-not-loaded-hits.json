@@ -1,0 +1,111 @@
+{
+  "unit": "behaviour change",
+  "hits": [
+    {
+      "id": "request-get",
+      "file": "server/routes/request.ts",
+      "line": 442,
+      "symbol": "request-get",
+      "group": "result.body.seasons:object>undefined",
+      "behaviour": {
+        "id": "request-get",
+        "kind": "silent",
+        "seerrSource": "server/routes/request.ts:442",
+        "old": "result.body.seasons = [{\"id\":1,\"seasonNumber\":1,\"status\":2,\"createdAt\":\"2024-01-01T00:00:00.000Z\",\"updatedAt\":\"2024-01-01T00:00:00.000Z\"}]",
+        "new": "result.body.seasons = missing"
+      },
+      "problem": "GET /request/2 changed. Before the upgrade: result.body.seasons = [{\"id\":1,\"seasonNumber\":1,\"status\":2,\"createdAt\":\"2024-01-01T00:00:00.000Z\",\"updatedAt\":\"2024-01-01T00:00:00.000Z\"}]. Now: result.body.seasons = missing. Make it behave as before."
+    },
+    {
+      "id": "request-delete",
+      "file": "server/routes/request.ts",
+      "line": 741,
+      "symbol": "request-delete",
+      "group": "media_request.id:number>number|media_request.mediaId:number>number|media_request.status:number>number|media_request.type:string>string|result.body:string>object|result.status:number>number|season.status:number>number|season.updatedAt:string>string|state.media_request:undefined>object|state.season_request:undefined>object",
+      "behaviour": {
+        "id": "request-delete",
+        "kind": "silent",
+        "seerrSource": "server/routes/request.ts:741",
+        "old": "result.status = 204; result.body = \"\"; state.media_request.2.id = 4; state.media_request.2.status = 5; state.media_request.2.type = \"movie\"; state.media_request.2.mediaId = 3; and 4 more",
+        "new": "result.status = 404; result.body = {\"message\":\"Request not found.\"}; state.media_request.2.id = 3; state.media_request.2.status = 1; state.media_request.2.type = \"tv\"; state.media_request.2.mediaId = 2; and 4 more"
+      },
+      "problem": "DELETE /request/3 changed. Before the upgrade: result.status = 204; result.body = \"\"; state.media_request.2.id = 4; state.media_request.2.status = 5; state.media_request.2.type = \"movie\"; state.media_request.2.mediaId = 3; and 4 more. Now: result.status = 404; result.body = {\"message\":\"Request not found.\"}; state.media_request.2.id = 3; state.media_request.2.status = 1; state.media_request.2.type = \"tv\"; state.media_request.2.mediaId = 2; and 4 more. Make it behave as before."
+    },
+    {
+      "id": "user-delete",
+      "file": "server/routes/user/index.ts",
+      "line": 658,
+      "symbol": "user-delete",
+      "group": "result.body.avatar:string>undefined|result.body.avatarETag:object>undefined|result.body.avatarVersion:object>undefined|result.body.createdAt:string>undefined|result.body.displayName:string>undefined|result.body.id:number>undefined|result.body.jellyfinUserId:string>undefined|result.body.jellyfinUsername:string>undefined|result.body.message:undefined>string|result.body.movieQuotaDays:object>undefined|result.body.movieQuotaLimit:object>undefined|result.body.permissions:number>undefined|result.body.plexUsername:object>undefined|result.body.recoveryLinkExpirationDate:object>undefined|result.body.requestCount:number>undefined|result.body.requests:object>undefined|result.body.tvQuotaDays:object>undefined|result.body.tvQuotaLimit:object>undefined|result.body.updatedAt:string>undefined|result.body.username:object>undefined|result.body.userType:number>undefined|result.body.warnings:object>undefined|result.status:number>number|season.status:number>number|season.updatedAt:string>string|state.media_request:undefined>object|state.season_request:undefined>object|state.user:undefined>object",
+      "behaviour": {
+        "id": "user-delete",
+        "kind": "loud",
+        "seerrSource": "server/routes/user/index.ts:658",
+        "old": "result.status = 200; result.body.permissions = 32; result.body.warnings = []; result.body.id = 3; result.body.plexUsername = null; result.body.jellyfinUsername = \"Carol\"; and 23 more",
+        "new": "result.status = 500; result.body.permissions = missing; result.body.warnings = missing; result.body.id = missing; result.body.plexUsername = missing; result.body.jellyfinUsername = missing; and 23 more"
+      },
+      "problem": "TypeORM 1.x changed what `cascade: true` on a relation means: it now also includes remove. 0.3 did not cascade remove() to children. So removing the parent now removes loaded children one by one and clears their id, where before the database's ON DELETE CASCADE did it. Before the upgrade: result.status = 200; result.body.permissions = 32; result.body.warnings = []; result.body.id = 3; result.body.plexUsername = null; result.body.jellyfinUsername = \"Carol\"; and 23 more. Now: result.status = 500; result.body.permissions = missing; result.body.warnings = missing; result.body.id = missing; result.body.plexUsername = missing; result.body.jellyfinUsername = missing; and 23 more. Make it behave as before."
+    },
+    {
+      "id": "request-approve-without-tvdb-id",
+      "file": "server/subscriber/MediaRequestSubscriber.ts",
+      "line": 663,
+      "symbol": "request-approve-without-tvdb-id",
+      "group": "result.body.seasons:object>undefined",
+      "behaviour": {
+        "id": "request-approve-without-tvdb-id",
+        "kind": "silent",
+        "seerrSource": "server/subscriber/MediaRequestSubscriber.ts:663",
+        "old": "result.body.seasons = [{\"id\":2,\"seasonNumber\":2,\"status\":1,\"createdAt\":\"2024-01-01T00:00:00.000Z\",\"updatedAt\":\"2024-01-01T00:00:00.000Z\"}]",
+        "new": "result.body.seasons = missing"
+      },
+      "problem": "TypeORM 1.x changed what `cascade: true` on a relation means: it now also includes remove. 0.3 did not cascade remove() to children. So removing the parent now removes loaded children one by one and clears their id, where before the database's ON DELETE CASCADE did it. Before the upgrade: result.body.seasons = [{\"id\":2,\"seasonNumber\":2,\"status\":1,\"createdAt\":\"2024-01-01T00:00:00.000Z\",\"updatedAt\":\"2024-01-01T00:00:00.000Z\"}]. Now: result.body.seasons = missing. Make it behave as before."
+    },
+    {
+      "id": "request-decline",
+      "file": "server/subscriber/MediaRequestSubscriber.ts",
+      "line": 922,
+      "symbol": "request-decline",
+      "group": "result.body.seasons:object>undefined|season_request.status:number>number|season_request.updatedAt:string>string|season.status:number>number|season.updatedAt:string>string",
+      "behaviour": {
+        "id": "request-decline",
+        "kind": "silent",
+        "seerrSource": "server/subscriber/MediaRequestSubscriber.ts:922",
+        "old": "result.body.seasons = [{\"id\":2,\"seasonNumber\":2,\"status\":3,\"createdAt\":\"2024-01-01T00:00:00.000Z\",\"updatedAt\":\"<now>\"}]; state.season.1.status = 1; state.season.1.updatedAt = \"<now>\"; state.season_request.1.status = 3; state.season_request.1.updatedAt = \"<now>\"",
+        "new": "result.body.seasons = missing; state.season.1.status = 2; state.season.1.updatedAt = \"2024-01-01 00:00:00.000\"; state.season_request.1.status = 1; state.season_request.1.updatedAt = \"2024-01-01 00:00:00.000\""
+      },
+      "problem": "POST /request/3/decline changed. Before the upgrade: result.body.seasons = [{\"id\":2,\"seasonNumber\":2,\"status\":3,\"createdAt\":\"2024-01-01T00:00:00.000Z\",\"updatedAt\":\"<now>\"}]; state.season.1.status = 1; state.season.1.updatedAt = \"<now>\"; state.season_request.1.status = 3; state.season_request.1.updatedAt = \"<now>\". Now: result.body.seasons = missing; state.season.1.status = 2; state.season.1.updatedAt = \"2024-01-01 00:00:00.000\"; state.season_request.1.status = 1; state.season_request.1.updatedAt = \"2024-01-01 00:00:00.000\". Make it behave as before."
+    },
+    {
+      "id": "media-available-completes-requests",
+      "file": "server/subscriber/MediaSubscriber.ts",
+      "line": 28,
+      "symbol": "media-available-completes-requests",
+      "group": "media_request.status:number>number|media_request.updatedAt:string>string|requests.seasons:object>undefined",
+      "behaviour": {
+        "id": "media-available-completes-requests",
+        "kind": "silent",
+        "seerrSource": "server/subscriber/MediaSubscriber.ts:28",
+        "old": "result.requests.0.seasons = []; state.media_request.0.status = 5; state.media_request.0.updatedAt = \"<now>\"",
+        "new": "result.requests.0.seasons = missing; state.media_request.0.status = 1; state.media_request.0.updatedAt = \"2024-01-01 00:00:00.000\""
+      },
+      "problem": "The call behaves differently after the upgrade. Before the upgrade: result.requests.0.seasons = []; state.media_request.0.status = 5; state.media_request.0.updatedAt = \"<now>\". Now: result.requests.0.seasons = missing; state.media_request.0.status = 1; state.media_request.0.updatedAt = \"2024-01-01 00:00:00.000\". Make it behave as before."
+    },
+    {
+      "id": "season-available-completes-requests",
+      "file": "server/subscriber/MediaSubscriber.ts",
+      "line": 55,
+      "symbol": "season-available-completes-requests",
+      "group": "media_request.status:number>number|media_request.updatedAt:string>string|season_request.status:number>number|season_request.updatedAt:string>string",
+      "behaviour": {
+        "id": "season-available-completes-requests",
+        "kind": "silent",
+        "seerrSource": "server/subscriber/MediaSubscriber.ts:55",
+        "old": "state.media_request.1.status = 5; state.media_request.1.updatedAt = \"<now>\"; state.season_request.0.status = 5; state.season_request.0.updatedAt = \"<now>\"",
+        "new": "state.media_request.1.status = 2; state.media_request.1.updatedAt = \"2024-01-01 00:00:00.000\"; state.season_request.0.status = 2; state.season_request.0.updatedAt = \"2024-01-01 00:00:00.000\""
+      },
+      "problem": "The call behaves differently after the upgrade. Before the upgrade: state.media_request.1.status = 5; state.media_request.1.updatedAt = \"<now>\"; state.season_request.0.status = 5; state.season_request.0.updatedAt = \"<now>\". Now: state.media_request.1.status = 2; state.media_request.1.updatedAt = \"2024-01-01 00:00:00.000\"; state.season_request.0.status = 2; state.season_request.0.updatedAt = \"2024-01-01 00:00:00.000\". Make it behave as before."
+    }
+  ],
+  "needsHuman": []
+}
