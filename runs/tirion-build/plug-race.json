@@ -1,0 +1,19 @@
+[
+  {
+    "started": "2026-12-21T17:23:39.623Z",
+    "minutes": 2.5,
+    "session": "sess_2cf4eb83ff4370f3",
+    "resumed": false,
+    "model": "gemini-3.1-flash-lite",
+    "exit": 0,
+    "outcome": "ok",
+    "tokens": {
+      "input": 32472,
+      "output": 477
+    },
+    "changed": [
+      "M crew/night.test.mjs"
+    ],
+    "prompt": "Do two things, in this order. Never run git.\n\n1. Create the file replace-tmp.mjs with exactly this content:\nimport { readFileSync, writeFileSync } from 'node:fs';\nconst f = 'crew/night.test.mjs';\nlet s = readFileSync(f, 'utf8').replaceAll('\\r\\n', '\\n');\nconst swap = (a, b) => { if (s.split(a).length !== 2) throw new Error(a); s = s.replace(a, () => b); };\nswap(\"  // 1. run until batch 2 is in Tirion's hands, then pull the plug\\n\", \"  // 1. run until batch 2 is in Tirion's hands and its session id is saved, then pull the plug: before that there is nothing to resume\\n  const nightLog = join(runs, 'night0', 'log.jsonl');\\n  const inFlight = () => existsSync(nightLog) && /\\\"event\\\":\\\"migrate\\\\.session\\\",\\\"batch\\\":\\\"b02\\\"/.test(readFileSync(nightLog, 'utf8'));\\n\");\nswap(\"  for (const t0 = Date.now(); !tirionCalls().some((c) => c.batch === 'b02'); ) {\\n    assert.ok(Date.now() - t0 < 300_000, 'night never reached batch 2');\", \"  for (const t0 = Date.now(); !inFlight(); ) {\\n    assert.ok(Date.now() - t0 < 300_000, 'night never reached batch 2');\");\nwriteFileSync(f, s);\n\n2. Run: node replace-tmp.mjs\nThen delete replace-tmp.mjs. Do nothing else.\n"
+  }
+]

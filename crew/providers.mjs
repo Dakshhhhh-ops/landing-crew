@@ -26,7 +26,7 @@ export function classify({ status, error, stderr = '', stalled = false }, res = 
   if (stalled || status === 75 || (/provider request failed|while the provider was being retried/.test(text) && [1, 143].includes(status))) {
     const wait = retryDelay(text);
     if (/RESOURCE_EXHAUSTED|quota|rate.?limit|too many requests|credit_balance_exhausted|no credits remaining/i.test(text)) {
-      const daily = /per day|insufficient_quota|credit_balance_exhausted|no credits remaining/i.test(text) || (wait === null ? /quota/i.test(text) : wait > 5 * MIN);
+      const daily = /per[ -]day|insufficient_quota|credit_balance_exhausted|no credits remaining/i.test(text) || (wait === null ? /quota/i.test(text) : wait > 5 * MIN);
       // The model named in the message can differ from the one asked for: Google served
       // gemini-3.5-flash as gemini-3.6-flash, and the quota is counted on the served one.
       return { outcome: daily ? 'quota' : 'rate-limited', waitMs: wait ?? (daily ? 60 * MIN : MIN), quotaModel: /limit: \d+, model: ([\w.-]+\w)/.exec(text)?.[1] };
@@ -58,7 +58,13 @@ export function routesOf({ configSet, models }) {
     routes.push({ model, paid: true, args: ['--config-set', configSet, '--build-base-model', model, '--max-output-tokens', String(MAX_OUTPUT)], env: { TIRION_UTILITY_BASE_MODEL: model, TIRION_MAX_CONVERSATION_TOKENS_PER_REQUEST: String(MAX_CONVERSATION) } });
   }
   for (const model of models) {
-    if (!/^gemini-[\w.-]*flash[\w.-]*$/.test(model)) throw new Error(`--models ${model}: only free Gemini Flash models; a paid model needs --config-set`);
+    // the :free ending is the price check: OpenRouter never charges for these
+    if (/^openrouter:[\w.-]+\/[\w.-]+:free$/.test(model)) {
+      const id = model.slice('openrouter:'.length);
+      routes.push({ model, paid: false, args: ['--build-provider-profile', 'openrouter', '--build-base-model', id], env: { TIRION_UTILITY_BASE_MODEL: id } });
+      continue;
+    }
+    if (!/^gemini-[\w.-]*flash[\w.-]*$/.test(model)) throw new Error(`--models ${model}: only free Gemini Flash models and openrouter:<vendor>/<model>:free; a paid model needs --config-set`);
     routes.push({ model, paid: false, args: ['--build-provider-profile', 'google', '--build-base-model', model], env: { TIRION_UTILITY_BASE_MODEL: model } });
   }
   return routes;

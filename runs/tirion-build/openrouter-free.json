@@ -1,0 +1,20 @@
+[
+  {
+    "started": "2026-12-21T17:07:31.909Z",
+    "minutes": 1.1,
+    "session": "sess_bfa648449e9ea958",
+    "resumed": false,
+    "model": "gemini-3.1-flash-lite",
+    "exit": 0,
+    "outcome": "ok",
+    "tokens": {
+      "input": 33273,
+      "output": 658
+    },
+    "changed": [
+      "M crew/night.test.mjs",
+      " M crew/providers.mjs"
+    ],
+    "prompt": "Do two things, in this order. Never run git.\n\n1. Create the file replace-tmp.mjs with exactly this content:\nimport { readFileSync, writeFileSync } from 'node:fs';\nconst swap = (f, pairs) => { let s = readFileSync(f, 'utf8').replaceAll('\\r\\n', '\\n'); for (const [a, b] of pairs) { if (s.split(a).length !== 2) throw new Error(`${f}: ${a}`); s = s.replace(a, () => b); } writeFileSync(f, s); };\nswap('crew/providers.mjs', [\n  [\"  for (const model of models) {\\n\", \"  for (const model of models) {\\n    // the :free ending is the price check: OpenRouter never charges for these\\n    if (/^openrouter:[\\\\w.-]+\\\\/[\\\\w.-]+:free$/.test(model)) {\\n      const id = model.slice('openrouter:'.length);\\n      routes.push({ model, paid: false, args: ['--build-provider-profile', 'openrouter', '--build-base-model', id], env: { TIRION_UTILITY_BASE_MODEL: id } });\\n      continue;\\n    }\\n\"],\n  [\"only free Gemini Flash models; a paid model\", \"only free Gemini Flash models and openrouter:<vendor>/<model>:free; a paid model\"],\n  [\"const daily = /per day|\", \"const daily = /per[ -]day|\"],\n]);\nswap('crew/night.test.mjs', [\n  [\"  assert.throws(() => routesOf({ models: ['gpt-6-luna'] }), /only free Gemini Flash/);\\n\", \"  assert.throws(() => routesOf({ models: ['gpt-6-luna'] }), /only free Gemini Flash/);\\n  assert.throws(() => routesOf({ models: ['openrouter:z-ai/glm-5.3'] }), /only free/, 'without :free it could cost money');\\n  const [free] = routesOf({ models: ['openrouter:z-ai/glm-5.3:free'] });\\n  assert.deepEqual([free.paid, free.args], [false, ['--build-provider-profile', 'openrouter', '--build-base-model', 'z-ai/glm-5.3:free']]);\\n  assert.equal(classify({ status: 1, stderr: 'provider request failed: Rate limit exceeded: free-models-per-day' }).outcome, 'quota');\\n\"],\n]);\n\n2. Run: node replace-tmp.mjs\nThen delete replace-tmp.mjs. Do nothing else.\n"
+  }
+]
