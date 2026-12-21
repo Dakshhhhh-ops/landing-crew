@@ -4,7 +4,7 @@ Every case where SonarQube rejected real work, with how it ended. No fault was p
 
 ## Rejections that ended in a pass
 
-All three happened on this repository, while building the crew. A person started each repair session. Neither happened inside a night.
+All of these happened on this repository, while building the crew. A person started each repair session. None happened inside a night.
 
 ### PR #1: Reliability D, Security B
 
@@ -34,6 +34,26 @@ Our own time limit stopped Tirion after the edit and before it wrote its result 
 | Tirion gets the finding: S6959 (`reduce` without a first value), in code Tirion had written itself | 20:30:52 | [session `sess_4522336659c32ff2`](../runs/tirion-build/skeptic-gate.json), prompt included |
 | The fix, with a new test file | 20:33 | [`1cb9131`](https://github.com/Dakshhhhh-ops/landing-crew/commit/1cb9131) |
 | SonarQube passes the PR | 20:35:05 | [check on `87b5a18`](https://github.com/Dakshhhhh-ops/landing-crew/runs/157094331787) |
+
+### PR #29: Security C
+
+| Step | Time (UTC, 21 Dec) | Proof |
+|---|---|---|
+| SonarQube fails the PR: Security C, must be A. Finding S8701, command injection: `crew/limit.mjs` was a script that ran any command it was given | 21:10:47 | [check on `084ecf9`](https://github.com/Dakshhhhh-ops/landing-crew/runs/157117552440) |
+| Tirion gets the finding | 21:16:50 | [session `sess_259b21fdf3200fab`](../runs/tirion-build/limit-fix.json) |
+| The fix: no command-line entry; the limited command runs in a worker thread | 21:39 | [`f72d139`](https://github.com/Dakshhhhh-ops/landing-crew/commit/f72d139) |
+| SonarQube passes the PR | 22:07:52 | [check on `8337786`](https://github.com/Dakshhhhh-ops/landing-crew/runs/157154604777) |
+
+This was an interactive session, stopped by hand, and its record says so. Its test run inside Tirion's sandbox failed because taskkill cannot end a child process there; the same tests passed outside it before the commit.
+
+### PR #33: Security B
+
+| Step | Time (UTC, 21 Dec) | Proof |
+|---|---|---|
+| SonarQube fails the PR: Security B, must be A. Finding S4036: Tirion's new receipt check started git through `PATH` | 23:02:16 | [check on `da0780d`](https://github.com/Dakshhhhh-ops/landing-crew/runs/157188331460) |
+| The same Tirion session that wrote the code gets the finding | 23:02:18 | [session `sess_b5609e789af12299`](../runs/tirion-build/receipts-sonar.json), prompt included |
+| The fix: git is started through `GIT_EXE`, as elsewhere in the crew | 23:03 | [`dd1416a`](https://github.com/Dakshhhhh-ops/landing-crew/commit/dd1416a) |
+| SonarQube passes the PR | 23:05:13 | [check on `76c3598`](https://github.com/Dakshhhhh-ops/landing-crew/runs/157190115889) |
 
 ## Rejections inside a night
 
