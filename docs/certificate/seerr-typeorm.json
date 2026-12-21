@@ -1,0 +1,1933 @@
+{
+  "title": "seerr: TypeORM upgrade",
+  "ready": true,
+  "verdict": "Every check we ran passed on the final commit. It is not merged: that is your decision.",
+  "base": "a60e1da6",
+  "final": "8a3286334b66d1ed7c02c471488b76670cd5c898",
+  "pullRequest": "https://github.com/Dakshhhhh-ops/seerr/pull/5",
+  "sixHours": {
+    "from": "2026-12-20T12:40:03.136Z",
+    "to": "2026-12-20T18:40:03.136Z"
+  },
+  "claims": [
+    {
+      "id": "base",
+      "what": "Commit the work started from",
+      "result": "a60e1da6",
+      "scope": "seerr's develop branch as of 5 December 2026.",
+      "revision": "seerr a60e1da6",
+      "how": "logged by the crew when the first night started",
+      "sources": [
+        {
+          "label": "shift2-deprecations/log.jsonl, line 2",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-deprecations/log.jsonl#L2"
+        },
+        {
+          "label": "commit a60e1da6",
+          "url": "https://github.com/Dakshhhhh-ops/seerr/commit/a60e1da6"
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "what": "Final commit",
+      "result": "8a3286334b66d1ed7c02c471488b76670cd5c898",
+      "scope": "In an open pull request inside our fork. Not merged, and not sent to seerr.",
+      "revision": "seerr 8a328633",
+      "how": "git rev-parse HEAD",
+      "sources": [
+        {
+          "label": "final-check/commit.txt, line 1",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/final-check/commit.txt#L1"
+        },
+        {
+          "label": "commit 8a328633",
+          "url": "https://github.com/Dakshhhhh-ops/seerr/commit/8a3286334b66d1ed7c02c471488b76670cd5c898"
+        },
+        {
+          "label": "pull request #5",
+          "url": "https://github.com/Dakshhhhh-ops/seerr/pull/5"
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "what": "Size of the change",
+      "result": "53 files, +2130 -530 lines",
+      "scope": "Tests and the lock file are included.",
+      "revision": "a60e1da6..8a328633",
+      "how": "git diff --stat a60e1da6 8a328633",
+      "sources": [
+        {
+          "label": "sources/changed-files.txt, line 55",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/certificate/sources/changed-files.txt#L55"
+        }
+      ]
+    },
+    {
+      "id": "versions",
+      "what": "Package versions",
+      "result": "typeorm 0.3.31 -> 1.1.4; sqlite3 ^6.0.1 -> better-sqlite3 13.2.0",
+      "scope": "TypeORM 1.x dropped the sqlite3 driver, so the driver had to change too.",
+      "revision": "a60e1da6 and 8a328633",
+      "how": "git grep in package.json at both commits",
+      "sources": [
+        {
+          "label": "sources/packages-before.txt, line 3",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/certificate/sources/packages-before.txt#L3"
+        },
+        {
+          "label": "sources/packages-after.txt, line 3",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/certificate/sources/packages-after.txt#L3"
+        }
+      ]
+    },
+    {
+      "id": "types",
+      "what": "TypeScript errors",
+      "result": "76 -> 0",
+      "scope": "Server code only. The first number is the bot's upgrade before any fix. The crew itself met 2, because it had replaced the old calls before the upgrade.",
+      "revision": "6143fc28, then 8a328633",
+      "how": "pnpm -s typecheck:server",
+      "sources": [
+        {
+          "label": "docs/day1-measurements.md, line 23",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/day1-measurements.md?plain=1#L23"
+        },
+        {
+          "label": "types.log (empty when there are no errors)",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/final-check/types.log"
+        }
+      ]
+    },
+    {
+      "id": "lint",
+      "what": "ESLint on the changed files",
+      "result": "0 errors, 2 warnings",
+      "scope": "Only the files the upgrade changed.",
+      "revision": "seerr 8a328633",
+      "how": "pnpm -s exec eslint <changed files>",
+      "sources": [
+        {
+          "label": "final-check/lint.log, line 8",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/final-check/lint.log#L8"
+        }
+      ]
+    },
+    {
+      "id": "tests",
+      "what": "seerr's own test suite",
+      "result": "378 of 378 passed",
+      "scope": "The repo's tests plus those Tirion added. The related tests caught none of the ten planted bugs.",
+      "revision": "seerr 8a328633",
+      "how": "pnpm -s test, in a fresh clone",
+      "sources": [
+        {
+          "label": "final-check/tests.log, line 587",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/final-check/tests.log#L587"
+        },
+        {
+          "label": "final-check/tests.log, line 589",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/final-check/tests.log#L589"
+        }
+      ]
+    },
+    {
+      "id": "behaviour",
+      "what": "Behaviour scenarios, before and after",
+      "result": "38 scenarios, 0 left to fix",
+      "scope": "The old and the new version get the same requests. 2 scenarios now answer 400 on purpose; a person approved that. One more, constructed-remove-media-with-requests, shows something seerr never does, so a difference there would not be counted. We wrote the scenarios by hand. SQLite only.",
+      "revision": "seerr 8a328633",
+      "how": "node crew/behaviour/scout.mjs <repo> <out.json>",
+      "sources": [
+        {
+          "label": "final-check/behaviour.log, line 1",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/final-check/behaviour.log#L1"
+        },
+        {
+          "label": "shift3-behaviour/plan.json, line 16",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift3-behaviour/plan.json#L16"
+        },
+        {
+          "label": "shift3-behaviour/plan.json, line 39",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift3-behaviour/plan.json#L39"
+        }
+      ]
+    },
+    {
+      "id": "database",
+      "what": "A filled 0.3 database opened with 1.1",
+      "result": "14 of 14 tables and 8 of 8 queries the same",
+      "scope": "SQLite only, with a small set of made-up rows; 2 of the tables are empty. TypeORM 1.1 ran 0 migrations on it.",
+      "revision": "seerr 8a328633",
+      "how": "node crew/behaviour/database-check.mjs <repo on 0.3> <repo on 1.1> <out.json>",
+      "sources": [
+        {
+          "label": "final-check/database.json, line 95",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/final-check/database.json#L95"
+        },
+        {
+          "label": "final-check/database.log",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/final-check/database.log"
+        }
+      ]
+    },
+    {
+      "id": "postgres",
+      "what": "The same checks on Postgres",
+      "result": "not measured",
+      "scope": "seerr also supports Postgres. No scenario and no database check ran on it.",
+      "revision": "seerr 8a328633",
+      "how": "not run",
+      "sources": [
+        {
+          "label": "docs/behaviour-findings.md, line 26",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/behaviour-findings.md?plain=1#L26"
+        }
+      ]
+    },
+    {
+      "id": "sonar",
+      "what": "SonarQube quality gate on the whole PR",
+      "result": "passed, 0 issues",
+      "scope": "Analysis f986d4cc-fbdd-4836-8a41-36b659d7413f, 21 December 2026, 13:53:17 UTC. Three scans of the same commit failed before it. They were started by hand without the setting that says which files are tests.",
+      "revision": "seerr 8a328633",
+      "how": "crew/sonar-gate.mjs, as after every landed batch",
+      "sources": [
+        {
+          "label": "final-check/sonar.json, line 56",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/final-check/sonar.json#L56"
+        },
+        {
+          "label": "final-check/README.md, line 12",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/final-check/README.md?plain=1#L12"
+        },
+        {
+          "label": "SonarQube dashboard",
+          "url": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=5"
+        }
+      ]
+    },
+    {
+      "id": "sonar-new_reliability_rating",
+      "what": "SonarQube: reliability rating, new code",
+      "result": "OK: 1",
+      "scope": "The limit is 1. 1 means A.",
+      "revision": "seerr 8a328633",
+      "how": "part of the scan above",
+      "sources": [
+        {
+          "label": "final-check/sonar.json, line 8",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/final-check/sonar.json#L8"
+        }
+      ]
+    },
+    {
+      "id": "sonar-new_security_rating",
+      "what": "SonarQube: security rating, new code",
+      "result": "OK: 1",
+      "scope": "The limit is 1. 1 means A.",
+      "revision": "seerr 8a328633",
+      "how": "part of the scan above",
+      "sources": [
+        {
+          "label": "final-check/sonar.json, line 16",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/final-check/sonar.json#L16"
+        }
+      ]
+    },
+    {
+      "id": "sonar-new_maintainability_rating",
+      "what": "SonarQube: maintainability rating, new code",
+      "result": "OK: 1",
+      "scope": "The limit is 1. 1 means A.",
+      "revision": "seerr 8a328633",
+      "how": "part of the scan above",
+      "sources": [
+        {
+          "label": "final-check/sonar.json, line 24",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/final-check/sonar.json#L24"
+        }
+      ]
+    },
+    {
+      "id": "sonar-new_coverage",
+      "what": "SonarQube: coverage, new code",
+      "result": "96.7%",
+      "scope": "The limit is 80. It counts changed lines that a test runs. Running a line is not the same as checking it.",
+      "revision": "seerr 8a328633",
+      "how": "part of the scan above",
+      "sources": [
+        {
+          "label": "final-check/sonar.json, line 32",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/final-check/sonar.json#L32"
+        }
+      ]
+    },
+    {
+      "id": "sonar-new_duplicated_lines_density",
+      "what": "SonarQube: duplicated lines density, new code",
+      "result": "OK: 0.1",
+      "scope": "The limit is 3. In percent.",
+      "revision": "seerr 8a328633",
+      "how": "part of the scan above",
+      "sources": [
+        {
+          "label": "final-check/sonar.json, line 40",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/final-check/sonar.json#L40"
+        }
+      ]
+    },
+    {
+      "id": "sonar-new_security_hotspots_reviewed",
+      "what": "SonarQube: security hotspots reviewed, new code",
+      "result": "OK: 100.0",
+      "scope": "The limit is 100. In percent.",
+      "revision": "seerr 8a328633",
+      "how": "part of the scan above",
+      "sources": [
+        {
+          "label": "final-check/sonar.json, line 48",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/final-check/sonar.json#L48"
+        }
+      ]
+    },
+    {
+      "id": "deprecated",
+      "what": "Deprecated TypeORM uses",
+      "result": "72 -> 0",
+      "scope": "Counted in each batch's files when the batch landed. Not counted again on the final commit.",
+      "revision": "a60e1da6..f37a6874",
+      "how": "node crew/scout-deprecations.mjs",
+      "sources": [
+        {
+          "label": "shift2-deprecations/plan.json, line 4",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-deprecations/plan.json#L4"
+        },
+        {
+          "label": "batches/b09.json, line 49",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-deprecations/batches/b09.json#L49"
+        }
+      ]
+    },
+    {
+      "id": "batches",
+      "what": "Batches landed in shift 2",
+      "result": "27 of 29; 18 were sent back at least once",
+      "scope": "All of shift 2, not only its six unattended hours. Shift 3 finished what the two refused batches left open.",
+      "revision": "a60e1da6..2daf5d86",
+      "how": "npm run check-claims",
+      "sources": [
+        {
+          "label": "shift2-deprecations/log.jsonl, line 11",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-deprecations/log.jsonl#L11"
+        },
+        {
+          "label": "shift2-behaviour/log.jsonl, line 67",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-behaviour/log.jsonl#L67"
+        }
+      ]
+    },
+    {
+      "id": "sessions",
+      "what": "Tirion sessions",
+      "result": "33 sessions for 33 batches",
+      "scope": "A repair goes back to the session that made the edit. The batch table under \"Migration impact\" names each one.",
+      "revision": "a60e1da6..8a328633",
+      "how": "sessionId in runs/<night>/batches/<batch>.json",
+      "sources": [
+        {
+          "label": "batches/b02.json, line 5",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-behaviour/batches/b02.json#L5"
+        }
+      ]
+    },
+    {
+      "id": "unattended",
+      "what": "Unattended time",
+      "result": "6 hours; longest silence 21.5 minutes, 0 watchdog restarts",
+      "scope": "Only 2026-12-20 12:40 to 18:40 UTC. The log shows that nothing restarted; that nobody stepped in is our own statement. Shift 2 had stops before and after, and shift 3 was supervised.",
+      "revision": "shift 2",
+      "how": "npm run check-claims",
+      "sources": [
+        {
+          "label": "shift2/night-shift.log, line 76",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L76"
+        },
+        {
+          "label": "docs/shift2-stops.md",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/shift2-stops.md"
+        }
+      ]
+    },
+    {
+      "id": "resumes2",
+      "what": "Omega resumes, shift 2",
+      "result": "11 resumes, 360 finished steps skipped",
+      "scope": "Counted from the logs afterwards. The shift 2 reports do not print it.",
+      "revision": "shift 2",
+      "how": "resumeStats() in crew/report.mjs",
+      "sources": [
+        {
+          "label": "shift2-deprecations/log.jsonl, line 34",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-deprecations/log.jsonl#L34"
+        },
+        {
+          "label": "shift2-sonar-bugs/log.jsonl, line 209",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-sonar-bugs/log.jsonl#L209"
+        }
+      ]
+    },
+    {
+      "id": "resumes3",
+      "what": "Omega resumes, shift 3",
+      "result": "2 resumes, 7 finished steps skipped",
+      "scope": "These stops were made by hand.",
+      "revision": "shift 3",
+      "how": "resumeStats() in crew/report.mjs",
+      "sources": [
+        {
+          "label": "shift3-behaviour/log.jsonl, line 17",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift3-behaviour/log.jsonl#L17"
+        }
+      ]
+    },
+    {
+      "id": "retries",
+      "what": "Repairs and retried model calls",
+      "result": "shift 2: 25 repairs, 0 retried calls; shift 3: 4 repairs, 5 retried calls",
+      "scope": "In a repair, Tirion works again because a check said no. A retried call is one that failed at the model provider.",
+      "revision": "shifts 2 and 3",
+      "how": "repair.done and migrate.retryable lines in the logs",
+      "sources": [
+        {
+          "label": "shift2-behaviour/log.jsonl, line 32",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-behaviour/log.jsonl#L32"
+        },
+        {
+          "label": "shift3-behaviour/log.jsonl, line 11",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift3-behaviour/log.jsonl#L11"
+        }
+      ]
+    },
+    {
+      "id": "refusals",
+      "what": "SonarQube refusals that ended in a pass, inside a night",
+      "result": "0 of 7",
+      "scope": "Batches the quality gate refused in 11 published nights. A scan that broke off is not counted. SonarQube also refused our own PR #1, and that one was fixed, but in a session started by hand, outside a night.",
+      "revision": "all published nights",
+      "how": "gate lines in the logs",
+      "sources": [
+        {
+          "label": "night2/log.jsonl, line 40",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/night2/log.jsonl#L40"
+        },
+        {
+          "label": "night2/log.jsonl, line 69",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/night2/log.jsonl#L69"
+        },
+        {
+          "label": "trial2-deprecations/log.jsonl, line 23",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/trial2-deprecations/log.jsonl#L23"
+        },
+        {
+          "label": "sonar-judge2/log.jsonl, line 54",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/sonar-judge2/log.jsonl#L54"
+        },
+        {
+          "label": "sonar-judge2/log.jsonl, line 102",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/sonar-judge2/log.jsonl#L102"
+        },
+        {
+          "label": "sonar-judge2/log.jsonl, line 141",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/sonar-judge2/log.jsonl#L141"
+        },
+        {
+          "label": "sonar-judge2/log.jsonl, line 163",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/sonar-judge2/log.jsonl#L163"
+        }
+      ]
+    },
+    {
+      "id": "planted",
+      "what": "Bugs planted on purpose",
+      "result": "7 of 10 caught",
+      "scope": "Ten hand-made bugs show where the checks are blind. This is not a detection rate. SonarQube scanned them on an earlier commit, 2daf5d86, all ten at once.",
+      "revision": "seerr 8a328633",
+      "how": "node evaluation/planted-bugs.mjs",
+      "sources": [
+        {
+          "label": "planted-bugs/results.md, line 2",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/planted-bugs/results.md?plain=1#L2"
+        },
+        {
+          "label": "planted-bugs/README.md, line 16",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/planted-bugs/README.md?plain=1#L16"
+        },
+        {
+          "label": "evaluation/planted-bugs.json",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/evaluation/planted-bugs.json"
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "what": "Cost",
+      "result": "not measured",
+      "scope": "The spending ledger is not in the repo, so no published file proves the cost. Tirion's own price estimates for shift 2 add up to $0.37, which is not a bill.",
+      "revision": "shift 2",
+      "how": "usage.session.estimated_usd_micros in runs/shift2-*/batches/*.tirion.json",
+      "sources": [
+        {
+          "label": "batches/b02.tirion.json, line 53",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-behaviour/batches/b02.tirion.json#L53"
+        }
+      ]
+    },
+    {
+      "id": "omega",
+      "what": "Omega version",
+      "result": "1.4.2",
+      "scope": "The library that runs the nights.",
+      "revision": "Landing Crew",
+      "how": "package.json",
+      "sources": [
+        {
+          "label": "package.json, line 18",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/package.json#L18"
+        }
+      ]
+    }
+  ],
+  "humanEdits": [
+    {
+      "what": "Took out an unsafe setting the crew had let through",
+      "detail": "Tirion had set invalidWhereValuesBehavior to \"ignore\" for the whole database, so a missing value could match any row. The Verifier refused it, but it landed in 3ac11dd3 all the same, and the crew's report said READY FOR REVIEW. That verdict was wrong. A review of the final diff found the setting and it was removed by hand in 8a328633.",
+      "sources": [
+        {
+          "label": "sources/hand-edit.txt, line 2",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/certificate/sources/hand-edit.txt#L2"
+        },
+        {
+          "label": "shift3-behaviour/log.jsonl, line 48",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift3-behaviour/log.jsonl#L48"
+        },
+        {
+          "label": "shift3-behaviour/log.jsonl, line 56",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift3-behaviour/log.jsonl#L56"
+        },
+        {
+          "label": "shift3-behaviour/log.jsonl, line 83",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift3-behaviour/log.jsonl#L83"
+        }
+      ]
+    },
+    {
+      "what": "Watched shift 3 and restarted it",
+      "detail": "Shift 3 was supervised from outside the crew. It was stopped and started again by hand 2 times.",
+      "sources": [
+        {
+          "label": "shift3/night-shift.log, line 19",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift3/night-shift.log#L19"
+        }
+      ]
+    },
+    {
+      "what": "Restarted shift 2 outside its six hours",
+      "detail": "It stopped several times before and after them. Most restarts were made by hand, and the cause of five silent stops is still unknown.",
+      "sources": [
+        {
+          "label": "docs/shift2-stops.md, line 9",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/shift2-stops.md?plain=1#L9"
+        }
+      ]
+    },
+    {
+      "what": "Decided 2 answers",
+      "detail": "issue-create-without-mediaId and jellyfin-link-without-username: the old behaviour was already a bug, and a person decided that both must answer 400.",
+      "sources": [
+        {
+          "label": "shift3-behaviour/plan.json, line 16",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift3-behaviour/plan.json#L16"
+        },
+        {
+          "label": "shift3-behaviour/plan.json, line 39",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift3-behaviour/plan.json#L39"
+        }
+      ]
+    },
+    {
+      "what": "Wrote the scenarios and the first proof patches",
+      "detail": "The scenarios were written by hand, and so were the patches that first proved the causes. The fixes that landed are Tirion's.",
+      "sources": [
+        {
+          "label": "behaviour/scenarios.cjs",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs"
+        },
+        {
+          "label": "docs/behaviour-findings.md, line 3",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/behaviour-findings.md?plain=1#L3"
+        }
+      ]
+    },
+    {
+      "what": "Prepared the version bump",
+      "detail": "The commit that raises the version numbers was made before the shift, and the shift copied it in. It changes package.json and the lock file only. No Tirion session is recorded for it.",
+      "sources": [
+        {
+          "label": "shifts/shift2.json, line 9",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/shifts/shift2.json#L9"
+        },
+        {
+          "label": "sources/bump-commit.txt, line 10",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/certificate/sources/bump-commit.txt#L10"
+        }
+      ]
+    },
+    {
+      "what": "Started the final check",
+      "detail": "A person started the last run of every check, in a fresh clone. It was not part of a night.",
+      "sources": [
+        {
+          "label": "final-check/README.md, line 3",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/final-check/README.md?plain=1#L3"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "id": "postgres",
+      "what": "Postgres is untested",
+      "detail": "All behaviour and database evidence comes from SQLite.",
+      "sources": [
+        {
+          "label": "docs/behaviour-findings.md, line 26",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/behaviour-findings.md?plain=1#L26"
+        }
+      ]
+    },
+    {
+      "id": "missed",
+      "what": "3 planted bugs passed every check",
+      "detail": "Anyone who may create issues can edit other people's comments. The notification shows the episode number as the season. The default number of days for the series quota is never used.",
+      "sources": [
+        {
+          "label": "planted-bugs/results.json, line 125",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/planted-bugs/results.json#L125"
+        },
+        {
+          "label": "planted-bugs/results.json, line 149",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/planted-bugs/results.json#L149"
+        },
+        {
+          "label": "planted-bugs/results.json, line 221",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/planted-bugs/results.json#L221"
+        }
+      ]
+    },
+    {
+      "id": "untested",
+      "what": "4 landed batches had no related test",
+      "detail": "shift2-behaviour b01, shift2-sonar-bugs b05, shift2-sonar-bugs b13, shift2-sonar-bugs b14. Types, lint and the full suite ran, but no test aims at these files.",
+      "sources": [
+        {
+          "label": "batches/b01.json, line 63",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-behaviour/batches/b01.json#L63"
+        },
+        {
+          "label": "batches/b05.json, line 57",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-sonar-bugs/batches/b05.json#L57"
+        },
+        {
+          "label": "batches/b13.json, line 53",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-sonar-bugs/batches/b13.json#L53"
+        },
+        {
+          "label": "batches/b14.json, line 53",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-sonar-bugs/batches/b14.json#L53"
+        }
+      ]
+    },
+    {
+      "id": "coverage",
+      "what": "Coverage can look better than it is",
+      "detail": "Node counts the functions of a class as covered even when no test creates that class. Here that concerns 5 of 343 changed lines.",
+      "sources": [
+        {
+          "label": "README.md, line 276",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/README.md?plain=1#L276"
+        }
+      ]
+    },
+    {
+      "id": "scenarios",
+      "what": "Only the scenarios we thought of",
+      "detail": "A route without a scenario was checked by types, lint, tests and SonarQube only.",
+      "sources": [
+        {
+          "label": "behaviour/scenarios.cjs",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs"
+        }
+      ]
+    }
+  ],
+  "nearMisses": {
+    "blocklist": {
+      "id": "blocklist-add-duplicate",
+      "where": "server/routes/blocklist.ts:145",
+      "before": "result.status = 412; result.body.message = \"Item already blocklisted\"",
+      "after": "result.status = 409; result.body.message = \"Something wrong\"",
+      "repaired": "result.status = 412; result.body.message = \"Item already blocklisted\"",
+      "source": {
+        "label": "batches/b02.json, line 53",
+        "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-behaviour/batches/b02.json#L53"
+      }
+    },
+    "firstTry": {
+      "id": "request-approve-without-tvdb-id",
+      "where": "server/subscriber/MediaRequestSubscriber.ts:663",
+      "before": "result.body.seasons.0.id = 2",
+      "after": "result.body.seasons.0.id = missing",
+      "repaired": "result.body.seasons.0.id = missing",
+      "source": {
+        "label": "batches/b03.json, line 63",
+        "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-behaviour/batches/b03.json#L63"
+      }
+    },
+    "approve": {
+      "id": "request-approve-without-tvdb-id",
+      "where": "server/subscriber/MediaRequestSubscriber.ts:663",
+      "before": "result.body.seasons.0.id = 2",
+      "after": "result.body.seasons.0.id = missing",
+      "repaired": "result.body.seasons.0.id = 2",
+      "source": {
+        "label": "batches/b03.json, line 52",
+        "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift3-behaviour/batches/b03.json#L52"
+      }
+    },
+    "remove": {
+      "id": "user-delete",
+      "where": "server/routes/user/index.ts:658",
+      "before": "result.body.requests.0.seasons.0.id = 2",
+      "after": "result.body.requests.0.seasons.0.id = missing",
+      "repaired": "result.body.requests.0.seasons.0.id = 2",
+      "source": {
+        "label": "batches/b03.json, line 44",
+        "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift3-behaviour/batches/b03.json#L44"
+      }
+    }
+  },
+  "batches": [
+    {
+      "night": "shift2-deprecations",
+      "id": "b01",
+      "files": [
+        "server/entity/MediaRequest.ts",
+        "server/entity/User.ts",
+        "server/routes/movie.ts",
+        "server/routes/tv.ts"
+      ],
+      "items": 5,
+      "unit": "deprecated use",
+      "state": "committed",
+      "calls": 1,
+      "session": "sess_fad9139780a9cac1",
+      "commit": "9c4bae98e261ddf5dfea3c94de10252b5d5106dc",
+      "analysis": "0f8f664b-88f1-4d66-8117-295c50481463",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/9c4bae98e261ddf5dfea3c94de10252b5d5106dc"
+    },
+    {
+      "night": "shift2-deprecations",
+      "id": "b02",
+      "files": [
+        "server/routes/user/usersettings.ts"
+      ],
+      "items": 6,
+      "unit": "deprecated use",
+      "state": "committed",
+      "calls": 2,
+      "session": "sess_17401261c4b1decc",
+      "commit": "e4f8b67a8800abb3a77c67080886c233467fe984",
+      "analysis": "aeb2be9f-97d1-422b-a591-561f982085cf",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/e4f8b67a8800abb3a77c67080886c233467fe984"
+    },
+    {
+      "night": "shift2-deprecations",
+      "id": "b03",
+      "files": [
+        "server/lib/availabilitySync.test.ts"
+      ],
+      "items": 28,
+      "unit": "deprecated use",
+      "state": "committed",
+      "calls": 2,
+      "session": "sess_c68cef62549818e3",
+      "commit": "10ce26df2b1d4a57dbc6f707943e25411a96c03d",
+      "analysis": "5cd8471c-a8bd-44d2-b512-d00c52b799cb",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/10ce26df2b1d4a57dbc6f707943e25411a96c03d"
+    },
+    {
+      "night": "shift2-deprecations",
+      "id": "b04",
+      "files": [
+        "server/lib/availabilitySync.ts",
+        "server/lib/scanners/jellyfin/index.ts",
+        "server/lib/scanners/jellyfin/jellyfin.test.ts"
+      ],
+      "items": 5,
+      "unit": "deprecated use",
+      "state": "committed",
+      "calls": 2,
+      "session": "sess_14ae1f524bef4d25",
+      "commit": "3028f05d2f775cd4d7bbb4040b48c610a7ef47e7",
+      "analysis": "f3f5a043-8d77-4749-8233-3399221c137e",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/3028f05d2f775cd4d7bbb4040b48c610a7ef47e7"
+    },
+    {
+      "night": "shift2-deprecations",
+      "id": "b05",
+      "files": [
+        "server/lib/scanners/plex/plex.test.ts"
+      ],
+      "items": 2,
+      "unit": "deprecated use",
+      "state": "committed",
+      "calls": 1,
+      "session": "sess_d7f3350dd1d51953",
+      "commit": "dd341b196a78173bdde358e398fb03bd78432e00",
+      "analysis": "616cebb6-2c8e-4600-870d-feeb4349d0cb",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/dd341b196a78173bdde358e398fb03bd78432e00"
+    },
+    {
+      "night": "shift2-deprecations",
+      "id": "b06",
+      "files": [
+        "server/lib/scanners/sonarr/sonarr.test.ts"
+      ],
+      "items": 15,
+      "unit": "deprecated use",
+      "state": "committed",
+      "calls": 1,
+      "session": "sess_db6abc6281ff316b",
+      "commit": "65a1e26c80f734ce52b788316cca7c2cfbdca41c",
+      "analysis": "c0c35ed2-a896-4c16-8b6f-8bddcd5ffc93",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/65a1e26c80f734ce52b788316cca7c2cfbdca41c"
+    },
+    {
+      "night": "shift2-deprecations",
+      "id": "b07",
+      "files": [
+        "server/lib/settings/migrations/0002_migrate_apitokens.ts",
+        "server/routes/discover.ts",
+        "server/routes/settings/index.ts"
+      ],
+      "items": 5,
+      "unit": "deprecated use",
+      "state": "committed",
+      "calls": 2,
+      "session": "sess_3d3989e4c02d0ae5",
+      "commit": "2b5a05d26f1246b901a1b9f97b0200050d7716e4",
+      "analysis": "e9e10cfe-daa7-4ff0-b8f0-0f0c46f606e8",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/2b5a05d26f1246b901a1b9f97b0200050d7716e4"
+    },
+    {
+      "night": "shift2-deprecations",
+      "id": "b08",
+      "files": [
+        "server/routes/user/index.ts"
+      ],
+      "items": 3,
+      "unit": "deprecated use",
+      "state": "committed",
+      "calls": 2,
+      "session": "sess_3b06ec1d475afd02",
+      "commit": "0a08d277801baadbf603bd2203eadb119ce8bd45",
+      "analysis": "c14ae816-b1d0-443b-90b1-469d25304c6e",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/0a08d277801baadbf603bd2203eadb119ce8bd45"
+    },
+    {
+      "night": "shift2-deprecations",
+      "id": "b09",
+      "files": [
+        "server/routes/user/usersettings.test.ts"
+      ],
+      "items": 3,
+      "unit": "deprecated use",
+      "state": "committed",
+      "calls": 1,
+      "session": "sess_ab5bf6a0c91e412c",
+      "commit": "f37a6874a880f6faeee43590b0ec31e8b4d2e7da",
+      "analysis": "9718c899-ae64-4632-9e5f-6829dba280ca",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/f37a6874a880f6faeee43590b0ec31e8b4d2e7da"
+    },
+    {
+      "night": "shift2-compile-errors",
+      "id": "b01",
+      "files": [
+        "server/datasource.ts",
+        "server/utils/nestedTransaction.ts"
+      ],
+      "items": 2,
+      "unit": "TypeScript error",
+      "state": "committed",
+      "calls": 1,
+      "session": "sess_ece1cca3068e5e1f",
+      "commit": "2cdbfcd48a0d3974843cfec90e64d07c0794b1a6",
+      "analysis": "5c783cc9-ea44-4035-b348-ad2b08409209",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/2cdbfcd48a0d3974843cfec90e64d07c0794b1a6"
+    },
+    {
+      "night": "shift2-behaviour",
+      "id": "b01",
+      "files": [
+        "server/routes/settings/discover.ts"
+      ],
+      "items": 1,
+      "unit": "behaviour change",
+      "state": "committed",
+      "calls": 1,
+      "session": "sess_f692b7401c6eded6",
+      "commit": "587f85e1abbb7383e368410ac32c9a2a13c8857a",
+      "analysis": "47c1783d-17c6-459b-8cb8-09c761806ffb",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/587f85e1abbb7383e368410ac32c9a2a13c8857a"
+    },
+    {
+      "night": "shift2-behaviour",
+      "id": "b02",
+      "files": [
+        "server/routes/blocklist.ts"
+      ],
+      "items": 1,
+      "unit": "behaviour change",
+      "state": "committed",
+      "calls": 3,
+      "session": "sess_1c07d4adfe63b6ae",
+      "commit": "cfc93f287533e13ea1570110e466fff1f24ccd8d",
+      "analysis": "855e5e1d-5818-4c0b-be8b-e3ad7dd832d3",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/cfc93f287533e13ea1570110e466fff1f24ccd8d"
+    },
+    {
+      "night": "shift2-behaviour",
+      "id": "b03",
+      "files": [
+        "server/routes/user/index.ts",
+        "server/subscriber/MediaRequestSubscriber.ts"
+      ],
+      "items": 2,
+      "unit": "behaviour change",
+      "state": "refused",
+      "calls": 3,
+      "session": "sess_8cc4e5741d920819",
+      "commit": null,
+      "analysis": null,
+      "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-behaviour/batches/b03.json"
+    },
+    {
+      "night": "shift2-sonar-bugs",
+      "id": "b01",
+      "files": [
+        "server/api/rating/rottentomatoes.ts"
+      ],
+      "items": 1,
+      "unit": "SonarQube bug",
+      "state": "committed",
+      "calls": 2,
+      "session": "sess_e2baf5e6bef007d4",
+      "commit": "24a9404e0f0daab92f64c2ec4c1562b1b424ebba",
+      "analysis": "d517d9a3-6af0-42d7-8c74-2850a96186d4",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/24a9404e0f0daab92f64c2ec4c1562b1b424ebba"
+    },
+    {
+      "night": "shift2-sonar-bugs",
+      "id": "b02",
+      "files": [
+        "server/api/servarr/radarr.ts"
+      ],
+      "items": 2,
+      "unit": "SonarQube bug",
+      "state": "committed",
+      "calls": 2,
+      "session": "sess_bd61e7bd0974d545",
+      "commit": "9d324dc367ee5a80a4d4da77f1a00edb65580f79",
+      "analysis": "c2241a2a-39c1-4c8a-ac56-b9a97c65c115",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/9d324dc367ee5a80a4d4da77f1a00edb65580f79"
+    },
+    {
+      "night": "shift2-sonar-bugs",
+      "id": "b03",
+      "files": [
+        "server/api/servarr/sonarr.ts"
+      ],
+      "items": 1,
+      "unit": "SonarQube bug",
+      "state": "committed",
+      "calls": 2,
+      "session": "sess_f4d331f61ce26f33",
+      "commit": "eecbf4f1c68b277e56fd31b185eeb9ced95d99b3",
+      "analysis": "31ba4199-a7fc-49da-bbf9-37f01823ef38",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/eecbf4f1c68b277e56fd31b185eeb9ced95d99b3"
+    },
+    {
+      "night": "shift2-sonar-bugs",
+      "id": "b04",
+      "files": [
+        "server/entity/MediaRequest.ts"
+      ],
+      "items": 6,
+      "unit": "SonarQube bug",
+      "state": "committed",
+      "calls": 3,
+      "session": "sess_fc4435ff6637003a",
+      "commit": "62962f1d46eee8a1680967c69d357f4a4a7e5c7f",
+      "analysis": "72762636-503c-409a-a229-8bda3d7cbd99",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/62962f1d46eee8a1680967c69d357f4a4a7e5c7f"
+    },
+    {
+      "night": "shift2-sonar-bugs",
+      "id": "b05",
+      "files": [
+        "server/i18n/extractMessages.ts"
+      ],
+      "items": 3,
+      "unit": "SonarQube bug",
+      "state": "committed",
+      "calls": 2,
+      "session": "sess_3c40bdde47bfce69",
+      "commit": "4302bb97adb9605de7bd2d727601abbde5384cbe",
+      "analysis": "f847e3a9-1846-4893-bf1b-ff8034187439",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/4302bb97adb9605de7bd2d727601abbde5384cbe"
+    },
+    {
+      "night": "shift2-sonar-bugs",
+      "id": "b06",
+      "files": [
+        "server/job/schedule.ts"
+      ],
+      "items": 13,
+      "unit": "SonarQube bug",
+      "state": "committed",
+      "calls": 2,
+      "session": "sess_dfb56a7a9c865462",
+      "commit": "cb92ce06da53b3ea4e580619225214ae79178ae6",
+      "analysis": "c95a55ee-6c5d-4460-a958-914c9da1569f",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/cb92ce06da53b3ea4e580619225214ae79178ae6"
+    },
+    {
+      "night": "shift2-sonar-bugs",
+      "id": "b07",
+      "files": [
+        "server/lib/downloadtracker.ts"
+      ],
+      "items": 4,
+      "unit": "SonarQube bug",
+      "state": "committed",
+      "calls": 3,
+      "session": "sess_d59284d44e8cc509",
+      "commit": "942e57cf4cb729aa619850dfb11522717353fba7",
+      "analysis": "742c5595-641f-4481-9628-50f37da31a14",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/942e57cf4cb729aa619850dfb11522717353fba7"
+    },
+    {
+      "night": "shift2-sonar-bugs",
+      "id": "b08",
+      "files": [
+        "server/lib/email/openpgpEncrypt.ts"
+      ],
+      "items": 1,
+      "unit": "SonarQube bug",
+      "state": "committed",
+      "calls": 1,
+      "session": "sess_514cf1dbefa2ed31",
+      "commit": "77e7b18e7a8ced0f0fba35a99738d870bb09761a",
+      "analysis": "31a7f4e5-d5b3-4485-8d9c-97b42472cc1f",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/77e7b18e7a8ced0f0fba35a99738d870bb09761a"
+    },
+    {
+      "night": "shift2-sonar-bugs",
+      "id": "b09",
+      "files": [
+        "server/lib/imageproxy.ts"
+      ],
+      "items": 2,
+      "unit": "SonarQube bug",
+      "state": "committed",
+      "calls": 3,
+      "session": "sess_799359ca7f7adb01",
+      "commit": "5d00debd49fa13ff2a4e702d25401f64570677bb",
+      "analysis": null,
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/5d00debd49fa13ff2a4e702d25401f64570677bb"
+    },
+    {
+      "night": "shift2-sonar-bugs",
+      "id": "b10",
+      "files": [
+        "server/lib/notifications/index.ts"
+      ],
+      "items": 1,
+      "unit": "SonarQube bug",
+      "state": "committed",
+      "calls": 2,
+      "session": "sess_2dcc927f2516f1a3",
+      "commit": "bb4d2b9a55bb70cc6fef5392c2727874959e58dc",
+      "analysis": "d63223ff-ab60-4e75-84d1-54ceed91c08c",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/bb4d2b9a55bb70cc6fef5392c2727874959e58dc"
+    },
+    {
+      "night": "shift2-sonar-bugs",
+      "id": "b11",
+      "files": [
+        "server/lib/refreshToken.ts"
+      ],
+      "items": 1,
+      "unit": "SonarQube bug",
+      "state": "committed",
+      "calls": 2,
+      "session": "sess_4bd4efbd6c3cfd83",
+      "commit": "4c8952d76f9729e31cc9df07cf126a8c033b6d84",
+      "analysis": "4f70fe01-ad2b-40ea-b1a6-8b235910664d",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/4c8952d76f9729e31cc9df07cf126a8c033b6d84"
+    },
+    {
+      "night": "shift2-sonar-bugs",
+      "id": "b12",
+      "files": [
+        "server/lib/scanners/plex/index.ts"
+      ],
+      "items": 1,
+      "unit": "SonarQube bug",
+      "state": "committed",
+      "calls": 3,
+      "session": "sess_edbd4ab3a24c866d",
+      "commit": "5adf6507c2b522725ce789d8a465dfbc3fe60521",
+      "analysis": "e1da234b-a11e-47b4-8455-3c3603068681",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/5adf6507c2b522725ce789d8a465dfbc3fe60521"
+    },
+    {
+      "night": "shift2-sonar-bugs",
+      "id": "b13",
+      "files": [
+        "server/routes/settings/index.ts"
+      ],
+      "items": 2,
+      "unit": "SonarQube bug",
+      "state": "committed",
+      "calls": 1,
+      "session": "sess_65cfb277d740d409",
+      "commit": "f4d86002e207f809a1aacdbf670ad08ec7e82ea7",
+      "analysis": "62371ddd-b751-4302-ae58-57b7638d9ae7",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/f4d86002e207f809a1aacdbf670ad08ec7e82ea7"
+    },
+    {
+      "night": "shift2-sonar-bugs",
+      "id": "b14",
+      "files": [
+        "server/scripts/prepareTestDb.ts"
+      ],
+      "items": 1,
+      "unit": "SonarQube bug",
+      "state": "committed",
+      "calls": 1,
+      "session": "sess_dcf444db1e01194e",
+      "commit": "ec2f2d123fc17eb2fa429ce8bcd120c4a2933a81",
+      "analysis": "910c15fb-0078-44b5-be39-d39c17bc09fe",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/ec2f2d123fc17eb2fa429ce8bcd120c4a2933a81"
+    },
+    {
+      "night": "shift2-sonar-bugs",
+      "id": "b15",
+      "files": [
+        "server/subscriber/IssueSubscriber.ts"
+      ],
+      "items": 3,
+      "unit": "SonarQube bug",
+      "state": "refused",
+      "calls": 3,
+      "session": "sess_95b8f2d5681c2304",
+      "commit": null,
+      "analysis": null,
+      "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-sonar-bugs/batches/b15.json"
+    },
+    {
+      "night": "shift2-sonar-bugs",
+      "id": "b16",
+      "files": [
+        "server/subscriber/MediaRequestSubscriber.ts"
+      ],
+      "items": 5,
+      "unit": "SonarQube bug",
+      "state": "committed",
+      "calls": 2,
+      "session": "sess_4795dac2a0339a8f",
+      "commit": "2daf5d8658018eb158e5ef0bb89eda6cb081c9dd",
+      "analysis": "d1dec45b-1e39-4f9f-b52e-9c6394ba91ba",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/2daf5d8658018eb158e5ef0bb89eda6cb081c9dd"
+    },
+    {
+      "night": "shift3-behaviour",
+      "id": "b01",
+      "files": [
+        "server/routes/issue.ts"
+      ],
+      "items": 1,
+      "unit": "behaviour change",
+      "state": "committed",
+      "calls": 6,
+      "session": "sess_65384493b817985a",
+      "commit": "684f3acf80b834a81b4b4c4728837e519ee7144a",
+      "analysis": "99d2a212-e852-451c-80f3-c4d62bb18e1d",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/684f3acf80b834a81b4b4c4728837e519ee7144a"
+    },
+    {
+      "night": "shift3-behaviour",
+      "id": "b02",
+      "files": [
+        "server/routes/user/usersettings.ts"
+      ],
+      "items": 1,
+      "unit": "behaviour change",
+      "state": "committed",
+      "calls": 3,
+      "session": "sess_b473359a196310af",
+      "commit": "3ac11dd395e0613879336cac1ad8fd67c1c5f9b3",
+      "analysis": "b2ca5cad-c5d0-4148-9f84-8302f172bcf3",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/3ac11dd395e0613879336cac1ad8fd67c1c5f9b3"
+    },
+    {
+      "night": "shift3-behaviour",
+      "id": "b03",
+      "files": [
+        "server/routes/user/index.ts",
+        "server/subscriber/MediaRequestSubscriber.ts"
+      ],
+      "items": 2,
+      "unit": "behaviour change",
+      "state": "committed",
+      "calls": 1,
+      "session": "sess_350885c9d1991ec3",
+      "commit": "6eb03a561f373ac4977ff0a4256d882c010f85a3",
+      "analysis": "26785b54-80d5-4ec6-a072-84d337692c95",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/6eb03a561f373ac4977ff0a4256d882c010f85a3"
+    },
+    {
+      "night": "shift3-sonar-bugs",
+      "id": "b01",
+      "files": [
+        "server/subscriber/IssueSubscriber.ts"
+      ],
+      "items": 3,
+      "unit": "SonarQube bug",
+      "state": "committed",
+      "calls": 4,
+      "session": "sess_81d4f925e1ff5223",
+      "commit": "9abb8de210c1ac5b2cd73aec5787a2b4112cb282",
+      "analysis": "0c0b03da-91d0-4647-8ac1-c57b360ecd44",
+      "url": "https://github.com/Dakshhhhh-ops/seerr/commit/9abb8de210c1ac5b2cd73aec5787a2b4112cb282"
+    }
+  ],
+  "map": [
+    {
+      "id": "slider-create-without-id",
+      "file": "server/routes/settings/discover.ts",
+      "route": "POST /settings/discover",
+      "entities": [
+        "DiscoverSlider"
+      ],
+      "result": "changed, then repaired",
+      "changed": true,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L49",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/settings/discover.ts#L19",
+      "fix": {
+        "label": "shift2-behaviour b01",
+        "url": "https://github.com/Dakshhhhh-ops/seerr/commit/587f85e1abbb7383e368410ac32c9a2a13c8857a"
+      }
+    },
+    {
+      "id": "issue-create-without-mediaId",
+      "file": "server/routes/issue.ts",
+      "route": "POST /issue",
+      "entities": [
+        "Issue",
+        "IssueComment",
+        "Media",
+        "User"
+      ],
+      "result": "now 400, decided by a person",
+      "changed": true,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L51",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/issue.ts#L117",
+      "fix": {
+        "label": "shift3-behaviour b01",
+        "url": "https://github.com/Dakshhhhh-ops/seerr/commit/684f3acf80b834a81b4b4c4728837e519ee7144a"
+      }
+    },
+    {
+      "id": "jellyfin-link-without-username",
+      "file": "server/routes/user/usersettings.ts",
+      "route": "POST /user/3/settings/linked-accounts/jellyfin",
+      "entities": [
+        "User",
+        "UserSettings"
+      ],
+      "result": "now 400, decided by a person",
+      "changed": true,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L54",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/user/usersettings.ts#L398",
+      "fix": {
+        "label": "shift3-behaviour b02",
+        "url": "https://github.com/Dakshhhhh-ops/seerr/commit/3ac11dd395e0613879336cac1ad8fd67c1c5f9b3"
+      }
+    },
+    {
+      "id": "slider-update",
+      "file": "server/routes/settings/discover.ts",
+      "route": "POST /settings/discover",
+      "entities": [
+        "DiscoverSlider"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L58",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/settings/discover.ts#L19",
+      "fix": null
+    },
+    {
+      "id": "blocklist-add-duplicate",
+      "file": "server/routes/blocklist.ts",
+      "route": "POST /blocklist",
+      "entities": [
+        "Blocklist",
+        "Media"
+      ],
+      "result": "changed, then repaired",
+      "changed": true,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L61",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/blocklist.ts#L145",
+      "fix": {
+        "label": "shift2-behaviour b02",
+        "url": "https://github.com/Dakshhhhh-ops/seerr/commit/cfc93f287533e13ea1570110e466fff1f24ccd8d"
+      }
+    },
+    {
+      "id": "blocklist-add",
+      "file": "server/entity/Blocklist.ts",
+      "route": "POST /blocklist",
+      "entities": [
+        "Blocklist"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L62",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/entity/Blocklist.ts#L77",
+      "fix": null
+    },
+    {
+      "id": "non-nullable-owning-relations",
+      "file": "server/entity/*.ts",
+      "route": null,
+      "entities": [],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L65",
+      "code": null,
+      "fix": null
+    },
+    {
+      "id": "blocklist-list",
+      "file": "server/routes/blocklist.ts",
+      "route": "GET /blocklist",
+      "entities": [
+        "Blocklist",
+        "Media"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L68",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/blocklist.ts",
+      "fix": null
+    },
+    {
+      "id": "blocklist-get-null-user",
+      "file": "server/routes/blocklist.ts",
+      "route": "GET /blocklist/104?mediaType=movie",
+      "entities": [
+        "Blocklist",
+        "Media"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L69",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/blocklist.ts#L105",
+      "fix": null
+    },
+    {
+      "id": "request-get",
+      "file": "server/routes/request.ts",
+      "route": "GET /request/2",
+      "entities": [
+        "Media",
+        "MediaRequest",
+        "SeasonRequest",
+        "User"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L70",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/request.ts#L442",
+      "fix": null
+    },
+    {
+      "id": "issue-get",
+      "file": "server/routes/issue.ts",
+      "route": "GET /issue/1",
+      "entities": [
+        "Issue",
+        "IssueComment",
+        "Media",
+        "User"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L71",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/issue.ts",
+      "fix": null
+    },
+    {
+      "id": "user-list-requests",
+      "file": "server/routes/user/index.ts",
+      "route": "GET /user?sort=requests&take=2&skip=1",
+      "entities": [
+        "Media",
+        "MediaRequest",
+        "User",
+        "UserPushSubscription",
+        "Watchlist"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L73",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/user/index.ts#L35",
+      "fix": null
+    },
+    {
+      "id": "user-list-displayname",
+      "file": "server/routes/user/index.ts",
+      "route": "GET /user?sort=displayname&take=2&skip=1",
+      "entities": [
+        "Media",
+        "MediaRequest",
+        "User",
+        "UserPushSubscription",
+        "Watchlist"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L73",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/user/index.ts#L35",
+      "fix": null
+    },
+    {
+      "id": "user-list-role",
+      "file": "server/routes/user/index.ts",
+      "route": "GET /user?sort=role&take=2&skip=1",
+      "entities": [
+        "Media",
+        "MediaRequest",
+        "User",
+        "UserPushSubscription",
+        "Watchlist"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L73",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/user/index.ts#L35",
+      "fix": null
+    },
+    {
+      "id": "user-list-created",
+      "file": "server/routes/user/index.ts",
+      "route": "GET /user?sort=created&take=2&skip=1",
+      "entities": [
+        "Media",
+        "MediaRequest",
+        "User",
+        "UserPushSubscription",
+        "Watchlist"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L73",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/user/index.ts#L35",
+      "fix": null
+    },
+    {
+      "id": "request-list",
+      "file": "server/routes/request.ts",
+      "route": "GET /request?take=2&skip=1&sort=modified",
+      "entities": [
+        "Media",
+        "MediaRequest",
+        "SeasonRequest",
+        "User"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L74",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/request.ts#L38",
+      "fix": null
+    },
+    {
+      "id": "issue-list",
+      "file": "server/routes/issue.ts",
+      "route": "GET /issue?take=5",
+      "entities": [
+        "Issue",
+        "IssueComment",
+        "Media",
+        "User"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L75",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/issue.ts",
+      "fix": null
+    },
+    {
+      "id": "media-list",
+      "file": "server/routes/media.ts",
+      "route": "GET /media?filter=allavailable&sort=mediaAdded&take=5",
+      "entities": [
+        "Media",
+        "Season",
+        "User"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L76",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/media.ts#L78",
+      "fix": null
+    },
+    {
+      "id": "user-watchlist",
+      "file": "server/routes/user/index.ts",
+      "route": "GET /user/2/watchlist",
+      "entities": [
+        "Media",
+        "MediaRequest",
+        "User",
+        "UserPushSubscription",
+        "Watchlist"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L77",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/user/index.ts#L991",
+      "fix": null
+    },
+    {
+      "id": "user-quota",
+      "file": "server/entity/User.ts",
+      "route": "GET /user/2/quota",
+      "entities": [
+        "User"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L79",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/entity/User.ts#L306",
+      "fix": null
+    },
+    {
+      "id": "availability-sync-pages",
+      "file": "server/lib/availabilitySync.ts",
+      "route": null,
+      "entities": [
+        "Media",
+        "MediaRequest",
+        "Season",
+        "User"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L84",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/lib/availabilitySync.ts#L525",
+      "fix": null
+    },
+    {
+      "id": "related-media",
+      "file": "server/entity/Media.ts",
+      "route": null,
+      "entities": [
+        "Media"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L92",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/entity/Media.ts#L52",
+      "fix": null
+    },
+    {
+      "id": "media-delete",
+      "file": "server/routes/media.ts",
+      "route": "DELETE /media/2",
+      "entities": [
+        "Media",
+        "Season",
+        "User"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L98",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/media.ts#L185",
+      "fix": null
+    },
+    {
+      "id": "request-delete",
+      "file": "server/routes/request.ts",
+      "route": "DELETE /request/3",
+      "entities": [
+        "Media",
+        "MediaRequest",
+        "SeasonRequest",
+        "User"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L99",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/request.ts#L741",
+      "fix": null
+    },
+    {
+      "id": "issue-delete",
+      "file": "server/routes/issue.ts",
+      "route": "DELETE /issue/1",
+      "entities": [
+        "Issue",
+        "IssueComment",
+        "Media",
+        "User"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L100",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/issue.ts#L411",
+      "fix": null
+    },
+    {
+      "id": "user-delete",
+      "file": "server/routes/user/index.ts",
+      "route": "DELETE /user/3",
+      "entities": [
+        "Media",
+        "MediaRequest",
+        "User",
+        "UserPushSubscription",
+        "Watchlist"
+      ],
+      "result": "changed, then repaired",
+      "changed": true,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L101",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/user/index.ts#L658",
+      "fix": {
+        "label": "shift3-behaviour b03",
+        "url": "https://github.com/Dakshhhhh-ops/seerr/commit/6eb03a561f373ac4977ff0a4256d882c010f85a3"
+      }
+    },
+    {
+      "id": "blocklist-delete",
+      "file": "server/routes/blocklist.ts",
+      "route": "DELETE /blocklist/104?mediaType=movie",
+      "entities": [
+        "Blocklist",
+        "Media"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L102",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/blocklist.ts#L288",
+      "fix": null
+    },
+    {
+      "id": "blocklist-tag-cleanup",
+      "file": "server/job/blocklistedTagsProcessor.ts",
+      "route": null,
+      "entities": [
+        "Blocklist",
+        "Media"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L104",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/job/blocklistedTagsProcessor.ts#L247",
+      "fix": null
+    },
+    {
+      "id": "request-approve-without-tvdb-id",
+      "file": "server/subscriber/MediaRequestSubscriber.ts",
+      "route": "POST /request/3/approve",
+      "entities": [
+        "Media",
+        "MediaRequest",
+        "Season",
+        "SeasonRequest"
+      ],
+      "result": "changed, then repaired",
+      "changed": true,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L108",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/subscriber/MediaRequestSubscriber.ts#L663",
+      "fix": {
+        "label": "shift3-behaviour b03",
+        "url": "https://github.com/Dakshhhhh-ops/seerr/commit/6eb03a561f373ac4977ff0a4256d882c010f85a3"
+      }
+    },
+    {
+      "id": "constructed-remove-media-with-requests",
+      "file": "server/entity/Media.ts",
+      "route": null,
+      "entities": [
+        "Media"
+      ],
+      "result": "may differ: seerr never does this",
+      "changed": true,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L121",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/entity/Media.ts#L143",
+      "fix": null
+    },
+    {
+      "id": "request-decline",
+      "file": "server/subscriber/MediaRequestSubscriber.ts",
+      "route": "POST /request/3/decline",
+      "entities": [
+        "Media",
+        "MediaRequest",
+        "Season",
+        "SeasonRequest"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L130",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/subscriber/MediaRequestSubscriber.ts#L922",
+      "fix": null
+    },
+    {
+      "id": "media-available-completes-requests",
+      "file": "server/subscriber/MediaSubscriber.ts",
+      "route": null,
+      "entities": [
+        "Media",
+        "MediaRequest",
+        "Season",
+        "SeasonRequest"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L132",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/subscriber/MediaSubscriber.ts#L28",
+      "fix": null
+    },
+    {
+      "id": "season-available-completes-requests",
+      "file": "server/subscriber/MediaSubscriber.ts",
+      "route": null,
+      "entities": [
+        "Media",
+        "MediaRequest",
+        "Season",
+        "SeasonRequest"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L140",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/subscriber/MediaSubscriber.ts#L55",
+      "fix": null
+    },
+    {
+      "id": "push-subscription-rotate",
+      "file": "server/routes/user/index.ts",
+      "route": "POST /user/registerPushSubscription",
+      "entities": [
+        "Media",
+        "MediaRequest",
+        "User",
+        "UserPushSubscription",
+        "Watchlist"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L148",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/user/index.ts#L286",
+      "fix": null
+    },
+    {
+      "id": "user-settings-save",
+      "file": "server/routes/user/usersettings.ts",
+      "route": "POST /user/2/settings/main",
+      "entities": [
+        "User",
+        "UserSettings"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L149",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/user/usersettings.ts#L110",
+      "fix": null
+    },
+    {
+      "id": "slider-reset",
+      "file": "server/routes/settings/discover.ts",
+      "route": "GET /settings/discover/reset",
+      "entities": [
+        "DiscoverSlider"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L150",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/settings/discover.ts#L72",
+      "fix": null
+    },
+    {
+      "id": "session-store",
+      "file": "server/index.ts",
+      "route": null,
+      "entities": [
+        "DiscoverSlider",
+        "Session",
+        "User"
+      ],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L152",
+      "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/index.ts#L230",
+      "fix": null
+    },
+    {
+      "id": "sqlite-migrations",
+      "file": "server/migration/sqlite/*.ts",
+      "route": null,
+      "entities": [],
+      "result": "same as before",
+      "changed": false,
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L171",
+      "code": null,
+      "fix": null
+    }
+  ],
+  "planted": [
+    {
+      "id": "undefined-id",
+      "file": "server/routes/settings/discover.ts",
+      "bug": "A new slider has no id, so the lookup runs with `id: undefined`. TypeORM 0.3 ignored that, 1.1 throws.",
+      "caughtBy": [
+        "behaviour"
+      ],
+      "source": {
+        "label": "planted-bugs/results.json, line 5",
+        "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/planted-bugs/results.json#L5"
+      }
+    },
+    {
+      "id": "old-error-code",
+      "file": "server/routes/blocklist.ts",
+      "bug": "Looks for the old driver's error number, which the new driver does not set. A duplicate gives the wrong answer.",
+      "caughtBy": [
+        "behaviour"
+      ],
+      "source": {
+        "label": "planted-bugs/results.json, line 29",
+        "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/planted-bugs/results.json#L29"
+      }
+    },
+    {
+      "id": "relation-not-loaded",
+      "file": "server/entity/MediaRequest.ts",
+      "bug": "The seasons of a request are no longer loaded with it.",
+      "caughtBy": [
+        "behaviour"
+      ],
+      "source": {
+        "label": "planted-bugs/results.json, line 53",
+        "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/planted-bugs/results.json#L53"
+      }
+    },
+    {
+      "id": "inverted-filter",
+      "file": "server/entity/User.ts",
+      "bug": "The film quota counts only declined requests, so nobody ever reaches it.",
+      "caughtBy": [
+        "lint",
+        "behaviour"
+      ],
+      "source": {
+        "label": "planted-bugs/results.json, line 77",
+        "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/planted-bugs/results.json#L77"
+      }
+    },
+    {
+      "id": "paging-off-by-one",
+      "file": "server/routes/request.ts",
+      "bug": "Every page of requests misses its first row.",
+      "caughtBy": [
+        "behaviour"
+      ],
+      "source": {
+        "label": "planted-bugs/results.json, line 101",
+        "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/planted-bugs/results.json#L101"
+      }
+    },
+    {
+      "id": "missing-owner-check",
+      "file": "server/routes/issueComment.ts",
+      "bug": "Anyone who may create issues can edit other people's comments.",
+      "caughtBy": [],
+      "source": {
+        "label": "planted-bugs/results.json, line 125",
+        "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/planted-bugs/results.json#L125"
+      }
+    },
+    {
+      "id": "wrong-field-in-message",
+      "file": "server/subscriber/IssueSubscriber.ts",
+      "bug": "The notification shows the episode number as the season.",
+      "caughtBy": [],
+      "source": {
+        "label": "planted-bugs/results.json, line 149",
+        "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/planted-bugs/results.json#L149"
+      }
+    },
+    {
+      "id": "misspelled-column",
+      "file": "server/routes/media.ts",
+      "bug": "Sorts by a column that does not exist.",
+      "caughtBy": [
+        "types",
+        "behaviour"
+      ],
+      "source": {
+        "label": "planted-bugs/results.json, line 173",
+        "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/planted-bugs/results.json#L173"
+      }
+    },
+    {
+      "id": "missing-await",
+      "file": "server/routes/user/index.ts",
+      "bug": "The answer says the user is deleted before it happened, and an error is lost.",
+      "caughtBy": [
+        "sonar"
+      ],
+      "source": {
+        "label": "planted-bugs/results.json, line 197",
+        "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/planted-bugs/results.json#L197"
+      }
+    },
+    {
+      "id": "copy-paste-operand",
+      "file": "server/entity/User.ts",
+      "bug": "The default number of days for the series quota is never used.",
+      "caughtBy": [],
+      "source": {
+        "label": "planted-bugs/results.json, line 221",
+        "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/planted-bugs/results.json#L221"
+      }
+    }
+  ]
+}

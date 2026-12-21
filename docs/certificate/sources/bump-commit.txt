@@ -1,0 +1,10 @@
+$ git show --stat --format="commit %H%ndate   %cI%n%n%B" 96fa7049
+commit 96fa70495667dc1f5d439f553bb0ac9baa46af24
+date   2026-12-20T19:32:03+05:30
+
+build(deps): upgrade typeorm to 1.1.4 and move from sqlite3 to better-sqlite3
+
+
+ package.json   |   6 +-
+ pnpm-lock.yaml | 417 +++++++++------------------------------------------------
+ 2 files changed, 65 insertions(+), 358 deletions(-)
