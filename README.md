@@ -239,7 +239,7 @@ In the upgrade, the Verifier caught problems before SonarQube saw them. To see S
 | [sonar-judge](runs/sonar-judge/morning-report.md) | The Verifier refused the only batch after two repairs. SonarQube never judged it. |
 | [sonar-judge2](runs/sonar-judge2/morning-report.md) | 1 of 6 batches landed. SonarQube rejected four others for untested code, and every one was taken out again. |
 
-The closest was b05. The same Tirion session repaired it twice and coverage went from 4.5% to 37.5%, still under the limit of 80%. That night also showed three gaps in our own code, [fixed since](https://github.com/Dakshhhhh-ops/landing-crew/pull/7): a repair the Verifier refused was the last one, the repair request did not name the untested lines, and the report counts b05's repairs as "committed twice". We stopped the night by hand once to load [another fix](https://github.com/Dakshhhhh-ops/landing-crew/pull/6), so its later batches ran on newer crew code.
+The closest was b05. The same Tirion session repaired it twice and coverage went from 4.5% to 37.5%, still under the limit of 80%. That night also showed three gaps in our own code, [fixed since](https://github.com/Dakshhhhh-ops/landing-crew/pull/7): a repair the Verifier refused was the last one, the repair request did not name the untested lines, and the report counts b05's repairs as "committed twice". We stopped the night by hand twice to load [another fix](https://github.com/Dakshhhhh-ops/landing-crew/pull/6): the first restart still ran the old code, so b02 was judged without it.
 
 ## Logs
 
