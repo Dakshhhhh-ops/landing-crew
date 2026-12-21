@@ -46,6 +46,8 @@ Until 21 December 2026 we have no Tirion records for this repository, so treat t
 
 Claude Code wrote both. It also wrote most of the code from before 21 December and the docs.
 
+It also wrote the benchmark of 22 December and what the benchmark showed was missing: `evaluation/faults.json` and its runner, `crew/guards.mjs`, its tests, and 13 scenarios in `crew/behaviour/scenarios.cjs`. Tirion did not take part in those.
+
 ## How much of it, counted
 
 Counted from git on 22 December 2026, 01:00 IST. A commit counts as Tirion's if it is in the first table above, small edits by others included.

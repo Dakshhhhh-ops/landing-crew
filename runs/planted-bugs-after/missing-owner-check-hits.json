@@ -1,0 +1,21 @@
+{
+  "unit": "behaviour change",
+  "hits": [
+    {
+      "id": "issue-comment-edit-by-someone-else",
+      "file": "server/routes/issueComment.ts",
+      "line": 79,
+      "symbol": "issue-comment-edit-by-someone-else",
+      "group": "issue_comment.message:string>string|issue_comment.updatedAt:string>string|result.body.createdAt:undefined>string|result.body.id:undefined>number|result.body.message:string>string|result.body.updatedAt:undefined>string|result.body.user:undefined>object|result.status:number>number",
+      "behaviour": {
+        "id": "issue-comment-edit-by-someone-else",
+        "kind": "silent",
+        "seerrSource": "server/routes/issueComment.ts:79",
+        "old": "result.status = 403; result.body.message = \"You can only edit your own comments.\"; result.body.id = missing; result.body.createdAt = missing; result.body.updatedAt = missing; result.body.user = missing; and 2 more",
+        "new": "result.status = 200; result.body.message = \"taken over\"; result.body.id = 2; result.body.createdAt = \"2024-01-01T00:00:00.000Z\"; result.body.updatedAt = \"<now>\"; result.body.user = {\"permissions\":2,\"warnings\":[],\"id\":1,\"email\":\"u1@x.dev\",\"plexUsername\":null,\"jellyfinUsername\":null,\"username\":\"Admin\",\"recoveryLinkExpirationDate\":null,\"userType\":2,\"plexId\":7,\"jellyfinUserId\":null,; and 2 more"
+      },
+      "problem": "PUT /issueComment/2 changed. Before the upgrade: result.status = 403; result.body.message = \"You can only edit your own comments.\"; result.body.id = missing; result.body.createdAt = missing; result.body.updatedAt = missing; result.body.user = missing; and 2 more. Now: result.status = 200; result.body.message = \"taken over\"; result.body.id = 2; result.body.createdAt = \"2024-01-01T00:00:00.000Z\"; result.body.updatedAt = \"<now>\"; result.body.user = {\"permissions\":2,\"warnings\":[],\"id\":1,\"email\":\"u1@x.dev\",\"plexUsername\":null,\"jellyfinUsername\":null,\"username\":\"Admin\",\"recoveryLinkExpirationDate\":null,\"userType\":2,\"plexId\":7,\"jellyfinUserId\":null,; and 2 more. Make it behave as before."
+    }
+  ],
+  "needsHuman": []
+}

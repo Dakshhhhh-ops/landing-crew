@@ -1,0 +1,21 @@
+{
+  "unit": "behaviour change",
+  "hits": [
+    {
+      "id": "request-count",
+      "file": "server/routes/request.ts",
+      "line": 346,
+      "symbol": "request-count",
+      "group": "result.body.pending:number>number",
+      "behaviour": {
+        "id": "request-count",
+        "kind": "silent",
+        "seerrSource": "server/routes/request.ts:346",
+        "old": "result.body.pending = 2",
+        "new": "result.body.pending = 0"
+      },
+      "problem": "GET /request/count changed. Before the upgrade: result.body.pending = 2. Now: result.body.pending = 0. Make it behave as before."
+    }
+  ],
+  "needsHuman": []
+}

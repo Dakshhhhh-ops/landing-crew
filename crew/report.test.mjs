@@ -197,3 +197,13 @@ test('the resume counter tells a resumed cut-off call from repeated work', () =>
   ];
   assert.deepEqual(resumeStats(events, [{ attempts: 1 }, { attempts: 2 }]), { resumes: 1, skippedSteps: 1, resumedCalls: 1, repeatedCalls: 1, doubleCommits: 1, handoffsTakenAgain: 1 });
 });
+
+test('weak regression tests, load-only coverage and a commit that differs from the check are listed as not proven', () => {
+  const verified = { ok: true, reasons: [], tscErrors: 0, deprecatedLeft: 0, tests: { files: ['x.test.ts'], exit: 0 }, warnings: ['a.ts: no test calls a function in it'], proof: 'passes without the fix (weak test)' };
+  const r = render([good('b01', { verified, landed: { status: 'committed', sha: 'a'.repeat(40), differs: ['a.ts'] } }), good('b02', { verified: { ...verified, warnings: [], proof: 'proves the fix' } })]);
+  assert.match(r.markdown, /b01: a\.ts: no test calls a function in it/);
+  assert.match(r.markdown, /b01: its new or changed tests also pass without the fix/);
+  assert.match(r.markdown, /b01: the commit is not exactly what was checked/);
+  assert.match(r.markdown, /regression test: proves the fix/);
+  assert.doesNotMatch(r.markdown, /b02: its new/);
+});

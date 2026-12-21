@@ -1,0 +1,21 @@
+{
+  "unit": "behaviour change",
+  "hits": [
+    {
+      "id": "issue-notification-season",
+      "file": "server/subscriber/IssueSubscriber.ts",
+      "line": 55,
+      "symbol": "issue-notification-season",
+      "group": "extra.value:string>string",
+      "behaviour": {
+        "id": "issue-notification-season",
+        "kind": "silent",
+        "seerrSource": "server/subscriber/IssueSubscriber.ts:55",
+        "old": "result.sent.0.extra.0.value = \"2\"",
+        "new": "result.sent.0.extra.0.value = \"5\""
+      },
+      "problem": "The call behaves differently after the upgrade. Before the upgrade: result.sent.0.extra.0.value = \"2\". Now: result.sent.0.extra.0.value = \"5\". Make it behave as before."
+    }
+  ],
+  "needsHuman": []
+}

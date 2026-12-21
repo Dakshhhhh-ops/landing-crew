@@ -3,6 +3,7 @@
 // `needs` names input the seerr UI never sends.
 const at = '2024-01-01 00:00:00.000';
 const PENDING = 2, PROCESSING = 3, PARTIAL = 4, AVAILABLE = 5, BLOCKLISTED = 6; // MediaStatus
+const CREATE_ISSUES = 4194304; // Permission
 
 async function seed(insert) {
   const user = (id, permissions, extra) => insert('user', { id, email: `u${id}@x.dev`, permissions, avatar: 'a', userType: 2, createdAt: at, updatedAt: at, ...extra });
@@ -179,6 +180,71 @@ const scenarios = [
       return { ran: ran.map((m) => m.name), schema, drift };
     },
   },
+  // Written after three planted bugs got past every check (docs/evaluation-results.md).
+  {
+    ...http('issue-comment-edit-by-someone-else', 'server/routes/issueComment.ts:79', 'PUT', '/issueComment/2', { message: 'taken over' }, 2),
+    // user 2 may create issues, but comment 2 belongs to user 1
+    prepare: ({ dataSource }) => dataSource.query('UPDATE user SET permissions = ? WHERE id = 2', [32 | CREATE_ISSUES]),
+  },
+  {
+    id: 'issue-notification-season', seerrSource: 'server/subscriber/IssueSubscriber.ts:55',
+    prepare({ seerr }) {
+      const show = { id: 102, name: 'show', first_air_date: '2020-01-01', poster_path: '/p.jpg' };
+      Object.defineProperty(seerr('@server/api/themoviedb').default.prototype, 'getTvShow', { get: () => async () => show, set() {}, configurable: true });
+    },
+    async run({ call, seerr }) {
+      const sent = [];
+      seerr('@server/lib/notifications').default.registerAgents([{ shouldSend: () => true, send: async (type, { subject, extra }) => { sent.push({ type, subject, extra }); } }]);
+      const { status } = await call('POST', '/issue', { issueType: 1, message: 'm', mediaId: 2, problemSeason: 2, problemEpisode: 5 });
+      await new Promise((r) => setTimeout(r, 30)); // the subscriber does not wait for its own notification
+      return { status, sent };
+    },
+  },
+  {
+    id: 'user-quota-series-default', seerrSource: 'server/entity/User.ts:326',
+    // user 3 has no quota of its own
+    prepare: ({ dataSource }) => dataSource.query('UPDATE media_request SET createdAt = CURRENT_TIMESTAMP WHERE requestedById = 3'),
+    async run({ call, getSettings }) {
+      const { main } = getSettings();
+      const before = main.defaultQuotas;
+      main.defaultQuotas = { movie: {}, tv: { quotaLimit: 5, quotaDays: 30 } };
+      try { return await call('GET', '/user/3/quota'); } finally { main.defaultQuotas = before; }
+    },
+  },
+  // Written after faults of the second list (evaluation/faults.json) got past every check.
+  http('request-count', 'server/routes/request.ts:346', 'GET', '/request/count'),
+  http('user-search-by-email', 'server/routes/user/index.ts:73', 'GET', '/user?q=u3%40x.dev'),
+  {
+    ...http('user-quota-used-up', 'server/entity/User.ts:373', 'GET', '/user/2/quota'),
+    async prepare({ dataSource }) {
+      await dataSource.query('UPDATE media_request SET createdAt = CURRENT_TIMESTAMP WHERE requestedById = 2');
+      await dataSource.query('UPDATE user SET movieQuotaLimit = 1 WHERE id = 2');
+    },
+  },
+  {
+    ...http('user-watchlist-of-two', 'server/routes/user/index.ts:1003', 'GET', '/user/2/watchlist'),
+    prepare: ({ insert }) => insert('watchlist', { id: 2, ratingKey: '', mediaType: 'movie', title: 'x', tmdbId: 103, requestedById: 3, mediaId: 3, createdAt: at, updatedAt: at }),
+  },
+  { id: 'media-with-issues', seerrSource: 'server/entity/Media.ts:102', run: ({ seerr }) => seerr('@server/entity/Media').default.getMedia(103, 'movie') },
+  {
+    id: 'media-available-keeps-4k-request', seerrSource: 'server/subscriber/MediaSubscriber.ts:27',
+    prepare: ({ insert }) => insert('media_request', { id: 5, mediaId: 1, type: 'movie', status: 1, requestedById: 3, is4k: 1, createdAt: at, updatedAt: at }),
+    async run({ seerr }) {
+      const media = await repo(seerr, 'Media').findOne({ where: { id: 1 } });
+      media.status = AVAILABLE;
+      return repo(seerr, 'Media').save(media);
+    },
+  },
+  {
+    ...http('admin-edited-by-manager', 'server/routes/user/index.ts:518', 'PUT', '/user/3', { username: 'x', permissions: 2 }, 2),
+    async prepare({ dataSource }) {
+      await dataSource.query('UPDATE user SET permissions = 2 WHERE id = 3'); // ADMIN
+      await dataSource.query('UPDATE user SET permissions = 8 WHERE id = 2'); // MANAGE_USERS
+    },
+  },
+  http('request-of-someone-else', 'server/routes/request.ts:442', 'GET', '/request/3', undefined, 2),
+  http('media-delete-without-permission', 'server/routes/media.ts:176', 'DELETE', '/media/1', undefined, 2),
+  http('request-retry-not-failed', 'server/routes/request.ts:745', 'POST', '/request/3/retry'),
 ];
 
 module.exports = { seed, scenarios };

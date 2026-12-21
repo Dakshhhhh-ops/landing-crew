@@ -18,3 +18,15 @@ First on the finished seerr upgrade (`8a328633`), then on the three [planted bug
 - **On the upgrade** it found that an issue without `mediaId` now answers 400. That is [a decision a person made](../../README.md#shift-3-finishing-the-upgrade), and a scenario covers it already. Nothing new was found, but 6 of 8 attempts were refused before the change too, so this says little.
 
 **This is not a fair test of how much it finds.** After the first run we changed the prompt to ask for at least 8 attempts and to explain how to give a user permissions. We already knew the three missed bugs when we wrote that. Each bug got one run, and the diff held only that bug, which is easier than finding it in a whole upgrade. The 7 of 10 for the crew's checks stays as it was.
+
+## Checked again with the right version
+
+The runs above compared with a slightly different seerr commit (`62f45d2b`) instead of the one the upgrade starts from (`a60e1da6`). Both are on TypeORM 0.3.31, but they differ in user settings. On 22 December we sent the saved requests of two runs again, without a model, to the right one:
+
+| Requests of | After | Answered differently |
+|---|---|---|
+| `copy-paste-operand` | [with the bug](right-base/copy-paste-operand.json) | the same 2 |
+| `copy-paste-operand` | [without the bug](right-base/copy-paste-operand-without-the-bug.json) | 0 |
+| the upgrade, second prompt | [the finished upgrade](right-base/upgrade-2.json) | the same 1 |
+
+So the finding comes from the planted bug and not from the wrong commit.

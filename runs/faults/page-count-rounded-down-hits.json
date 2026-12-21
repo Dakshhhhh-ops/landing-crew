@@ -1,0 +1,21 @@
+{
+  "unit": "behaviour change",
+  "hits": [
+    {
+      "id": "user-watchlist",
+      "file": "server/routes/user/index.ts",
+      "line": 991,
+      "symbol": "user-watchlist",
+      "group": "result.body.totalPages:number>number",
+      "behaviour": {
+        "id": "user-watchlist",
+        "kind": "silent",
+        "seerrSource": "server/routes/user/index.ts:991",
+        "old": "result.body.totalPages = 1",
+        "new": "result.body.totalPages = 0"
+      },
+      "problem": "GET /user/2/watchlist changed. Before the upgrade: result.body.totalPages = 1. Now: result.body.totalPages = 0. Make it behave as before."
+    }
+  ],
+  "needsHuman": []
+}
