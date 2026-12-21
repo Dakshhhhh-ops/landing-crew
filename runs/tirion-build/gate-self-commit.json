@@ -1,0 +1,20 @@
+[
+  {
+    "started": "2026-12-21T15:02:01.519Z",
+    "minutes": 5,
+    "session": "sess_414839700b753ec3",
+    "resumed": false,
+    "model": "gemini-3.5-flash-lite",
+    "exit": 1,
+    "outcome": "incomplete",
+    "tokens": {
+      "input": 332699,
+      "output": 2298
+    },
+    "changed": [
+      "M crew/night.mjs",
+      " M crew/night.test.mjs"
+    ],
+    "prompt": "You are working on Landing Crew, a Node 24 ESM project. A real bug: Tirion was told not to commit, but sometimes does. For a first change the Verifier takes that commit apart. For a repair after a SonarQube rejection (`repairing` is true) it does not, so it sees \"Tirion changed nothing\" and rejects good work.\nMake exactly these two changes:\n1. crew/night.mjs, in `async function check(cfg, batchId, deliveryId, { repairing })`, replace the line\n  if (!repairing && j.startSha && head !== j.startSha) git(cfg, `reset -q --soft ${j.startSha}`);\nwith\n  const start = repairing ? j.landed.sha : j.startSha; // a gate repair starts on the batch's own landed commit\n  if (start && head !== start) git(cfg, `reset -q --soft ${start}`);\nKeep the lines around it.\n2. crew/night.test.mjs: the test 'SonarQube findings go back to Tirion and are scanned again; a batch that still fails is reverted' must run twice: as it is, and with a Tirion that commits by itself. Replace its first line\ntest('SonarQube findings go back to Tirion and are scanned again; a batch that still fails is reverted', async () => {\nwith\nfor (const stages of ['', 'commit']) test(`SonarQube findings go back to Tirion${stages && ', which commits by itself,'} and are scanned again; a batch that still fails is reverted`, async () => {\nIn that test only, add `...(stages && { FAKE_TIRION_STAGES: stages }),` to the end of the `const env = { ...n.env, ... }` object, and directly after `assert.ok(n.clean());` add\n  assert.doesNotMatch(n.g(['log', '--format=%s']).stdout, /^mine$/m, \"Tirion's own commit was taken apart\");\nDo not re-indent the test.\nThen run only: node --check crew/night.mjs && node --test --test-name-pattern=\"SonarQube findings\" crew/night.test.mjs\nDo not run git add or git commit: a person reviews and commits.\n"
+  }
+]

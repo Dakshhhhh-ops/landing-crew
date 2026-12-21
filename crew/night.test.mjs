@@ -349,7 +349,7 @@ test('a rejected change goes back to the same Tirion session, then lands; a hope
   assert.ok(bad.clean());
 });
 
-test('SonarQube findings go back to Tirion and are scanned again; a batch that still fails is reverted', async () => {
+for (const stages of ['', 'commit']) test(`SonarQube findings go back to Tirion${stages && ', which commits by itself,'} and are scanned again; a batch that still fails is reverted`, async () => {
   const n = setup();
   const remote = join(n.dir, 'remote.git');
   n.g(['init', '-q', '--bare', remote]);
@@ -376,7 +376,7 @@ writeFileSync(d + '/report-task.txt', 'ceTaskId=T\\n');`);
     res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(body));
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
-  const env = { ...n.env, SONAR_TOKEN: 'secret-token', SONAR_PROJECT_KEY: 'k', SONAR_ORGANIZATION: 'o', SONAR_HOST_URL: `http://127.0.0.1:${server.address().port}`, SONAR_SCANNER_CMD: `"${process.execPath}" "${scanner}"` };
+  const env = { ...n.env, SONAR_TOKEN: 'secret-token', SONAR_PROJECT_KEY: 'k', SONAR_ORGANIZATION: 'o', SONAR_HOST_URL: `http://127.0.0.1:${server.address().port}`, SONAR_SCANNER_CMD: `"${process.execPath}" "${scanner}"`, ...(stages && { FAKE_TIRION_STAGES: stages }) };
   const child = spawn(process.execPath, n.argsFor({ more: ['--pr-repo', 'me/fork', '--pr', '7', '--push-remote', 'fork'] }), { env });
   let out = '';
   for (const s of [child.stdout, child.stderr]) s.on('data', (d) => { out += d; });
@@ -396,6 +396,7 @@ writeFileSync(d + '/report-task.txt', 'ceTaskId=T\\n');`);
   const branch = n.g(['branch', '--show-current']).stdout.trim();
   assert.equal(n.g(['--git-dir', remote, 'rev-parse', branch]).stdout, n.g(['rev-parse', 'HEAD']).stdout, 'the revert was pushed');
   assert.ok(n.clean());
+  assert.doesNotMatch(n.g(['log', '--format=%s']).stdout, /^mine$/m, "Tirion's own commit was taken apart");
   assert.doesNotMatch(out, /secret-token/);
 });
 
