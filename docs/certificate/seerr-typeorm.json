@@ -1846,7 +1846,7 @@
       ],
       "result": "same as before",
       "changed": false,
-      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L204",
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L206",
       "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/entity/User.ts#L326",
       "fix": null
     },
@@ -1862,7 +1862,7 @@
       ],
       "result": "same as before",
       "changed": false,
-      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L215",
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L217",
       "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/request.ts#L346",
       "fix": null
     },
@@ -1879,7 +1879,7 @@
       ],
       "result": "same as before",
       "changed": false,
-      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L216",
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L218",
       "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/user/index.ts#L73",
       "fix": null
     },
@@ -1892,7 +1892,7 @@
       ],
       "result": "same as before",
       "changed": false,
-      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L218",
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L220",
       "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/entity/User.ts#L373",
       "fix": null
     },
@@ -1909,7 +1909,7 @@
       ],
       "result": "same as before",
       "changed": false,
-      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L225",
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L227",
       "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/user/index.ts#L1003",
       "fix": null
     },
@@ -1922,7 +1922,7 @@
       ],
       "result": "same as before",
       "changed": false,
-      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L228",
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L230",
       "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/entity/Media.ts#L102",
       "fix": null
     },
@@ -1938,7 +1938,7 @@
       ],
       "result": "same as before",
       "changed": false,
-      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L230",
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L232",
       "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/subscriber/MediaSubscriber.ts#L27",
       "fix": null
     },
@@ -1955,7 +1955,7 @@
       ],
       "result": "same as before",
       "changed": false,
-      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L239",
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L241",
       "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/user/index.ts#L518",
       "fix": null
     },
@@ -1971,7 +1971,7 @@
       ],
       "result": "same as before",
       "changed": false,
-      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L245",
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L247",
       "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/request.ts#L442",
       "fix": null
     },
@@ -1986,7 +1986,7 @@
       ],
       "result": "same as before",
       "changed": false,
-      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L246",
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L248",
       "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/media.ts#L176",
       "fix": null
     },
@@ -2002,7 +2002,7 @@
       ],
       "result": "same as before",
       "changed": false,
-      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L247",
+      "check": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs#L249",
       "code": "https://github.com/Dakshhhhh-ops/seerr/blob/a60e1da6/server/routes/request.ts#L745",
       "fix": null
     }

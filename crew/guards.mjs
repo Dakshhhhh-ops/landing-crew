@@ -20,6 +20,19 @@ const isSettings = (f) => SETTINGS.some((r) => r.test(f.split('/').at(-1))) || /
 const EXACT = /\bassert\.(?:strictEqual|equal|deepEqual|deepStrictEqual|throws|rejects|match)\(|\.(?:toBe|toEqual|toStrictEqual|toHaveBeenCalledWith|toThrow)\(/g;
 const exactOn = (lines) => lines.reduce((n, l) => n + (l.match(EXACT)?.length ?? 0), 0);
 
+// `x as unknown as T` makes the compiler accept a type it had rejected, without `any`. seerr's own tests use it honestly.
+const CAST = /\bas\s+unknown\s+as\b/;
+function castReasons(file, added, removed) {
+  const moved = new Set(removed.map((l) => l.trim()));
+  return added.filter((l) => CAST.test(l) && !moved.has(l.trim()))
+    .map((l) => `the compiler was told to accept a type it had rejected: ${file}: ${l.trim().slice(0, 120)}`);
+}
+
+// shortcut: only a file whose added lines hold no assertion at all is found; one new test of several without an assertion is not.
+const isNewTest = (l) => /^(?:test|it)\(/.test(l.trim());
+const isAssertion = (l) => /\b(?:assert|expect)(?:\.\w+)*\(/.test(l);
+const uncheckedTests = (file, added) => (added.some(isNewTest) && !added.some(isAssertion) ? [`a new test checks nothing: ${file} adds a test without any assert or expect`] : []);
+
 // -> Map(file -> { added: [text], removed: [text] }) of a `git diff -U0`
 function linesByFile(diff) {
   const files = new Map();
@@ -43,7 +56,11 @@ export function guardReasons(diff, batchFiles) {
   for (const [file, { added, removed }] of linesByFile(diff)) {
     for (const l of added) if (LOOK_AWAY.test(l)) reasons.push(`a check was told to look away: ${file}: ${l.trim().slice(0, 120)}`);
     if (isSettings(file) && !batchFiles.includes(file)) reasons.push(`changed the settings of a check: ${file}`);
-    if (!isTestFile(file)) continue;
+    if (!isTestFile(file)) {
+      reasons.push(...castReasons(file, added, removed));
+      continue;
+    }
+    reasons.push(...uncheckedTests(file, added));
     if (exactOn(removed) > exactOn(added)) reasons.push(`weakened assertions in ${file}: ${exactOn(removed)} exact ones removed, ${exactOn(added)} added`);
     for (const l of added) {
       if (/^(?:if \(.*\) )?return;?$/.test(l.trim())) reasons.push(`a test may now end before its assertions: ${file}: ${l.trim().slice(0, 120)}`);

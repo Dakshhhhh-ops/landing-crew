@@ -1,7 +1,8 @@
 // The morning report: pure rendering from one night's plan, journals and events.
-// Usage: node crew/report.mjs <runDir>   (writes <runDir>/morning-report.md and morning-comic.svg)
+// Usage: node crew/report.mjs <runDir> [reproduce folder]   (writes <runDir>/morning-report.md and morning-comic.svg;
+// decisions link to the files crew/reproduce.mjs wrote, by default in <runDir>/reproduce)
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { basename, join, resolve } from 'node:path';
+import { basename, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import paths from './paths.cjs';
 import { nightCost } from './costs.mjs';
@@ -104,7 +105,7 @@ function nightTime(events) {
   return t;
 }
 
-const behaviourState = (s) => {
+export const behaviourState = (s) => {
   if (s.old === undefined || s.new === undefined) return 'incomplete';
   if (isDeepStrictEqual(s.old, s.new)) return 'same';
   return s.patched !== undefined && isDeepStrictEqual(s.old, s.patched) ? 'fixed' : 'open';
@@ -162,7 +163,8 @@ export function resumeStats(events, handoffs = []) {
   };
 }
 
-export function renderReport({ night, plan, journals = [], events = [], meta = {}, handoffs = [] }) {
+// reproductions: scenario id -> path of its crew/reproduce.mjs file, relative to the report
+export function renderReport({ night, plan, journals = [], events = [], meta = {}, handoffs = [], reproductions = {} }) {
   const byId = new Map(journals.map((j) => [j.id, j]));
   const planned = plan?.batches ?? [];
   const extra = journals.filter((j) => !planned.some((b) => b.id === j.id)).map((j) => ({ id: j.id }));
@@ -215,14 +217,18 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   const stopped = [...unfinished, ...notStarted].filter((b) => !b.failure?.quota);
   const untested = landed.filter((b) => !tested(b));
   const uncompared = landed.filter((b) => !b.j.behaviour?.length);
+<<<<<<< HEAD
   // passed only when run again, in the check or in a SonarQube repair: listed for a person, never counted as proof
   const unstableFiles = ({ j }) => [...new Set([...(j.verified?.tests?.unstable ? j.verified.tests.files : []), ...(j.unstableRepairs ?? []).flatMap((r) => r.files)])];
   const unstable = landed.filter((b) => unstableFiles(b).length);
   // stopped at the time limit twice: refused, but that says nothing about the change
   const unfinishedTests = refused.filter((b) => b.j.verified?.tests?.unfinished);
+=======
+  const howToCheck = (s) => (Object.hasOwn(reproductions, s.id) ? ` How to check it: [${plain(s.id)}.md](<${reproductions[s.id]}>)` : '');
+>>>>>>> origin/main
   const decisions = [
-    ...openDifferences.map((s) => s.state === 'incomplete' ? `${s.batch.id}: the behaviour check ${code(s.id)} has no full old/new result. Rerun it or accept the risk?`
-      : s.decision ? `${code(s.id)} (${code(s.seerrSource)}): ${plain(s.decision)}` : `${s.batch.id}: is the new behaviour of ${code(s.id)} acceptable?`),
+    ...openDifferences.map((s) => (s.state === 'incomplete' ? `${s.batch.id}: the behaviour check ${code(s.id)} has no full old/new result. Rerun it or accept the risk?`
+      : s.decision ? `${code(s.id)} (${code(s.seerrSource)}): ${plain(s.decision)}` : `${s.batch.id}: is the new behaviour of ${code(s.id)} acceptable?`) + howToCheck(s)),
     ...sk.decisions,
     unproven.length && `${ids(unproven)}: committed without a passing verification on record. Verify again or revert?`,
     gateFailed.length && `${ids(gateFailed)}: fix the SonarQube issues or accept them?`,
@@ -403,8 +409,9 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  if (!process.argv[2]) { console.error('usage: node crew/report.mjs <runDir>'); process.exit(2); }
+  if (!process.argv[2]) { console.error('usage: node crew/report.mjs <runDir> [folder written by crew/reproduce.mjs]'); process.exit(2); }
   const dir = paths.insideProject(process.argv[2]);
+  const reproduced = paths.insideProject(process.argv[3] ?? join(dir, 'reproduce'));
   const json = (path) => JSON.parse(readFileSync(path, 'utf8'));
   const optional = (path, read, fallback) => (existsSync(path) ? read(path) : fallback);
   const events = optional(join(dir, 'log.jsonl'), (p) => readFileSync(p, 'utf8').split('\n').filter(Boolean).flatMap((line) => {
@@ -419,7 +426,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     skeptic: optional(join(dir, 'skeptic.json'), json, undefined),
     ...(entries.some((e) => e.night === night) ? nightCost(entries, night) : {}),
   };
-  const run = { night, plan: optional(join(dir, 'plan.json'), json, null), journals, events, meta, handoffs: existsSync(join(dir, 'mailbox.json')) ? await new Mailbox(dir, night).timeline() : [] };
+  const reproductions = Object.fromEntries(optional(reproduced, readdirSync, []).filter((f) => /^[\w-]{1,100}\.md$/.test(f))
+    .map((f) => [f.slice(0, -3), relative(dir, join(reproduced, f)).replaceAll('\\', '/')]));
+  const run = { night, plan: optional(join(dir, 'plan.json'), json, null), journals, events, meta, reproductions, handoffs: existsSync(join(dir, 'mailbox.json')) ? await new Mailbox(dir, night).timeline() : [] };
   writeFileSync(join(dir, 'morning-report.md'), renderReport(run).markdown);
   // imported here so comic.mjs, which reads this module, is not part of an import cycle
   const { renderComic } = await import('./comic.mjs');
