@@ -296,12 +296,13 @@ Everything in [runs/](runs/) is raw output, failures included.
 | [sonar-judge](runs/sonar-judge/), [2](runs/sonar-judge2/), [3](runs/sonar-judge3/), [4](runs/sonar-judge4/), [5](runs/sonar-judge5/) | [Small nights](#when-sonarqube-says-no) to see SonarQube reject real work. |
 | [planted-bugs](runs/planted-bugs/) | Not a night: [ten bugs planted on purpose](#ten-planted-bugs-7-caught). |
 | [skeptic](runs/skeptic/) | Not a night: a second Tirion session tries to break the finished change. |
+| [zod-compile-errors](runs/zod-compile-errors/) | A second project, [Zod 3 to 4](docs/second-target.md). Nothing landed: the last repair left a syntax error and the Verifier refused it. |
 | [final-check](runs/final-check/) | Not a night: every check again on the final commit, in a fresh clone. |
 | [tirion-build](runs/tirion-build/) | The Tirion sessions that changed Landing Crew itself, from 21 December. |
 
 ## Limits
 
-- Only TypeScript repos, and only tried on seerr so far.
+- Only TypeScript repos. Only the seerr upgrade is finished; [one night on a second project](docs/second-target.md) landed nothing.
 - The behaviour scenarios were written for seerr by hand. Another repo needs its own.
 - Behaviour was compared on SQLite, not Postgres.
 - AI tools that fix breaking upgrades already exist. In the docs we read (GitLab Duo, GitHub's agents, AWS Transform, bumpgen), we did not find one that compares old and new behaviour.

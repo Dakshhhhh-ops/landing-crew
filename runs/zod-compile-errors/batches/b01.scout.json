@@ -1,0 +1,12 @@
+{
+  "unit": "TypeScript error",
+  "hits": [
+    {
+      "id": "src/tools/asset.ts TS1005 ',' expected.",
+      "file": "src/tools/asset.ts",
+      "line": 337,
+      "symbol": "TS1005",
+      "problem": "',' expected."
+    }
+  ]
+}
