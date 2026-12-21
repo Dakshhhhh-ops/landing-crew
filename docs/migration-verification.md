@@ -6,7 +6,7 @@ seerr from TypeORM 0.3.31 to 1.1.4, starting from the same bot PR ([seerr#3660](
 |---|---|---|---|
 | TypeScript errors | 76 in 18 files | 8 | 0 |
 | seerr's tests | not run: the code does not compile | 12 test files stop on a compile error | 378 of 378 pass |
-| Behaviour before and after | cannot run | cannot run | 38 of 38 scenarios as expected |
+| Behaviour before and after | cannot run | cannot run | 35 of 38 scenarios the same, 2 changed by decision, 1 constructed case still differs |
 | Deprecated TypeORM uses in seerr | 72 | not measured | 0 |
 | Existing 0.3 database opened with 1.1 | not measured | not measured | 14 of 14 tables and 8 of 8 queries the same |
 
@@ -30,7 +30,7 @@ All on commit `8a328633` in a fresh clone. Raw output: [runs/final-check/](../ru
 |---|---|
 | Does it compile? | TypeScript: 0 errors |
 | Do the old tests pass? | 378 of 378 |
-| Does it answer as before? | 38 of 38 scenarios as expected. In 2 of them a person decided the new answer (400) |
+| Does it answer as before? | 35 of 38 scenarios the same; 2 answer 400 because a person decided it; 1 still differs, a constructed case that no seerr code does |
 | Does an existing database survive? | 14 of 14 tables and 8 of 8 queries the same, no migration needed |
 | Is the new code clean? | SonarQube: passed, 0 issues, 96.7% coverage on new code |
 
