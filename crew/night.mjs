@@ -302,7 +302,7 @@ export function prompt(cfg, batch) {
     ...(known.length ? ['What these SonarQube rules mean:', ...known.map((k) => `- ${k} (${rules[k].name}): ${rules[k].text}`)] : []),
     scope(cfg, batch),
     'Keep all other behaviour exactly the same. Never add eslint-disable, @ts-ignore, @ts-expect-error, NOSONAR or `any`, never set invalidWhereValuesBehavior to \'ignore\'; never skip, delete or weaken a test assertion.',
-    'Do not run builds, tests or linters, and do not stage or commit; the crew verifies and commits your change itself.',
+    'Do not run builds, tests or linters, and never run a git command that changes anything (add, commit, reset, checkout, restore, stash). The crew verifies and commits your change itself; if you did commit, it has already undone that commit and kept your edits.',
   ].join('\n');
 }
 
@@ -603,7 +603,7 @@ const repairPrompt = (cfg, reasons, batch) => [
   ...reasons.map((x) => `- ${x}`),
   scope(cfg, batch),
   'Undo any change you made outside that scope. Fix the cause and keep behaviour exactly the same. Never add eslint-disable, @ts-ignore, @ts-expect-error, NOSONAR or `any`, never set invalidWhereValuesBehavior to \'ignore\'; never skip, delete or weaken a test assertion.',
-  'Do not run builds or linters, and do not stage or commit; the crew verifies and commits your change itself.',
+  'Do not run builds or linters, and never run a git command that changes anything (add, commit, reset, checkout, restore, stash). The crew verifies and commits your change itself; if you did commit, it has already undone that commit and kept your edits.',
 ].join('\n');
 
 async function check(cfg, batchId, deliveryId, { repairing }) {

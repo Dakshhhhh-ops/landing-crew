@@ -110,7 +110,7 @@ export function tirionFixPrompt(issues, files, conditions = [], testFiles = [], 
     `Edit only these files: ${[...new Set([...files, ...(coverage ? testFiles : [])])].join(', ')}.`,
     'Fix the cause and keep behaviour exactly the same. Never hide a finding: no NOSONAR, eslint-disable, @ts-ignore, @ts-expect-error or `any`, and never skip, delete or weaken a test.',
     'If a finding cannot be fixed without changing behaviour, leave that code alone and say why.',
-    'Do not run builds, tests or linters, and do not stage or commit; the crew verifies and commits your change itself.',
+    'Do not run builds, tests or linters, and never run a git command that changes anything (add, commit, reset, checkout, restore, stash). The crew verifies and commits your change itself; if you did commit, it has already undone that commit and kept your edits.',
   ].join('\n');
 }
 

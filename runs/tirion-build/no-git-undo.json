@@ -1,0 +1,17 @@
+[
+  {
+    "started": "2026-12-21T16:43:01.017Z",
+    "minutes": 2.6,
+    "session": "sess_25a789252cf05337",
+    "resumed": false,
+    "model": "gemini-3.1-flash-lite",
+    "exit": 1,
+    "outcome": "incomplete",
+    "tokens": {
+      "input": 352967,
+      "output": 5412
+    },
+    "changed": [],
+    "prompt": "You are working on Landing Crew, a Node 24 ESM project. In a real night, Tirion ran `git reset HEAD~1` to undo its own commit. The crew had already undone that commit, so an unrelated one was lost. Tell Tirion clearly not to do this. Make exactly these small text edits. Do not run any command, and never run git.\n\n1. In crew/night.mjs the text\nand do not stage or commit; the crew verifies and commits your change itself.\nappears two times (line 305 and line 606). In crew/sonar-gate.mjs it appears one time (line 113). In all three places replace it with\nand never run a git command that changes anything (add, commit, reset, checkout, restore, stash). The crew verifies and commits your change itself; if you did commit, it has already undone that commit and kept your edits.\n\n2. In crew/sonar-gate.test.mjs, in the test 'the fix prompt lists every finding and forbids hiding them', add this line directly after the line that contains `for (const word of ['NOSONAR'`:\n  assert.match(p, /never run a git command that changes anything \\(add, commit, reset,/);\n\nChange nothing else.\n"
+  }
+]

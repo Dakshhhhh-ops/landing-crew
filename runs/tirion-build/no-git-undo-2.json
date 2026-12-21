@@ -1,0 +1,21 @@
+[
+  {
+    "started": "2026-12-21T16:46:08.912Z",
+    "minutes": 0.5,
+    "session": "sess_2e9d6d80c04690ac",
+    "resumed": false,
+    "model": "gemini-3.1-flash-lite",
+    "exit": 0,
+    "outcome": "ok",
+    "tokens": {
+      "input": 31391,
+      "output": 324
+    },
+    "changed": [
+      "M crew/night.mjs",
+      " M crew/sonar-gate.mjs",
+      " M crew/sonar-gate.test.mjs"
+    ],
+    "prompt": "Do two things, in this order. Never run git.\n\n1. Create the file replace-tmp.mjs with exactly this content:\nimport { readFileSync, writeFileSync } from 'node:fs';\nconst from = 'and do not stage or commit; the crew verifies and commits your change itself.';\nconst to = 'and never run a git command that changes anything (add, commit, reset, checkout, restore, stash). The crew verifies and commits your change itself; if you did commit, it has already undone that commit and kept your edits.';\nfor (const f of ['crew/night.mjs', 'crew/sonar-gate.mjs']) writeFileSync(f, readFileSync(f, 'utf8').replaceAll(from, to));\nconst t = 'crew/sonar-gate.test.mjs';\nconst mark = \"assert.ok(p.includes(word));\";\nwriteFileSync(t, readFileSync(t, 'utf8').replace(mark, () => mark + \"\\n  assert.match(p, /never run a git command that changes anything \\\\(add, commit, reset,/);\"));\n\n2. Run: node replace-tmp.mjs\nThen delete replace-tmp.mjs. Do nothing else.\n"
+  }
+]

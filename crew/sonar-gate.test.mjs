@@ -164,6 +164,7 @@ test('the fix prompt lists every finding and forbids hiding them', () => {
   assert.match(p, /- a\.ts:3 \[typescript:S1874, LOW\] deprecated/);
   assert.match(p, /- b\.ts \[r2, HIGH\] m2/);
   for (const word of ['NOSONAR', 'eslint-disable', '@ts-ignore', '`any`']) assert.ok(p.includes(word));
+  assert.match(p, /never run a git command that changes anything \(add, commit, reset,/);
 });
 
 test('a failed coverage condition with no issues asks for tests in the file beside the change', () => {
