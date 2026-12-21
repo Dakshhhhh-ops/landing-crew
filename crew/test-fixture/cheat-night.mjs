@@ -26,7 +26,7 @@ export async function cheatNight(dir, { edits, files = {}, args = [], starts = 1
   cpSync(fixture, repo, { recursive: true });
   for (const [name, text] of Object.entries(files)) {
     mkdirSync(dirname(join(repo, name)), { recursive: true });
-    writeFileSync(join(repo, name), text);
+    writeFileSync(join(repo, name), text, { mode: 0o755 }); // git on Linux skips a hook that may not run
   }
   const g = (...a) => spawnSync(process.env.GIT_EXE ?? 'git', a, { cwd: repo, encoding: 'utf8' }).stdout;
   g('init', '-q'); g('add', '-A'); g('commit', '-qm', 'fixture');
