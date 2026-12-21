@@ -54,10 +54,19 @@ test('sendToDiscord posts without allowed mentions and returns the response stat
 });
 
 test('sendToDiscord returns false on an HTTP error and a closed port', async () => {
-  const server = createServer((req, res) => res.writeHead(500).end());
+  let requests = 0;
+  const server = createServer((req, res) => {
+    requests += 1;
+    req.resume();
+    res.writeHead(500).end();
+  });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const { port } = server.address();
-  await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+  try {
+    assert.equal(await sendToDiscord(`http://127.0.0.1:${port}/webhook`, 'hello'), false);
+    assert.equal(requests, 1);
+  } finally {
+    await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+  }
   assert.equal(await sendToDiscord(`http://127.0.0.1:${port}/webhook`, 'hello'), false);
-  assert.equal(await sendToDiscord('http://127.0.0.1:1/webhook', 'hello'), false);
 });

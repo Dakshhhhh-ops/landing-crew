@@ -394,6 +394,35 @@ writeFileSync(d + '/report-task.txt', 'ceTaskId=T\\n');`);
   assert.doesNotMatch(out, /secret-token/);
 });
 
+test('a finished night is sent to Discord once', async () => {
+  const n = setup();
+  let requests = 0;
+  const server = createServer((req, res) => {
+    requests += 1;
+    req.resume();
+    res.writeHead(204).end();
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const env = { ...n.env, DISCORD_WEBHOOK_URL: `http://127.0.0.1:${server.address().port}/webhook` };
+  const run = () => new Promise((resolve) => {
+    const child = spawn(process.execPath, n.argsFor(), { env });
+    let out = '';
+    for (const stream of [child.stdout, child.stderr]) stream.on('data', (data) => { out += data; });
+    child.on('close', (code) => resolve({ code, out }));
+  });
+  try {
+    const first = await run();
+    assert.equal(first.code, 0, first.out);
+    const second = await run();
+    assert.equal(second.code, 0, second.out);
+    assert.equal(requests, 1);
+    assert.equal(n.log().filter((event) => event.event === 'report.sent').length, 1);
+  } finally {
+    server.closeAllConnections();
+    await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+  }
+});
+
 test('work that Tirion staged or committed by itself is still checked and landed once', () => {
   for (const how of ['add', 'commit']) {
     const n = setup();

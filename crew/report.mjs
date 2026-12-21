@@ -292,7 +292,8 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
     landed.length && !['passed', 'failed'].includes(suite.status) && '- The full test suite was not run',
   ].filter(Boolean);
   if (!notProven.length) notProven.push('Nothing on record.');
-  const decisionsBox = decisions.length ? fold(decisions, 6, 'decisions') : ['Nothing beyond normal code review.'];
+  const decisionsBox = decisions.length ? decisions : ['Nothing beyond normal code review.'];
+  const foldedDecisions = fold(decisionsBox, 6, 'decisions');
   const costLine = meta.usd === undefined ? '' : `Cost: **$${meta.usd.toFixed(2)}**${meta.usdOpen > 0 ? ` (up to $${meta.usdOpen.toFixed(2)} more for runs that were cut off)` : ''}`;
   const timeCostLine = [time.start === undefined ? '' : `Time worked: **${duration(time.activeMs)}**`, costLine].filter(Boolean).join('. ');
   const markdown = [
@@ -312,7 +313,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
     ...notProven,
     '',
     '## Your decision',
-    ...decisionsBox,
+    ...foldedDecisions,
     '',
     '## Landed',
     ...(landedLines.length ? fold(landedLines, 10, 'landed batches') : ['None.']),

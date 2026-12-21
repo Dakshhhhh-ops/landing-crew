@@ -139,7 +139,7 @@ export const testEnv = (cfg, nodeOptions = process.env.NODE_OPTIONS ?? '') => cf
   ...(cfg.testPrivateDir ? { TEST_PRIVATE_DIR: cfg.testPrivateDir } : {}),
 } : {};
 // the target repo's own scripts never see our keys
-const withoutSecrets = () => Object.fromEntries(Object.entries(process.env).filter(([k]) => !/(_API_KEY|_TOKEN)$/.test(k)));
+const withoutSecrets = () => Object.fromEntries(Object.entries(process.env).filter(([k]) => !/(_API_KEY|_TOKEN|_WEBHOOK_URL)$/.test(k)));
 // A hung test must not hang the night: seerr's whole suite takes minutes, so nothing honest needs this long.
 const COMMAND_LIMIT = 45 * 60_000;
 export const sh = (cmd, cwd, limit = COMMAND_LIMIT, env = {}) => {

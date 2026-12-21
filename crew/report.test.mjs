@@ -55,6 +55,9 @@ test('the three boxes summarize recorded proof, gaps, decisions, cost and time',
   assert.ok(r.boxes.notProven.some((line) => line.includes('landed without a test run: b02')));
   assert.ok(r.boxes.notProven.some((line) => line.includes('landed without a behaviour comparison: b02')));
   assert.ok(r.boxes.decisions.some((line) => line.includes('b02: landed without a test run')));
+  const manyDecisions = render([], { plan: { batches: [], needsHuman: Array.from({ length: 7 }, (_, i) => ({ id: `check-${i}` })) } });
+  assert.ok(manyDecisions.boxes.decisions.length > 6);
+  assert.ok(manyDecisions.boxes.decisions.every((line) => !line.startsWith('<')));
   assert.match(r.markdown, /Time worked: \*\*50 min 0 s\*\*\. Cost: \*\*\$1\.20\*\* \(up to \$0\.30 more for runs that were cut off\)/);
 
   const withoutCost = render([good('b01')]);
