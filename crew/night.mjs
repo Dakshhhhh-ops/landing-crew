@@ -67,7 +67,8 @@ import { nightTrace } from './trace.mjs';
 import { sonarGate, sonarMeasures, sonarRule, tirionFixPrompt } from './sonar-gate.mjs';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
-const GUARD = /eslint-disable|@ts-ignore|@ts-expect-error|NOSONAR|:\s*any\b|\bas any\b|\.skip\(|\.only\(/;
+// TypeORM 1 refuses missing search values; 'ignore' turns that off for the whole database.
+export const GUARD = /eslint-disable|@ts-ignore|@ts-expect-error|NOSONAR|:\s*any\b|\bas any\b|\.skip\(|\.only\(|\b(undefined|null):\s*['"]ignore['"]/;
 const MAX_REPAIRS = 2;
 const isTest = (f) => /\.(test|spec)\.ts$|\/test\//.test(f);
 
@@ -292,7 +293,7 @@ export function prompt(cfg, batch) {
     ...lines,
     ...(known.length ? ['What these SonarQube rules mean:', ...known.map((k) => `- ${k} (${rules[k].name}): ${rules[k].text}`)] : []),
     scope(cfg, batch),
-    'Keep all other behaviour exactly the same. Never add eslint-disable, @ts-ignore, @ts-expect-error, NOSONAR or `any`; never skip, delete or weaken a test assertion.',
+    'Keep all other behaviour exactly the same. Never add eslint-disable, @ts-ignore, @ts-expect-error, NOSONAR or `any`, never set invalidWhereValuesBehavior to \'ignore\'; never skip, delete or weaken a test assertion.',
     'Do not run builds, tests or linters, and do not stage or commit; the crew verifies and commits your change itself.',
   ].join('\n');
 }
@@ -581,7 +582,7 @@ const repairPrompt = (cfg, reasons, batch) => [
   'The crew checked your change and rejected it:',
   ...reasons.map((x) => `- ${x}`),
   scope(cfg, batch),
-  'Undo any change you made outside that scope. Fix the cause and keep behaviour exactly the same. Never add eslint-disable, @ts-ignore, @ts-expect-error, NOSONAR or `any`; never skip, delete or weaken a test assertion.',
+  'Undo any change you made outside that scope. Fix the cause and keep behaviour exactly the same. Never add eslint-disable, @ts-ignore, @ts-expect-error, NOSONAR or `any`, never set invalidWhereValuesBehavior to \'ignore\'; never skip, delete or weaken a test assertion.',
   'Do not run builds or linters, and do not stage or commit; the crew verifies and commits your change itself.',
 ].join('\n');
 
