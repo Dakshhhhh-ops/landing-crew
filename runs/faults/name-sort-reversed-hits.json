@@ -1,0 +1,21 @@
+{
+  "unit": "behaviour change",
+  "hits": [
+    {
+      "id": "user-list-displayname",
+      "file": "server/routes/user/index.ts",
+      "line": 35,
+      "symbol": "user-list-displayname",
+      "group": "results.displayName:string>string|results.email:string>string|results.id:number>number|results.jellyfinUserId:string>object|results.jellyfinUsername:string>object|results.permissions:number>number|results.plexId:object>number|results.requestCount:number>number|results.username:object>string",
+      "behaviour": {
+        "id": "user-list-displayname",
+        "kind": "silent",
+        "seerrSource": "server/routes/user/index.ts:35",
+        "old": "result.body.results.1.permissions = 32; result.body.results.1.id = 3; result.body.results.1.email = \"u3@x.dev\"; result.body.results.1.jellyfinUsername = \"Carol\"; result.body.results.1.username = null; result.body.results.1.plexId = null; and 3 more",
+        "new": "result.body.results.1.permissions = 2; result.body.results.1.id = 1; result.body.results.1.email = \"u1@x.dev\"; result.body.results.1.jellyfinUsername = null; result.body.results.1.username = \"Admin\"; result.body.results.1.plexId = 7; and 3 more"
+      },
+      "problem": "GET /user?sort=displayname&take=2&skip=1 changed. Before the upgrade: result.body.results.1.permissions = 32; result.body.results.1.id = 3; result.body.results.1.email = \"u3@x.dev\"; result.body.results.1.jellyfinUsername = \"Carol\"; result.body.results.1.username = null; result.body.results.1.plexId = null; and 3 more. Now: result.body.results.1.permissions = 2; result.body.results.1.id = 1; result.body.results.1.email = \"u1@x.dev\"; result.body.results.1.jellyfinUsername = null; result.body.results.1.username = \"Admin\"; result.body.results.1.plexId = 7; and 3 more. Make it behave as before."
+    }
+  ],
+  "needsHuman": []
+}
