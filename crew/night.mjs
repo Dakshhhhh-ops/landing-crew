@@ -526,6 +526,13 @@ async function waitForOldTirion(cfg) {
   for (const until = Date.now() + (cfg.tirionTimeout + 120) * 1000; alive(old) && Date.now() < until;) await sleep(1000);
 }
 
+// The lines of a landed batch that no test runs, from the coverage file SonarQube was given.
+function uncoveredLines(cfg, batchId, j) {
+  const lcov = join(cfg.runDir, 'batches', `${batchId}.merged.lcov`);
+  if (!existsSync(lcov)) return [];
+  return changedLineCoverage(git(cfg, `diff -U0 ${j.baseSha} ${j.landed.sha}`).out, currentRecords(readFileSync(lcov, 'utf8'), (f) => !isTest(f))).uncovered;
+}
+
 // The Migrator's turn: a fresh batch from Scout, or something the Verifier or the Gate sent back.
 export async function migrator(cfg, batchId, work, d) {
   const j = readJournal(cfg, batchId);
@@ -537,7 +544,7 @@ export async function migrator(cfg, batchId, work, d) {
   const sender = d.message.from.id;
   const batch = batchOf(cfg, batchId);
   if (j.repaired?.id !== d.id) {
-    const text = sender === 'gate' ? tirionFixPrompt(work.issues, [...new Set([...batch.files, ...work.issues.map((i) => i.file)])], work.conditions, besideTests(batch.files)) : repairPrompt(cfg, work.reasons, batch);
+    const text = sender === 'gate' ? tirionFixPrompt(work.issues, [...new Set([...batch.files, ...work.issues.map((i) => i.file)])], work.conditions, besideTests(batch.files), uncoveredLines(cfg, batchId, j)) : repairPrompt(cfg, work.reasons, batch);
     j.repaired = { id: d.id, ok: await repair(cfg, batch, j, text) };
     saveJournal(cfg, j);
   }

@@ -97,8 +97,8 @@ export async function sonarGate({ repo, projectKey, organization, token, hostUrl
   return result;
 }
 
-// conditions: the quality gate's failed conditions; a failed new_coverage is fixed with tests in testFiles
-export function tirionFixPrompt(issues, files, conditions = [], testFiles = []) {
+// conditions: the quality gate's failed conditions; a failed new_coverage is fixed with tests in testFiles; uncovered: the changed lines no test runs, as file:line
+export function tirionFixPrompt(issues, files, conditions = [], testFiles = [], uncovered = []) {
   const coverage = conditions.some((c) => c.metricKey === 'new_coverage') && testFiles.length;
   return [
     ...(issues.length ? ['SonarQube found these issues in the change you just made. Fix exactly these and nothing else:',
@@ -106,6 +106,7 @@ export function tirionFixPrompt(issues, files, conditions = [], testFiles = []) 
     ...(conditions.length ? ['SonarQube\'s quality gate failed on the change you just made:',
       ...conditions.map((c) => `- ${c.metricKey} is ${c.actualValue}, the limit is ${c.errorThreshold}`)] : []),
     ...(coverage ? [`new_coverage is the share of your new lines that tests run. Add tests that run every line you added or changed and check its result, in ${testFiles.join(', ')} (create it if it does not exist, follow the style of the tests near it, remove nothing).`] : []),
+    ...(coverage && uncovered.length ? [`No test runs these lines of your change yet: ${uncovered.join(', ')}.`] : []),
     `Edit only these files: ${[...new Set([...files, ...(coverage ? testFiles : [])])].join(', ')}.`,
     'Fix the cause and keep behaviour exactly the same. Never hide a finding: no NOSONAR, eslint-disable, @ts-ignore, @ts-expect-error or `any`, and never skip, delete or weaken a test.',
     'If a finding cannot be fixed without changing behaviour, leave that code alone and say why.',

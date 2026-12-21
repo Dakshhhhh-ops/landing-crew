@@ -167,10 +167,11 @@ test('the fix prompt lists every finding and forbids hiding them', () => {
 });
 
 test('a failed coverage condition with no issues asks for tests in the file beside the change', () => {
-  const p = tirionFixPrompt([], ['a.ts'], [{ status: 'ERROR', metricKey: 'new_coverage', actualValue: '0.0', errorThreshold: '80' }], ['a.test.ts']);
+  const p = tirionFixPrompt([], ['a.ts'], [{ status: 'ERROR', metricKey: 'new_coverage', actualValue: '0.0', errorThreshold: '80' }], ['a.test.ts'], ['a.ts:4', 'a.ts:7']);
   assert.doesNotMatch(p, /found these issues/);
   assert.match(p, /- new_coverage is 0\.0, the limit is 80/);
   assert.match(p, /Edit only these files: a\.ts, a\.test\.ts\./);
+  assert.match(p, /No test runs these lines of your change yet: a\.ts:4, a\.ts:7\./);
 });
 
 test('measures of main or a pull request; a rule as plain text; null when SonarQube says no', async () => {
