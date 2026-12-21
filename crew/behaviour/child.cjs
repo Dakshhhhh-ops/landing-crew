@@ -56,7 +56,9 @@ const { seerr, show, unusedEdits, logged, files } = require('./loader.cjs')(name
     for (const r of requests) seen.push(await call(r.method, r.url, r.body, r.user));
     return seen;
   };
-  const scenarios = asked ? asked.map(({ id, requests }) => ({ id, run: inOrder(requests) })) : written;
+  // BEHAVIOUR_ONLY=<id> runs one written scenario, for a person checking one difference.
+  const only = process.env.BEHAVIOUR_ONLY;
+  const scenarios = asked ? asked.map(({ id, requests }) => ({ id, run: inOrder(requests) })) : written.filter((s) => !only || s.id === only);
   const results = {};
   for (const s of scenarios) {
     await dataSource.synchronize(true);
