@@ -1,5 +1,5 @@
 // Each scenario calls seerr's own route or function. `seerrSource` is the call site on the 0.3.31 base commit.
-// `decision`: the old behaviour was itself wrong, so a person decides what is right.
+// `decided`: the old behaviour was itself wrong, and a person decided which status is right.
 // `needs` names input the seerr UI never sends.
 const at = '2024-01-01 00:00:00.000';
 const PENDING = 2, PROCESSING = 3, PARTIAL = 4, AVAILABLE = 5, BLOCKLISTED = 6; // MediaStatus
@@ -47,10 +47,10 @@ const scenarios = [
   http('slider-create-without-id', 'server/routes/settings/discover.ts:19', 'POST', '/settings/discover',
     [{ type: 3, title: 'mine', data: '1', enabled: true }], 1, 'a slider without an id (documented for creation in seerr-api.yml)'),
   http('issue-create-without-mediaId', 'server/routes/issue.ts:117', 'POST', '/issue',
-    { issueType: 1, message: 'no media' }, 1, 'a body without mediaId (allowed by seerr-api.yml)', { decision: 'Before the upgrade this filed the issue on the first media item, which was already a bug. Should it now be a 400?' }),
+    { issueType: 1, message: 'no media' }, 1, 'a body without mediaId (allowed by seerr-api.yml)', { decided: { status: 400, why: 'Before the upgrade, a missing mediaId filed the issue on the first media item.' } }),
   {
     ...http('jellyfin-link-without-username', 'server/routes/user/usersettings.ts:398', 'POST', '/user/3/settings/linked-accounts/jellyfin',
-      { password: 'x' }, 3, 'a body without username (allowed by seerr-api.yml)', { decision: 'Before the upgrade a missing username matched some other linked user. Should it now be a 400?' }),
+      { password: 'x' }, 3, 'a body without username (allowed by seerr-api.yml)', { decided: { status: 400, why: 'Before the upgrade, a missing username matched another linked user.' } }),
     prepare: ({ getSettings }) => { getSettings().main.mediaServerType = 2; },
   },
   http('slider-update', 'server/routes/settings/discover.ts:19', 'POST', '/settings/discover',

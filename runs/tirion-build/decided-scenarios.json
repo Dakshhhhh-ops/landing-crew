@@ -1,0 +1,22 @@
+[
+  {
+    "started": "2026-12-21T01:34:45.381Z",
+    "minutes": 0.8,
+    "session": "sess_cdabeeff16045528",
+    "resumed": false,
+    "model": "gpt-6-luna",
+    "exit": 0,
+    "outcome": "ok",
+    "tokens": {
+      "input": 66492,
+      "output": 3061
+    },
+    "changed": [
+      "M crew/behaviour/compare.mjs",
+      " M crew/behaviour/compare.test.mjs",
+      " M crew/behaviour/scenarios.cjs",
+      " M crew/behaviour/scout.mjs"
+    ],
+    "prompt": "You are working on Landing Crew, a Node 24 ESM project. Make one change, with its test.\n\nBackground: crew/behaviour/scenarios.cjs lists scenarios. Two of them carry `decision: '<question>'` because the old behaviour was itself a bug; crew/behaviour/scout.mjs then only lists them for a person (`needsHuman`) and nobody fixes them. A person has now decided: both must answer HTTP 400.\n\nDo this:\n1. In crew/behaviour/scenarios.cjs replace `decision: '...'` on those two scenarios (lines 50 and 53) with `decided: { status: 400, why: '<one sentence: what the old bug was>' }`, and update the comment on line 2: `decided`: the old behaviour was itself wrong, and a person decided which status is right. Keep support for `decision` in the scout.\n2. In crew/behaviour/compare.mjs add and export a one-line pure function `meetsDecision(decided, after)`: true only when `after?.result?.status === decided.status`.\n3. In crew/behaviour/scout.mjs: for a scenario with `decided`, skip it when `meetsDecision` is true; otherwise add it to `hits` like the others (same file/line parsing, same `behaviour` object), with the problem text: `${decided.why} A person decided that this must answer ${decided.status}. Now: ${d.new}. Check the input before the database call and answer ${decided.status} with a short message, in the same way the neighbouring routes answer a bad request.` followed by the existing ` Input: ...` part. This must happen before the `c.same` check, because \"same as before\" is wrong for these.\n4. Give hits of a `decided` scenario their own `group`: `decided:${id}`, so they are not batched with unrelated files.\n5. Add a test for `meetsDecision` to crew/behaviour/compare.test.mjs: true for status 400, false for 500, false when there is no result.\n\nCheck any other reader of `decision` with a grep in crew/ and keep it working. Rules: smallest change, same style as the surrounding code, short comments that say why. Do not touch other files. Run only: node --test crew/behaviour/compare.test.mjs\n"
+  }
+]
