@@ -500,8 +500,8 @@ test('a line that Tirion staged and then took back is not committed', () => {
   const r = n.run({ env: { FAKE_TIRION_BAD_FIRST: 'b01', FAKE_TIRION_LEAVES_STAGED: 'src/other.ts' } });
   assert.equal(r.status, 0, r.all);
   assert.equal(n.commits().length, 2);
-  const log = n.g(['log', '-p', '--format=%H']).stdout;
-  assert.equal(/leftover/.test(log), false);
+  // only src: the fixture repo also holds fake-tirion.mjs, which names the line itself
+  assert.doesNotMatch(n.g(['log', '-p', '--format=%H', '--', 'src']).stdout, /leftover/);
   assert.ok(n.clean());
 });
 

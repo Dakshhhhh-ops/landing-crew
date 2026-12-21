@@ -1,0 +1,17 @@
+[
+  {
+    "started": "2026-12-21T13:11:58.936Z",
+    "minutes": 4.5,
+    "session": "sess_4abc4c72ceb9523a",
+    "resumed": false,
+    "model": "gemini-3.5-flash-lite",
+    "exit": 1,
+    "outcome": "incomplete",
+    "tokens": {
+      "input": 340034,
+      "output": 3629
+    },
+    "changed": [],
+    "prompt": "You are working on Landing Crew, a Node 24 ESM project. A real bug: Tirion staged a bad line in one file (git add). Its repair then restored that file in the working tree only. The Verifier reads `git diff HEAD`, which compares the working tree, so it saw nothing wrong; the Lander's `git commit` then committed the staged bad line. What is judged and what is committed must be the same.\nMake exactly these changes:\n1. crew/night.mjs, in the Verifier, directly after the line\n  if (!repairing && j.startSha && head !== j.startSha) git(cfg, `reset -q --soft ${j.startSha}`);\nadd one short comment and the line\n  git(cfg, 'reset -q');\nThe comment says why: whatever Tirion staged is dropped from the index, so the Lander commits exactly the working tree that is checked here.\n2. crew/test-fixture/fake-tirion.mjs: add the mode FAKE_TIRION_LEAVES_STAGED=<file>, used together with FAKE_TIRION_BAD_FIRST, and one line about it in the comment at the top. In the BAD_FIRST branch (first, not resumed call), when it is set, also append \"\\nexport const leftover = 1;\\n\" to that file and stage only that file with spawnSync(process.env.GIT_EXE ?? 'git', ['add', '--', file]) before finish(0). In the normal branch, when it is set and `resumed` is true, write that file back to its text in HEAD (spawnSync git ['show', `HEAD:${file}`], encoding utf8, use stdout) in the working tree only, without staging it.\n3. crew/night.test.mjs: after the test 'work that Tirion staged or committed by itself is still checked and landed once' add the test 'a line that Tirion staged and then took back is not committed': const n = setup(); run with env { FAKE_TIRION_BAD_FIRST: 'b01', FAKE_TIRION_LEAVES_STAGED: 'src/other.ts' }; assert r.status is 0 (message r.all); assert that `git log -p --format=%H` (via n.g) stdout does not match /leftover/; assert n.commits().length is 2; assert n.clean().\nThen run: node --check crew/night.mjs && node --test --test-name-pattern=\"staged\" crew/night.test.mjs\nDo not run git add or git commit in this repository: a person reviews and commits.\n"
+  }
+]

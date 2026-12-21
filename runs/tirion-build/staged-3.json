@@ -1,0 +1,19 @@
+[
+  {
+    "started": "2026-12-21T13:30:28.863Z",
+    "minutes": 0.7,
+    "session": "sess_0babe32b5d8152e4",
+    "resumed": false,
+    "model": "gemini-3.5-flash-lite",
+    "exit": 0,
+    "outcome": "ok",
+    "tokens": {
+      "input": 31810,
+      "output": 370
+    },
+    "changed": [
+      "M crew/night.test.mjs"
+    ],
+    "prompt": "In crew/night.test.mjs, in the test 'a line that Tirion staged and then took back is not committed', replace exactly\n  const log = n.g(['log', '-p', '--format=%H']).stdout;\n  assert.equal(/leftover/.test(log), false);\nwith\n  // only src: the fixture repo also holds fake-tirion.mjs, which names the line itself\n  assert.doesNotMatch(n.g(['log', '-p', '--format=%H', '--', 'src']).stdout, /leftover/);\nChange nothing else. Then run only: node --check crew/night.test.mjs\nDo not run git add or git commit: a person reviews and commits.\n"
+  }
+]
