@@ -17,7 +17,7 @@
 //     [--coverage-from <earlier nights on this branch, comma separated>] \
 //     [--models gemini-a-flash,gemini-b-flash] [--config-set luna] [--wait-for-quota] [--max-night-requests N] \
 //     [--pr-repo <you>/<fork> --pr-base develop --push-remote fork] [--lint "<command, gets the changed files>"] [--coverage "<test args with {file}>"] \
-//     [--repo-url https://github.com/<you>/<fork>] [--max-crashes 3] [--retry-backoff 30] [--retry-stall 120] \
+//     [--repo-url https://github.com/<you>/<fork>] [--max-crashes 3] [--retry-backoff 30] [--retry-stall 120] [--scan-retry-wait 60] \
 //     [--test-files-at-once 4 [--test-private-dir CONFIG_DIRECTORY]] [--parallel 2]
 // --models: free models, tried in order. --config-set: a paid Tirion config set, tried before them, under the
 // project's spend cap; on its own it has no free fallback.
@@ -80,7 +80,7 @@ export function parseArgs(argv) {
   }
   const num = (key, fallback) => {
     const n = Number(a[key] ?? fallback);
-    if (!(n > 0)) throw new Error(`--${key} must be a positive number`);
+    if (!(n > 0) && !(key === 'scan-retry-wait' && n === 0)) throw new Error(`--${key} must be a positive number`);
     return n;
   };
   if (a['pr-repo'] && !(process.env.SONAR_TOKEN && process.env.SONAR_PROJECT_KEY && process.env.SONAR_ORGANIZATION)) {
@@ -122,6 +122,7 @@ export function parseArgs(argv) {
     maxCrashes: Math.min(num('max-crashes', 3), 10), // Omega allows at most 10 attempts per step
     retryBackoff: num('retry-backoff', 30),
     retryStall: num('retry-stall', 120),
+    scanRetryWait: num('scan-retry-wait', 60),
     waitForQuota: a['wait-for-quota'] ?? false,
     routes: routesOf({ configSet: a['config-set'], models: (a.models ?? (a['config-set'] ? '' : 'gemini-3.5-flash')).split(',').filter(Boolean) }),
     runDir,
@@ -766,7 +767,20 @@ export async function gate(cfg, batchId, work, d) {
   const rounds = await roundsBy(cfg, batchId, 'gate');
   if (d.message.from.id === 'lander') {
     if (j.scan?.id !== d.id) {
-      j.scan = { id: d.id, sonar: { ...await scanBatch(cfg, batchId, j, branch, rounds), rounds } };
+      let sonar;
+      // No batch passes without a SonarQube result; after three unfinished scans, the watchdog's next start scans again.
+      for (let scan = 1; scan <= 3; scan += 1) {
+        sonar = { ...await scanBatch(cfg, batchId, j, branch, rounds), rounds };
+        const unfinished = sonar.status !== 'OK' && sonar.status !== 'SKIPPED' && !sonar.conditions.length;
+        if (!unfinished) break;
+        if (scan === 3) {
+          log(cfg, 'gate.blocked', { batch: batchId, reason: sonar.reason });
+          throw new Error(`SonarQube gave no result for ${batchId} after 3 scans: ${sonar.reason}`);
+        }
+        log(cfg, 'gate.rescan', { batch: batchId, scan: scan + 1, reason: sonar.reason });
+        await new Promise((resolve) => setTimeout(resolve, cfg.scanRetryWait * 1000));
+      }
+      j.scan = { id: d.id, sonar };
       (j.gateHistory ??= []).push({ status: j.scan.sonar.status, reason: j.scan.sonar.reason, issues: j.scan.sonar.issues, analysisId: j.scan.sonar.analysisId });
       saveJournal(cfg, j);
     }
@@ -777,7 +791,6 @@ export async function gate(cfg, batchId, work, d) {
     if ((issues.length || conditions.length) && rounds < MAX_REPAIRS) return { to: 'migrator', text: found, job: 'repair', round: rounds + 1, issues, conditions, sha: j.landed.sha, session };
   } // otherwise the repair did not hold up: judge the batch as it landed
   const sonar = { ...j.scan.sonar, rounds };
-  // A scan that never finished says nothing about the batch: keep it, and the report calls the night NOT READY.
   if (!sonar.conditions.some((c) => c.status === 'ERROR')) return save(sonar, `landed, but SonarQube says: ${sonar.reason}, ${sonar.issues.length} issues`);
   if (j.landed.status === 'committed') {
     // nothing left to undo: an earlier run was killed right after the revert
