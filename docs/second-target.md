@@ -1,6 +1,6 @@
 # A second target: Zod 3 to 4 in PlayCanvas editor-mcp-server
 
-**No Tirion run has happened on this target yet.** This page is the preparation: a real project, its state before and after the version bump, and a frozen list of answers to hold the upgrade against. Nobody has fixed the project's code, and nothing was sent to PlayCanvas.
+**The crew has not finished this upgrade.** One night ran and [nothing landed](#the-first-night-nothing-landed). This page shows a real project, its state before and after the version bump, and a frozen list of answers to hold the upgrade against. Nothing was sent to PlayCanvas.
 
 | | |
 |---|---|
@@ -71,6 +71,18 @@ node crew/zod-behaviour/run.mjs work/zod-target-v4 work/zod4.json
 
 The last line counts 6 to fix: the 5 calls and the tool list.
 
+## The first night: nothing landed
+
+The compile-errors night ran on 22 December 2026, 00:31 to 00:42 IST, on the free `gemini-3.1-flash-lite` ([report](../runs/zod-compile-errors/morning-report.md), [log](../runs/zod-compile-errors/log.jsonl)). All of it was one Tirion session, `sess_81784cba27f82c33`.
+
+| Try | What Tirion did | What the Verifier found |
+|---|---|---|
+| 1 | Used all 12 model requests reading. No file changed | the same 13 errors |
+| Repair 1 | Changed files | still 13 errors, one of them new |
+| Repair 2 | Changed more files | a syntax error in `src/tools/asset.ts:337` |
+
+The Verifier refused it and the crew took the work out again. The single error at the end does not mean that 12 were fixed: TypeScript reports a syntax error before it checks any types. The behaviour night has not run, because it needs this one to land first.
+
 ## The nights to run
 
 Compile errors first. They go in one batch, because the Verifier wants zero type errors after each batch. That batch therefore includes the project's 2 old errors.
@@ -93,7 +105,7 @@ Both use the free default model, push nothing and open no PR. Everything before 
 
 ## Not done
 
-- No model has seen this code. We cannot say if the crew can finish this upgrade.
+- The one night so far failed, on the smallest free model. We cannot say if the crew can finish this upgrade.
 - The behaviour night was planned on the bumped code, not on code with the compile errors fixed.
 - The coverage check and the SonarQube gate are not set up for this project.
 - How the 130 published tool descriptions differ on Zod 4 is unknown while the list fails. The script counts them once it works, but does not send them back as work.

@@ -1,0 +1,111 @@
+{
+  "id": "b01",
+  "attempts": 3,
+  "startSha": "c7a41ff5fe0b97edd8f11075c1df6423c73e4cf3",
+  "sessionId": "sess_81784cba27f82c33",
+  "usage": {
+    "input": 1880625,
+    "output": 12156,
+    "requests": 41
+  },
+  "sessionUsage": {
+    "id": "sess_81784cba27f82c33",
+    "input": 1880625,
+    "output": 12156,
+    "requests": 41
+  },
+  "lastExit": {
+    "exit": 1,
+    "classification": "incomplete"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "incomplete"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "incomplete"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "incomplete"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_81784cba27f82c33",
+    "changedFiles": [],
+    "usage": {
+      "input": 1880625,
+      "output": 12156,
+      "requests": 41
+    },
+    "exit": 1,
+    "classification": "incomplete",
+    "outcome": {
+      "status": "incomplete",
+      "reason": "step_limit"
+    }
+  },
+  "checked": {
+    "id": "zod-compile-errors/b01/6",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "tsc: 1 errors: src/tools/asset.ts(337,13): error TS1005: ',' expected.\r",
+        "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-zod\\work\\zod-target-v4\\src\\tools\\asset.ts\n  337:12  error  Parsing error: ',' expected\n\n✖ 1 problem (1 error, 0 warnings)",
+        "newly broken: src/tools/asset.ts:337 TS1005: ',' expected."
+      ],
+      "tscErrors": 1,
+      "deprecatedLeft": 1,
+      "tests": null
+    }
+  },
+  "verified": {
+    "ok": false,
+    "reasons": [
+      "tsc: 1 errors: src/tools/asset.ts(337,13): error TS1005: ',' expected.\r",
+      "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-zod\\work\\zod-target-v4\\src\\tools\\asset.ts\n  337:12  error  Parsing error: ',' expected\n\n✖ 1 problem (1 error, 0 warnings)",
+      "newly broken: src/tools/asset.ts:337 TS1005: ',' expected."
+    ],
+    "tscErrors": 1,
+    "deprecatedLeft": 1,
+    "tests": null
+  },
+  "repairReasons": [
+    [
+      "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<any>' is not assignable to parameter of type 'import(\"stream/web\").ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r",
+      "still broken: src/tools/asset.ts:150 TS18047: 'raw' is possibly 'null'.",
+      "still broken: src/tools/asset.ts:332 TS2554: Expected 2-3 arguments, but got 1.",
+      "newly broken: src/tools/build.ts:252 TS2345: Argument of type 'ReadableStream<any>' is not assignable to parameter of type 'import(\"stream/web\").ReadableStream<any>'.",
+      "still broken: src/tools/entity.ts:320 TS2554: Expected 2-3 arguments, but got 1. Also on line 348.",
+      "still broken: src/tools/processing.ts:22 TS2554: Expected 2-3 arguments, but got 1.",
+      "still broken: src/tools/project.ts:94 TS2554: Expected 2-3 arguments, but got 1.",
+      "still broken: src/tools/schema/asset.ts:265 TS2554: Expected 2-3 arguments, but got 1. Also on line 305. Also on line 350.",
+      "still broken: src/tools/schema/entity.ts:217 TS2554: Expected 2-3 arguments, but got 1. Also on line 223. Also on line 247."
+    ],
+    [
+      "tsc: 13 errors: src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<any>' is not assignable to parameter of type 'import(\"stream/web\").ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(97,82): error TS2554: Expected 2 arguments, but got 3.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r",
+      "still broken: src/tools/asset.ts:332 TS2554: Expected 2-3 arguments, but got 1.",
+      "newly broken: src/tools/build.ts:252 TS2345: Argument of type 'ReadableStream<any>' is not assignable to parameter of type 'import(\"stream/web\").ReadableStream<any>'.",
+      "still broken: src/tools/entity.ts:320 TS2554: Expected 2-3 arguments, but got 1. Also on line 348.",
+      "still broken: src/tools/processing.ts:22 TS2554: Expected 2-3 arguments, but got 1.",
+      "still broken: src/tools/project.ts:94 TS2554: Expected 2-3 arguments, but got 1.",
+      "newly broken: src/tools/project.ts:97 TS2554: Expected 2 arguments, but got 3.",
+      "still broken: src/tools/schema/asset.ts:265 TS2554: Expected 2-3 arguments, but got 1. Also on line 305. Also on line 350.",
+      "still broken: src/tools/schema/entity.ts:217 TS2554: Expected 2-3 arguments, but got 1. Also on line 223. Also on line 247."
+    ]
+  ],
+  "repaired": {
+    "id": "zod-compile-errors/b01/5",
+    "ok": true
+  },
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "tsc: 1 errors: src/tools/asset.ts(337,13): error TS1005: ',' expected.\r",
+      "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-zod\\work\\zod-target-v4\\src\\tools\\asset.ts\n  337:12  error  Parsing error: ',' expected\n\n✖ 1 problem (1 error, 0 warnings)",
+      "newly broken: src/tools/asset.ts:337 TS1005: ',' expected."
+    ]
+  }
+}
