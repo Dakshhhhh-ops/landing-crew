@@ -34,6 +34,9 @@ Until 21 December 2026 we have no Tirion records for this repository, so treat t
 | The Skeptic as a role in the night | `crew/night.mjs`, `crew/report.mjs`, `crew/handoffs.mjs` | [skeptic-night](../runs/tirion-build/skeptic-night.json) | `7d60e76` |
 | Fix what SonarQube rejected on PR #26 | `crew/night.mjs` | [skeptic-gate](../runs/tirion-build/skeptic-gate.json) | `1cb9131` |
 | Fix the test that failed on GitHub in PR #26: a fresh clone has no `work/` | `crew/paths.cjs`, `crew/behaviour/`, `crew/night.mjs` | [skeptic-ci](../runs/tirion-build/skeptic-ci.json) | `2986aa7` |
+| A file per behaviour difference that a person can check alone | `crew/reproduce.mjs`, `crew/report.mjs`, `crew/behaviour/` | [reproduce](../runs/tirion-build/reproduce.json) | `33ccd47` |
+| Refuse a cast through `unknown` and a new test that checks nothing | `crew/guards.mjs`, `crew/behaviour/scenarios.cjs` | [last-guards](../runs/tirion-build/last-guards.json) | `7b62ba7` |
+| Map what an upgrade can reach, and which routes no scenario checks | `crew/impact.mjs` | [impact](../runs/tirion-build/impact.json) | `b9014a3` |
 
 `changed` in a record is what git listed right after the session. It is empty when nothing was left uncommitted in that copy of the repository, so check the commit as well.
 
