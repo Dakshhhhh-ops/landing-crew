@@ -1,0 +1,12 @@
+[
+  {
+    "session": "sess_0ebb9198e59a9e8a",
+    "resumed": false,
+    "model": "gemini-3.1-flash-lite",
+    "outcome": "edit finished, then stopped by our own 115 s time limit before the result file was written; this record was filled in by hand from `tirion sessions show`",
+    "changed": [
+      "M crew/test-fixture/cheat-tirion.mjs"
+    ],
+    "prompt": "SonarQube failed our pull request with one finding:\n\njavascript:S4036, crew/test-fixture/cheat-tirion.mjs line 12: Make sure the \"PATH\" variable only contains fixed, unwriteable directories.\n\nRead crew/test-fixture/cheat-tirion.mjs. Its `undo` cheat runs `git checkout` to put the batch's files back. Remove the need for git:\n- Before fake-tirion.mjs runs, read the text of every file named after \"Edit only these files:\" in the prompt (comma-separated; the line ends with a full stop).\n- Static imports run first, so load the stand-in with `await import('./fake-tirion.mjs')` after that.\n- For `undo`, write those texts back.\nRemove the spawnSync import. Keep the other cheats exactly as they are, and keep the file short. Edit only this file. Do not silence the rule. Do not run any git command and do not run the tests.\n"
+  }
+]
