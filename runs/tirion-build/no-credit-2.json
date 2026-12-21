@@ -1,0 +1,17 @@
+[
+  {
+    "started": "2026-12-21T11:00:08.564Z",
+    "minutes": 1.5,
+    "session": "sess_355c86d33553727b",
+    "resumed": false,
+    "model": "gemini-3.5-flash-lite",
+    "exit": 0,
+    "outcome": "ok",
+    "tokens": {
+      "input": 187476,
+      "output": 1963
+    },
+    "changed": [],
+    "prompt": "Review of your change in crew/providers.mjs: you made every \"provider stream failed\" error go through the provider branch, so an unknown stream error now becomes 'rejected' and the model is switched off for the night. The task said other stream errors keep their present result. Restore `provider request failed|while the provider was being retried` and instead add `credit_balance_exhausted|no credits remaining` to that same first condition. Add one assert: { status: 1, stderr: 'tirion: session sess_1\\nerror: provider stream failed: something else' } still gives 'incomplete'. Add a short comment that says why: without credit the night must go on with the next model.\nThen run only the test you added: node --test --test-name-pattern=\"<its name>\" crew/night.test.mjs\nDo not run git add or git commit.\n"
+  }
+]

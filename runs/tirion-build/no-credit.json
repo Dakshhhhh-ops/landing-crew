@@ -1,0 +1,17 @@
+[
+  {
+    "started": "2026-12-21T10:46:19.258Z",
+    "minutes": 13.5,
+    "session": "sess_07704ede732fafda",
+    "resumed": false,
+    "model": "gemini-3-flash-preview",
+    "exit": 1,
+    "outcome": "quota",
+    "tokens": null,
+    "changed": [
+      "M crew/night.test.mjs",
+      " M crew/providers.mjs"
+    ],
+    "prompt": "You are working on Landing Crew, a Node 24 ESM project. Fix one real bug, with a test.\n\ncrew/providers.mjs, function `classify()`: when the OpenAI account has no money left, Tirion exits with code 1 and this text on stderr:\n\"error: provider stream failed: credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\"\nclassify() does not know it (\"provider stream failed\", not \"provider request failed\"), so it returns 'incomplete'. The night then counts it as a failed attempt by Tirion instead of switching to the free model.\nWanted: this text gives outcome 'quota' with the daily wait of 60 minutes, like the existing daily quota case, so the next route is used. Match `credit_balance_exhausted` or `no credits remaining`, with exit code 1 or 143, also when stderr has \"provider stream failed\". Other \"provider stream failed\" errors keep their present result.\nAdd a test case where classify is already tested: grep for \"classify(\" in crew/*.test.mjs and follow that style. If no test calls it directly, add crew/providers.test.mjs with this case, one 'incomplete' case (exit 1 without provider text but with \"tirion: session sess_1\" in stderr) and one 'ok' case.\nRules: smallest change, short comment that says why. Do not touch other files. Run only the test file you changed or added, with node --test. Do not run git add or git commit: a person reviews and commits.\n"
+  }
+]
