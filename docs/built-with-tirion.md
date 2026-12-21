@@ -37,6 +37,7 @@ Until 21 December 2026 we have no Tirion records for this repository, so treat t
 | A file per behaviour difference that a person can check alone | `crew/reproduce.mjs`, `crew/report.mjs`, `crew/behaviour/` | [reproduce](../runs/tirion-build/reproduce.json) | `33ccd47` |
 | Refuse a cast through `unknown` and a new test that checks nothing | `crew/guards.mjs`, `crew/behaviour/scenarios.cjs` | [last-guards](../runs/tirion-build/last-guards.json) | `7b62ba7` |
 | Map what an upgrade can reach, and which routes no scenario checks | `crew/impact.mjs` | [impact](../runs/tirion-build/impact.json) | `b9014a3` |
+| 'Not checked' in the morning report: routes the night's changes reach that no scenario checks | `crew/report.mjs`, `crew/impact.mjs`, `crew/night.mjs` | [risk](../runs/tirion-build/risk.json), [2](../runs/tirion-build/risk-2.json) | `573fb08` |
 
 `changed` in a record is what git listed right after the session. It is empty when nothing was left uncommitted in that copy of the repository, so check the commit as well.
 
