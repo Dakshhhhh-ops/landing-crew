@@ -260,6 +260,8 @@ To see where the checks are blind, we put ten bugs we chose beforehand into the 
 
 Three got past everything: a missing owner check (a security hole: anyone who may create issues can edit other people's comments), a wrong field in a notification, and a copy-paste mistake in a default. The full table is in [runs/planted-bugs/](runs/planted-bugs/). Ten hand-made bugs are not a detection rate.
 
+Afterwards we tried [a Skeptic](runs/skeptic/) on those three: a second, read-only Tirion session proposes requests, and plain code compares the answers before and after. It found the copy-paste mistake and missed the other two, the security hole included. We knew the bugs when we wrote its prompt, so this does not change the 7 of 10. It is not part of the night yet.
+
 ## When SonarQube says no
 
 In the upgrade, the Verifier caught problems before SonarQube saw them. To see SonarQube reject real work, we ran small nights on real SonarQube bugs in seerr's `develop` branch, with `--coverage-judge sonarqube`. No fault was planted. The upgrade PR already fixes the same bugs, so this was a test of the loop, not new work.
@@ -293,6 +295,7 @@ Everything in [runs/](runs/) is raw output, failures included.
 | [shift3](runs/shift3/) | [Finishing the upgrade](#shift-3-finishing-the-upgrade). Watched, and restarted by hand twice. |
 | [sonar-judge](runs/sonar-judge/), [2](runs/sonar-judge2/), [3](runs/sonar-judge3/), [4](runs/sonar-judge4/), [5](runs/sonar-judge5/) | [Small nights](#when-sonarqube-says-no) to see SonarQube reject real work. |
 | [planted-bugs](runs/planted-bugs/) | Not a night: [ten bugs planted on purpose](#ten-planted-bugs-7-caught). |
+| [skeptic](runs/skeptic/) | Not a night: a second Tirion session tries to break the finished change. |
 | [final-check](runs/final-check/) | Not a night: every check again on the final commit, in a fresh clone. |
 | [tirion-build](runs/tirion-build/) | The Tirion sessions that changed Landing Crew itself, from 21 December. |
 
