@@ -1,0 +1,6 @@
+{
+  "unit": "SonarQube bug",
+  "intro": "SonarQube reports these bugs in this repository. Fix each one at its cause:",
+  "subject": "fix(server): repair",
+  "hits": []
+}
