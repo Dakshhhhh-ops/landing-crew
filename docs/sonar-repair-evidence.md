@@ -34,6 +34,7 @@ None has ended in a pass yet. Each of these batches was taken out again, so reje
 |---|---|---|---|---|
 | [night2](../runs/night2/log.jsonl) | b03 | 66.7% | none | taken out |
 | [night2](../runs/night2/log.jsonl) | b05 | 66.7% | none | taken out |
+| [trial2](../runs/trial2-deprecations/log.jsonl) | b02 | 47.8%, and 4 issues | 1, refused by the Verifier | taken out |
 | [sonar-judge2](../runs/sonar-judge2/log.jsonl) | b02 | 30.0% | 1, refused by the Verifier | taken out |
 | [sonar-judge2](../runs/sonar-judge2/log.jsonl) | b04 | 4.5% | 1, refused by the Verifier | taken out |
 | [sonar-judge2](../runs/sonar-judge2/log.jsonl) | b05 | 4.5%, 4.5%, then 37.5% | 2, in the same Tirion session | taken out |

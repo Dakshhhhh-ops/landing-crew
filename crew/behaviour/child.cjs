@@ -48,7 +48,15 @@ const { seerr, show, unusedEdits, logged, files } = require('./loader.cjs')(name
     return state;
   };
 
-  const { seed, scenarios } = require('./scenarios.cjs');
+  const { seed, scenarios: written } = require('./scenarios.cjs');
+  // The Skeptic's requests replace the written scenarios.
+  const asked = process.env.BEHAVIOUR_REQUESTS && JSON.parse(fs.readFileSync(process.env.BEHAVIOUR_REQUESTS, 'utf8'));
+  const inOrder = (requests) => async () => {
+    const seen = [];
+    for (const r of requests) seen.push(await call(r.method, r.url, r.body, r.user));
+    return seen;
+  };
+  const scenarios = asked ? asked.map(({ id, requests }) => ({ id, run: inOrder(requests) })) : written;
   const results = {};
   for (const s of scenarios) {
     await dataSource.synchronize(true);

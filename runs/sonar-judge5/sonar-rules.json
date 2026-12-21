@@ -1,0 +1,6 @@
+{
+  "typescript:S9383": {
+    "name": "Promises should not be left unhandled",
+    "text": "A Promise represents the eventual result of an asynchronous operation. When a Promise is created but neither awaited, returned, nor given a rejection handler, it is said to be \"floating\": nothing in the code observes whether it eventually resolves or rejects. This is a frequent source of bugs: If the Promise rejects, nothing in the code reacts to the failure. The rejection escapes to the..."
+  }
+}

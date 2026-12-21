@@ -1,0 +1,153 @@
+{
+  "session": "sess_612f899f92c56612",
+  "model": "gemini-3.1-flash-lite",
+  "tried": 8,
+  "refusedBefore": 6,
+  "refused": 0,
+  "counterexamples": [
+    {
+      "id": "skeptic-1",
+      "why": "Verify if the missing mediaId validation is actually applied by posting an issue without a mediaId.",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/issue",
+          "body": {
+            "issueType": 1,
+            "status": 1,
+            "message": "test"
+          },
+          "user": 1
+        }
+      ],
+      "kind": "silent",
+      "before": "result.0.status = 201; result.0.body.createdBy = {\"permissions\":2,\"warnings\":[],\"id\":1,\"email\":\"u1@x.dev\",\"plexUsername\":null,\"jellyfinUsername\":null,\"username\":\"Admin\",\"recoveryLinkExpirationDate\":null,\"userType\":2,\"plexId\":7,\"jellyfinUserId\":null,; result.0.body.issueType = 1; result.0.body.problemSeason = 0; result.0.body.problemEpisode = 0; result.0.body.media = {\"downloadStatus\":[],\"downloadStatus4k\":[],\"id\":1,\"mediaType\":\"movie\",\"tmdbId\":101,\"tvdbId\":null,\"imdbId\":null,\"status\":2,\"status4k\":1,\"createdAt\":\"2024-01-01T00:00:00.000Z\",\"updatedAt\":\"2024-01-01T00; and 8 more",
+      "after": "result.0.status = 400; result.0.body.createdBy = missing; result.0.body.issueType = missing; result.0.body.problemSeason = missing; result.0.body.problemEpisode = missing; result.0.body.media = missing; and 8 more"
+    }
+  ],
+  "proposals": [
+    {
+      "id": "skeptic-1",
+      "why": "Verify if the missing mediaId validation is actually applied by posting an issue without a mediaId.",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/issue",
+          "body": {
+            "issueType": 1,
+            "status": 1,
+            "message": "test"
+          },
+          "user": 1
+        }
+      ]
+    },
+    {
+      "id": "skeptic-2",
+      "why": "Check if an admin can successfully post a valid issue.",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/issue",
+          "body": {
+            "mediaId": 3,
+            "issueType": 1,
+            "status": 1,
+            "message": "test"
+          },
+          "user": 1
+        }
+      ]
+    },
+    {
+      "id": "skeptic-3",
+      "why": "Test if the constraint error handler for blocklisting is correctly catching existing entries.",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/blocklist",
+          "body": {
+            "mediaId": 4,
+            "tmdbId": 104,
+            "mediaType": "movie"
+          },
+          "user": 1
+        }
+      ]
+    },
+    {
+      "id": "skeptic-4",
+      "why": "Test if non-admin can successfully update their own settings permissions (should fail).",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/user/2/settings/permissions",
+          "body": {
+            "permissions": 1
+          },
+          "user": 2
+        }
+      ]
+    },
+    {
+      "id": "skeptic-5",
+      "why": "Ensure that the `exists` method call on Watchlist is correctly replacing the old `exist` method.",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "/movie/101",
+          "user": 1
+        }
+      ]
+    },
+    {
+      "id": "skeptic-6",
+      "why": "Verify behavior of slider settings update when an existing slider is modified.",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/settings/discover",
+          "body": [
+            {
+              "id": 1,
+              "enabled": 0
+            }
+          ],
+          "user": 1
+        }
+      ]
+    },
+    {
+      "id": "skeptic-7",
+      "why": "Check if adding a new slider (id: undefined) works correctly in settings/discover.",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/settings/discover",
+          "body": [
+            {
+              "enabled": 1,
+              "type": 3,
+              "order": 2
+            }
+          ],
+          "user": 1
+        }
+      ]
+    },
+    {
+      "id": "skeptic-8",
+      "why": "Test if the user settings post with an empty username correctly returns a 400 error.",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "/user/settings/jellyfin",
+          "body": {
+            "password": "<redacted:env_name#4715132932485712340 bytes=3>"
+          },
+          "user": 1
+        }
+      ]
+    }
+  ]
+}
