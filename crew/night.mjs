@@ -64,7 +64,7 @@ import { alive, takeLock } from './lock.mjs';
 import { waitForNetwork } from './network.mjs';
 import { classify, ledgerEntries, providerState, reserve, routesOf, settle } from './providers.mjs';
 import { nightCost } from './costs.mjs';
-import { renderReport } from './report.mjs';
+import { impactFor, renderReport } from './report.mjs';
 import { discordMessage, sendToDiscord } from './discord.mjs';
 import { toSonar } from './sonar-external.mjs';
 import { nightTrace } from './trace.mjs';
@@ -1056,7 +1056,8 @@ export async function report(cfg) {
     ...(cfg.skeptic && { skeptic: readJson(skepticPath(cfg), undefined) }),
     ...(nightEntries.length ? nightCost(entries, cfg.night) : {}),
   };
-  const render = async () => renderReport({ night: cfg.night, plan, journals, events, meta, handoffs: await box.timeline() });
+  const impact = await impactFor(cfg.repo, cfg.pkg);
+  const render = async () => renderReport({ night: cfg.night, plan, journals, events, meta, impact, handoffs: await box.timeline() });
   const { summary } = await render();
   // The step is the number of handoffs so far, so a repeated report does not hand the same night over twice.
   const step = (await box.all()).filter((d) => d.message.to.id !== 'human').length;

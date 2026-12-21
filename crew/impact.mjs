@@ -364,9 +364,8 @@ function readRepo(root) {
   return files;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const [repoDir, pkg, out] = process.argv.slice(2);
-  if (!repoDir || !pkg) { console.error('usage: node crew/impact.mjs <repo> <package> [out.md]'); process.exit(2); }
+// The map of a repo on disk, checked against crew/behaviour/scenarios.cjs.
+export async function impactOfRepo(repoDir, pkg) {
   const root = resolve(repoDir);
   // prefer the target repo's own TypeScript; fall back to the crew's
   let ts;
@@ -374,6 +373,13 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const map = impactMap(ts, readRepo(root), pkg);
   const probed = [];
   for (const s of createRequire(import.meta.url)('./behaviour/scenarios.cjs').scenarios) probed.push({ id: s.id, requests: await requestsOf(s) });
-  const page = renderImpact(pkg, map, checkRoutes(map, probed));
+  return { map, result: checkRoutes(map, probed) };
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const [repoDir, pkg, out] = process.argv.slice(2);
+  if (!repoDir || !pkg) { console.error('usage: node crew/impact.mjs <repo> <package> [out.md]'); process.exit(2); }
+  const { map, result } = await impactOfRepo(repoDir, pkg);
+  const page = renderImpact(pkg, map, result);
   if (out) { writeFileSync(paths.insideProject(out), `${page}\n`); console.error(`wrote ${out}`); } else console.log(page);
 }
