@@ -25,14 +25,18 @@ export function classify({ status, error, stderr = '', stalled = false }, res = 
   // Tirion retries 429 and 503 until --timeout, so exit 143 can be a provider failure too.
   if (stalled || status === 75 || (/provider request failed|while the provider was being retried/.test(text) && [1, 143].includes(status))) {
     const wait = retryDelay(text);
-    if (/RESOURCE_EXHAUSTED|quota|rate.?limit|too many requests/i.test(text)) {
-      const daily = /per day|insufficient_quota/i.test(text) || (wait === null ? /quota/i.test(text) : wait > 5 * MIN);
+    if (/RESOURCE_EXHAUSTED|quota|rate.?limit|too many requests|credit_balance_exhausted|no credits remaining/i.test(text)) {
+      const daily = /per day|insufficient_quota|credit_balance_exhausted|no credits remaining/i.test(text) || (wait === null ? /quota/i.test(text) : wait > 5 * MIN);
       // The model named in the message can differ from the one asked for: Google served
       // gemini-3.5-flash as gemini-3.6-flash, and the quota is counted on the served one.
       return { outcome: daily ? 'quota' : 'rate-limited', waitMs: wait ?? (daily ? 60 * MIN : MIN), quotaModel: /limit: \d+, model: ([\w.-]+\w)/.exec(text)?.[1] };
     }
     if (stalled || status === 75 || /UNAVAILABLE|INTERNAL|DEADLINE_EXCEEDED|at capacity|overloaded|server error|connection|timed? ?out/i.test(text)) return { outcome: 'connection', waitMs: MIN };
     return { outcome: 'rejected' };
+  }
+  // Without credit the night must go on with the next model.
+  if (/provider stream failed: (?:credit_balance_exhausted|no credits remaining)/.test(text) && [1, 143].includes(status)) {
+    return { outcome: 'quota', waitMs: 60 * MIN };
   }
   if (status === 1 && !res.session_id && !/tirion: session /.test(stderr)) return { outcome: 'setup' };
   return { outcome: [1, 143].includes(status) ? 'incomplete' : 'crash' };
