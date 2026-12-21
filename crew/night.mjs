@@ -38,7 +38,7 @@
 import { spawn, spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { dirname, join, relative, resolve, sep } from 'node:path';
+import { dirname, join, parse, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   AgentWorkflowRunner,
@@ -902,15 +902,19 @@ export function fullTests(cfg) {
 // ---------- Skeptic (--skeptic): a read-only Tirion session proposes requests; code compares the answers before and after ----------
 const skepticPath = (cfg) => join(cfg.runDir, 'skeptic.json');
 // skeptic.mjs takes only paths inside the folder it runs in
+// The deepest folder that holds them all: '/' or 'C:\' when only the root is shared, an error across Windows drives.
 export const commonDir = (first, ...rest) => {
-  const parts = resolve(first).split(sep);
+  const { root } = parse(resolve(first));
+  const parts = resolve(first).slice(root.length).split(sep).filter(Boolean);
   const shared = rest.reduce((n, dir) => {
-    const other = resolve(dir).split(sep);
+    const full = resolve(dir);
+    if (parse(full).root !== root) throw new Error(`${resolve(first)} and ${full} have no folder in common`);
+    const other = full.slice(root.length).split(sep);
     let i = 0;
     while (i < n && parts[i] === other[i]) i++;
     return i;
   }, parts.length);
-  return parts.slice(0, shared).join(sep);
+  return join(root, ...parts.slice(0, shared));
 };
 
 function askSkeptic(cfg, diff, model) {

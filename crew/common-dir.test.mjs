@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { join, resolve } from 'node:path';
+import { join, parse, resolve } from 'node:path';
 import { test } from 'node:test';
 import { commonDir } from './night.mjs';
 
@@ -21,4 +21,14 @@ test('commonDir returns the folder itself when all are the same', () => {
 
 test('commonDir compares whole path segments, not prefixes', () => {
   assert.equal(commonDir(join(root, 'ab'), join(root, 'a')), root);
+});
+
+test('commonDir returns the root itself when only the root is shared: / on Linux, C:\\ on Windows', () => {
+  const top = parse(root).root;
+  assert.equal(commonDir(join(top, 'one', 'repo'), join(top, 'two')), top);
+  assert.equal(commonDir(top, join(top, 'one')), top);
+});
+
+test('commonDir refuses folders on two Windows drives', { skip: process.platform !== 'win32' }, () => {
+  assert.throws(() => commonDir('C:\\a', 'D:\\a'), /C:\\a and D:\\a have no folder in common/);
 });

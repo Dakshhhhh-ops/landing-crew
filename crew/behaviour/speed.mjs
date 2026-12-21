@@ -1,7 +1,7 @@
 // Does the upgrade cost speed? Counts the database queries of every scenario and times seerr's main reads, before and after.
 // Usage: node crew/behaviour/speed.mjs <repo for 0.3> <repo for 1.1> <out.json>
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,7 +23,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   if (process.argv.length !== 5) { console.error('usage: speed.mjs <repo for 0.3> <repo for 1.1> <out.json>'); process.exit(2); }
   const [oldRepo, newRepo, out] = process.argv.slice(2).map(paths.insideProject);
   const sides = [['production', oldRepo], ['worktree', newRepo]];
-  const tmp = mkdtempSync(join(here, '../../work/speed-'));
+  const tmp = paths.tempInWork('speed-');
   try {
     const [before, after] = sides.map(([variant, repo]) => {
       const config = join(tmp, `${variant}-count`);
