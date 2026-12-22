@@ -45,6 +45,7 @@ Until 21 December 2026 we have no Tirion records for this repository, so treat t
 | One Omega proof receipt per finished batch, checked against journals and git | `crew/night.mjs`, `evaluation/check-claims.mjs` | [receipts](../runs/tirion-build/receipts.json) | `3cec8cd` |
 | Fix what SonarQube rejected on PR #33 | `evaluation/check-claims.mjs` | [receipts-sonar](../runs/tirion-build/receipts-sonar.json) | `dd1416a` |
 | Tirion reads SonarQube's rules and issues through its MCP server, and the night records whether it did | `crew/sonar-gate.mjs`, `crew/night.mjs`, `crew/report.mjs` | [sonar-mcp](../runs/tirion-build/sonar-mcp.json), [2](../runs/tirion-build/sonar-mcp-2.json) | `378474e` |
+| Clear a stale git lock, and never go on after a failed rollback (found in shift 5) | `crew/night.mjs`, `crew/git-lock.test.mjs` | [stale-lock](../runs/tirion-build/stale-lock.json) | `a542e15` |
 
 `changed` in a record is what git listed right after the session. It is empty when nothing was left uncommitted in that copy of the repository, so check the commit as well.
 
