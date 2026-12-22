@@ -1,0 +1,108 @@
+{
+  "workflowRunId": "workflow_run_cb24d0b6-5ae6-48a1-ad02-002e335f35db",
+  "checkpoint": {
+    "id": "workflow_checkpoint_b13530ee-9694-4e9f-8bd3-f2a83454c163",
+    "phase": "after_superstep",
+    "superstep": 1,
+    "createdAt": "2026-12-22T16:05:12.914Z",
+    "completedNodeIds": [
+      "input",
+      "scout"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout"
+    ],
+    "matchedEdgeIds": [
+      "input-scout",
+      "scout-migrate-b01"
+    ],
+    "nextNodeIds": [
+      "migrate_b01"
+    ],
+    "state": {
+      "input": {
+        "night": "shift7-sonar-bugs"
+      },
+      "nodes": {
+        "input": {
+          "night": "shift7-sonar-bugs"
+        },
+        "scout": {
+          "id": "tool_call_360660e8-b6d0-4871-a4e0-4dd693894292",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "total": 47,
+            "batches": 16
+          },
+          "metadata": {
+            "durationMs": 3,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-22T16:05:12.799Z",
+          "endedAt": "2026-12-22T16:05:12.814Z",
+          "input": {
+            "night": "shift7-sonar-bugs"
+          },
+          "output": {
+            "night": "shift7-sonar-bugs"
+          }
+        },
+        {
+          "nodeId": "scout",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-22T16:05:12.841Z",
+          "endedAt": "2026-12-22T16:05:12.904Z",
+          "input": {
+            "night": "shift7-sonar-bugs"
+          },
+          "output": {
+            "id": "tool_call_360660e8-b6d0-4871-a4e0-4dd693894292",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 47,
+              "batches": 16
+            },
+            "metadata": {
+              "durationMs": 3,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_360660e8-b6d0-4871-a4e0-4dd693894292",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 47,
+              "batches": 16
+            },
+            "metadata": {
+              "durationMs": 3,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        }
+      ],
+      "toolJournalRunId": "workflow_lineage_df3c02dc-f942-4ae0-aa56-57898998c2b8"
+    },
+    "graphFingerprint": "d9e139141fbf30581aa1a4b989569fb3694e3127985592dd38e86e54f19d8d68"
+  }
+}

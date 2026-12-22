@@ -1,0 +1,753 @@
+{
+  "workflowRunId": "workflow_run_5aecdd48-56f9-4e6e-a6a0-a5214ddd91f7",
+  "checkpoint": {
+    "id": "workflow_checkpoint_95db009f-9c0c-4cc8-85c4-703f78027a11",
+    "phase": "finished",
+    "superstep": 8,
+    "createdAt": "2026-12-22T16:04:52.471Z",
+    "completedNodeIds": [
+      "input",
+      "scout",
+      "migrate_b01",
+      "verify_b01",
+      "land_b01",
+      "gate_b01",
+      "full_tests",
+      "report",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout",
+      "migrate_b01",
+      "verify_b01",
+      "land_b01",
+      "gate_b01",
+      "full_tests",
+      "report",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-scout",
+      "scout-migrate-b01",
+      "migrate-b01-verify-b01",
+      "verify-b01-land-b01",
+      "land-b01-gate-b01",
+      "gate-b01-full-tests",
+      "full-tests-report",
+      "report-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "night": "shift7-compile-errors"
+      },
+      "nodes": {
+        "input": {
+          "night": "shift7-compile-errors"
+        },
+        "scout": {
+          "id": "tool_call_ed5fff00-ad55-4056-8e26-4ab2c8a84d98",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "total": 11,
+            "batches": 1
+          },
+          "metadata": {
+            "durationMs": 2,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "migrate_b01": {
+          "id": "tool_call_afa42f3e-e217-4243-850b-19ba759e5f49",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 2
+          },
+          "metadata": {
+            "durationMs": 488201,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 47220000
+            }
+          }
+        },
+        "verify_b01": {
+          "id": "tool_call_38431da6-6eb0-48ef-9ef7-6ce3c78e0f0a",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 4
+          },
+          "metadata": {
+            "durationMs": 580799,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 36260000
+            }
+          }
+        },
+        "land_b01": {
+          "id": "tool_call_7bd5dca9-52ce-4ec9-a93a-2f63f6171987",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "refused",
+              "reasons": [
+                "tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts; server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts already failed before this change, at 767c6ff8\n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nℹ end of coverage report\n\n✖ failing tests:\n\ntest at server\\routes\\request.test.ts:670:5\n✖ rejects adding seasons beyond the season limit (547.8917ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  200 !== 403\n  \n      at TestContext.<anonymous> (C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr-up\\server\\routes\\request.test.ts:681:12)\n      at processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1439:7)\n      at async Promise.all (index 0)\n      at async Suite.run (node:internal/test_runner/test:1935:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 200,\n    expected: 403,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+              ]
+            },
+            "sonar": null,
+            "handoffs": 5
+          },
+          "metadata": {
+            "durationMs": 755,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId"
+            }
+          }
+        },
+        "gate_b01": {
+          "id": "tool_call_a513386a-9498-4b4e-bf7d-c7e60bfec2a1",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "refused",
+              "reasons": [
+                "tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts; server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts already failed before this change, at 767c6ff8\n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nℹ end of coverage report\n\n✖ failing tests:\n\ntest at server\\routes\\request.test.ts:670:5\n✖ rejects adding seasons beyond the season limit (547.8917ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  200 !== 403\n  \n      at TestContext.<anonymous> (C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr-up\\server\\routes\\request.test.ts:681:12)\n      at processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1439:7)\n      at async Promise.all (index 0)\n      at async Suite.run (node:internal/test_runner/test:1935:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 200,\n    expected: 403,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+              ]
+            },
+            "sonar": null,
+            "handoffs": 5
+          },
+          "metadata": {
+            "durationMs": 11,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 61720000
+            }
+          }
+        },
+        "full_tests": {
+          "id": "tool_call_7a778a68-5eaa-4c19-9f6a-ee7f065d97be",
+          "name": "full_tests",
+          "ok": true,
+          "content": {
+            "status": "not run",
+            "head": "767c6ff88c4d0723f53f297cbfee77d127e28a81",
+            "exit": null,
+            "reason": "nothing landed"
+          },
+          "metadata": {
+            "durationMs": 140,
+            "annotations": {
+              "idempotent": true,
+              "timeoutMs": 3600000
+            }
+          }
+        },
+        "report": {
+          "id": "tool_call_3cb674e1-53fd-404f-8c32-e5ee6208fc3c",
+          "name": "report",
+          "ok": true,
+          "content": {
+            "verdict": "NOTHING LANDED",
+            "reasons": [
+              "Tirion failed with exit 1 (1 of 1 batch)",
+              "1 batch refused"
+            ],
+            "resume": {
+              "resumes": 0,
+              "skippedSteps": 0,
+              "resumedCalls": 2,
+              "repeatedCalls": 0,
+              "doubleCommits": 0,
+              "handoffsTakenAgain": 0
+            },
+            "fixed": 0,
+            "committed": 0,
+            "refused": 1,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 1071886
+          },
+          "metadata": {
+            "durationMs": 2145,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "final": {
+          "verdict": "NOTHING LANDED",
+          "reasons": [
+            "Tirion failed with exit 1 (1 of 1 batch)",
+            "1 batch refused"
+          ],
+          "resume": {
+            "resumes": 0,
+            "skippedSteps": 0,
+            "resumedCalls": 2,
+            "repeatedCalls": 0,
+            "doubleCommits": 0,
+            "handoffsTakenAgain": 0
+          },
+          "fixed": 0,
+          "committed": 0,
+          "refused": 1,
+          "deferred": 0,
+          "unfinished": 0,
+          "activeMs": 1071886
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-22T15:46:59.670Z",
+          "endedAt": "2026-12-22T15:46:59.687Z",
+          "input": {
+            "night": "shift7-compile-errors"
+          },
+          "output": {
+            "night": "shift7-compile-errors"
+          }
+        },
+        {
+          "nodeId": "scout",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-22T15:46:59.714Z",
+          "endedAt": "2026-12-22T15:46:59.782Z",
+          "input": {
+            "night": "shift7-compile-errors"
+          },
+          "output": {
+            "id": "tool_call_ed5fff00-ad55-4056-8e26-4ab2c8a84d98",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 11,
+              "batches": 1
+            },
+            "metadata": {
+              "durationMs": 2,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_ed5fff00-ad55-4056-8e26-4ab2c8a84d98",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 11,
+              "batches": 1
+            },
+            "metadata": {
+              "durationMs": 2,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-22T15:46:59.807Z",
+          "endedAt": "2026-12-22T15:55:08.066Z",
+          "input": {
+            "id": "tool_call_ed5fff00-ad55-4056-8e26-4ab2c8a84d98",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 11,
+              "batches": 1
+            },
+            "metadata": {
+              "durationMs": 2,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_afa42f3e-e217-4243-850b-19ba759e5f49",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 488201,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 47220000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_afa42f3e-e217-4243-850b-19ba759e5f49",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 488201,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 47220000
+              }
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-22T15:55:08.091Z",
+          "endedAt": "2026-12-22T16:04:48.945Z",
+          "input": {
+            "id": "tool_call_afa42f3e-e217-4243-850b-19ba759e5f49",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 488201,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 47220000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_38431da6-6eb0-48ef-9ef7-6ce3c78e0f0a",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 4
+            },
+            "metadata": {
+              "durationMs": 580799,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_38431da6-6eb0-48ef-9ef7-6ce3c78e0f0a",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 4
+            },
+            "metadata": {
+              "durationMs": 580799,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "land_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-22T16:04:48.970Z",
+          "endedAt": "2026-12-22T16:04:49.782Z",
+          "input": {
+            "id": "tool_call_38431da6-6eb0-48ef-9ef7-6ce3c78e0f0a",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 4
+            },
+            "metadata": {
+              "durationMs": 580799,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_7bd5dca9-52ce-4ec9-a93a-2f63f6171987",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts; server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts already failed before this change, at 767c6ff8\n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nℹ end of coverage report\n\n✖ failing tests:\n\ntest at server\\routes\\request.test.ts:670:5\n✖ rejects adding seasons beyond the season limit (547.8917ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  200 !== 403\n  \n      at TestContext.<anonymous> (C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr-up\\server\\routes\\request.test.ts:681:12)\n      at processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1439:7)\n      at async Promise.all (index 0)\n      at async Suite.run (node:internal/test_runner/test:1935:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 200,\n    expected: 403,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+                ]
+              },
+              "sonar": null,
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 755,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_7bd5dca9-52ce-4ec9-a93a-2f63f6171987",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts; server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts already failed before this change, at 767c6ff8\n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nℹ end of coverage report\n\n✖ failing tests:\n\ntest at server\\routes\\request.test.ts:670:5\n✖ rejects adding seasons beyond the season limit (547.8917ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  200 !== 403\n  \n      at TestContext.<anonymous> (C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr-up\\server\\routes\\request.test.ts:681:12)\n      at processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1439:7)\n      at async Promise.all (index 0)\n      at async Suite.run (node:internal/test_runner/test:1935:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 200,\n    expected: 403,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+                ]
+              },
+              "sonar": null,
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 755,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "gate_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-22T16:04:49.809Z",
+          "endedAt": "2026-12-22T16:04:49.891Z",
+          "input": {
+            "id": "tool_call_7bd5dca9-52ce-4ec9-a93a-2f63f6171987",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts; server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts already failed before this change, at 767c6ff8\n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nℹ end of coverage report\n\n✖ failing tests:\n\ntest at server\\routes\\request.test.ts:670:5\n✖ rejects adding seasons beyond the season limit (547.8917ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  200 !== 403\n  \n      at TestContext.<anonymous> (C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr-up\\server\\routes\\request.test.ts:681:12)\n      at processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1439:7)\n      at async Promise.all (index 0)\n      at async Suite.run (node:internal/test_runner/test:1935:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 200,\n    expected: 403,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+                ]
+              },
+              "sonar": null,
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 755,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_a513386a-9498-4b4e-bf7d-c7e60bfec2a1",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts; server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts already failed before this change, at 767c6ff8\n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nℹ end of coverage report\n\n✖ failing tests:\n\ntest at server\\routes\\request.test.ts:670:5\n✖ rejects adding seasons beyond the season limit (547.8917ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  200 !== 403\n  \n      at TestContext.<anonymous> (C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr-up\\server\\routes\\request.test.ts:681:12)\n      at processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1439:7)\n      at async Promise.all (index 0)\n      at async Suite.run (node:internal/test_runner/test:1935:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 200,\n    expected: 403,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+                ]
+              },
+              "sonar": null,
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 11,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 61720000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_a513386a-9498-4b4e-bf7d-c7e60bfec2a1",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts; server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts already failed before this change, at 767c6ff8\n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nℹ end of coverage report\n\n✖ failing tests:\n\ntest at server\\routes\\request.test.ts:670:5\n✖ rejects adding seasons beyond the season limit (547.8917ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  200 !== 403\n  \n      at TestContext.<anonymous> (C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr-up\\server\\routes\\request.test.ts:681:12)\n      at processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1439:7)\n      at async Promise.all (index 0)\n      at async Suite.run (node:internal/test_runner/test:1935:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 200,\n    expected: 403,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+                ]
+              },
+              "sonar": null,
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 11,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 61720000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "full_tests",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-22T16:04:49.921Z",
+          "endedAt": "2026-12-22T16:04:50.130Z",
+          "input": {
+            "id": "tool_call_a513386a-9498-4b4e-bf7d-c7e60bfec2a1",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts; server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts already failed before this change, at 767c6ff8\n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nℹ end of coverage report\n\n✖ failing tests:\n\ntest at server\\routes\\request.test.ts:670:5\n✖ rejects adding seasons beyond the season limit (547.8917ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  200 !== 403\n  \n      at TestContext.<anonymous> (C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr-up\\server\\routes\\request.test.ts:681:12)\n      at processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1439:7)\n      at async Promise.all (index 0)\n      at async Suite.run (node:internal/test_runner/test:1935:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 200,\n    expected: 403,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+                ]
+              },
+              "sonar": null,
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 11,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 61720000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_7a778a68-5eaa-4c19-9f6a-ee7f065d97be",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "not run",
+              "head": "767c6ff88c4d0723f53f297cbfee77d127e28a81",
+              "exit": null,
+              "reason": "nothing landed"
+            },
+            "metadata": {
+              "durationMs": 140,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_7a778a68-5eaa-4c19-9f6a-ee7f065d97be",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "not run",
+              "head": "767c6ff88c4d0723f53f297cbfee77d127e28a81",
+              "exit": null,
+              "reason": "nothing landed"
+            },
+            "metadata": {
+              "durationMs": 140,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "report",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-22T16:04:50.159Z",
+          "endedAt": "2026-12-22T16:04:52.377Z",
+          "input": {
+            "id": "tool_call_7a778a68-5eaa-4c19-9f6a-ee7f065d97be",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "not run",
+              "head": "767c6ff88c4d0723f53f297cbfee77d127e28a81",
+              "exit": null,
+              "reason": "nothing landed"
+            },
+            "metadata": {
+              "durationMs": 140,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_3cb674e1-53fd-404f-8c32-e5ee6208fc3c",
+            "name": "report",
+            "ok": true,
+            "content": {
+              "verdict": "NOTHING LANDED",
+              "reasons": [
+                "Tirion failed with exit 1 (1 of 1 batch)",
+                "1 batch refused"
+              ],
+              "resume": {
+                "resumes": 0,
+                "skippedSteps": 0,
+                "resumedCalls": 2,
+                "repeatedCalls": 0,
+                "doubleCommits": 0,
+                "handoffsTakenAgain": 0
+              },
+              "fixed": 0,
+              "committed": 0,
+              "refused": 1,
+              "deferred": 0,
+              "unfinished": 0,
+              "activeMs": 1071886
+            },
+            "metadata": {
+              "durationMs": 2145,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_3cb674e1-53fd-404f-8c32-e5ee6208fc3c",
+            "name": "report",
+            "ok": true,
+            "content": {
+              "verdict": "NOTHING LANDED",
+              "reasons": [
+                "Tirion failed with exit 1 (1 of 1 batch)",
+                "1 batch refused"
+              ],
+              "resume": {
+                "resumes": 0,
+                "skippedSteps": 0,
+                "resumedCalls": 2,
+                "repeatedCalls": 0,
+                "doubleCommits": 0,
+                "handoffsTakenAgain": 0
+              },
+              "fixed": 0,
+              "committed": 0,
+              "refused": 1,
+              "deferred": 0,
+              "unfinished": 0,
+              "activeMs": 1071886
+            },
+            "metadata": {
+              "durationMs": 2145,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 8,
+          "startedAt": "2026-12-22T16:04:52.414Z",
+          "endedAt": "2026-12-22T16:04:52.432Z",
+          "input": {
+            "verdict": "NOTHING LANDED",
+            "reasons": [
+              "Tirion failed with exit 1 (1 of 1 batch)",
+              "1 batch refused"
+            ],
+            "resume": {
+              "resumes": 0,
+              "skippedSteps": 0,
+              "resumedCalls": 2,
+              "repeatedCalls": 0,
+              "doubleCommits": 0,
+              "handoffsTakenAgain": 0
+            },
+            "fixed": 0,
+            "committed": 0,
+            "refused": 1,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 1071886
+          },
+          "output": {
+            "verdict": "NOTHING LANDED",
+            "reasons": [
+              "Tirion failed with exit 1 (1 of 1 batch)",
+              "1 batch refused"
+            ],
+            "resume": {
+              "resumes": 0,
+              "skippedSteps": 0,
+              "resumedCalls": 2,
+              "repeatedCalls": 0,
+              "doubleCommits": 0,
+              "handoffsTakenAgain": 0
+            },
+            "fixed": 0,
+            "committed": 0,
+            "refused": 1,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 1071886
+          }
+        }
+      ],
+      "toolJournalRunId": "workflow_lineage_75905150-5721-4759-987d-bae4e19b0eaf"
+    },
+    "graphFingerprint": "9026dce8146437d4cc213f3f8751e235eda7ef8ed236afb90a2cef075564995c"
+  }
+}

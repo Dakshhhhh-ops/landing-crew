@@ -1,0 +1,498 @@
+{
+  "version": 1,
+  "sessions": [
+    {
+      "protocol": "omega-agent-mailbox-session/v0",
+      "id": "landing-crew-shift7-compile-errors",
+      "fingerprint": "82df3578d7b5bd3aff7845996465e3aa9a5c19ad1d76d50e50c55bbf03c8c9cc",
+      "status": "open",
+      "objective": "Finish the typeorm migration in 1 batches",
+      "createdAt": "2026-12-22T15:46:59.610Z",
+      "updatedAt": "2026-12-22T16:04:52.323Z",
+      "participants": [
+        {
+          "endpoint": {
+            "id": "gate",
+            "kind": "workflow_node",
+            "name": "gate"
+          },
+          "role": "reviewer",
+          "capabilities": [
+            "SonarQube quality gate"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "herald",
+            "kind": "workflow_node",
+            "name": "herald"
+          },
+          "role": "observer",
+          "capabilities": [
+            "morning report"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "human",
+            "kind": "human",
+            "name": "human"
+          },
+          "role": "human",
+          "capabilities": [
+            "reviews and merges"
+          ],
+          "metadata": {
+            "runs": "a person"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "lander",
+            "kind": "workflow_node",
+            "name": "lander"
+          },
+          "role": "integrator",
+          "capabilities": [
+            "commits or rolls back"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "migrator",
+            "kind": "subagent",
+            "name": "migrator"
+          },
+          "role": "worker",
+          "capabilities": [
+            "edits code",
+            "repairs what was sent back"
+          ],
+          "metadata": {
+            "runs": "Tirion"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "scout",
+            "kind": "workflow_node",
+            "name": "scout"
+          },
+          "role": "main",
+          "capabilities": [
+            "plans the batches"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "skeptic",
+            "kind": "subagent",
+            "name": "skeptic"
+          },
+          "role": "reviewer",
+          "capabilities": [
+            "proposes requests that could prove the change wrong"
+          ],
+          "metadata": {
+            "runs": "Tirion, read-only"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "verifier",
+            "kind": "workflow_node",
+            "name": "verifier"
+          },
+          "role": "reviewer",
+          "capabilities": [
+            "type check",
+            "lint",
+            "related tests",
+            "coverage",
+            "diff guard"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        }
+      ],
+      "policy": {
+        "requireAcknowledgement": true
+      },
+      "evidenceRefs": []
+    }
+  ],
+  "deliveries": [
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift7-compile-errors/b01/1",
+      "fingerprint": "bc8d8456cc9b14a757afb48fef5b13d0b1e9fdc80a10ffd11776ac9fe3561ce8",
+      "sessionId": "landing-crew-shift7-compile-errors",
+      "sequence": 1,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_20f11c60-818b-43df-8f43-b2467733a963",
+        "taskId": "b01",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "job": "migrate",
+          "files": [
+            "server/datasource.ts",
+            "server/entity/MediaRequest.ts",
+            "server/entity/User.ts",
+            "server/lib/settings/migrations/0002_migrate_apitokens.ts",
+            "server/routes/discover.ts",
+            "server/routes/movie.ts",
+            "server/routes/settings/index.ts",
+            "server/routes/tv.ts",
+            "server/routes/user/index.ts",
+            "server/utils/nestedTransaction.ts"
+          ]
+        },
+        "contentSummary": "11 TypeScript errors in 10 files",
+        "timestamp": "2026-12-22T15:46:59.637Z"
+      },
+      "createdAt": "2026-12-22T15:46:59.637Z",
+      "updatedAt": "2026-12-22T15:55:08.027Z",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "migrator",
+        "kind": "subagent",
+        "name": "migrator"
+      },
+      "claimedAt": "2026-12-22T15:46:59.855Z",
+      "claimExpiresAt": "2026-12-22T15:51:59.855Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "at": "2026-12-22T15:55:08.027Z",
+        "summary": "answered by shift7-compile-errors/b01/2",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift7-compile-errors/b01/2",
+      "fingerprint": "b0b8c83f524ac1dcaeb53292d19108c2bb4fa86e878a9e91a24bce8191c23cfc",
+      "sessionId": "landing-crew-shift7-compile-errors",
+      "sequence": 2,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_b0aba8cf-7881-467c-b3ba-3ba439df0530",
+        "taskId": "b01",
+        "from": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "to": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "files": [
+            "server/datasource.ts",
+            "server/entity/MediaRequest.ts",
+            "server/entity/User.ts",
+            "server/lib/settings/migrations/0002_migrate_apitokens.ts",
+            "server/routes/discover.ts",
+            "server/routes/movie.ts",
+            "server/routes/settings/index.ts",
+            "server/routes/tv.ts",
+            "server/routes/user/index.ts",
+            "server/utils/nestedTransaction.ts"
+          ],
+          "session": "sess_79b797ab9e188166"
+        },
+        "contentSummary": "10 files changed",
+        "timestamp": "2026-12-22T15:55:08.012Z"
+      },
+      "createdAt": "2026-12-22T15:55:08.012Z",
+      "updatedAt": "2026-12-22T16:02:51.334Z",
+      "parentDeliveryId": "shift7-compile-errors/b01/1",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "verifier",
+        "kind": "workflow_node",
+        "name": "verifier"
+      },
+      "claimedAt": "2026-12-22T15:55:08.130Z",
+      "claimExpiresAt": "2026-12-22T16:00:08.130Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "at": "2026-12-22T16:02:51.334Z",
+        "summary": "answered by shift7-compile-errors/b01/3",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_79b797ab9e188166"
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift7-compile-errors/b01/3",
+      "fingerprint": "123e5b3f285d43d813760caaae8b43dd5b4371d90359a4d31788bf8a3766cd15",
+      "sessionId": "landing-crew-shift7-compile-errors",
+      "sequence": 3,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_d38304e8-f8c0-4d59-ac81-fadb7f46a70b",
+        "taskId": "b01",
+        "from": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "job": "repair",
+          "round": 1,
+          "reasons": [
+            "tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts; server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts already failed before this change, at 767c6ff8\n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nℹ end of coverage report\n\n✖ failing tests:\n\ntest at server\\routes\\request.test.ts:670:5\n✖ rejects adding seasons beyond the season limit (547.8917ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  200 !== 403\n  \n      at TestContext.<anonymous> (C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr-up\\server\\routes\\request.test.ts:681:12)\n      at processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1439:7)\n      at async Promise.all (index 0)\n      at async Suite.run (node:internal/test_runner/test:1935:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 200,\n    expected: 403,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+          ],
+          "session": "sess_79b797ab9e188166"
+        },
+        "contentSummary": "1 check failed: tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners...",
+        "timestamp": "2026-12-22T16:02:51.316Z"
+      },
+      "createdAt": "2026-12-22T16:02:51.316Z",
+      "updatedAt": "2026-12-22T16:04:48.898Z",
+      "parentDeliveryId": "shift7-compile-errors/b01/2",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "migrator",
+        "kind": "subagent",
+        "name": "migrator"
+      },
+      "claimedAt": "2026-12-22T16:02:51.356Z",
+      "claimExpiresAt": "2026-12-22T16:07:51.356Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "at": "2026-12-22T16:04:48.898Z",
+        "summary": "answered by shift7-compile-errors/b01/4",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_79b797ab9e188166",
+        "check:tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.t..."
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift7-compile-errors/b01/4",
+      "fingerprint": "0a9bbb05c25f2ac5c9733fe91d86df731f5771fe14dd5f6074450ff9e343acd8",
+      "sessionId": "landing-crew-shift7-compile-errors",
+      "sequence": 4,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_7e6a0a5f-0668-432f-a0b2-5cc2b20dc11e",
+        "taskId": "b01",
+        "from": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "to": {
+          "id": "lander",
+          "kind": "workflow_node",
+          "name": "lander"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "reasons": [
+            "tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts; server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts already failed before this change, at 767c6ff8\n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nℹ end of coverage report\n\n✖ failing tests:\n\ntest at server\\routes\\request.test.ts:670:5\n✖ rejects adding seasons beyond the season limit (547.8917ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  200 !== 403\n  \n      at TestContext.<anonymous> (C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr-up\\server\\routes\\request.test.ts:681:12)\n      at processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1439:7)\n      at async Promise.all (index 0)\n      at async Suite.run (node:internal/test_runner/test:1935:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 200,\n    expected: 403,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+          ],
+          "session": "sess_79b797ab9e188166"
+        },
+        "contentSummary": "refused: no model could take the repair of: tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync....",
+        "timestamp": "2026-12-22T16:04:48.875Z"
+      },
+      "createdAt": "2026-12-22T16:04:48.875Z",
+      "updatedAt": "2026-12-22T16:04:49.715Z",
+      "parentDeliveryId": "shift7-compile-errors/b01/3",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "lander",
+        "kind": "workflow_node",
+        "name": "lander"
+      },
+      "claimedAt": "2026-12-22T16:04:49.015Z",
+      "claimExpiresAt": "2026-12-22T16:09:49.015Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "lander",
+          "kind": "workflow_node",
+          "name": "lander"
+        },
+        "at": "2026-12-22T16:04:49.715Z",
+        "summary": "answered by shift7-compile-errors/b01/5",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_79b797ab9e188166",
+        "check:tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.t..."
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift7-compile-errors/b01/5",
+      "fingerprint": "5991ab0e046556955d00a533ae978b31128ce5117444dbeaa9a63c3d64ee8aab",
+      "sessionId": "landing-crew-shift7-compile-errors",
+      "sequence": 5,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_d4eeaacc-fcfb-49fb-bc7c-27feca317642",
+        "taskId": "b01",
+        "from": {
+          "id": "lander",
+          "kind": "workflow_node",
+          "name": "lander"
+        },
+        "to": {
+          "id": "herald",
+          "kind": "workflow_node",
+          "name": "herald"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "status": "refused",
+          "reasons": [
+            "tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts; server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts already failed before this change, at 767c6ff8\n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nℹ end of coverage report\n\n✖ failing tests:\n\ntest at server\\routes\\request.test.ts:670:5\n✖ rejects adding seasons beyond the season limit (547.8917ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  200 !== 403\n  \n      at TestContext.<anonymous> (C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr-up\\server\\routes\\request.test.ts:681:12)\n      at processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1439:7)\n      at async Promise.all (index 0)\n      at async Suite.run (node:internal/test_runner/test:1935:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 200,\n    expected: 403,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+          ],
+          "session": "sess_79b797ab9e188166"
+        },
+        "contentSummary": "refused, nothing committed: tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/...",
+        "timestamp": "2026-12-22T16:04:49.699Z"
+      },
+      "createdAt": "2026-12-22T16:04:49.699Z",
+      "updatedAt": "2026-12-22T16:04:52.323Z",
+      "parentDeliveryId": "shift7-compile-errors/b01/4",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "herald",
+        "kind": "workflow_node",
+        "name": "herald"
+      },
+      "claimedAt": "2026-12-22T16:04:50.211Z",
+      "claimExpiresAt": "2026-12-22T16:09:50.211Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "herald",
+          "kind": "workflow_node",
+          "name": "herald"
+        },
+        "at": "2026-12-22T16:04:52.323Z",
+        "summary": "in the morning report",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_79b797ab9e188166",
+        "check:tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.t..."
+      ]
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift7-compile-errors/human/5",
+      "fingerprint": "3587c13eb23654f5b1dc0ad008b05d67dbac7832df1b9e06d80bf554b7eeba9c",
+      "sessionId": "landing-crew-shift7-compile-errors",
+      "sequence": 6,
+      "status": "queued",
+      "message": {
+        "id": "msg_11badbc8-0371-4727-b1d6-21cc096c84e0",
+        "taskId": "human",
+        "from": {
+          "id": "herald",
+          "kind": "workflow_node",
+          "name": "herald"
+        },
+        "to": {
+          "id": "human",
+          "kind": "human",
+          "name": "human"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "human",
+          "verdict": "NOTHING LANDED",
+          "sha": "767c6ff88c4d0723f53f297cbfee77d127e28a81"
+        },
+        "contentSummary": "NOTHING LANDED: 0 of 1 batches landed, 1 refused, 0 deferred; read morning-report.md",
+        "timestamp": "2026-12-22T16:04:52.309Z"
+      },
+      "createdAt": "2026-12-22T16:04:52.309Z",
+      "updatedAt": "2026-12-22T16:04:52.309Z",
+      "threadId": "human",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": [
+        "commit:767c6ff88c4d0723f53f297cbfee77d127e28a81"
+      ]
+    }
+  ]
+}
