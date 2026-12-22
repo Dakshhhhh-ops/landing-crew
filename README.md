@@ -16,7 +16,7 @@ Evidence: [built with Tirion](docs/built-with-tirion.md) · [SonarQube rejection
 
 | Question | Shortest proof |
 |---|---|
-| Does SonarQube really stop Tirion's or our work? | It rejected our own [PR #1](https://github.com/Dakshhhhh-ops/landing-crew/pull/1) with Reliability D and Security B ([failed commit](https://github.com/Dakshhhhh-ops/landing-crew/commit/b34df86)). Tirion fixed the findings in a new session, from a prompt written outside the crew ([record](runs/tirion-build/own-gate.json)), and the [next scan](https://github.com/Dakshhhhh-ops/landing-crew/commit/1451031) passed 8 minutes after the first. Nothing was planted. It has happened [5 times](docs/sonar-repair-evidence.md) so far, all while building the crew, not inside a night. What happened inside the nights: [When SonarQube says no](#when-sonarqube-says-no). |
+| Does SonarQube really stop Tirion's or our work? | Yes, with nobody at the keyboard. In [shift 8](runs/shift8/README.md) it rejected 8 of the crew's batches. Each went back to the same Tirion session: 3 were repaired and passed, 5 were taken out again. Batch b03 [failed at 52.9% coverage](https://github.com/Dakshhhhh-ops/seerr/runs/157849126057) and [passed at 94.4%](https://github.com/Dakshhhhh-ops/seerr/runs/157852644504) less than 5 minutes later. While we built the crew it also rejected 5 of our own pull requests, [PR #1](https://github.com/Dakshhhhh-ops/landing-crew/pull/1) first, and Tirion repaired each one. Nothing was planted. [Every case](docs/sonar-repair-evidence.md). |
 | Does Omega survive a pulled plug? | [A real kill](#pull-the-plug) in the middle of a Tirion edit, resumed in the same session. `npm run plug-test` repeats it with a stand-in for Tirion, no keys needed. From 22 December each finished batch also gets one [Omega proof receipt](docs/omega.md), and a restarted night never writes it twice. |
 | Do the tools work as one crew? | Follow one night's issues from Tirion to the commit and SonarQube: [journeys](docs/journeys/shift2-behaviour.md). When SonarQube rejects a batch, the repair prompt points Tirion at SonarQube's own MCP tools (read-only) and the morning report says whether it used them. |
 | Would a team leave it running? | [6 hours unattended](#the-6-hour-run), a spending cap, and it never merges. We also [planted ten bugs](#ten-planted-bugs-7-caught) to test the checks and publish the three they missed. |
@@ -264,7 +264,20 @@ Afterwards we tried [a Skeptic](runs/skeptic/) on those three: a second, read-on
 
 ## When SonarQube says no
 
-In the upgrade, the Verifier caught problems before SonarQube saw them. To see SonarQube reject real work, we ran small nights on real SonarQube bugs in seerr's `develop` branch, with `--coverage-judge sonarqube`. No fault was planted. The upgrade PR already fixes the same bugs, so this was a test of the loop, not new work.
+[Shift 8](runs/shift8/README.md) worked through 47 real SonarQube bugs on 22 December, in seerr's old code. SonarQube rejected 8 of its 16 batches because tests ran too little of the new code. Each one went back to the Tirion session that had written it:
+
+| Batch | Coverage of the new code (80% needed) | End |
+|---|---|---|
+| b03 | [52.9%](https://github.com/Dakshhhhh-ops/seerr/runs/157849126057), then [94.4%](https://github.com/Dakshhhhh-ops/seerr/runs/157852644504) | passed |
+| b05 | [58.6%](https://github.com/Dakshhhhh-ops/seerr/runs/157870446187), [78.0%](https://github.com/Dakshhhhh-ops/seerr/runs/157874419960), then [87.7%](https://github.com/Dakshhhhh-ops/seerr/runs/157878477689) | passed |
+| b13 | [77.8%](https://github.com/Dakshhhhh-ops/seerr/runs/157944802855), then [83.5%](https://github.com/Dakshhhhh-ops/seerr/runs/157952310072) | passed |
+| b01, b04, b07, b12, b15 | between 56.3% and 77.0% | taken out again |
+
+Two of the three passes are weaker than they look. One test Tirion wrote for b05 asserts nothing, and the test for b13 checks only the status code. SonarQube passed both. It found no wrong logic in this night; all 8 rejections were about coverage. The upgrade PR already fixes the same bugs, so this was a test of the loop, not new work.
+
+### The small nights before it
+
+In the upgrade itself, the Verifier caught problems before SonarQube saw them. To see SonarQube reject real work, we first ran small nights on the same SonarQube bugs, with `--coverage-judge sonarqube`. No fault was planted.
 
 | Night | Result |
 |---|---|
@@ -274,7 +287,7 @@ In the upgrade, the Verifier caught problems before SonarQube saw them. To see S
 | [sonar-judge4](runs/sonar-judge4/morning-report.md) | The same bug once more, after [a rule against that](https://github.com/Dakshhhhh-ops/landing-crew/pull/10). It landed, and SonarQube passed it at the first scan. |
 | [sonar-judge5](runs/sonar-judge5/morning-report.md) | Six bugs in `MediaRequest.ts`. SonarQube rejected the fix at 26% coverage and both repairs, at 37.3% and 38.8%, so it was taken out again. |
 
-**So inside a night, no SonarQube rejection has ended in a pass yet.** It did happen while building the crew: SonarQube failed our own [PR #1](https://github.com/Dakshhhhh-ops/landing-crew/pull/1), Tirion fixed the findings in a [separate session](runs/tirion-build/own-gate.json) started by hand, and the next scan passed. The same happened in [PR #14](https://github.com/Dakshhhhh-ops/landing-crew/pull/14) ([session](runs/tirion-build/cheats-s4036.json)).
+In these five nights no rejection ended in a pass. Shift 8 was the first night where that happened.
 
 Both times that a batch got its two repairs, coverage rose but stayed under the limit of 80%: b05 of sonar-judge2 went from 4.5% to 37.5%, and sonar-judge5 from 26% to 38.8%. In sonar-judge5 Tirion was told exactly which lines had no test. It wrote one test, for one of six error handlers, and its second repair added none. Both nights ran with at most two repairs; [since then](https://github.com/Dakshhhhh-ops/landing-crew/pull/21) the crew allows up to four while coverage keeps rising. The 80% limit did not change. Sonar-judge2 also showed three gaps in our own code, [fixed since](https://github.com/Dakshhhhh-ops/landing-crew/pull/7): a repair the Verifier refused was the last one, the repair request did not name the untested lines, and the report counts b05's repairs as "committed twice". We stopped the night by hand twice to load [another fix](https://github.com/Dakshhhhh-ops/landing-crew/pull/6): the first restart still ran the old code, so b02 was judged without it. We also restarted sonar-judge3 by hand once, on other free models, when the daily quota ran out; its report does not count that as a stop. Sonar-judge5 was stopped and resumed by hand once too: free OpenRouter models had made no edit in 81 minutes, and Gemini took over in the same session.
 
@@ -294,6 +307,8 @@ Everything in [runs/](runs/) is raw output, failures included.
 | [shift2](runs/shift2/) | [The 6-hour run](#the-6-hour-run), with the stops before it. One folder for each phase: `runs/shift2-*`. |
 | [shift3](runs/shift3/) | [Finishing the upgrade](#shift-3-finishing-the-upgrade). Watched, and restarted by hand twice. |
 | [sonar-judge](runs/sonar-judge/), [2](runs/sonar-judge2/), [3](runs/sonar-judge3/), [4](runs/sonar-judge4/), [5](runs/sonar-judge5/) | [Small nights](#when-sonarqube-says-no) to see SonarQube reject real work. |
+| [shift4](runs/shift4/), [5](runs/shift5/), [6](runs/shift6/), [7](runs/shift7/) | New tries at an unattended night on 22 December. We stopped all four by hand. The Verifier had missed failing tests, an old git lock blocked every commit, a package was missing in our second checkout, and the crew gave up a batch without asking its other models. The three faults in the crew are fixed. |
+| [shift8](runs/shift8/) | 4 hours 20 minutes with nobody at the keyboard, until the work ran out. [SonarQube rejected 8 batches](#when-sonarqube-says-no). |
 | [planted-bugs](runs/planted-bugs/) | Not a night: [ten bugs planted on purpose](#ten-planted-bugs-7-caught). |
 | [skeptic](runs/skeptic/) | Not a night: a second Tirion session tries to break the finished change. |
 | [zod-compile-errors](runs/zod-compile-errors/) | A second project, [Zod 3 to 4](docs/second-target.md). Nothing landed: the last repair left a syntax error and the Verifier refused it. |
