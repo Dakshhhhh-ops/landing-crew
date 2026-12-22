@@ -1,0 +1,246 @@
+{
+  "id": "b13",
+  "attempts": 2,
+  "startSha": "c2826d7445c358e3c938e7a722e25401dd677e54",
+  "sessionId": "sess_0dbcca9d51acbbb8",
+  "usage": {
+    "input": 348830,
+    "output": 1479,
+    "requests": 15
+  },
+  "sessionUsage": {
+    "id": "sess_0dbcca9d51acbbb8",
+    "input": 348830,
+    "output": 1479,
+    "requests": 15
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_0dbcca9d51acbbb8",
+    "changedFiles": [
+      "server/routes/settings/index.ts"
+    ],
+    "usage": {
+      "input": 348830,
+      "output": 1479,
+      "requests": 15
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "shift8-sonar-bugs/b13/6",
+    "result": {
+      "ok": true,
+      "reasons": [],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": {
+        "files": [
+          "server/routes/settings/index.test.ts"
+        ],
+        "exit": 0
+      },
+      "warnings": [],
+      "proof": "not feasible: the batch changed only tests",
+      "tree": "0a49e6a825e17dbc170ae45f05993721ab565fd7",
+      "files": [
+        "server/routes/settings/index.test.ts"
+      ]
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/routes/settings/index.test.ts"
+      ],
+      "exit": 0
+    },
+    "warnings": [],
+    "proof": "not feasible: the batch changed only tests",
+    "tree": "0a49e6a825e17dbc170ae45f05993721ab565fd7",
+    "files": [
+      "server/routes/settings/index.test.ts"
+    ]
+  },
+  "baseSha": "c2826d7445c358e3c938e7a722e25401dd677e54",
+  "landed": {
+    "status": "committed",
+    "sha": "cb38c8101113816f2a7ecfc2842f0de16c12e287",
+    "differs": [
+      "server/routes/settings/index.test.ts"
+    ]
+  },
+  "scan": {
+    "id": "shift8-sonar-bugs/b13/8",
+    "sonar": {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "83.5"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "issues": [],
+      "analysisId": "a24d28a7-99d8-4757-b359-93764ba30281",
+      "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+      "pullRequest": 10,
+      "rounds": 1
+    }
+  },
+  "gateHistory": [
+    {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 77.8 (limit 80)",
+      "issues": [],
+      "analysisId": "0d89c78f-a073-4827-a9af-8449fc476f60",
+      "coverage": 77.8,
+      "onlyCoverage": true
+    },
+    {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "issues": [],
+      "analysisId": "a24d28a7-99d8-4757-b359-93764ba30281",
+      "coverage": 83.5,
+      "onlyCoverage": false
+    }
+  ],
+  "repaired": {
+    "id": "shift8-sonar-bugs/b13/5",
+    "ok": true
+  },
+  "gateRepairs": [
+    {
+      "round": 1,
+      "sonarMcp": {
+        "calls": [],
+        "reason": "none in the session export"
+      }
+    }
+  ],
+  "sonar": {
+    "status": "OK",
+    "reason": "quality gate passed",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "83.5"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "a24d28a7-99d8-4757-b359-93764ba30281",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+    "pullRequest": 10,
+    "rounds": 1
+  }
+}

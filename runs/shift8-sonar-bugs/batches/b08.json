@@ -1,0 +1,273 @@
+{
+  "id": "b08",
+  "attempts": 2,
+  "startSha": "dabe7e913c3b9cd4220dbef7575660bfdcc7990e",
+  "sessionId": "sess_1e7a594a2cf61445",
+  "usage": {
+    "input": 326900,
+    "output": 2004,
+    "requests": 24
+  },
+  "sessionUsage": {
+    "id": "sess_1e7a594a2cf61445",
+    "input": 326900,
+    "output": 2004,
+    "requests": 24
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "incomplete"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_1e7a594a2cf61445",
+    "changedFiles": [
+      "server/lib/email/openpgpEncrypt.ts"
+    ],
+    "usage": {
+      "input": 326900,
+      "output": 2004,
+      "requests": 24
+    },
+    "exit": 1,
+    "classification": "incomplete",
+    "outcome": {
+      "status": "incomplete",
+      "reason": "step_limit"
+    }
+  },
+  "checked": {
+    "id": "shift8-sonar-bugs/b08/4",
+    "result": {
+      "ok": true,
+      "reasons": [],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": {
+        "files": [
+          "server/api/jellyfin.test.ts",
+          "server/entity/MediaRequest.test.ts",
+          "server/lib/availabilitySync.test.ts",
+          "server/lib/scanners/baseScanner.test.ts",
+          "server/lib/scanners/jellyfin/jellyfin.test.ts",
+          "server/lib/scanners/plex/plex.test.ts",
+          "server/lib/scanners/radarr/radarr.test.ts",
+          "server/lib/scanners/sonarr/sonarr.test.ts",
+          "server/lib/watchlistsync.test.ts",
+          "server/routes/auth.test.ts",
+          "server/routes/blocklist.test.ts",
+          "server/routes/issue.test.ts",
+          "server/routes/media.test.ts",
+          "server/routes/mediaInfo.test.ts",
+          "server/routes/request.test.ts",
+          "server/routes/user/index.test.ts",
+          "server/routes/user/usersettings.test.ts",
+          "server/subscriber/MediaSubscriber.test.ts",
+          "server/utils/seedTestDb.test.ts"
+        ],
+        "exit": 0
+      },
+      "warnings": [
+        "server/lib/email/openpgpEncrypt.ts: no test calls a function in it; line hits may only come from loading the module"
+      ],
+      "proof": "not feasible: the batch changed no test",
+      "tree": "6d9b7886ae69129a93d733c76e9a7eb7cd255463",
+      "files": [
+        "server/lib/email/openpgpEncrypt.ts"
+      ]
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/api/jellyfin.test.ts",
+        "server/entity/MediaRequest.test.ts",
+        "server/lib/availabilitySync.test.ts",
+        "server/lib/scanners/baseScanner.test.ts",
+        "server/lib/scanners/jellyfin/jellyfin.test.ts",
+        "server/lib/scanners/plex/plex.test.ts",
+        "server/lib/scanners/radarr/radarr.test.ts",
+        "server/lib/scanners/sonarr/sonarr.test.ts",
+        "server/lib/watchlistsync.test.ts",
+        "server/routes/auth.test.ts",
+        "server/routes/blocklist.test.ts",
+        "server/routes/issue.test.ts",
+        "server/routes/media.test.ts",
+        "server/routes/mediaInfo.test.ts",
+        "server/routes/request.test.ts",
+        "server/routes/user/index.test.ts",
+        "server/routes/user/usersettings.test.ts",
+        "server/subscriber/MediaSubscriber.test.ts",
+        "server/utils/seedTestDb.test.ts"
+      ],
+      "exit": 0
+    },
+    "warnings": [
+      "server/lib/email/openpgpEncrypt.ts: no test calls a function in it; line hits may only come from loading the module"
+    ],
+    "proof": "not feasible: the batch changed no test",
+    "tree": "6d9b7886ae69129a93d733c76e9a7eb7cd255463",
+    "files": [
+      "server/lib/email/openpgpEncrypt.ts"
+    ]
+  },
+  "repairReasons": [
+    [
+      "diff guard: return function (mail: any, callback: (err?: Error | null, res?: unknown) => void): void {",
+      "still broken: server/lib/email/openpgpEncrypt.ts:40 typescript:S6544: Promise-returning method provided where a void return was expected by extended/implemented type 'Transform'."
+    ]
+  ],
+  "repaired": {
+    "id": "shift8-sonar-bugs/b08/3",
+    "ok": true
+  },
+  "baseSha": "dabe7e913c3b9cd4220dbef7575660bfdcc7990e",
+  "landed": {
+    "status": "committed",
+    "sha": "3028f2e51d50d6e5d9799cdd6464ca43e5105df1"
+  },
+  "scan": {
+    "id": "shift8-sonar-bugs/b08/6",
+    "sonar": {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "90.4"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "issues": [],
+      "analysisId": "df0e4cf4-1e38-4e53-85c6-36a14bd5a889",
+      "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+      "pullRequest": 10,
+      "rounds": 0
+    }
+  },
+  "gateHistory": [
+    {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "issues": [],
+      "analysisId": "df0e4cf4-1e38-4e53-85c6-36a14bd5a889",
+      "coverage": 90.4,
+      "onlyCoverage": false
+    }
+  ],
+  "sonar": {
+    "status": "OK",
+    "reason": "quality gate passed",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "90.4"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "df0e4cf4-1e38-4e53-85c6-36a14bd5a889",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+    "pullRequest": 10,
+    "rounds": 0
+  }
+}

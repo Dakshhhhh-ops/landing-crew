@@ -1,0 +1,235 @@
+{
+  "id": "b11",
+  "attempts": 1,
+  "startSha": "5e4e2749840812bdd9bc11aac933d1caeb025d23",
+  "sessionId": "sess_3c852ef779d3071e",
+  "usage": {
+    "input": 221836,
+    "output": 1148,
+    "requests": 17
+  },
+  "sessionUsage": {
+    "id": "sess_3c852ef779d3071e",
+    "input": 221836,
+    "output": 1148,
+    "requests": 17
+  },
+  "lastExit": {
+    "exit": 1,
+    "classification": "incomplete"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "incomplete"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_3c852ef779d3071e",
+    "changedFiles": [],
+    "usage": {
+      "input": 221836,
+      "output": 1148,
+      "requests": 17
+    },
+    "exit": 1,
+    "classification": "incomplete",
+    "outcome": {
+      "status": "incomplete",
+      "reason": "step_limit"
+    }
+  },
+  "checked": {
+    "id": "shift8-sonar-bugs/b11/2",
+    "result": {
+      "ok": true,
+      "reasons": [],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": {
+        "files": [
+          "server/routes/auth.test.ts",
+          "server/routes/blocklist.test.ts",
+          "server/routes/issue.test.ts",
+          "server/routes/media.test.ts",
+          "server/routes/mediaInfo.test.ts",
+          "server/routes/request.test.ts",
+          "server/routes/user/index.test.ts",
+          "server/routes/user/usersettings.test.ts"
+        ],
+        "exit": 0
+      },
+      "warnings": [
+        "server/lib/refreshToken.ts: no test calls a function in it; line hits may only come from loading the module"
+      ],
+      "proof": "not feasible: the batch changed no test",
+      "tree": "e7265ca877c89fb52e6942ce2b74d84d07b8d5c5",
+      "files": [
+        "server/lib/refreshToken.ts"
+      ]
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/routes/auth.test.ts",
+        "server/routes/blocklist.test.ts",
+        "server/routes/issue.test.ts",
+        "server/routes/media.test.ts",
+        "server/routes/mediaInfo.test.ts",
+        "server/routes/request.test.ts",
+        "server/routes/user/index.test.ts",
+        "server/routes/user/usersettings.test.ts"
+      ],
+      "exit": 0
+    },
+    "warnings": [
+      "server/lib/refreshToken.ts: no test calls a function in it; line hits may only come from loading the module"
+    ],
+    "proof": "not feasible: the batch changed no test",
+    "tree": "e7265ca877c89fb52e6942ce2b74d84d07b8d5c5",
+    "files": [
+      "server/lib/refreshToken.ts"
+    ]
+  },
+  "baseSha": "5e4e2749840812bdd9bc11aac933d1caeb025d23",
+  "landed": {
+    "status": "committed",
+    "sha": "99bf24aec70c5cf551183b775119dd7a26031aa7"
+  },
+  "scan": {
+    "id": "shift8-sonar-bugs/b11/4",
+    "sonar": {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "81.1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "issues": [],
+      "analysisId": "7a5d2e6b-ae7e-4f1c-acda-90664dfd5ec8",
+      "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+      "pullRequest": 10,
+      "rounds": 0
+    }
+  },
+  "gateHistory": [
+    {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "issues": [],
+      "analysisId": "7a5d2e6b-ae7e-4f1c-acda-90664dfd5ec8",
+      "coverage": 81.1,
+      "onlyCoverage": false
+    }
+  ],
+  "sonar": {
+    "status": "OK",
+    "reason": "quality gate passed",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "81.1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "7a5d2e6b-ae7e-4f1c-acda-90664dfd5ec8",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+    "pullRequest": 10,
+    "rounds": 0
+  }
+}

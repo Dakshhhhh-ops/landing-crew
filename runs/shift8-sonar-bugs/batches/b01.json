@@ -1,0 +1,246 @@
+{
+  "id": "b01",
+  "attempts": 3,
+  "startSha": "03abd16924633583c6526e3d31e6ee7373c83dae",
+  "sessionId": "sess_bab469e31ad16376",
+  "usage": {
+    "input": 373607,
+    "output": 1870,
+    "requests": 23
+  },
+  "sessionUsage": {
+    "id": "sess_bab469e31ad16376",
+    "input": 373607,
+    "output": 1870,
+    "requests": 23
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "incomplete"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_bab469e31ad16376",
+    "changedFiles": [
+      "server/api/rating/rottentomatoes.ts"
+    ],
+    "usage": {
+      "input": 373607,
+      "output": 1870,
+      "requests": 23
+    },
+    "exit": 1,
+    "classification": "incomplete",
+    "outcome": {
+      "status": "incomplete",
+      "reason": "step_limit"
+    }
+  },
+  "checked": {
+    "id": "shift8-sonar-bugs/b01/8",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "tests failed (exit 0): server/api/rating/rottentomatoes.test.ts\n-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nℹ all files                 |  65.71 |    70.00 |   23.66 | \nℹ ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nℹ end of coverage report\n\n✖ failing tests:\n\ntest at server\\api\\rating\\rottentomatoes.test.ts:6:5\n✖ correctly maps titles, alternate titles and akas with index parameter (12.8712ms)\n  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n  \n    assert.ok(result)\n  \n      at TestContext.<anonymous> (C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr\\server\\api\\rating\\rottentomatoes.test.ts:45:12)\n      at processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1439:7)\n      at async Promise.all (index 0)\n      at async Suite.run (node:internal/test_runner/test:1935:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: null,\n    expected: true,\n    operator: '==',\n    diff: 'simple'\n  }"
+      ],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": {
+        "files": [
+          "server/api/rating/rottentomatoes.test.ts"
+        ],
+        "exit": 1
+      },
+      "warnings": [],
+      "tree": "9c8c9ff861ae1b9d970419f212bf4242fb913ad2",
+      "files": [
+        "server/api/rating/rottentomatoes.test.ts"
+      ]
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/routes/mediaInfo.test.ts"
+      ],
+      "exit": 0
+    },
+    "warnings": [
+      "server/api/rating/rottentomatoes.ts: no test calls a function in it; line hits may only come from loading the module"
+    ],
+    "proof": "not feasible: the batch changed no test",
+    "tree": "e5906d62dcdeda6f10f7576a7e1c264d24fe65e5",
+    "files": [
+      "server/api/rating/rottentomatoes.ts"
+    ]
+  },
+  "baseSha": "03abd16924633583c6526e3d31e6ee7373c83dae",
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "SonarQube quality gate failed: new_coverage 63.6 (limit 80)"
+    ],
+    "reverted": "e65ef15d83c348d00a060b3e25d10c910ac1706a"
+  },
+  "scan": {
+    "id": "shift8-sonar-bugs/b01/4",
+    "sonar": {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 63.6 (limit 80)",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "ERROR",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "63.6"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "issues": [],
+      "analysisId": "d8b13385-7765-48b3-b7d4-5fbf82546905",
+      "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+      "pullRequest": 10,
+      "rounds": 0
+    }
+  },
+  "gateHistory": [
+    {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 63.6 (limit 80)",
+      "issues": [],
+      "analysisId": "d8b13385-7765-48b3-b7d4-5fbf82546905",
+      "coverage": 63.6,
+      "onlyCoverage": true
+    }
+  ],
+  "repaired": {
+    "id": "shift8-sonar-bugs/b01/7",
+    "ok": true
+  },
+  "gateRepairs": [
+    {
+      "round": 1,
+      "sonarMcp": {
+        "calls": [],
+        "reason": "none in the session export"
+      }
+    }
+  ],
+  "sonar": {
+    "status": "ERROR",
+    "reason": "quality gate failed: new_coverage 63.6 (limit 80)",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "ERROR",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "63.6"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "d8b13385-7765-48b3-b7d4-5fbf82546905",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+    "pullRequest": 10,
+    "rounds": 2
+  }
+}

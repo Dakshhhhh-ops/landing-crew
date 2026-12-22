@@ -1,0 +1,280 @@
+{
+  "unit": "SonarQube bug",
+  "intro": "SonarQube reports these bugs in this repository. Fix each one at its cause:",
+  "subject": "fix(server): repair",
+  "hits": [
+    {
+      "id": "AaKOtdmYJ7EgO8WEj0OY",
+      "file": "server/api/rating/rottentomatoes.ts",
+      "line": 71,
+      "symbol": "typescript:S7727",
+      "problem": "Do not pass function `f` directly to `.map(…)`."
+    },
+    {
+      "id": "AaKOtdmDJ7EgO8WEj0OI",
+      "file": "server/entity/MediaRequest.ts",
+      "line": 640,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdmDJ7EgO8WEj0OJ",
+      "file": "server/entity/MediaRequest.ts",
+      "line": 643,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdmDJ7EgO8WEj0OK",
+      "file": "server/entity/MediaRequest.ts",
+      "line": 685,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdmDJ7EgO8WEj0OL",
+      "file": "server/entity/MediaRequest.ts",
+      "line": 693,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdmDJ7EgO8WEj0OM",
+      "file": "server/entity/MediaRequest.ts",
+      "line": 708,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdmDJ7EgO8WEj0ON",
+      "file": "server/entity/MediaRequest.ts",
+      "line": 720,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdnjJ7EgO8WEj0O_",
+      "file": "server/job/schedule.ts",
+      "line": 55,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdnkJ7EgO8WEj0PA",
+      "file": "server/job/schedule.ts",
+      "line": 73,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdnkJ7EgO8WEj0PB",
+      "file": "server/job/schedule.ts",
+      "line": 89,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdnkJ7EgO8WEj0PC",
+      "file": "server/job/schedule.ts",
+      "line": 129,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdnkJ7EgO8WEj0PD",
+      "file": "server/job/schedule.ts",
+      "line": 147,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdnkJ7EgO8WEj0PE",
+      "file": "server/job/schedule.ts",
+      "line": 163,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdnkJ7EgO8WEj0PF",
+      "file": "server/job/schedule.ts",
+      "line": 178,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdnkJ7EgO8WEj0PG",
+      "file": "server/job/schedule.ts",
+      "line": 195,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdnkJ7EgO8WEj0PH",
+      "file": "server/job/schedule.ts",
+      "line": 227,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdnkJ7EgO8WEj0PI",
+      "file": "server/job/schedule.ts",
+      "line": 243,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdnkJ7EgO8WEj0PJ",
+      "file": "server/job/schedule.ts",
+      "line": 244,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdnkJ7EgO8WEj0PK",
+      "file": "server/job/schedule.ts",
+      "line": 247,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdnkJ7EgO8WEj0PL",
+      "file": "server/job/schedule.ts",
+      "line": 261,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdnQJ7EgO8WEj0Ot",
+      "file": "server/lib/downloadtracker.ts",
+      "line": 63,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdnQJ7EgO8WEj0Ou",
+      "file": "server/lib/downloadtracker.ts",
+      "line": 64,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdnQJ7EgO8WEj0Ov",
+      "file": "server/lib/downloadtracker.ts",
+      "line": 80,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdnQJ7EgO8WEj0Ow",
+      "file": "server/lib/downloadtracker.ts",
+      "line": 158,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdnMJ7EgO8WEj0Or",
+      "file": "server/lib/imageproxy.ts",
+      "line": 76,
+      "symbol": "typescript:S1751",
+      "problem": "Invalid loop. Its body allows only one iteration."
+    },
+    {
+      "id": "AaKOtdm-J7EgO8WEj0Om",
+      "file": "server/lib/notifications/index.ts",
+      "line": 111,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdnTJ7EgO8WEj0O3",
+      "file": "server/lib/refreshToken.ts",
+      "line": 31,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdnGJ7EgO8WEj0Oo",
+      "file": "server/lib/scanners/plex/index.ts",
+      "line": 311,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdmeJ7EgO8WEj0OZ",
+      "file": "server/routes/settings/index.ts",
+      "line": 296,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdmeJ7EgO8WEj0Oa",
+      "file": "server/routes/settings/index.ts",
+      "line": 492,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdnfJ7EgO8WEj0O6",
+      "file": "server/scripts/prepareTestDb.ts",
+      "line": 19,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdl9J7EgO8WEj0OF",
+      "file": "server/subscriber/IssueSubscriber.ts",
+      "line": 110,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdl9J7EgO8WEj0OG",
+      "file": "server/subscriber/IssueSubscriber.ts",
+      "line": 122,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdl9J7EgO8WEj0OH",
+      "file": "server/subscriber/IssueSubscriber.ts",
+      "line": 130,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdlrJ7EgO8WEj0OA",
+      "file": "server/subscriber/MediaRequestSubscriber.ts",
+      "line": 259,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdlrJ7EgO8WEj0OB",
+      "file": "server/subscriber/MediaRequestSubscriber.ts",
+      "line": 517,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdlrJ7EgO8WEj0OC",
+      "file": "server/subscriber/MediaRequestSubscriber.ts",
+      "line": 557,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdlrJ7EgO8WEj0OD",
+      "file": "server/subscriber/MediaRequestSubscriber.ts",
+      "line": 870,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    },
+    {
+      "id": "AaKOtdlrJ7EgO8WEj0OE",
+      "file": "server/subscriber/MediaRequestSubscriber.ts",
+      "line": 911,
+      "symbol": "typescript:S9383",
+      "problem": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    }
+  ]
+}

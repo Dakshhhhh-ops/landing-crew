@@ -1,0 +1,22 @@
+{
+  "typescript:S7727": {
+    "name": "Function references should not be passed directly to iterator methods",
+    "text": "This is an issue when passing a function reference directly to array iterator methods like map , forEach , filter , find , some , every , reduce , reduceRight , or flatMap . Array iterator methods in JavaScript pass multiple arguments to their callback functions: the current element, the index, and the entire array. When you pass a function reference directly to these methods, the function..."
+  },
+  "typescript:S9383": {
+    "name": "Promises should not be left unhandled",
+    "text": "A Promise represents the eventual result of an asynchronous operation. When a Promise is created but neither awaited, returned, nor given a rejection handler, it is said to be \"floating\": nothing in the code observes whether it eventually resolves or rejects. This is a frequent source of bugs: If the Promise rejects, nothing in the code reacts to the failure. The rejection escapes to the..."
+  },
+  "typescript:S2871": {
+    "name": "\"Array.prototype.sort()\" and \"Array.prototype.toSorted()\" should use a compare function",
+    "text": "JavaScript provides built-in methods to sort arrays, making it convenient for developers to manipulate data. There are two primary ways to sort an array: Array.prototype.sort() : This method sorts the elements of an array in place and returns the sorted array. Array.prototype.toSorted() : This method is designed to return a new sorted array, leaving the original array unchanged. The default sort..."
+  },
+  "typescript:S6544": {
+    "name": "Promises should not be misused",
+    "text": "Promises need to be resolved or awaited to return the expected value, otherwise, they return the promise object. Unresolved promises: Forgetting to await a promise is a frequent mistake. There are places where the use of a promise object is confusing or unclear because the developer forgot to resolve it. This rule forbids returning promises where another type is expected such as in: conditionals..."
+  },
+  "typescript:S1751": {
+    "name": "Loops with at most one iteration should be refactored",
+    "text": "A loop with at most one iteration is equivalent to the use of an if statement to conditionally execute one piece of code. No developer expects to find such a use of a loop statement. If the initial intention of the author was really to conditionally execute one piece of code, an if statement should be used instead. At worst that was not the initial intention of the author and so the body of the..."
+  }
+}

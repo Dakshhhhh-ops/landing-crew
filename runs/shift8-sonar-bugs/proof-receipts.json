@@ -1,0 +1,1577 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "id": "lc-shift8-sonar-bugs-b01",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift8-sonar-bugs",
+      "generatedAt": "2026-12-22T16:41:36.621Z",
+      "createdAt": "2026-12-22T16:41:36.624Z",
+      "fingerprint": "83cc311b6c59ebf54a41843f5bc3ac2de39c28eb3d13a14974949e3fd4ff7a80",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T16:41:36.621Z",
+        "checks": 5,
+        "failedChecks": 1,
+        "warningChecks": 0,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=failed surface=landing-crew-batch subject=batch:shift8-sonar-bugs/b01 checks=5 failed=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-22T16:41:36.621Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift8-sonar-bugs/b01",
+          "ref": "e65ef15d83c348d00a060b3e25d10c910ac1706a"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "passed",
+            "assertions": [
+              "tsc errors: 0"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "passed",
+            "assertions": [
+              "1 test files, exit 0"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "passed",
+            "assertions": [
+              "every check passed"
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "failed",
+            "assertions": [
+              "quality gate ERROR: quality gate failed: new_coverage 63.6 (limit 80)"
+            ],
+            "metadata": {
+              "issues": 0,
+              "rounds": 2
+            }
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b01.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift8-sonar-bugs",
+          "batch": "b01",
+          "session": "sess_bab469e31ad16376",
+          "status": "refused",
+          "reasons": [
+            "SonarQube quality gate failed: new_coverage 63.6 (limit 80)"
+          ]
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "06fb798ce31acb5f7fe4e965f6042d86122ab4d740a77eba9247f408eba5caad"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "failed"
+      ]
+    },
+    {
+      "id": "lc-shift8-sonar-bugs-b02",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "passed",
+      "passed": true,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift8-sonar-bugs",
+      "generatedAt": "2026-12-22T16:48:40.597Z",
+      "createdAt": "2026-12-22T16:48:40.597Z",
+      "fingerprint": "2492ffc6b3a6651094287d82fa2b871856c83a96722ff9dc142e4b823992ce97",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "passed": true,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T16:48:40.597Z",
+        "checks": 5,
+        "failedChecks": 0,
+        "warningChecks": 0,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=passed surface=landing-crew-batch subject=batch:shift8-sonar-bugs/b02 checks=5",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "generatedAt": "2026-12-22T16:48:40.597Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift8-sonar-bugs/b02",
+          "ref": "a8a9a731dbbcdc82d0f189b995c9ca09feee8662"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "passed",
+            "assertions": [
+              "tsc errors: 0"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "passed",
+            "assertions": [
+              "20 test files, exit 0"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "passed",
+            "assertions": [
+              "every check passed"
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "passed",
+            "assertions": [
+              "quality gate OK: quality gate passed"
+            ],
+            "metadata": {
+              "issues": 0,
+              "rounds": 0
+            }
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b02.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift8-sonar-bugs",
+          "batch": "b02",
+          "session": "sess_b5a70f9690527c7d",
+          "status": "committed",
+          "reasons": []
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "2915e0d62f9df94e026034dc98dd54a230a7e9aea68a8f15840c76dfe38c297b"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "passed"
+      ]
+    },
+    {
+      "id": "lc-shift8-sonar-bugs-b03",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "passed",
+      "passed": true,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift8-sonar-bugs",
+      "generatedAt": "2026-12-22T17:01:18.390Z",
+      "createdAt": "2026-12-22T17:01:18.390Z",
+      "fingerprint": "ad1473697ca728d3371e34756741857b08e681b91a1aa92fcd59ee75e3525b22",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "passed": true,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T17:01:18.390Z",
+        "checks": 5,
+        "failedChecks": 0,
+        "warningChecks": 0,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=passed surface=landing-crew-batch subject=batch:shift8-sonar-bugs/b03 checks=5",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "generatedAt": "2026-12-22T17:01:18.390Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift8-sonar-bugs/b03",
+          "ref": "a5779c9b58bbe6c487580ee60c98070bda88d591"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "passed",
+            "assertions": [
+              "tsc errors: 0"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "passed",
+            "assertions": [
+              "1 test files, exit 0"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "passed",
+            "assertions": [
+              "every check passed"
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "passed",
+            "assertions": [
+              "quality gate OK: quality gate passed"
+            ],
+            "metadata": {
+              "issues": 0,
+              "rounds": 2
+            }
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b03.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift8-sonar-bugs",
+          "batch": "b03",
+          "session": "sess_b11c6f2f3a4c08af",
+          "status": "committed",
+          "reasons": []
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "46f2dfd8bd1e83f1416e35cfbf1bb8950b60d3d8f7442e01a72825def5dd26f3"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "passed"
+      ]
+    },
+    {
+      "id": "lc-shift8-sonar-bugs-b04",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift8-sonar-bugs",
+      "generatedAt": "2026-12-22T17:20:00.448Z",
+      "createdAt": "2026-12-22T17:20:00.449Z",
+      "fingerprint": "711ea524190e8e96ffe0e2306db4f22e3ecba6341bb391122a33fc304784a42b",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T17:20:00.448Z",
+        "checks": 5,
+        "failedChecks": 1,
+        "warningChecks": 0,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=failed surface=landing-crew-batch subject=batch:shift8-sonar-bugs/b04 checks=5 failed=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-22T17:20:00.448Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift8-sonar-bugs/b04",
+          "ref": "e798d9ef8757454810520651d2cfcec28797e95d"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "passed",
+            "assertions": [
+              "tsc errors: 0"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "passed",
+            "assertions": [
+              "1 test files, exit 0"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "passed",
+            "assertions": [
+              "every check passed"
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "failed",
+            "assertions": [
+              "quality gate ERROR: quality gate failed: new_coverage 61.5 (limit 80)"
+            ],
+            "metadata": {
+              "issues": 0,
+              "rounds": 3
+            }
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b04.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift8-sonar-bugs",
+          "batch": "b04",
+          "session": "sess_5b962b2d04d06db2",
+          "status": "refused",
+          "reasons": [
+            "SonarQube quality gate failed: new_coverage 61.5 (limit 80)"
+          ]
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "684b736c92260d2f70bd9bd09603bb06c62bfae304c21513a30785e5b343977a"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "failed"
+      ]
+    },
+    {
+      "id": "lc-shift8-sonar-bugs-b05",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "passed",
+      "passed": true,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift8-sonar-bugs",
+      "generatedAt": "2026-12-22T17:34:13.575Z",
+      "createdAt": "2026-12-22T17:34:13.575Z",
+      "fingerprint": "c1ccb769df4b8b37732699fda55cd5ff03f317994fd0bfcb096253fd118017ba",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "passed": true,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T17:34:13.575Z",
+        "checks": 5,
+        "failedChecks": 0,
+        "warningChecks": 0,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=passed surface=landing-crew-batch subject=batch:shift8-sonar-bugs/b05 checks=5",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "generatedAt": "2026-12-22T17:34:13.575Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift8-sonar-bugs/b05",
+          "ref": "7c2af245b052d215f974fef5f075c781ba7458a6"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "passed",
+            "assertions": [
+              "tsc errors: 0"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "passed",
+            "assertions": [
+              "1 test files, exit 0"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "passed",
+            "assertions": [
+              "every check passed"
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "passed",
+            "assertions": [
+              "quality gate OK: quality gate passed"
+            ],
+            "metadata": {
+              "issues": 1,
+              "rounds": 2
+            }
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b05.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift8-sonar-bugs",
+          "batch": "b05",
+          "session": "sess_e026ae29dcf85b25",
+          "status": "committed",
+          "reasons": []
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "b09046eec6d767733ee7d75ba2b88883cd38c61b4ba33a6f6a06dbc538c478f4"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "passed"
+      ]
+    },
+    {
+      "id": "lc-shift8-sonar-bugs-b06",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift8-sonar-bugs",
+      "generatedAt": "2026-12-22T17:40:18.940Z",
+      "createdAt": "2026-12-22T17:40:18.940Z",
+      "fingerprint": "6d3dd656121ac188abbdb892412f3bb0e71a344653dad4646770a292ea31fcf5",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T17:40:18.940Z",
+        "checks": 5,
+        "failedChecks": 2,
+        "warningChecks": 0,
+        "skippedChecks": 2,
+        "summary": "omega-evidence-proof/v0 status=failed surface=landing-crew-batch subject=batch:shift8-sonar-bugs/b06 checks=5 failed=2 skipped=2",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-22T17:40:18.940Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift8-sonar-bugs/b06"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "failed",
+            "assertions": [
+              "tsc errors: 2"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "skipped",
+            "assertions": [
+              "not run"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "failed",
+            "assertions": [
+              "tsc: 2 errors: server/job/schedule.ts(252,41): error TS2339: Property 'catch' does not exist on type 'void'.\r | server/job/schedule.ts(252,48): error TS7006: Parameter 'e' implicitly has an 'any' type."
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "skipped",
+            "assertions": [
+              "not scanned: refused before it landed"
+            ]
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b06.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift8-sonar-bugs",
+          "batch": "b06",
+          "session": "sess_620b57eaa6ad1755",
+          "status": "refused",
+          "reasons": [
+            "tsc: 2 errors: server/job/schedule.ts(252,41): error TS2339: Property 'catch' does not exist on type 'void'.\r | server/job/schedule.ts(252,48): error TS7006: Parameter 'e' implicitly has an 'any' type.\r"
+          ]
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "a3922be3bec5b22bbdf7d7267f8b4ec4c7c1ca753576a1d3c2a2442e8513313c"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "failed"
+      ]
+    },
+    {
+      "id": "lc-shift8-sonar-bugs-b07",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift8-sonar-bugs",
+      "generatedAt": "2026-12-22T17:53:10.884Z",
+      "createdAt": "2026-12-22T17:53:10.885Z",
+      "fingerprint": "462d356c6b2e460e5f828a307a55d24687314b1c8b8d3402005478301cb71cc9",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T17:53:10.884Z",
+        "checks": 5,
+        "failedChecks": 1,
+        "warningChecks": 0,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=failed surface=landing-crew-batch subject=batch:shift8-sonar-bugs/b07 checks=5 failed=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-22T17:53:10.884Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift8-sonar-bugs/b07",
+          "ref": "0387fe658c2a7ac4b2d2f19bd4558a18ee5a043c"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "passed",
+            "assertions": [
+              "tsc errors: 0"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "passed",
+            "assertions": [
+              "19 test files, exit 0"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "passed",
+            "assertions": [
+              "every check passed"
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "failed",
+            "assertions": [
+              "quality gate ERROR: quality gate failed: new_coverage 70.4 (limit 80)"
+            ],
+            "metadata": {
+              "issues": 0,
+              "rounds": 2
+            }
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b07.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift8-sonar-bugs",
+          "batch": "b07",
+          "session": "sess_4cf113dbc0cf6428",
+          "status": "refused",
+          "reasons": [
+            "SonarQube quality gate failed: new_coverage 70.4 (limit 80)"
+          ]
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "120ac60388f430d100dfb8de2ab31b9cf646dafd87b9dbca1dd12562d870b8a3"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "failed"
+      ]
+    },
+    {
+      "id": "lc-shift8-sonar-bugs-b08",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "passed",
+      "passed": true,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift8-sonar-bugs",
+      "generatedAt": "2026-12-22T18:03:26.608Z",
+      "createdAt": "2026-12-22T18:03:26.609Z",
+      "fingerprint": "f386b77ffdfc2691177a70234422b5a93b5af9af0685b2f597803e2397507e8e",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "passed": true,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T18:03:26.608Z",
+        "checks": 5,
+        "failedChecks": 0,
+        "warningChecks": 0,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=passed surface=landing-crew-batch subject=batch:shift8-sonar-bugs/b08 checks=5",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "generatedAt": "2026-12-22T18:03:26.608Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift8-sonar-bugs/b08",
+          "ref": "3028f2e51d50d6e5d9799cdd6464ca43e5105df1"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "passed",
+            "assertions": [
+              "tsc errors: 0"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "passed",
+            "assertions": [
+              "19 test files, exit 0"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "passed",
+            "assertions": [
+              "every check passed"
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "passed",
+            "assertions": [
+              "quality gate OK: quality gate passed"
+            ],
+            "metadata": {
+              "issues": 0,
+              "rounds": 0
+            }
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b08.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift8-sonar-bugs",
+          "batch": "b08",
+          "session": "sess_1e7a594a2cf61445",
+          "status": "committed",
+          "reasons": []
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "8c08a2b389ec195531b76503eda663e39f5397d1ee0a592d37405ea72c0cc2ac"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "passed"
+      ]
+    },
+    {
+      "id": "lc-shift8-sonar-bugs-b09",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift8-sonar-bugs",
+      "generatedAt": "2026-12-22T18:07:55.490Z",
+      "createdAt": "2026-12-22T18:07:55.491Z",
+      "fingerprint": "830dcb522b38a5e8fef2a1c6b1abdd000459a3a2df44ab4c529c2bc664776a49",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T18:07:55.490Z",
+        "checks": 5,
+        "failedChecks": 2,
+        "warningChecks": 0,
+        "skippedChecks": 2,
+        "summary": "omega-evidence-proof/v0 status=failed surface=landing-crew-batch subject=batch:shift8-sonar-bugs/b09 checks=5 failed=2 skipped=2",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-22T18:07:55.490Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift8-sonar-bugs/b09"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "passed",
+            "assertions": [
+              "tsc errors: 0"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "failed",
+            "assertions": [
+              "left in the batch: 1"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "skipped",
+            "assertions": [
+              "not run"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "failed",
+            "assertions": [
+              "still broken: server/lib/imageproxy.ts:76 typescript:S1751: Invalid loop. Its body allows only one iteration."
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "skipped",
+            "assertions": [
+              "not scanned: refused before it landed"
+            ]
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b09.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift8-sonar-bugs",
+          "batch": "b09",
+          "session": "sess_12bb541d6528d04c",
+          "status": "refused",
+          "reasons": [
+            "still broken: server/lib/imageproxy.ts:76 typescript:S1751: Invalid loop. Its body allows only one iteration."
+          ]
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "8a959bfe2daddd00c17c5b7acde2684189108a3e2b35f5c9663584ac5ace2420"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "failed"
+      ]
+    },
+    {
+      "id": "lc-shift8-sonar-bugs-b10",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "passed",
+      "passed": true,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift8-sonar-bugs",
+      "generatedAt": "2026-12-22T18:23:28.693Z",
+      "createdAt": "2026-12-22T18:23:28.694Z",
+      "fingerprint": "68059ad2bc4cc88047fb31962232edb86dd2f6020bd58084c800ff96d4f5be7f",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "passed": true,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T18:23:28.693Z",
+        "checks": 5,
+        "failedChecks": 0,
+        "warningChecks": 0,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=passed surface=landing-crew-batch subject=batch:shift8-sonar-bugs/b10 checks=5",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "generatedAt": "2026-12-22T18:23:28.693Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift8-sonar-bugs/b10",
+          "ref": "5e4e2749840812bdd9bc11aac933d1caeb025d23"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "passed",
+            "assertions": [
+              "tsc errors: 0"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "passed",
+            "assertions": [
+              "20 test files, exit 0"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "passed",
+            "assertions": [
+              "every check passed"
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "passed",
+            "assertions": [
+              "quality gate OK: quality gate passed"
+            ],
+            "metadata": {
+              "issues": 0,
+              "rounds": 0
+            }
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b10.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift8-sonar-bugs",
+          "batch": "b10",
+          "session": "sess_7b2bc8639d4d5391",
+          "status": "committed",
+          "reasons": []
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "724353b2ed3236a8944ee75f0cf255a6204f108c701ea64c6a655eed5c59153a"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "passed"
+      ]
+    },
+    {
+      "id": "lc-shift8-sonar-bugs-b11",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "passed",
+      "passed": true,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift8-sonar-bugs",
+      "generatedAt": "2026-12-22T18:37:33.016Z",
+      "createdAt": "2026-12-22T18:37:33.017Z",
+      "fingerprint": "c24c189b1726a44d1d77f9570e804885d63a640bbded9c69b3b3b357c711d378",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "passed": true,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T18:37:33.016Z",
+        "checks": 5,
+        "failedChecks": 0,
+        "warningChecks": 0,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=passed surface=landing-crew-batch subject=batch:shift8-sonar-bugs/b11 checks=5",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "generatedAt": "2026-12-22T18:37:33.016Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift8-sonar-bugs/b11",
+          "ref": "99bf24aec70c5cf551183b775119dd7a26031aa7"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "passed",
+            "assertions": [
+              "tsc errors: 0"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "passed",
+            "assertions": [
+              "8 test files, exit 0"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "passed",
+            "assertions": [
+              "every check passed"
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "passed",
+            "assertions": [
+              "quality gate OK: quality gate passed"
+            ],
+            "metadata": {
+              "issues": 0,
+              "rounds": 0
+            }
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b11.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift8-sonar-bugs",
+          "batch": "b11",
+          "session": "sess_3c852ef779d3071e",
+          "status": "committed",
+          "reasons": []
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "a09ebe9188abf770db60d9a72c8878e02fc067287b6d7eecd07f985e11119c5c"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "passed"
+      ]
+    },
+    {
+      "id": "lc-shift8-sonar-bugs-b12",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift8-sonar-bugs",
+      "generatedAt": "2026-12-22T18:56:22.400Z",
+      "createdAt": "2026-12-22T18:56:22.401Z",
+      "fingerprint": "0bd2b6c2466b0a14f5116c06408d19bcf5c93c72cb1816a81f6486067f6a53c5",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T18:56:22.400Z",
+        "checks": 5,
+        "failedChecks": 1,
+        "warningChecks": 0,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=failed surface=landing-crew-batch subject=batch:shift8-sonar-bugs/b12 checks=5 failed=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-22T18:56:22.400Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift8-sonar-bugs/b12",
+          "ref": "e4c90dfdfd6c24ac356d35d89196554d48685a98"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "passed",
+            "assertions": [
+              "tsc errors: 0"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "passed",
+            "assertions": [
+              "9 test files, exit 0"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "passed",
+            "assertions": [
+              "every check passed"
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "failed",
+            "assertions": [
+              "quality gate ERROR: quality gate failed: new_coverage 77.0 (limit 80)"
+            ],
+            "metadata": {
+              "issues": 0,
+              "rounds": 2
+            }
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b12.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift8-sonar-bugs",
+          "batch": "b12",
+          "session": "sess_df56218ef7f82834",
+          "status": "refused",
+          "reasons": [
+            "SonarQube quality gate failed: new_coverage 77.0 (limit 80)"
+          ]
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "f74543e1073c42f92875679af5bd945e22cccce0474f7406e4442464f25b7f4e"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "failed"
+      ]
+    },
+    {
+      "id": "lc-shift8-sonar-bugs-b13",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "passed",
+      "passed": true,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift8-sonar-bugs",
+      "generatedAt": "2026-12-22T19:11:33.569Z",
+      "createdAt": "2026-12-22T19:11:33.570Z",
+      "fingerprint": "7eee0f673b4de7cd97c25beb970278f527a6341786c8c7612dfe15eb58e08894",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "passed": true,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T19:11:33.569Z",
+        "checks": 5,
+        "failedChecks": 0,
+        "warningChecks": 0,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=passed surface=landing-crew-batch subject=batch:shift8-sonar-bugs/b13 checks=5",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "generatedAt": "2026-12-22T19:11:33.569Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift8-sonar-bugs/b13",
+          "ref": "cb38c8101113816f2a7ecfc2842f0de16c12e287"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "passed",
+            "assertions": [
+              "tsc errors: 0"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "passed",
+            "assertions": [
+              "1 test files, exit 0"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "passed",
+            "assertions": [
+              "every check passed"
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "passed",
+            "assertions": [
+              "quality gate OK: quality gate passed"
+            ],
+            "metadata": {
+              "issues": 0,
+              "rounds": 1
+            }
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b13.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift8-sonar-bugs",
+          "batch": "b13",
+          "session": "sess_0dbcca9d51acbbb8",
+          "status": "committed",
+          "reasons": []
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "ac86f67d89c99426b719b497cc7493d9166089b48ade4af35a330208bfd1ed0f"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "passed"
+      ]
+    },
+    {
+      "id": "lc-shift8-sonar-bugs-b14",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "passed",
+      "passed": true,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift8-sonar-bugs",
+      "generatedAt": "2026-12-22T19:23:56.428Z",
+      "createdAt": "2026-12-22T19:23:56.430Z",
+      "fingerprint": "661fd82a65c5bc3491e160e62c017b9c1833cf9afc725ab0369ebae61550925d",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "passed": true,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T19:23:56.428Z",
+        "checks": 5,
+        "failedChecks": 0,
+        "warningChecks": 0,
+        "skippedChecks": 1,
+        "summary": "omega-evidence-proof/v0 status=passed surface=landing-crew-batch subject=batch:shift8-sonar-bugs/b14 checks=5 skipped=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "generatedAt": "2026-12-22T19:23:56.428Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift8-sonar-bugs/b14",
+          "ref": "0b29225f412b180b2bbc4a49025954bbdd9533a1"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "passed",
+            "assertions": [
+              "tsc errors: 0"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "skipped",
+            "assertions": [
+              "0 test files, exit none"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "passed",
+            "assertions": [
+              "every check passed"
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "passed",
+            "assertions": [
+              "quality gate OK: quality gate passed"
+            ],
+            "metadata": {
+              "issues": 0,
+              "rounds": 0
+            }
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b14.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift8-sonar-bugs",
+          "batch": "b14",
+          "session": "sess_94c1035241370e5f",
+          "status": "committed",
+          "reasons": []
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "fe96429e886714f41a905c06e296664c94dbb13eba6a32ee5530ac323d224abf"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "passed"
+      ]
+    },
+    {
+      "id": "lc-shift8-sonar-bugs-b15",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift8-sonar-bugs",
+      "generatedAt": "2026-12-22T19:50:29.146Z",
+      "createdAt": "2026-12-22T19:50:29.149Z",
+      "fingerprint": "085848728a0d83bc6f62f0f6dd3678742f06ff82d9d7d0601034def6e6669f8f",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T19:50:29.146Z",
+        "checks": 5,
+        "failedChecks": 1,
+        "warningChecks": 0,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=failed surface=landing-crew-batch subject=batch:shift8-sonar-bugs/b15 checks=5 failed=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-22T19:50:29.146Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift8-sonar-bugs/b15",
+          "ref": "5f0c914c8c12393459b3b32bf2a45530bb999ee3"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "passed",
+            "assertions": [
+              "tsc errors: 0"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "passed",
+            "assertions": [
+              "21 test files, exit 0"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "passed",
+            "assertions": [
+              "every check passed"
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "failed",
+            "assertions": [
+              "quality gate ERROR: quality gate failed: new_coverage 68.8 (limit 80)"
+            ],
+            "metadata": {
+              "issues": 0,
+              "rounds": 2
+            }
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b15.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift8-sonar-bugs",
+          "batch": "b15",
+          "session": "sess_de41766605b0d25b",
+          "status": "refused",
+          "reasons": [
+            "SonarQube quality gate failed: new_coverage 68.8 (limit 80)"
+          ]
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "a49dd5e758ee5fb6dfa7ee016a69fce2fae6e016f18f638805b297d030e9eb1b"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "failed"
+      ]
+    },
+    {
+      "id": "lc-shift8-sonar-bugs-b16",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "passed",
+      "passed": true,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift8-sonar-bugs",
+      "generatedAt": "2026-12-22T20:39:31.787Z",
+      "createdAt": "2026-12-22T20:39:31.789Z",
+      "fingerprint": "a754f23f1646d2219a9283db9246ba79146bc14f33713afd1a9851dbb0a9bb76",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "passed": true,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T20:39:31.787Z",
+        "checks": 5,
+        "failedChecks": 0,
+        "warningChecks": 0,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=passed surface=landing-crew-batch subject=batch:shift8-sonar-bugs/b16 checks=5",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "generatedAt": "2026-12-22T20:39:31.787Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift8-sonar-bugs/b16",
+          "ref": "a5d10a851c7d50e80eb867decfaf30fc56182017"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "passed",
+            "assertions": [
+              "tsc errors: 0"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "passed",
+            "assertions": [
+              "21 test files, exit 0"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "passed",
+            "assertions": [
+              "every check passed"
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "passed",
+            "assertions": [
+              "quality gate OK: quality gate passed"
+            ],
+            "metadata": {
+              "issues": 0,
+              "rounds": 0
+            }
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b16.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift8-sonar-bugs",
+          "batch": "b16",
+          "session": "sess_21091160530751bb",
+          "status": "committed",
+          "reasons": []
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "f02b5c02dded5a8ffb78d460d0f940c4a18d8891d6e5e209e30b996907c14751"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "passed"
+      ]
+    }
+  ]
+}

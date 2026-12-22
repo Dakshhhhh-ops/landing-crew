@@ -1,0 +1,302 @@
+{
+  "id": "b05",
+  "attempts": 4,
+  "startSha": "6281034b9c5ebc21fe8a4f72f6506ab5e17180e5",
+  "sessionId": "sess_e026ae29dcf85b25",
+  "usage": {
+    "input": 1032929,
+    "output": 10803,
+    "requests": 44
+  },
+  "sessionUsage": {
+    "id": "sess_e026ae29dcf85b25",
+    "input": 1032929,
+    "output": 10803,
+    "requests": 44
+  },
+  "lastExit": {
+    "exit": 1,
+    "classification": "incomplete"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "incomplete"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "incomplete"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_e026ae29dcf85b25",
+    "changedFiles": [
+      "server/i18n/extractMessages.ts"
+    ],
+    "usage": {
+      "input": 1032929,
+      "output": 10803,
+      "requests": 44
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "shift8-sonar-bugs/b05/12",
+    "result": {
+      "ok": true,
+      "reasons": [],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": {
+        "files": [
+          "server/i18n/extractMessages.test.ts"
+        ],
+        "exit": 0
+      },
+      "warnings": [],
+      "proof": "not feasible: the batch changed only tests",
+      "tree": "d4ca731213dee0ac5d5a165ad1750ba7f89ff968",
+      "files": [
+        "server/i18n/extractMessages.test.ts"
+      ]
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/i18n/extractMessages.test.ts"
+      ],
+      "exit": 0
+    },
+    "warnings": [],
+    "proof": "not feasible: the batch changed only tests",
+    "tree": "d4ca731213dee0ac5d5a165ad1750ba7f89ff968",
+    "files": [
+      "server/i18n/extractMessages.test.ts"
+    ]
+  },
+  "repairReasons": [
+    [
+      "diff guard: // eslint-disable-next-line no-console",
+      "still broken: server/i18n/extractMessages.ts:99 typescript:S2871: Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically."
+    ]
+  ],
+  "repaired": {
+    "id": "shift8-sonar-bugs/b05/11",
+    "ok": true
+  },
+  "baseSha": "6281034b9c5ebc21fe8a4f72f6506ab5e17180e5",
+  "landed": {
+    "status": "committed",
+    "sha": "7c2af245b052d215f974fef5f075c781ba7458a6",
+    "differs": [
+      "server/i18n/extractMessages.test.ts"
+    ]
+  },
+  "scan": {
+    "id": "shift8-sonar-bugs/b05/14",
+    "sonar": {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "87.7"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "issues": [
+        {
+          "key": "AaKe0U_mVD0G5cLQ0fmu",
+          "rule": "typescript:S2699",
+          "severity": "BLOCKER",
+          "file": "server/i18n/extractMessages.test.ts",
+          "line": 78,
+          "message": "Add at least one assertion to this test case."
+        }
+      ],
+      "analysisId": "4c116cbe-c5df-4cf2-a20f-c24c1e09e03f",
+      "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+      "pullRequest": 10,
+      "rounds": 2
+    }
+  },
+  "gateHistory": [
+    {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 58.6 (limit 80)",
+      "issues": [],
+      "analysisId": "b7819f40-d8e5-4194-87e9-c8d02333fd05",
+      "coverage": 58.6,
+      "onlyCoverage": true
+    },
+    {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 78.0 (limit 80)",
+      "issues": [],
+      "analysisId": "f5432e8a-e38a-4b40-9505-0f4cfb7c9a40",
+      "coverage": 78,
+      "onlyCoverage": true
+    },
+    {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "issues": [
+        {
+          "key": "AaKe0U_mVD0G5cLQ0fmu",
+          "rule": "typescript:S2699",
+          "severity": "BLOCKER",
+          "file": "server/i18n/extractMessages.test.ts",
+          "line": 78,
+          "message": "Add at least one assertion to this test case."
+        }
+      ],
+      "analysisId": "4c116cbe-c5df-4cf2-a20f-c24c1e09e03f",
+      "coverage": 87.7,
+      "onlyCoverage": false
+    }
+  ],
+  "gateRepairs": [
+    {
+      "round": 1,
+      "sonarMcp": {
+        "calls": [],
+        "reason": "none in the session export"
+      }
+    },
+    {
+      "round": 2,
+      "sonarMcp": {
+        "calls": [],
+        "reason": "none in the session export"
+      }
+    }
+  ],
+  "sonar": {
+    "status": "OK",
+    "reason": "quality gate passed",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "87.7"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [
+      {
+        "key": "AaKe0U_mVD0G5cLQ0fmu",
+        "rule": "typescript:S2699",
+        "severity": "BLOCKER",
+        "file": "server/i18n/extractMessages.test.ts",
+        "line": 78,
+        "message": "Add at least one assertion to this test case."
+      }
+    ],
+    "analysisId": "4c116cbe-c5df-4cf2-a20f-c24c1e09e03f",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+    "pullRequest": 10,
+    "rounds": 2
+  }
+}
