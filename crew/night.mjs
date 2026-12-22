@@ -39,7 +39,7 @@
 //      LANDING_CREW_SPEND_FILE (default ~/.landing-crew-spend.json), SKEPTIC_CMD (default node crew/behaviour/skeptic.mjs),
 //      GH_EXE (default "gh"; "|" as in TIRION_CMD)
 import { spawnSync } from 'node:child_process';
-import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, parse, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -166,16 +166,52 @@ export const sh = (cmd, cwd, limit = COMMAND_LIMIT, env = {}) => {
 // The same as sh, without blocking: with --parallel, Tirion's lane must keep running while the tests do.
 export const shAsync = (cmd, cwd, limit = COMMAND_LIMIT, env = {}) => runLimited(cmd, cwd, limit, { ...withoutSecrets(), ...env });
 const shFor = (cfg) => (cfg.parallel > 1 ? shAsync : sh);
-const git = (cfg, args) => sh(`git ${args}`, cfg.repo);
+// A git that was cut off leaves index.lock behind, and then every git that writes the index fails.
+const git = (cfg, args) => {
+  const r = sh(`git ${args}`, cfg.repo);
+  return r.code !== 0 && r.all.includes('index.lock') ? afterIndexLock(cfg, args, r) : r;
+};
+const STALE_LOCK_WAIT = 10_000;
+const pause = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+const lockStamp = (s) => s && `${s.ino} ${s.size} ${s.mtimeMs}`;
+// Another git may really be running, so wait for its lock to go. A lock that stays the same for cfg.staleLockWait is stale:
+// only that one file is deleted, which is safe as the night holds landing-crew.lock and runs one git at a time in this checkout.
+function afterIndexLock(cfg, args, failed) {
+  const wait = cfg.staleLockWait ?? STALE_LOCK_WAIT;
+  const lock = resolve(cfg.repo, sh('git rev-parse --git-path index.lock', cfg.repo).out.trim()); // a worktree has its own
+  let seen = lockStamp(statSync(lock, { throwIfNoEntry: false }));
+  let since = Date.now();
+  let r = failed;
+  for (let tries = 0; tries < 100 && r.code !== 0 && r.all.includes('index.lock'); tries++) {
+    pause(wait / 10);
+    const now = lockStamp(statSync(lock, { throwIfNoEntry: false }));
+    if (now && now === seen && Date.now() - since >= wait) return withoutStaleLock(cfg, args, lock);
+    if (now !== seen) { seen = now; since = Date.now(); }
+    r = sh(`git ${args}`, cfg.repo);
+  }
+  return r;
+}
+function withoutStaleLock(cfg, args, lock) {
+  const ageSeconds = Math.round((Date.now() - statSync(lock).mtimeMs) / 1000);
+  rmSync(lock);
+  log(cfg, 'git.stale-lock', { lock, ageSeconds, command: `git ${args}` });
+  return sh(`git ${args}`, cfg.repo);
+}
+// for a git whose failure must stop the night rather than leave the tree as it is
+const must = (cfg, args) => {
+  const r = git(cfg, args);
+  if (r.code !== 0) throw new Error(`git ${args} failed: ${r.all.trim()}`);
+  return r;
+};
 const list = (cfg, args) => git(cfg, args).out.split('\n').map((s) => s.trim()).filter(Boolean);
 const untracked = (cfg) => list(cfg, 'ls-files --others --exclude-standard');
 // Compared with HEAD, because Tirion sometimes stages its work. New files count, except those that were there before the night.
 const newFiles = (cfg) => { const before = new Set(scout(cfg).untracked ?? []); return untracked(cfg).filter((f) => !before.has(f)); };
 const changedFiles = (cfg) => [...list(cfg, 'diff HEAD --name-only'), ...newFiles(cfg)];
 // Safe because a night only starts on a clean tree: every change since then is Tirion's.
-const rollback = (cfg) => {
-  git(cfg, 'reset -q');
-  git(cfg, 'checkout -- .');
+export const rollback = (cfg) => {
+  must(cfg, 'reset -q');
+  must(cfg, 'checkout -- .');
   for (const f of newFiles(cfg)) rmSync(join(cfg.repo, f), { force: true });
 };
 const tail = (r) => `${r.error ?? ''}${r.all ?? `${r.stdout ?? ''}${r.stderr ?? ''}`}`.trim().slice(-300);
@@ -703,11 +739,11 @@ async function check(cfg, batchId, deliveryId, { repairing }) {
   // Tirion was told not to commit. If it did, take the commit apart and judge the change like any other.
   const head = git(cfg, 'rev-parse HEAD').out.trim();
   const start = repairing ? j.landed.sha : j.startSha; // a gate repair starts on the batch's own landed commit
-  if (start && head !== start) git(cfg, `reset -q --soft ${start}`);
+  if (start && head !== start) must(cfg, `reset -q --soft ${start}`);
   // whatever Tirion staged is dropped from the index, so the Lander commits exactly the working tree that is checked here.
-  git(cfg, 'reset -q');
+  must(cfg, 'reset -q');
   const changed = changedFiles(cfg);
-  for (const f of newFiles(cfg)) git(cfg, `add -N -- "${f}"`); // so a new file shows up in the diffs below
+  for (const f of newFiles(cfg)) must(cfg, `add -N -- "${f}"`); // so a new file shows up in the diffs below
   const diff = git(cfg, 'diff HEAD -U0').out;
   const tree = treeOf(cfg, changed); // what is judged from here on; the Lander compares its commit with it
   for (const f of changed.filter((x) => isTest(x) && !batch.files.includes(x))) {
@@ -837,7 +873,7 @@ function commitChange(cfg, batchId, d, lines) {
     return sha;
   }
   // all inside the batch's scope, or it would not be verified; a file that a check left behind is not part of it
-  git(cfg, `add -- ${(readJournal(cfg, batchId).checked?.result.files ?? changedFiles(cfg)).map((f) => `"${f}"`).join(' ')}`);
+  must(cfg, `add -- ${(readJournal(cfg, batchId).checked?.result.files ?? changedFiles(cfg)).map((f) => `"${f}"`).join(' ')}`);
   const msgFile = join(cfg.runDir, 'batches', `${batchId}.msg`);
   writeFileSync(msgFile, [...lines, `Landing-Crew-Batch: ${cfg.night}/${batchId}`, handoffMark(d)].join('\n'));
   const c = git(cfg, `commit -q -F "${msgFile}"`);
