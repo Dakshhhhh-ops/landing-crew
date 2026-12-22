@@ -1,0 +1,753 @@
+{
+  "workflowRunId": "workflow_run_2d4c264a-8c94-4435-87ec-0e4eed8aea8f",
+  "checkpoint": {
+    "id": "workflow_checkpoint_dcbfd733-adbc-414c-b99e-dd5acd1ce3cf",
+    "phase": "finished",
+    "superstep": 8,
+    "createdAt": "2026-12-22T15:37:12.993Z",
+    "completedNodeIds": [
+      "input",
+      "scout",
+      "migrate_b01",
+      "verify_b01",
+      "land_b01",
+      "gate_b01",
+      "full_tests",
+      "report",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout",
+      "migrate_b01",
+      "verify_b01",
+      "land_b01",
+      "gate_b01",
+      "full_tests",
+      "report",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-scout",
+      "scout-migrate-b01",
+      "migrate-b01-verify-b01",
+      "verify-b01-land-b01",
+      "land-b01-gate-b01",
+      "gate-b01-full-tests",
+      "full-tests-report",
+      "report-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "night": "shift6-compile-errors"
+      },
+      "nodes": {
+        "input": {
+          "night": "shift6-compile-errors"
+        },
+        "scout": {
+          "id": "tool_call_5c7c7eee-5255-4ce0-a9cc-3ba38dba8bed",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "total": 11,
+            "batches": 1
+          },
+          "metadata": {
+            "durationMs": 3,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "migrate_b01": {
+          "id": "tool_call_eb41af3d-2811-43ed-8eeb-c62f5dfcc9ce",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 2
+          },
+          "metadata": {
+            "durationMs": 1313427,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 47220000
+            }
+          }
+        },
+        "verify_b01": {
+          "id": "tool_call_ca272a8a-bd91-49f1-8c0d-fbf6a24dbdbf",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 4
+          },
+          "metadata": {
+            "durationMs": 150103,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 36260000
+            }
+          }
+        },
+        "land_b01": {
+          "id": "tool_call_d5df891a-9fdf-4b8a-aaf8-b2b8312278ff",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "refused",
+              "reasons": [
+                "lint failed (exit 1): 'eslint' is not recognized as an internal or external command,\r\noperable program or batch file."
+              ]
+            },
+            "sonar": null,
+            "handoffs": 5
+          },
+          "metadata": {
+            "durationMs": 1391,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId"
+            }
+          }
+        },
+        "gate_b01": {
+          "id": "tool_call_2612b541-d9fa-4467-a892-79f0c5fe0e93",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "refused",
+              "reasons": [
+                "lint failed (exit 1): 'eslint' is not recognized as an internal or external command,\r\noperable program or batch file."
+              ]
+            },
+            "sonar": null,
+            "handoffs": 5
+          },
+          "metadata": {
+            "durationMs": 21,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 61720000
+            }
+          }
+        },
+        "full_tests": {
+          "id": "tool_call_9d4bc235-03f5-4eac-b298-1e83b3a2c53e",
+          "name": "full_tests",
+          "ok": true,
+          "content": {
+            "status": "not run",
+            "head": "767c6ff88c4d0723f53f297cbfee77d127e28a81",
+            "exit": null,
+            "reason": "nothing landed"
+          },
+          "metadata": {
+            "durationMs": 298,
+            "annotations": {
+              "idempotent": true,
+              "timeoutMs": 3600000
+            }
+          }
+        },
+        "report": {
+          "id": "tool_call_b2f3ee60-18c9-4d05-91c3-8aef48e56be2",
+          "name": "report",
+          "ok": true,
+          "content": {
+            "verdict": "NOTHING LANDED",
+            "reasons": [
+              "Tirion did not exit normally (1 of 1 batch)",
+              "1 batch refused"
+            ],
+            "resume": {
+              "resumes": 0,
+              "skippedSteps": 0,
+              "resumedCalls": 2,
+              "repeatedCalls": 0,
+              "doubleCommits": 0,
+              "handoffsTakenAgain": 0
+            },
+            "fixed": 0,
+            "committed": 0,
+            "refused": 1,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 1468044
+          },
+          "metadata": {
+            "durationMs": 5942,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "final": {
+          "verdict": "NOTHING LANDED",
+          "reasons": [
+            "Tirion did not exit normally (1 of 1 batch)",
+            "1 batch refused"
+          ],
+          "resume": {
+            "resumes": 0,
+            "skippedSteps": 0,
+            "resumedCalls": 2,
+            "repeatedCalls": 0,
+            "doubleCommits": 0,
+            "handoffsTakenAgain": 0
+          },
+          "fixed": 0,
+          "committed": 0,
+          "refused": 1,
+          "deferred": 0,
+          "unfinished": 0,
+          "activeMs": 1468044
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-22T15:12:40.297Z",
+          "endedAt": "2026-12-22T15:12:40.316Z",
+          "input": {
+            "night": "shift6-compile-errors"
+          },
+          "output": {
+            "night": "shift6-compile-errors"
+          }
+        },
+        {
+          "nodeId": "scout",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-22T15:12:40.348Z",
+          "endedAt": "2026-12-22T15:12:40.427Z",
+          "input": {
+            "night": "shift6-compile-errors"
+          },
+          "output": {
+            "id": "tool_call_5c7c7eee-5255-4ce0-a9cc-3ba38dba8bed",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 11,
+              "batches": 1
+            },
+            "metadata": {
+              "durationMs": 3,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_5c7c7eee-5255-4ce0-a9cc-3ba38dba8bed",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 11,
+              "batches": 1
+            },
+            "metadata": {
+              "durationMs": 3,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-22T15:12:40.455Z",
+          "endedAt": "2026-12-22T15:34:33.959Z",
+          "input": {
+            "id": "tool_call_5c7c7eee-5255-4ce0-a9cc-3ba38dba8bed",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 11,
+              "batches": 1
+            },
+            "metadata": {
+              "durationMs": 3,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_eb41af3d-2811-43ed-8eeb-c62f5dfcc9ce",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 1313427,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 47220000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_eb41af3d-2811-43ed-8eeb-c62f5dfcc9ce",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 1313427,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 47220000
+              }
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-22T15:34:33.993Z",
+          "endedAt": "2026-12-22T15:37:04.238Z",
+          "input": {
+            "id": "tool_call_eb41af3d-2811-43ed-8eeb-c62f5dfcc9ce",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 1313427,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 47220000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_ca272a8a-bd91-49f1-8c0d-fbf6a24dbdbf",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 4
+            },
+            "metadata": {
+              "durationMs": 150103,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_ca272a8a-bd91-49f1-8c0d-fbf6a24dbdbf",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 4
+            },
+            "metadata": {
+              "durationMs": 150103,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "land_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-22T15:37:04.335Z",
+          "endedAt": "2026-12-22T15:37:05.896Z",
+          "input": {
+            "id": "tool_call_ca272a8a-bd91-49f1-8c0d-fbf6a24dbdbf",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 4
+            },
+            "metadata": {
+              "durationMs": 150103,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_d5df891a-9fdf-4b8a-aaf8-b2b8312278ff",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "lint failed (exit 1): 'eslint' is not recognized as an internal or external command,\r\noperable program or batch file."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 1391,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_d5df891a-9fdf-4b8a-aaf8-b2b8312278ff",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "lint failed (exit 1): 'eslint' is not recognized as an internal or external command,\r\noperable program or batch file."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 1391,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "gate_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-22T15:37:05.946Z",
+          "endedAt": "2026-12-22T15:37:06.096Z",
+          "input": {
+            "id": "tool_call_d5df891a-9fdf-4b8a-aaf8-b2b8312278ff",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "lint failed (exit 1): 'eslint' is not recognized as an internal or external command,\r\noperable program or batch file."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 1391,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_2612b541-d9fa-4467-a892-79f0c5fe0e93",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "lint failed (exit 1): 'eslint' is not recognized as an internal or external command,\r\noperable program or batch file."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 21,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 61720000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_2612b541-d9fa-4467-a892-79f0c5fe0e93",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "lint failed (exit 1): 'eslint' is not recognized as an internal or external command,\r\noperable program or batch file."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 21,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 61720000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "full_tests",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-22T15:37:06.153Z",
+          "endedAt": "2026-12-22T15:37:06.580Z",
+          "input": {
+            "id": "tool_call_2612b541-d9fa-4467-a892-79f0c5fe0e93",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "lint failed (exit 1): 'eslint' is not recognized as an internal or external command,\r\noperable program or batch file."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 5
+            },
+            "metadata": {
+              "durationMs": 21,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 61720000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_9d4bc235-03f5-4eac-b298-1e83b3a2c53e",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "not run",
+              "head": "767c6ff88c4d0723f53f297cbfee77d127e28a81",
+              "exit": null,
+              "reason": "nothing landed"
+            },
+            "metadata": {
+              "durationMs": 298,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_9d4bc235-03f5-4eac-b298-1e83b3a2c53e",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "not run",
+              "head": "767c6ff88c4d0723f53f297cbfee77d127e28a81",
+              "exit": null,
+              "reason": "nothing landed"
+            },
+            "metadata": {
+              "durationMs": 298,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "report",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-22T15:37:06.645Z",
+          "endedAt": "2026-12-22T15:37:12.850Z",
+          "input": {
+            "id": "tool_call_9d4bc235-03f5-4eac-b298-1e83b3a2c53e",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "not run",
+              "head": "767c6ff88c4d0723f53f297cbfee77d127e28a81",
+              "exit": null,
+              "reason": "nothing landed"
+            },
+            "metadata": {
+              "durationMs": 298,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_b2f3ee60-18c9-4d05-91c3-8aef48e56be2",
+            "name": "report",
+            "ok": true,
+            "content": {
+              "verdict": "NOTHING LANDED",
+              "reasons": [
+                "Tirion did not exit normally (1 of 1 batch)",
+                "1 batch refused"
+              ],
+              "resume": {
+                "resumes": 0,
+                "skippedSteps": 0,
+                "resumedCalls": 2,
+                "repeatedCalls": 0,
+                "doubleCommits": 0,
+                "handoffsTakenAgain": 0
+              },
+              "fixed": 0,
+              "committed": 0,
+              "refused": 1,
+              "deferred": 0,
+              "unfinished": 0,
+              "activeMs": 1468044
+            },
+            "metadata": {
+              "durationMs": 5942,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_b2f3ee60-18c9-4d05-91c3-8aef48e56be2",
+            "name": "report",
+            "ok": true,
+            "content": {
+              "verdict": "NOTHING LANDED",
+              "reasons": [
+                "Tirion did not exit normally (1 of 1 batch)",
+                "1 batch refused"
+              ],
+              "resume": {
+                "resumes": 0,
+                "skippedSteps": 0,
+                "resumedCalls": 2,
+                "repeatedCalls": 0,
+                "doubleCommits": 0,
+                "handoffsTakenAgain": 0
+              },
+              "fixed": 0,
+              "committed": 0,
+              "refused": 1,
+              "deferred": 0,
+              "unfinished": 0,
+              "activeMs": 1468044
+            },
+            "metadata": {
+              "durationMs": 5942,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 8,
+          "startedAt": "2026-12-22T15:37:12.906Z",
+          "endedAt": "2026-12-22T15:37:12.934Z",
+          "input": {
+            "verdict": "NOTHING LANDED",
+            "reasons": [
+              "Tirion did not exit normally (1 of 1 batch)",
+              "1 batch refused"
+            ],
+            "resume": {
+              "resumes": 0,
+              "skippedSteps": 0,
+              "resumedCalls": 2,
+              "repeatedCalls": 0,
+              "doubleCommits": 0,
+              "handoffsTakenAgain": 0
+            },
+            "fixed": 0,
+            "committed": 0,
+            "refused": 1,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 1468044
+          },
+          "output": {
+            "verdict": "NOTHING LANDED",
+            "reasons": [
+              "Tirion did not exit normally (1 of 1 batch)",
+              "1 batch refused"
+            ],
+            "resume": {
+              "resumes": 0,
+              "skippedSteps": 0,
+              "resumedCalls": 2,
+              "repeatedCalls": 0,
+              "doubleCommits": 0,
+              "handoffsTakenAgain": 0
+            },
+            "fixed": 0,
+            "committed": 0,
+            "refused": 1,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 1468044
+          }
+        }
+      ],
+      "toolJournalRunId": "workflow_lineage_5eb3d251-f8ec-4648-b461-6b173f005798"
+    },
+    "graphFingerprint": "6b935d6b1da68fafa0608dd9cc4bc6ac5497169438543b28eb7c6058386854bc"
+  }
+}

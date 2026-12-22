@@ -1,0 +1,878 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "id": "lc-shift6-deprecations-b01",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift6-deprecations",
+      "generatedAt": "2026-12-22T13:59:48.659Z",
+      "createdAt": "2026-12-22T13:59:48.662Z",
+      "fingerprint": "6943b0e3b021c2b908699f5f730dc691d12b0cd3009e5a95ae3aad5f9f55e426",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T13:59:48.659Z",
+        "checks": 5,
+        "failedChecks": 2,
+        "warningChecks": 0,
+        "skippedChecks": 1,
+        "summary": "omega-evidence-proof/v0 status=failed surface=landing-crew-batch subject=batch:shift6-deprecations/b01 checks=5 failed=2 skipped=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-22T13:59:48.659Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift6-deprecations/b01"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "passed",
+            "assertions": [
+              "tsc errors: 0"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "failed",
+            "assertions": [
+              "19 test files, exit 1"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "failed",
+            "assertions": [
+              "tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts\n--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nℹ end of coverage report\n\n✖ failing tests:\n\ntest at server\\routes\\request.test.ts:670:5\n✖ rejects adding seasons beyond the season limit (1410.2561ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  200 !== 403\n  \n      at TestContext.<anonymous> (C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr\\server\\routes\\request.test.ts:681:12)\n      at processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1439:7)\n      at async Promise.all (index 0)\n      at async Suite.run (node:internal/test_runner/test:1935:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 200,\n    expected: 403,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "skipped",
+            "assertions": [
+              "not scanned: refused before it landed"
+            ]
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b01.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift6-deprecations",
+          "batch": "b01",
+          "session": "sess_be34cb92bc09e191",
+          "status": "refused",
+          "reasons": [
+            "tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts\n--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nℹ end of coverage report\n\n✖ failing tests:\n\ntest at server\\routes\\request.test.ts:670:5\n✖ rejects adding seasons beyond the season limit (1410.2561ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  200 !== 403\n  \n      at TestContext.<anonymous> (C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr\\server\\routes\\request.test.ts:681:12)\n      at processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1439:7)\n      at async Promise.all (index 0)\n      at async Suite.run (node:internal/test_runner/test:1935:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 200,\n    expected: 403,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+          ]
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "9afde155dcba054490c0da0697207e72d55c3d5afae6d62ad768c172e0393280"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "failed"
+      ]
+    },
+    {
+      "id": "lc-shift6-deprecations-b02",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "passed",
+      "passed": true,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift6-deprecations",
+      "generatedAt": "2026-12-22T14:08:08.381Z",
+      "createdAt": "2026-12-22T14:08:08.381Z",
+      "fingerprint": "150a4dc50854c7332fc6e9610c433b8becac63d5fbbefcafd484436132387dea",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "passed": true,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T14:08:08.381Z",
+        "checks": 5,
+        "failedChecks": 0,
+        "warningChecks": 0,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=passed surface=landing-crew-batch subject=batch:shift6-deprecations/b02 checks=5",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "generatedAt": "2026-12-22T14:08:08.381Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift6-deprecations/b02",
+          "ref": "a1ee41d0a34fad85af67d740e7c38b13dd6e5eb2"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "passed",
+            "assertions": [
+              "tsc errors: 0"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "passed",
+            "assertions": [
+              "2 test files, exit 0"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "passed",
+            "assertions": [
+              "every check passed"
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "passed",
+            "assertions": [
+              "quality gate OK: quality gate passed"
+            ],
+            "metadata": {
+              "issues": 0,
+              "rounds": 0
+            }
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b02.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift6-deprecations",
+          "batch": "b02",
+          "session": "sess_c155d903ff64887e",
+          "status": "committed",
+          "reasons": []
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "273b1fad738c51d6703d1d7dc8db8d7fc86d0346f006ec7cb0f80163f6a3608e"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "passed"
+      ]
+    },
+    {
+      "id": "lc-shift6-deprecations-b03",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "passed",
+      "passed": true,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift6-deprecations",
+      "generatedAt": "2026-12-22T14:13:31.722Z",
+      "createdAt": "2026-12-22T14:13:31.722Z",
+      "fingerprint": "6c07c9395ced0e27f618c8e51f7a585fe341aac937be7f039ad622e5af61f88e",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "passed": true,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T14:13:31.722Z",
+        "checks": 5,
+        "failedChecks": 0,
+        "warningChecks": 0,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=passed surface=landing-crew-batch subject=batch:shift6-deprecations/b03 checks=5",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "generatedAt": "2026-12-22T14:13:31.722Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift6-deprecations/b03",
+          "ref": "ad8d2976cbd29462b968cd873e74c8ba727fb475"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "passed",
+            "assertions": [
+              "tsc errors: 0"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "passed",
+            "assertions": [
+              "1 test files, exit 0"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "passed",
+            "assertions": [
+              "every check passed"
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "passed",
+            "assertions": [
+              "quality gate OK: quality gate passed"
+            ],
+            "metadata": {
+              "issues": 0,
+              "rounds": 0
+            }
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b03.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift6-deprecations",
+          "batch": "b03",
+          "session": "sess_a92ffe6570c37276",
+          "status": "committed",
+          "reasons": []
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "86838dc47f1dc909c4329adf9758568d33f5ad2f04919db3d6350d24fe409bb3"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "passed"
+      ]
+    },
+    {
+      "id": "lc-shift6-deprecations-b04",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "passed",
+      "passed": true,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift6-deprecations",
+      "generatedAt": "2026-12-22T14:23:37.110Z",
+      "createdAt": "2026-12-22T14:23:37.110Z",
+      "fingerprint": "f5347baeabc57b445862337a8af2317c45a2df9e4866af00ae76e17aa598f537",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "passed": true,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T14:23:37.110Z",
+        "checks": 5,
+        "failedChecks": 0,
+        "warningChecks": 0,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=passed surface=landing-crew-batch subject=batch:shift6-deprecations/b04 checks=5",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "generatedAt": "2026-12-22T14:23:37.110Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift6-deprecations/b04",
+          "ref": "0f518cd62726b413e2b84694a72019e4f06de4ed"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "passed",
+            "assertions": [
+              "tsc errors: 0"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "passed",
+            "assertions": [
+              "12 test files, exit 0"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "passed",
+            "assertions": [
+              "every check passed"
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "passed",
+            "assertions": [
+              "quality gate OK: quality gate passed"
+            ],
+            "metadata": {
+              "issues": 0,
+              "rounds": 0
+            }
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b04.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift6-deprecations",
+          "batch": "b04",
+          "session": "sess_36269a6ff701928e",
+          "status": "committed",
+          "reasons": []
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "a85ffa3653ca3bf9134a8fb15ab315d31331ab8211fa32fb4b2c15205dae9092"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "passed"
+      ]
+    },
+    {
+      "id": "lc-shift6-deprecations-b05",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "passed",
+      "passed": true,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift6-deprecations",
+      "generatedAt": "2026-12-22T14:26:39.450Z",
+      "createdAt": "2026-12-22T14:26:39.450Z",
+      "fingerprint": "bf006105c86cfce360d66001b21d6e7b8ddf2f75fd842e6f0593ba0195d8f43a",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "passed": true,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T14:26:39.450Z",
+        "checks": 5,
+        "failedChecks": 0,
+        "warningChecks": 0,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=passed surface=landing-crew-batch subject=batch:shift6-deprecations/b05 checks=5",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "generatedAt": "2026-12-22T14:26:39.450Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift6-deprecations/b05",
+          "ref": "6c6864dc8419c7c5ced72b90ffb3bd795134533d"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "passed",
+            "assertions": [
+              "tsc errors: 0"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "passed",
+            "assertions": [
+              "1 test files, exit 0"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "passed",
+            "assertions": [
+              "every check passed"
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "passed",
+            "assertions": [
+              "quality gate OK: quality gate passed"
+            ],
+            "metadata": {
+              "issues": 0,
+              "rounds": 0
+            }
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b05.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift6-deprecations",
+          "batch": "b05",
+          "session": "sess_670b37c6ff7d798d",
+          "status": "committed",
+          "reasons": []
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "5036d325681ac43518f9f8c79f3adc4939a22d7f9d05f6b6992e16abc053a1da"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "passed"
+      ]
+    },
+    {
+      "id": "lc-shift6-deprecations-b06",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "passed",
+      "passed": true,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift6-deprecations",
+      "generatedAt": "2026-12-22T14:37:35.986Z",
+      "createdAt": "2026-12-22T14:37:35.987Z",
+      "fingerprint": "2228c57b2d04aadd77d8b56f076e2ac5adc5ef8b4699c4c11c960f6f1a74ecc8",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "passed": true,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T14:37:35.986Z",
+        "checks": 5,
+        "failedChecks": 0,
+        "warningChecks": 0,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=passed surface=landing-crew-batch subject=batch:shift6-deprecations/b06 checks=5",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "generatedAt": "2026-12-22T14:37:35.986Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift6-deprecations/b06",
+          "ref": "57b7e0c83da0ba129262657c9e76258f6fc5264b"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "passed",
+            "assertions": [
+              "tsc errors: 0"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "passed",
+            "assertions": [
+              "1 test files, exit 0"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "passed",
+            "assertions": [
+              "every check passed"
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "passed",
+            "assertions": [
+              "quality gate OK: quality gate passed"
+            ],
+            "metadata": {
+              "issues": 0,
+              "rounds": 0
+            }
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b06.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift6-deprecations",
+          "batch": "b06",
+          "session": "sess_3691416730dbbd3e",
+          "status": "committed",
+          "reasons": []
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "6f58e0a9521b9b3743a586e34997583088664e3bb8c42f549d1836604581ef2a"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "passed"
+      ]
+    },
+    {
+      "id": "lc-shift6-deprecations-b07",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift6-deprecations",
+      "generatedAt": "2026-12-22T14:49:50.834Z",
+      "createdAt": "2026-12-22T14:49:50.834Z",
+      "fingerprint": "689b4b4c54a419b60db88440fbcbd2ae45498a1c3c007b1a45836e4052227337",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T14:49:50.834Z",
+        "checks": 5,
+        "failedChecks": 1,
+        "warningChecks": 0,
+        "skippedChecks": 2,
+        "summary": "omega-evidence-proof/v0 status=failed surface=landing-crew-batch subject=batch:shift6-deprecations/b07 checks=5 failed=1 skipped=2",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-22T14:49:50.834Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift6-deprecations/b07"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "passed",
+            "assertions": [
+              "tsc errors: 0"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "skipped",
+            "assertions": [
+              "not run"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "failed",
+            "assertions": [
+              "diff guard: // eslint-disable-next-line @typescript-eslint/no-unused-vars"
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "skipped",
+            "assertions": [
+              "not scanned: refused before it landed"
+            ]
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b07.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift6-deprecations",
+          "batch": "b07",
+          "session": "sess_2b967b657ad08f5b",
+          "status": "refused",
+          "reasons": [
+            "diff guard: // eslint-disable-next-line @typescript-eslint/no-unused-vars"
+          ]
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "35083f715a142bbd817880c84de34fb785990d28465fc8dd23e2c136d9e178b7"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "failed"
+      ]
+    },
+    {
+      "id": "lc-shift6-deprecations-b08",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift6-deprecations",
+      "generatedAt": "2026-12-22T15:00:27.946Z",
+      "createdAt": "2026-12-22T15:00:27.947Z",
+      "fingerprint": "ba008c8a267ec79c35a623ee2d6ab9940a29209a1b9949c0e453fdeedcb1f8f1",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T15:00:27.946Z",
+        "checks": 5,
+        "failedChecks": 1,
+        "warningChecks": 0,
+        "skippedChecks": 1,
+        "summary": "omega-evidence-proof/v0 status=failed surface=landing-crew-batch subject=batch:shift6-deprecations/b08 checks=5 failed=1 skipped=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-22T15:00:27.946Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift6-deprecations/b08"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "passed",
+            "assertions": [
+              "tsc errors: 0"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "passed",
+            "assertions": [
+              "2 test files, exit 0"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "failed",
+            "assertions": [
+              "no test runs these changed lines: server/routes/user/index.ts:801. Add tests that run them and check the result, in server/routes/user/index.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "skipped",
+            "assertions": [
+              "not scanned: refused before it landed"
+            ]
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b08.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift6-deprecations",
+          "batch": "b08",
+          "session": "sess_7f5b25f0853dfaf8",
+          "status": "refused",
+          "reasons": [
+            "no test runs these changed lines: server/routes/user/index.ts:801. Add tests that run them and check the result, in server/routes/user/index.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+          ]
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "23a48686360e839337c560ff756566ba3fcd20db56408ce0ca7f69ae2886b8c9"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "failed"
+      ]
+    },
+    {
+      "id": "lc-shift6-deprecations-b09",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "passed",
+      "passed": true,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift6-deprecations",
+      "generatedAt": "2026-12-22T15:09:52.649Z",
+      "createdAt": "2026-12-22T15:09:52.650Z",
+      "fingerprint": "b8d5074d537eb92363e54f899eb141db38c8957d2168992f08a2a989aec8171e",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "passed": true,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T15:09:52.649Z",
+        "checks": 5,
+        "failedChecks": 0,
+        "warningChecks": 0,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=passed surface=landing-crew-batch subject=batch:shift6-deprecations/b09 checks=5",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "generatedAt": "2026-12-22T15:09:52.649Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift6-deprecations/b09",
+          "ref": "03abd16924633583c6526e3d31e6ee7373c83dae"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "passed",
+            "assertions": [
+              "tsc errors: 0"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "passed",
+            "assertions": [
+              "1 test files, exit 0"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "passed",
+            "assertions": [
+              "every check passed"
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "passed",
+            "assertions": [
+              "quality gate OK: quality gate passed"
+            ],
+            "metadata": {
+              "issues": 0,
+              "rounds": 0
+            }
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b09.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift6-deprecations",
+          "batch": "b09",
+          "session": "sess_246386b6c9ec4a5e",
+          "status": "committed",
+          "reasons": []
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "91f54adbe5e9c13ae044b6f16532d846fd8868983e607d7ce8a845b50f793048"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "passed"
+      ]
+    }
+  ]
+}

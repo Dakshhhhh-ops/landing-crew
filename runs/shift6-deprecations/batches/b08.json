@@ -1,0 +1,126 @@
+{
+  "id": "b08",
+  "attempts": 3,
+  "startSha": "57b7e0c83da0ba129262657c9e76258f6fc5264b",
+  "sessionId": "sess_7f5b25f0853dfaf8",
+  "usage": {
+    "input": 635008,
+    "output": 3331,
+    "requests": 31
+  },
+  "sessionUsage": {
+    "id": "sess_7f5b25f0853dfaf8",
+    "input": 635008,
+    "output": 3331,
+    "requests": 31
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "incomplete"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_7f5b25f0853dfaf8",
+    "changedFiles": [
+      "server/routes/user/index.ts"
+    ],
+    "usage": {
+      "input": 635008,
+      "output": 3331,
+      "requests": 31
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "shift6-deprecations/b08/6",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "no test runs these changed lines: server/routes/user/index.ts:801. Add tests that run them and check the result, in server/routes/user/index.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+      ],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": {
+        "files": [
+          "server/routes/user/index.test.ts",
+          "server/routes/user/usersettings.test.ts"
+        ],
+        "exit": 0,
+        "changedLines": {
+          "total": 3,
+          "uncovered": [
+            "server/routes/user/index.ts:801"
+          ]
+        }
+      },
+      "warnings": [],
+      "tree": "907de7ea883247e8b17933e629bcc82cba1b4d65",
+      "files": [
+        "server/routes/user/index.test.ts",
+        "server/routes/user/index.ts"
+      ]
+    }
+  },
+  "verified": {
+    "ok": false,
+    "reasons": [
+      "no test runs these changed lines: server/routes/user/index.ts:801. Add tests that run them and check the result, in server/routes/user/index.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+    ],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/routes/user/index.test.ts",
+        "server/routes/user/usersettings.test.ts"
+      ],
+      "exit": 0,
+      "changedLines": {
+        "total": 3,
+        "uncovered": [
+          "server/routes/user/index.ts:801"
+        ]
+      }
+    },
+    "warnings": [],
+    "tree": "907de7ea883247e8b17933e629bcc82cba1b4d65",
+    "files": [
+      "server/routes/user/index.test.ts",
+      "server/routes/user/index.ts"
+    ]
+  },
+  "repairReasons": [
+    [
+      "no test runs these changed lines: server/routes/user/index.ts:767, server/routes/user/index.ts:801. Add tests that run them and check the result, in server/routes/user/index.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+    ],
+    [
+      "no test runs these changed lines: server/routes/user/index.ts:801. Add tests that run them and check the result, in server/routes/user/index.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+    ]
+  ],
+  "repaired": {
+    "id": "shift6-deprecations/b08/5",
+    "ok": true
+  },
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "no test runs these changed lines: server/routes/user/index.ts:801. Add tests that run them and check the result, in server/routes/user/index.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+    ]
+  }
+}

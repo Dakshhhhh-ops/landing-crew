@@ -1,0 +1,825 @@
+{
+  "version": 1,
+  "sessions": [
+    {
+      "protocol": "omega-agent-mailbox-session/v0",
+      "id": "landing-crew-shift6-sonar-bugs",
+      "fingerprint": "1188c1def068f97d155f4d455df0450a362df58cea97a31d7271095f90bfe5f3",
+      "status": "open",
+      "objective": "Finish the typeorm migration in 16 batches",
+      "createdAt": "2026-12-22T15:37:56.607Z",
+      "updatedAt": "2026-12-22T15:38:44.383Z",
+      "participants": [
+        {
+          "endpoint": {
+            "id": "gate",
+            "kind": "workflow_node",
+            "name": "gate"
+          },
+          "role": "reviewer",
+          "capabilities": [
+            "SonarQube quality gate"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "herald",
+            "kind": "workflow_node",
+            "name": "herald"
+          },
+          "role": "observer",
+          "capabilities": [
+            "morning report"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "human",
+            "kind": "human",
+            "name": "human"
+          },
+          "role": "human",
+          "capabilities": [
+            "reviews and merges"
+          ],
+          "metadata": {
+            "runs": "a person"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "lander",
+            "kind": "workflow_node",
+            "name": "lander"
+          },
+          "role": "integrator",
+          "capabilities": [
+            "commits or rolls back"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "migrator",
+            "kind": "subagent",
+            "name": "migrator"
+          },
+          "role": "worker",
+          "capabilities": [
+            "edits code",
+            "repairs what was sent back"
+          ],
+          "metadata": {
+            "runs": "Tirion"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "scout",
+            "kind": "workflow_node",
+            "name": "scout"
+          },
+          "role": "main",
+          "capabilities": [
+            "plans the batches"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "skeptic",
+            "kind": "subagent",
+            "name": "skeptic"
+          },
+          "role": "reviewer",
+          "capabilities": [
+            "proposes requests that could prove the change wrong"
+          ],
+          "metadata": {
+            "runs": "Tirion, read-only"
+          }
+        },
+        {
+          "endpoint": {
+            "id": "verifier",
+            "kind": "workflow_node",
+            "name": "verifier"
+          },
+          "role": "reviewer",
+          "capabilities": [
+            "type check",
+            "lint",
+            "related tests",
+            "coverage",
+            "diff guard"
+          ],
+          "metadata": {
+            "runs": "code"
+          }
+        }
+      ],
+      "policy": {
+        "requireAcknowledgement": true
+      },
+      "evidenceRefs": []
+    }
+  ],
+  "deliveries": [
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift6-sonar-bugs/b01/1",
+      "fingerprint": "b50eabc9db2958d2009f5dee24e9bbddd22134314e08f14191467e1e2ae1a524",
+      "sessionId": "landing-crew-shift6-sonar-bugs",
+      "sequence": 1,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_02aca72f-83d9-40e3-ab55-f6683a86f723",
+        "taskId": "b01",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "job": "migrate",
+          "files": [
+            "server/api/rating/rottentomatoes.ts"
+          ]
+        },
+        "contentSummary": "1 SonarQube bug in 1 file",
+        "timestamp": "2026-12-22T15:37:56.660Z"
+      },
+      "createdAt": "2026-12-22T15:37:56.660Z",
+      "updatedAt": "2026-12-22T15:38:44.238Z",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "migrator",
+        "kind": "subagent",
+        "name": "migrator"
+      },
+      "claimedAt": "2026-12-22T15:37:58.905Z",
+      "claimExpiresAt": "2026-12-22T15:42:58.905Z",
+      "acknowledgement": {
+        "status": "handled",
+        "by": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "at": "2026-12-22T15:38:44.238Z",
+        "summary": "answered by shift6-sonar-bugs/b01/2",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift6-sonar-bugs/b02/1",
+      "fingerprint": "6eb34108b2e44b0124d5adf3c3b4549049cf1db2e310df593494c01d182e56a3",
+      "sessionId": "landing-crew-shift6-sonar-bugs",
+      "sequence": 2,
+      "status": "queued",
+      "message": {
+        "id": "msg_2b5ffe17-3753-4c8a-86e2-5def75384d10",
+        "taskId": "b02",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b02",
+          "job": "migrate",
+          "files": [
+            "server/api/servarr/radarr.ts"
+          ]
+        },
+        "contentSummary": "2 SonarQube bugs in 1 file",
+        "timestamp": "2026-12-22T15:37:56.704Z"
+      },
+      "createdAt": "2026-12-22T15:37:56.704Z",
+      "updatedAt": "2026-12-22T15:37:56.704Z",
+      "threadId": "b02",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift6-sonar-bugs/b03/1",
+      "fingerprint": "2ca7c3a11d2df3becd6ab7428aba132fabd5e4bd68cbe468606aabe7d84a83e8",
+      "sessionId": "landing-crew-shift6-sonar-bugs",
+      "sequence": 3,
+      "status": "queued",
+      "message": {
+        "id": "msg_fa3e9dd9-1d41-46b0-bbe4-89a872864fea",
+        "taskId": "b03",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b03",
+          "job": "migrate",
+          "files": [
+            "server/api/servarr/sonarr.ts"
+          ]
+        },
+        "contentSummary": "1 SonarQube bug in 1 file",
+        "timestamp": "2026-12-22T15:37:56.747Z"
+      },
+      "createdAt": "2026-12-22T15:37:56.747Z",
+      "updatedAt": "2026-12-22T15:37:56.747Z",
+      "threadId": "b03",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift6-sonar-bugs/b04/1",
+      "fingerprint": "b9e9214250cf02983f7b487c15cca1db4bf775930b8a2926fcaa92daaec83726",
+      "sessionId": "landing-crew-shift6-sonar-bugs",
+      "sequence": 4,
+      "status": "queued",
+      "message": {
+        "id": "msg_f36e4cd0-a546-4cec-a317-a74424ea34d6",
+        "taskId": "b04",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b04",
+          "job": "migrate",
+          "files": [
+            "server/entity/MediaRequest.ts"
+          ]
+        },
+        "contentSummary": "6 SonarQube bugs in 1 file",
+        "timestamp": "2026-12-22T15:37:56.784Z"
+      },
+      "createdAt": "2026-12-22T15:37:56.784Z",
+      "updatedAt": "2026-12-22T15:37:56.784Z",
+      "threadId": "b04",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift6-sonar-bugs/b05/1",
+      "fingerprint": "ec9d3983e8c98d42691c767051408b98fddca8750a44003539e372f9b9382331",
+      "sessionId": "landing-crew-shift6-sonar-bugs",
+      "sequence": 5,
+      "status": "queued",
+      "message": {
+        "id": "msg_8ffe9f4c-faa4-4dac-9a8a-c4aab5ba4d37",
+        "taskId": "b05",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b05",
+          "job": "migrate",
+          "files": [
+            "server/i18n/extractMessages.ts"
+          ]
+        },
+        "contentSummary": "3 SonarQube bugs in 1 file",
+        "timestamp": "2026-12-22T15:37:56.880Z"
+      },
+      "createdAt": "2026-12-22T15:37:56.880Z",
+      "updatedAt": "2026-12-22T15:37:56.880Z",
+      "threadId": "b05",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift6-sonar-bugs/b06/1",
+      "fingerprint": "14181be9bc18d4685a002b7d0ec70decc7032ee77b1ce853a2a850d55f70f23d",
+      "sessionId": "landing-crew-shift6-sonar-bugs",
+      "sequence": 6,
+      "status": "queued",
+      "message": {
+        "id": "msg_c53636a9-dda8-4059-bce5-03a71ca817d1",
+        "taskId": "b06",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b06",
+          "job": "migrate",
+          "files": [
+            "server/job/schedule.ts"
+          ]
+        },
+        "contentSummary": "13 SonarQube bugs in 1 file",
+        "timestamp": "2026-12-22T15:37:57.070Z"
+      },
+      "createdAt": "2026-12-22T15:37:57.069Z",
+      "updatedAt": "2026-12-22T15:37:57.069Z",
+      "threadId": "b06",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift6-sonar-bugs/b07/1",
+      "fingerprint": "e1611eb3fbd98649b2419dff2973bff137a512297efe100283c1d5ade4791b2b",
+      "sessionId": "landing-crew-shift6-sonar-bugs",
+      "sequence": 7,
+      "status": "queued",
+      "message": {
+        "id": "msg_c6121657-9fde-42a1-9eb7-c7fd63321a02",
+        "taskId": "b07",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b07",
+          "job": "migrate",
+          "files": [
+            "server/lib/downloadtracker.ts"
+          ]
+        },
+        "contentSummary": "4 SonarQube bugs in 1 file",
+        "timestamp": "2026-12-22T15:37:57.143Z"
+      },
+      "createdAt": "2026-12-22T15:37:57.143Z",
+      "updatedAt": "2026-12-22T15:37:57.143Z",
+      "threadId": "b07",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift6-sonar-bugs/b08/1",
+      "fingerprint": "b664cb55b5d2bb89312fc450ad0961f13f6f391e1ecd96b5abef8f9cd7d1a8be",
+      "sessionId": "landing-crew-shift6-sonar-bugs",
+      "sequence": 8,
+      "status": "queued",
+      "message": {
+        "id": "msg_ff678b17-fd7c-4839-8cd1-4f054f4d8d4a",
+        "taskId": "b08",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b08",
+          "job": "migrate",
+          "files": [
+            "server/lib/email/openpgpEncrypt.ts"
+          ]
+        },
+        "contentSummary": "1 SonarQube bug in 1 file",
+        "timestamp": "2026-12-22T15:37:57.214Z"
+      },
+      "createdAt": "2026-12-22T15:37:57.214Z",
+      "updatedAt": "2026-12-22T15:37:57.214Z",
+      "threadId": "b08",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift6-sonar-bugs/b09/1",
+      "fingerprint": "671a3ff8cce6a5d41dcee97408fa5d08782a1d3f5f9316a9a863740656c391e4",
+      "sessionId": "landing-crew-shift6-sonar-bugs",
+      "sequence": 9,
+      "status": "queued",
+      "message": {
+        "id": "msg_2727ef44-dec4-4861-9b4c-838728a0da58",
+        "taskId": "b09",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b09",
+          "job": "migrate",
+          "files": [
+            "server/lib/imageproxy.ts"
+          ]
+        },
+        "contentSummary": "2 SonarQube bugs in 1 file",
+        "timestamp": "2026-12-22T15:37:57.266Z"
+      },
+      "createdAt": "2026-12-22T15:37:57.266Z",
+      "updatedAt": "2026-12-22T15:37:57.266Z",
+      "threadId": "b09",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift6-sonar-bugs/b10/1",
+      "fingerprint": "3ba4b3fb1c35a487eed4ae0bae515ceee9f5d9137b8ec147d8a71b98ce76d591",
+      "sessionId": "landing-crew-shift6-sonar-bugs",
+      "sequence": 10,
+      "status": "queued",
+      "message": {
+        "id": "msg_0471c730-694c-4500-a98c-334bae2b5622",
+        "taskId": "b10",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b10",
+          "job": "migrate",
+          "files": [
+            "server/lib/notifications/index.ts"
+          ]
+        },
+        "contentSummary": "1 SonarQube bug in 1 file",
+        "timestamp": "2026-12-22T15:37:57.317Z"
+      },
+      "createdAt": "2026-12-22T15:37:57.317Z",
+      "updatedAt": "2026-12-22T15:37:57.317Z",
+      "threadId": "b10",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift6-sonar-bugs/b11/1",
+      "fingerprint": "4bf792cebd9130f28c70cf2075d0edf9c3bff3e049b4e19763a855eee67a697e",
+      "sessionId": "landing-crew-shift6-sonar-bugs",
+      "sequence": 11,
+      "status": "queued",
+      "message": {
+        "id": "msg_dc00e9ad-27ba-40f3-af37-06c80a4b538b",
+        "taskId": "b11",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b11",
+          "job": "migrate",
+          "files": [
+            "server/lib/refreshToken.ts"
+          ]
+        },
+        "contentSummary": "1 SonarQube bug in 1 file",
+        "timestamp": "2026-12-22T15:37:57.367Z"
+      },
+      "createdAt": "2026-12-22T15:37:57.367Z",
+      "updatedAt": "2026-12-22T15:37:57.367Z",
+      "threadId": "b11",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift6-sonar-bugs/b12/1",
+      "fingerprint": "66d29002186a031aaa8ba9578fa5fd3ba3c751a0f5778941253baf85e76dccbd",
+      "sessionId": "landing-crew-shift6-sonar-bugs",
+      "sequence": 12,
+      "status": "queued",
+      "message": {
+        "id": "msg_f61a6bf5-119f-4587-afa3-51737c31de90",
+        "taskId": "b12",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b12",
+          "job": "migrate",
+          "files": [
+            "server/lib/scanners/plex/index.ts"
+          ]
+        },
+        "contentSummary": "1 SonarQube bug in 1 file",
+        "timestamp": "2026-12-22T15:37:57.439Z"
+      },
+      "createdAt": "2026-12-22T15:37:57.439Z",
+      "updatedAt": "2026-12-22T15:37:57.439Z",
+      "threadId": "b12",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift6-sonar-bugs/b13/1",
+      "fingerprint": "5002cadf64f3396ddae563968d8ec5d486708d290605d08d0152f4a3e8999722",
+      "sessionId": "landing-crew-shift6-sonar-bugs",
+      "sequence": 13,
+      "status": "queued",
+      "message": {
+        "id": "msg_0aa4e60a-5764-46c2-9ca1-9fc16027f45c",
+        "taskId": "b13",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b13",
+          "job": "migrate",
+          "files": [
+            "server/routes/settings/index.ts"
+          ]
+        },
+        "contentSummary": "2 SonarQube bugs in 1 file",
+        "timestamp": "2026-12-22T15:37:57.501Z"
+      },
+      "createdAt": "2026-12-22T15:37:57.501Z",
+      "updatedAt": "2026-12-22T15:37:57.501Z",
+      "threadId": "b13",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift6-sonar-bugs/b14/1",
+      "fingerprint": "b507ffc1fa47531c2222249b998add9a7ffbff3d9b70cd8a5a6f1d7db53da98d",
+      "sessionId": "landing-crew-shift6-sonar-bugs",
+      "sequence": 14,
+      "status": "queued",
+      "message": {
+        "id": "msg_d3177d41-778c-4c34-b3ad-b9123a4324dd",
+        "taskId": "b14",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b14",
+          "job": "migrate",
+          "files": [
+            "server/scripts/prepareTestDb.ts"
+          ]
+        },
+        "contentSummary": "1 SonarQube bug in 1 file",
+        "timestamp": "2026-12-22T15:37:57.553Z"
+      },
+      "createdAt": "2026-12-22T15:37:57.553Z",
+      "updatedAt": "2026-12-22T15:37:57.553Z",
+      "threadId": "b14",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift6-sonar-bugs/b15/1",
+      "fingerprint": "3cc3f540fac92552d45a12fb05e9168808347db20139dee8e191368947861bc5",
+      "sessionId": "landing-crew-shift6-sonar-bugs",
+      "sequence": 15,
+      "status": "queued",
+      "message": {
+        "id": "msg_658bad92-e78e-49f7-8440-da39d1535d34",
+        "taskId": "b15",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b15",
+          "job": "migrate",
+          "files": [
+            "server/subscriber/IssueSubscriber.ts"
+          ]
+        },
+        "contentSummary": "3 SonarQube bugs in 1 file",
+        "timestamp": "2026-12-22T15:37:57.616Z"
+      },
+      "createdAt": "2026-12-22T15:37:57.616Z",
+      "updatedAt": "2026-12-22T15:37:57.616Z",
+      "threadId": "b15",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift6-sonar-bugs/b16/1",
+      "fingerprint": "3a438d54fb5270a389349819eefda8caeef04fd0566302188f1017d7a523a22b",
+      "sessionId": "landing-crew-shift6-sonar-bugs",
+      "sequence": 16,
+      "status": "queued",
+      "message": {
+        "id": "msg_b160e588-9ed2-4d7e-b3f0-2d9123cf912a",
+        "taskId": "b16",
+        "from": {
+          "id": "scout",
+          "kind": "workflow_node",
+          "name": "scout"
+        },
+        "to": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b16",
+          "job": "migrate",
+          "files": [
+            "server/subscriber/MediaRequestSubscriber.ts"
+          ]
+        },
+        "contentSummary": "5 SonarQube bugs in 1 file",
+        "timestamp": "2026-12-22T15:37:57.748Z"
+      },
+      "createdAt": "2026-12-22T15:37:57.748Z",
+      "updatedAt": "2026-12-22T15:37:57.748Z",
+      "threadId": "b16",
+      "requiresAck": true,
+      "attempts": 0,
+      "evidenceRefs": []
+    },
+    {
+      "protocol": "omega-agent-mailbox-delivery/v0",
+      "id": "shift6-sonar-bugs/b01/2",
+      "fingerprint": "a5c438157512a54baa2b1fc6bd4843efb703999ac8cb9ca39525fe6f4f610aa2",
+      "sessionId": "landing-crew-shift6-sonar-bugs",
+      "sequence": 17,
+      "status": "acknowledged",
+      "message": {
+        "id": "msg_2bac50a3-af06-4010-8c6c-e5d9bb5ea614",
+        "taskId": "b01",
+        "from": {
+          "id": "migrator",
+          "kind": "subagent",
+          "name": "migrator"
+        },
+        "to": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "intent": "handoff",
+        "content": {
+          "batch": "b01",
+          "files": [
+            "server/api/rating/rottentomatoes.ts"
+          ],
+          "session": "sess_e9b15253372913f1"
+        },
+        "contentSummary": "1 file changed",
+        "timestamp": "2026-12-22T15:38:44.222Z"
+      },
+      "createdAt": "2026-12-22T15:38:44.222Z",
+      "updatedAt": "2026-12-22T15:38:44.383Z",
+      "parentDeliveryId": "shift6-sonar-bugs/b01/1",
+      "threadId": "b01",
+      "requiresAck": true,
+      "attempts": 1,
+      "claimedBy": {
+        "id": "verifier",
+        "kind": "workflow_node",
+        "name": "verifier"
+      },
+      "claimedAt": "2026-12-22T15:38:44.363Z",
+      "claimExpiresAt": "2026-12-22T15:43:44.363Z",
+      "acknowledgement": {
+        "status": "received",
+        "by": {
+          "id": "verifier",
+          "kind": "workflow_node",
+          "name": "verifier"
+        },
+        "at": "2026-12-22T15:38:44.383Z",
+        "evidenceRefs": [],
+        "artifactRefs": []
+      },
+      "evidenceRefs": [
+        "tirion:sess_e9b15253372913f1"
+      ]
+    }
+  ]
+}

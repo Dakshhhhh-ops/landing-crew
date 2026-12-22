@@ -1,0 +1,82 @@
+{
+  "unit": "TypeScript error",
+  "hits": [
+    {
+      "id": "server/datasource.ts TS2322 Type '\"sqlite\"' is not assignable to type '\"postgres\" | \"aurora-mysql\" | \"aurora-postgres\" | \"better-sqlite3\" | \"capacitor\" | \"cockroachdb\" | \"cordova\" | \"expo\" | \"mongodb\" | \"mysql\" | \"mariadb\" | \"nativescript\" | \"oracle\" | ... 4 more ... | \"mssql\"'.",
+      "file": "server/datasource.ts",
+      "line": 94,
+      "symbol": "TS2322",
+      "problem": "Type '\"sqlite\"' is not assignable to type '\"postgres\" | \"aurora-mysql\" | \"aurora-postgres\" | \"better-sqlite3\" | \"capacitor\" | \"cockroachdb\" | \"cordova\" | \"expo\" | \"mongodb\" | \"mysql\" | \"mariadb\" | \"nativescript\" | \"oracle\" | ... 4 more ... | \"mssql\"'. Also on line 105. Also on line 119."
+    },
+    {
+      "id": "server/entity/MediaRequest.ts TS2305 Module '\"typeorm\"' has no exported member 'RelationCount'.",
+      "file": "server/entity/MediaRequest.ts",
+      "line": 31,
+      "symbol": "TS2305",
+      "problem": "Module '\"typeorm\"' has no exported member 'RelationCount'."
+    },
+    {
+      "id": "server/entity/MediaRequest.ts TS2322 Type 'string[]' is not assignable to type 'FindOptionsRelations<Media>'.",
+      "file": "server/entity/MediaRequest.ts",
+      "line": 179,
+      "symbol": "TS2322",
+      "problem": "Type 'string[]' is not assignable to type 'FindOptionsRelations<Media>'."
+    },
+    {
+      "id": "server/entity/User.ts TS2305 Module '\"typeorm\"' has no exported member 'RelationCount'.",
+      "file": "server/entity/User.ts",
+      "line": 25,
+      "symbol": "TS2305",
+      "problem": "Module '\"typeorm\"' has no exported member 'RelationCount'."
+    },
+    {
+      "id": "server/lib/settings/migrations/0002_migrate_apitokens.ts TS2322 Type 'string[]' is not assignable to type 'FindOptionsSelect<User>'.",
+      "file": "server/lib/settings/migrations/0002_migrate_apitokens.ts",
+      "line": 18,
+      "symbol": "TS2322",
+      "problem": "Type 'string[]' is not assignable to type 'FindOptionsSelect<User>'."
+    },
+    {
+      "id": "server/routes/discover.ts TS2322 Type 'string[]' is not assignable to type 'FindOptionsSelect<User>'.",
+      "file": "server/routes/discover.ts",
+      "line": 952,
+      "symbol": "TS2322",
+      "problem": "Type 'string[]' is not assignable to type 'FindOptionsSelect<User>'."
+    },
+    {
+      "id": "server/routes/movie.ts TS2551 Property 'exist' does not exist on type 'Repository<Watchlist>'. Did you mean 'exists'?",
+      "file": "server/routes/movie.ts",
+      "line": 27,
+      "symbol": "TS2551",
+      "problem": "Property 'exist' does not exist on type 'Repository<Watchlist>'. Did you mean 'exists'?"
+    },
+    {
+      "id": "server/routes/settings/index.ts TS2322 Type 'string[]' is not assignable to type 'FindOptionsSelect<User>'.",
+      "file": "server/routes/settings/index.ts",
+      "line": 314,
+      "symbol": "TS2322",
+      "problem": "Type 'string[]' is not assignable to type 'FindOptionsSelect<User>'. Also on line 398. Also on line 462."
+    },
+    {
+      "id": "server/routes/tv.ts TS2551 Property 'exist' does not exist on type 'Repository<Watchlist>'. Did you mean 'exists'?",
+      "file": "server/routes/tv.ts",
+      "line": 35,
+      "symbol": "TS2551",
+      "problem": "Property 'exist' does not exist on type 'Repository<Watchlist>'. Did you mean 'exists'?"
+    },
+    {
+      "id": "server/routes/user/index.ts TS2322 Type 'string[]' is not assignable to type 'FindOptionsSelect<User>'.",
+      "file": "server/routes/user/index.ts",
+      "line": 767,
+      "symbol": "TS2322",
+      "problem": "Type 'string[]' is not assignable to type 'FindOptionsSelect<User>'. Also on line 801. Also on line 987."
+    },
+    {
+      "id": "server/utils/nestedTransaction.ts TS2367 This comparison appears to be unintentional because the types '\"postgres\" | \"aurora-mysql\" | \"aurora-postgres\" | \"better-sqlite3\" | \"capacitor\" | \"cockroachdb\" | \"cordova\" | \"expo\" | \"mongodb\" | \"mysql\" | \"mariadb\" | \"nativescript\" | \"oracle\" | ... 4 more ... | \"mssql\"' and '\"sqlite\"' have no overlap.",
+      "file": "server/utils/nestedTransaction.ts",
+      "line": 10,
+      "symbol": "TS2367",
+      "problem": "This comparison appears to be unintentional because the types '\"postgres\" | \"aurora-mysql\" | \"aurora-postgres\" | \"better-sqlite3\" | \"capacitor\" | \"cockroachdb\" | \"cordova\" | \"expo\" | \"mongodb\" | \"mysql\" | \"mariadb\" | \"nativescript\" | \"oracle\" | ... 4 more ... | \"mssql\"' and '\"sqlite\"' have no overlap."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{"ts":"2026-12-22T15:37:54.742Z","night":"shift6-sonar-bugs","event":"scout.planned","deprecatedUses":47,"batches":16}
+{"ts":"2026-12-22T15:37:55.609Z","night":"shift6-sonar-bugs","event":"sonar.measured","when":"before","ok":true}
+{"ts":"2026-12-22T15:37:56.577Z","night":"shift6-sonar-bugs","event":"night.started","repo":"C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr-up","head":"767c6ff8"}
+{"ts":"2026-12-22T15:37:56.679Z","night":"shift6-sonar-bugs","event":"handoff","from":"scout","to":"migrator","batch":"b01","text":"1 SonarQube bug in 1 file","id":"shift6-sonar-bugs/b01/1","evidence":[]}
+{"ts":"2026-12-22T15:37:56.724Z","night":"shift6-sonar-bugs","event":"handoff","from":"scout","to":"migrator","batch":"b02","text":"2 SonarQube bugs in 1 file","id":"shift6-sonar-bugs/b02/1","evidence":[]}
+{"ts":"2026-12-22T15:37:56.764Z","night":"shift6-sonar-bugs","event":"handoff","from":"scout","to":"migrator","batch":"b03","text":"1 SonarQube bug in 1 file","id":"shift6-sonar-bugs/b03/1","evidence":[]}
+{"ts":"2026-12-22T15:37:56.805Z","night":"shift6-sonar-bugs","event":"handoff","from":"scout","to":"migrator","batch":"b04","text":"6 SonarQube bugs in 1 file","id":"shift6-sonar-bugs/b04/1","evidence":[]}
+{"ts":"2026-12-22T15:37:56.972Z","night":"shift6-sonar-bugs","event":"handoff","from":"scout","to":"migrator","batch":"b05","text":"3 SonarQube bugs in 1 file","id":"shift6-sonar-bugs/b05/1","evidence":[]}
+{"ts":"2026-12-22T15:37:57.115Z","night":"shift6-sonar-bugs","event":"handoff","from":"scout","to":"migrator","batch":"b06","text":"13 SonarQube bugs in 1 file","id":"shift6-sonar-bugs/b06/1","evidence":[]}
+{"ts":"2026-12-22T15:37:57.181Z","night":"shift6-sonar-bugs","event":"handoff","from":"scout","to":"migrator","batch":"b07","text":"4 SonarQube bugs in 1 file","id":"shift6-sonar-bugs/b07/1","evidence":[]}
+{"ts":"2026-12-22T15:37:57.238Z","night":"shift6-sonar-bugs","event":"handoff","from":"scout","to":"migrator","batch":"b08","text":"1 SonarQube bug in 1 file","id":"shift6-sonar-bugs/b08/1","evidence":[]}
+{"ts":"2026-12-22T15:37:57.292Z","night":"shift6-sonar-bugs","event":"handoff","from":"scout","to":"migrator","batch":"b09","text":"2 SonarQube bugs in 1 file","id":"shift6-sonar-bugs/b09/1","evidence":[]}
+{"ts":"2026-12-22T15:37:57.338Z","night":"shift6-sonar-bugs","event":"handoff","from":"scout","to":"migrator","batch":"b10","text":"1 SonarQube bug in 1 file","id":"shift6-sonar-bugs/b10/1","evidence":[]}
+{"ts":"2026-12-22T15:37:57.399Z","night":"shift6-sonar-bugs","event":"handoff","from":"scout","to":"migrator","batch":"b11","text":"1 SonarQube bug in 1 file","id":"shift6-sonar-bugs/b11/1","evidence":[]}
+{"ts":"2026-12-22T15:37:57.467Z","night":"shift6-sonar-bugs","event":"handoff","from":"scout","to":"migrator","batch":"b12","text":"1 SonarQube bug in 1 file","id":"shift6-sonar-bugs/b12/1","evidence":[]}
+{"ts":"2026-12-22T15:37:57.523Z","night":"shift6-sonar-bugs","event":"handoff","from":"scout","to":"migrator","batch":"b13","text":"2 SonarQube bugs in 1 file","id":"shift6-sonar-bugs/b13/1","evidence":[]}
+{"ts":"2026-12-22T15:37:57.574Z","night":"shift6-sonar-bugs","event":"handoff","from":"scout","to":"migrator","batch":"b14","text":"1 SonarQube bug in 1 file","id":"shift6-sonar-bugs/b14/1","evidence":[]}
+{"ts":"2026-12-22T15:37:57.679Z","night":"shift6-sonar-bugs","event":"handoff","from":"scout","to":"migrator","batch":"b15","text":"3 SonarQube bugs in 1 file","id":"shift6-sonar-bugs/b15/1","evidence":[]}
+{"ts":"2026-12-22T15:37:57.796Z","night":"shift6-sonar-bugs","event":"handoff","from":"scout","to":"migrator","batch":"b16","text":"5 SonarQube bugs in 1 file","id":"shift6-sonar-bugs/b16/1","evidence":[]}
+{"ts":"2026-12-22T15:37:58.037Z","night":"shift6-sonar-bugs","event":"checkpoint","phase":"after_superstep","superstep":0,"next":["scout"]}
+{"ts":"2026-12-22T15:37:58.772Z","night":"shift6-sonar-bugs","event":"checkpoint","phase":"after_superstep","superstep":1,"next":["migrate_b01"]}
+{"ts":"2026-12-22T15:38:00.753Z","night":"shift6-sonar-bugs","event":"migrate.started","batch":"b01","files":["server/api/rating/rottentomatoes.ts"],"uses":1,"attempt":1,"model":"gemini-3.5-flash-lite","resume":null}
+{"ts":"2026-12-22T15:38:13.465Z","night":"shift6-sonar-bugs","event":"migrate.session","batch":"b01","session":"sess_e9b15253372913f1"}
+{"ts":"2026-12-22T15:38:44.208Z","night":"shift6-sonar-bugs","event":"migrate.done","batch":"b01","model":"gemini-3.5-flash-lite","exit":0,"classification":"success","session":"sess_e9b15253372913f1","changed":["server/api/rating/rottentomatoes.ts"]}
+{"ts":"2026-12-22T15:38:44.230Z","night":"shift6-sonar-bugs","event":"handoff","from":"migrator","to":"verifier","batch":"b01","text":"1 file changed","id":"shift6-sonar-bugs/b01/2","evidence":["tirion:sess_e9b15253372913f1"]}
+{"ts":"2026-12-22T15:38:44.305Z","night":"shift6-sonar-bugs","event":"checkpoint","phase":"after_superstep","superstep":2,"next":["verify_b01"]}
