@@ -10,7 +10,7 @@ import { receiptsPath } from '../crew/night.mjs';
 
 const fromRepo = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const NIGHTS = ['deprecations', 'compile-errors', 'behaviour', 'sonar-bugs'].map((n) => `runs/shift2-${n}`);
-const HOURS = 6 * 3_600_000;
+export const HOURS = 6 * 3_600_000;
 
 /** [figure, what the README says, what the runs say]. `read` gives the text of a file in this repo. */
 export function claims(read = fromRepo) {
@@ -63,7 +63,8 @@ const RECEIPT_RULES = [
   [({ r, j }) => r.metadata?.session === (j.sessionId ?? null), ({ r, j }) => `session ${r.metadata?.session} in the receipt, ${j.sessionId} in the journal`],
   [({ r, j }) => r.metadata?.status === j.landed?.status, ({ r, j }) => `status ${r.metadata?.status} in the receipt, ${j.landed?.status} in the journal`],
   [({ r, j }) => r.subject.ref === (j.landed?.sha ?? j.landed?.reverted), ({ r, j }) => `commit ${r.subject.ref} in the receipt, ${j.landed?.sha ?? j.landed?.reverted} in the journal`],
-  [({ r, repo }) => !r.subject.ref || inGit(repo, r.subject.ref), ({ r }) => `commit ${r.subject.ref} is not in git`],
+  // without the project's repository (a judge's check) git cannot be asked
+  [({ r, repo }) => !repo || !r.subject.ref || inGit(repo, r.subject.ref), ({ r }) => `commit ${r.subject.ref} is not in git`],
 ];
 
 function receiptProblems(id, j, receipts, repo) {

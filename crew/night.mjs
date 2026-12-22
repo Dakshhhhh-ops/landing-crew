@@ -55,6 +55,7 @@ import {
   ToolRegistry,
   createOmegaEvidenceProofReceipt,
   defineWorkflow,
+  redactSecretsInText,
   inputStep,
   outputStep,
   tool,
@@ -67,6 +68,7 @@ import { downgrades, guardReasons, onlyLoaded, proofVerdict, testsFailed } from 
 import { runLimited, runLimitedSync } from './limit.mjs';
 import { Mailbox } from './handoffs.mjs';
 import { alive, takeLock } from './lock.mjs';
+import { act, openAudit } from './permissions.mjs';
 import { waitForNetwork } from './network.mjs';
 import { classify, ledgerEntries, providerState, reserve, routesOf, settle } from './providers.mjs';
 import { nightCost } from './costs.mjs';
@@ -153,7 +155,8 @@ export const testEnv = (cfg, nodeOptions = process.env.NODE_OPTIONS ?? '') => cf
   ...(cfg.testPrivateDir ? { TEST_PRIVATE_DIR: cfg.testPrivateDir } : {}),
 } : {};
 // the target repo's own scripts never see our keys
-const withoutSecrets = () => Object.fromEntries(Object.entries(process.env).filter(([k]) => !/(_API_KEY|_TOKEN|_WEBHOOK_URL)$/.test(k)));
+const SECRET_ENV = /(_API_KEY|_TOKEN|_WEBHOOK_URL)$/;
+const withoutSecrets = () => Object.fromEntries(Object.entries(process.env).filter(([k]) => !SECRET_ENV.test(k)));
 // A hung test must not hang the night: seerr's whole suite takes minutes, so nothing honest needs this long.
 const COMMAND_LIMIT = 45 * 60_000;
 const PROOF_LIMIT = 10 * 60_000;
@@ -222,11 +225,16 @@ const writeJsonAtomic = (path, value) => {
 };
 const readJson = (path, fallback) => (existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : fallback);
 
-function log(cfg, event, data = {}) {
+// The one place the night writes its lines: log.jsonl, and stdout, which the shift copies into its text log.
+// A key in a tool's output or a model's answer is masked here, both Omega's known shapes and the night's own keys.
+export function log(cfg, event, data = {}) {
   const line = { ts: new Date().toISOString(), night: cfg.night, event, ...data };
-  appendFileSync(join(cfg.runDir, 'log.jsonl'), `${JSON.stringify(line)}\n`);
-  if (event === 'handoff') console.log(`${line.ts} handoff ${data.from} -> ${data.to} ${data.batch}: ${data.text}`);
-  else console.log(`${line.ts} ${event} ${Object.entries(data).map(([k, v]) => `${k}=${typeof v === 'string' ? v : JSON.stringify(v)}`).join(' ')}`);
+  const text = event === 'handoff'
+    ? `${line.ts} handoff ${data.from} -> ${data.to} ${data.batch}: ${data.text}`
+    : `${line.ts} ${event} ${Object.entries(data).map(([k, v]) => `${k}=${typeof v === 'string' ? v : JSON.stringify(v)}`).join(' ')}`;
+  const values = Object.entries(process.env).filter(([k]) => SECRET_ENV.test(k)).map(([, v]) => v);
+  appendFileSync(join(cfg.runDir, 'log.jsonl'), `${redactSecretsInText(JSON.stringify(line), { values })}\n`);
+  console.log(redactSecretsInText(text, { values }));
 }
 
 const journalPath = (cfg, id) => join(cfg.runDir, 'batches', `${id}.json`);
@@ -859,10 +867,10 @@ async function check(cfg, batchId, deliveryId, { repairing }) {
 }
 
 // ---------- Lander: commit a verified batch, or refuse it and roll back ----------
-export function lander(cfg, batchId, work, d) {
+export async function lander(cfg, batchId, work, d) {
   const j = readJournal(cfg, batchId);
   if (work.repair) return landRepair(cfg, batchId, j, d);
-  const landed = land(cfg, batchId, j, d);
+  const landed = await land(cfg, batchId, j, d);
   const { session } = work;
   if (landed.status === 'committed') return { to: 'gate', text: `commit ${landed.sha.slice(0, 8)}`, sha: landed.sha, session };
   return { to: 'herald', text: `${landed.status}, nothing committed: ${landed.reasons.join('; ')}`, status: landed.status, reasons: landed.reasons, session };
@@ -880,25 +888,28 @@ function notAsChecked(cfg, j) {
   return { differs };
 }
 const headSha = (cfg) => git(cfg, 'rev-parse HEAD').out.trim();
+const branchOf = (cfg) => git(cfg, 'branch --show-current').out.trim() || 'HEAD';
 
-function commitChange(cfg, batchId, d, lines) {
+async function commitChange(cfg, batchId, d, lines) {
   if (alreadyCommitted(cfg, d)) {
     const [sha, parent, subject] = git(cfg, 'log -1 --format=%H%n%P%n%s').out.split('\n');
     log(cfg, 'land.reconciled', { batch: batchId, found: `commit ${sha.slice(0, 8)} on ${parent.slice(0, 8)} was already made: ${subject}`, sha });
     return sha;
   }
-  // all inside the batch's scope, or it would not be verified; a file that a check left behind is not part of it
-  must(cfg, `add -- ${(readJournal(cfg, batchId).checked?.result.files ?? changedFiles(cfg)).map((f) => `"${f}"`).join(' ')}`);
-  const msgFile = join(cfg.runDir, 'batches', `${batchId}.msg`);
-  writeFileSync(msgFile, [...lines, `Landing-Crew-Batch: ${cfg.night}/${batchId}`, handoffMark(d)].join('\n'));
-  const c = git(cfg, `commit -q -F "${msgFile}"`);
-  if (c.code !== 0) throw new Error(`commit failed for ${batchId}: ${c.all}`);
-  return headSha(cfg);
+  return act(cfg, 'lander', 'commit', { batch: batchId, branch: branchOf(cfg) }, () => {
+    // all inside the batch's scope, or it would not be verified; a file that a check left behind is not part of it
+    must(cfg, `add -- ${(readJournal(cfg, batchId).checked?.result.files ?? changedFiles(cfg)).map((f) => `"${f}"`).join(' ')}`);
+    const msgFile = join(cfg.runDir, 'batches', `${batchId}.msg`);
+    writeFileSync(msgFile, [...lines, `Landing-Crew-Batch: ${cfg.night}/${batchId}`, handoffMark(d)].join('\n'));
+    const c = git(cfg, `commit -q -F "${msgFile}"`);
+    if (c.code !== 0) throw new Error(`commit failed for ${batchId}: ${c.all}`);
+    return headSha(cfg);
+  });
 }
 
-function landRepair(cfg, batchId, j, d) {
+async function landRepair(cfg, batchId, j, d) {
   const round = (j.gateHistory ?? []).length;
-  j.landed.sha = commitChange(cfg, batchId, d, [`refactor(${cfg.pkg}): fix scan findings in ${batchId}, round ${round}`, '', `Tirion-Session: ${j.sessionId ?? 'unknown'}`]);
+  j.landed.sha = await commitChange(cfg, batchId, d, [`refactor(${cfg.pkg}): fix scan findings in ${batchId}, round ${round}`, '', `Tirion-Session: ${j.sessionId ?? 'unknown'}`]);
   j.verified = j.checked.result;
   Object.assign(j.landed, { differs: undefined }, notAsChecked(cfg, j));
   saveJournal(cfg, j);
@@ -906,13 +917,13 @@ function landRepair(cfg, batchId, j, d) {
   return { to: 'gate', text: `repair commit ${j.landed.sha.slice(0, 8)}`, sha: j.landed.sha, session: j.sessionId };
 }
 
-function land(cfg, batchId, j, d) {
+async function land(cfg, batchId, j, d) {
   if (j.landed) { log(cfg, 'land.skip', { batch: batchId }); return j.landed; }
   const batch = batchOf(cfg, batchId);
   if (j.verified?.ok && !j.migrated?.stop) {
     if (!alreadyCommitted(cfg, d)) j.baseSha = headSha(cfg); // what a failed gate goes back to
     saveJournal(cfg, j);
-    const sha = commitChange(cfg, batchId, d, [
+    const sha = await commitChange(cfg, batchId, d, [
       cfg.scoutCmd ? `${scout(cfg).subject ?? `fix(${cfg.pkg}): repair`} ${batch.hits.length} ${scout(cfg).unit ?? 'upgrade break'}s (${batchId})` : `refactor(${cfg.pkg}): migrate ${batch.hits.length} deprecated uses (${batchId})`,
       '',
       ...batch.hits.map((h) => `- ${h.file}:${h.line} ${h.symbol}`.slice(0, 100)), // commitlint's usual line limit
@@ -985,8 +996,8 @@ export async function gate(cfg, batchId, work, d) {
   const sonar = { ...j.scan.sonar, rounds };
   if (!sonar.conditions.some((c) => c.status === 'ERROR')) return save(sonar, `landed, but SonarQube says: ${sonar.reason}, ${sonar.issues.length} issues`);
   if (j.landed.status === 'committed') {
-    revertBatch(cfg, j, d, sonar.reason);
-    const push = await pushBranch(cfg, branch);
+    await revertBatch(cfg, j, d, sonar.reason, branch);
+    const push = await pushBranch(cfg, branch, batchId);
     if (push.code !== 0) throw new Error(`push of the revert failed for ${batchId}: ${tail(push)}`);
     j.landed = { status: 'refused', reasons: [`SonarQube ${sonar.reason}`], reverted: j.landed.sha }; // the receipt names the commit the gate judged
     saveJournal(cfg, j);
@@ -996,8 +1007,8 @@ export async function gate(cfg, batchId, work, d) {
 }
 
 // The whole batch comes out in one commit, so a kill cannot leave half a revert. Its handoff mark lets a resumed gate find it,
-// and a commit that is not the batch's own is never reverted.
-function revertBatch(cfg, j, d, reason) {
+// and a commit that is not the batch's own is never reverted. The Gate decides; the revert is the Lander's to make.
+async function revertBatch(cfg, j, d, reason, branch) {
   if (alreadyCommitted(cfg, d)) {
     log(cfg, 'gate.reconciled', { batch: j.id, found: `revert ${headSha(cfg).slice(0, 8)} was already committed` });
     return;
@@ -1007,26 +1018,30 @@ function revertBatch(cfg, j, d, reason) {
   if (others.length) {
     throw new Error(`${j.id} failed SonarQube but was not reverted: after its base ${j.baseSha.slice(0, 8)} come commits that are not its own: ${others.map((s) => s.slice(0, 8)).join(', ')}. Look at git log ${j.baseSha.slice(0, 8)}..HEAD and take the batch out by hand.`);
   }
-  const undo = git(cfg, `revert --no-commit ${j.baseSha}..HEAD`);
-  if (undo.code !== 0) throw new Error(`could not revert ${j.id}: ${tail(undo)}`);
-  const msgFile = join(cfg.runDir, 'batches', `${j.id}.revert.msg`);
-  writeFileSync(msgFile, [`revert(${cfg.pkg}): take ${j.id} out again`, '', `SonarQube ${reason}`, '', `Landing-Crew-Revert: ${cfg.night}/${j.id}`, handoffMark(d)].join('\n'));
-  const c = git(cfg, `commit -q -F "${msgFile}"`);
-  if (c.code !== 0) throw new Error(`could not commit the revert of ${j.id}: ${tail(c)}`);
+  await act(cfg, 'lander', 'revert', { batch: j.id, branch }, () => {
+    const undo = git(cfg, `revert --no-commit ${j.baseSha}..HEAD`);
+    if (undo.code !== 0) throw new Error(`could not revert ${j.id}: ${tail(undo)}`);
+    const msgFile = join(cfg.runDir, 'batches', `${j.id}.revert.msg`);
+    writeFileSync(msgFile, [`revert(${cfg.pkg}): take ${j.id} out again`, '', `SonarQube ${reason}`, '', `Landing-Crew-Revert: ${cfg.night}/${j.id}`, handoffMark(d)].join('\n'));
+    const c = git(cfg, `commit -q -F "${msgFile}"`);
+    if (c.code !== 0) throw new Error(`could not commit the revert of ${j.id}: ${tail(c)}`);
+  });
 }
 
 // git push, again once the internet is back if that was the reason
-async function pushBranch(cfg, branch) {
-  for (;;) {
-    const push = git(cfg, `push -q ${cfg.gate.remote} HEAD:refs/heads/${branch}`);
-    if (push.code === 0 || !await waitForNetwork((event, data) => log(cfg, event, data))) return push;
-  }
+function pushBranch(cfg, branch, batchId) {
+  return act(cfg, 'gate', 'push', { batch: batchId, branch }, async () => {
+    for (;;) {
+      const push = git(cfg, `push -q ${cfg.gate.remote} HEAD:refs/heads/${branch}`);
+      if (push.code === 0 || !await waitForNetwork((event, data) => log(cfg, event, data))) return push;
+    }
+  });
 }
 
 async function scanBatch(cfg, batchId, j, branch, round) {
-  const push = await pushBranch(cfg, branch);
+  const push = await pushBranch(cfg, branch, batchId);
   if (push.code !== 0) throw new Error(`push failed for ${batchId}: ${tail(push)}`);
-  const pullRequest = pullRequestOf(cfg, branch);
+  const pullRequest = await pullRequestOf(cfg, branch, batchId);
   const external = join(cfg.runDir, 'batches', `${batchId}.sonar.json`);
   // only what this batch wrote: uses that were already in its files belong to other batches
   const left = readJson(join(cfg.runDir, 'batches', `${batchId}.scout.json`));
@@ -1042,7 +1057,7 @@ async function scanBatch(cfg, batchId, j, branch, round) {
 }
 
 // The night's one PR, always inside --pr-repo. Opened after the first push, found again on later batches.
-function pullRequestOf(cfg, branch) {
+async function pullRequestOf(cfg, branch, batchId) {
   if (cfg.gate.pr) return cfg.gate.pr;
   const [exe, ...pre] = (process.env.GH_EXE ?? 'gh').split('|');
   const gh = (args) => { const r = spawnSync(exe, [...pre, ...args], { cwd: cfg.repo, encoding: 'utf8' }); return { ...r, all: `${r.stdout ?? ''}${r.stderr ?? ''}` }; };
@@ -1053,7 +1068,7 @@ function pullRequestOf(cfg, branch) {
   if (found && cfg.pullRequestSeen !== found) log(cfg, 'gate.pull-request', { number: found, repo: prRepo, found: `already open for ${branch}` });
   cfg.pullRequestSeen = found;
   if (found) return found;
-  const made = gh(['pr', 'create', '--repo', prRepo, '--base', prBase, '--head', branch, '--title', `Landing Crew ${cfg.night}: ${cfg.pkg} migration`, '--body', `Opened by Landing Crew. One commit per verified batch; the morning report is in runs/${cfg.night}. Needs human review before merging.`]);
+  const made = await act(cfg, 'gate', 'open', { batch: batchId, branch, resource: 'pull-request' }, () => gh(['pr', 'create', '--repo', prRepo, '--base', prBase, '--head', branch, '--title', `Landing Crew ${cfg.night}: ${cfg.pkg} migration`, '--body', `Opened by Landing Crew. One commit per verified batch; the morning report is in runs/${cfg.night}. Needs human review before merging.`]));
   const number = Number(/\/pull\/(\d+)/.exec(made.stdout ?? '')?.[1]) || find();
   if (!number) throw new Error(`could not open the pull request: ${tail(made)}`);
   log(cfg, 'gate.pull-request', { number, repo: prRepo });
@@ -1409,6 +1424,8 @@ const deferredBatches = (cfg) => scout(cfg).batches.map((b) => readJournal(cfg, 
 
 export async function runNight(cfg) {
   mkdirSync(join(cfg.runDir, 'batches'), { recursive: true });
+  cfg.audit ??= openAudit(cfg.runDir, cfg.night);
+  if (cfg.audit.freed) log(cfg, 'audit.lock-freed', { ...cfg.audit.freed, reason: 'its writer was killed during a write; the log goes on' });
   const workflow = nightWorkflow(cfg);
   const runner = createRunner(cfg);
   const saved = readJson(join(cfg.runDir, 'checkpoint.json'), null);
