@@ -2,9 +2,45 @@
 
 Every case where SonarQube rejected real work, with how it ended. No fault was planted in any of them. The gate is SonarQube's own and was never changed.
 
-## Rejections that ended in a pass
+## Inside a night, with nobody at the keyboard
 
-All of these happened on this repository, while building the crew. A person started each repair session. None happened inside a night.
+[Shift 8](../runs/shift8/README.md), 22 December 2026, on seerr [pull request 10](https://github.com/Dakshhhhh-ops/seerr/pull/10). SonarQube rejected 8 batches, all because tests ran too little of the new code. The crew sent each one back to the Tirion session that had written it. Three passed after that. Five were taken out again. Times and sessions are in [the log](../runs/shift8-sonar-bugs/log.jsonl).
+
+### Batch b03: 52.9%, then 94.4%
+
+| Step | Time (UTC, 22 Dec) | Proof |
+|---|---|---|
+| SonarQube fails the PR: 52.9% of the new code is covered, 80% is needed | 16:56:47 | [check on `6ac6bf7`](https://github.com/Dakshhhhh-ops/seerr/runs/157849126057) |
+| The same Tirion session gets the finding | 16:56:53 | session `sess_b11c6f2f3a4c08af` |
+| Its first test has a type error. Our Verifier refuses it and sends it back | 16:57:53 | `verify.fail` in the log |
+| The second test compiles and passes, and is committed | 16:59:19 | [`a5779c9`](https://github.com/Dakshhhhh-ops/seerr/commit/a5779c9b58bbe6c487580ee60c98070bda88d591) |
+| SonarQube passes the PR at 94.4% | 17:01:13 | [check on `a5779c9`](https://github.com/Dakshhhhh-ops/seerr/runs/157852644504) |
+
+### Batch b05: 58.6%, 78.0%, then 87.7%
+
+| Step | Time (UTC, 22 Dec) | Proof |
+|---|---|---|
+| SonarQube fails the PR at 58.6% | 17:23:44 | [check on `fe16be2`](https://github.com/Dakshhhhh-ops/seerr/runs/157870446187) |
+| The same Tirion session, `sess_e026ae29dcf85b25`, adds a test | 17:26:53 | [`ab5e50b`](https://github.com/Dakshhhhh-ops/seerr/commit/ab5e50b05a867198387acb4eccb6e8e86716bd2b) |
+| SonarQube fails it again, at 78.0% | 17:28:54 | [check on `ab5e50b`](https://github.com/Dakshhhhh-ops/seerr/runs/157874419960) |
+| The same session adds to the test | 17:32:07 | [`7c2af24`](https://github.com/Dakshhhhh-ops/seerr/commit/7c2af245b052d215f974fef5f075c781ba7458a6) |
+| SonarQube passes the PR at 87.7% | 17:34:07 | [check on `7c2af24`](https://github.com/Dakshhhhh-ops/seerr/runs/157878477689) |
+
+Weak point: one of these tests asserts nothing. SonarQube lists it as an open issue (S2699) and passed the PR anyway.
+
+### Batch b13: 77.8%, then 83.5%
+
+| Step | Time (UTC, 22 Dec) | Proof |
+|---|---|---|
+| SonarQube fails the PR at 77.8% | 19:01:38 | [check on `795d506`](https://github.com/Dakshhhhh-ops/seerr/runs/157944802855) |
+| The same Tirion session, `sess_0dbcca9d51acbbb8`, adds a test | 19:08:31 | [`cb38c81`](https://github.com/Dakshhhhh-ops/seerr/commit/cb38c8101113816f2a7ecfc2842f0de16c12e287) |
+| SonarQube passes the PR at 83.5% | 19:11:29 | [check on `cb38c81`](https://github.com/Dakshhhhh-ops/seerr/runs/157952310072) |
+
+Weak point: the new test checks only the status code of the answer.
+
+## While building the crew, started by a person
+
+All of these happened on this repository. A person started each repair session.
 
 ### PR #1: Reliability D, Security B
 
@@ -55,9 +91,9 @@ This was an interactive session, stopped by hand, and its record says so. Its te
 | The fix: git is started through `GIT_EXE`, as elsewhere in the crew | 23:03 | [`dd1416a`](https://github.com/Dakshhhhh-ops/landing-crew/commit/dd1416a) |
 | SonarQube passes the PR | 23:05:13 | [check on `76c3598`](https://github.com/Dakshhhhh-ops/landing-crew/runs/157190115889) |
 
-## Rejections inside a night
+## Rejected inside a night and taken out again
 
-None has ended in a pass yet. Each of these batches was taken out again, so rejected code never stayed on the branch.
+None of these batches passed, so none stayed on the branch.
 
 | Night | Batch | New-code coverage (80% needed) | Repairs | End |
 |---|---|---|---|---|
@@ -68,9 +104,17 @@ None has ended in a pass yet. Each of these batches was taken out again, so reje
 | [sonar-judge2](../runs/sonar-judge2/log.jsonl) | b04 | 4.5% | 1, refused by the Verifier | taken out |
 | [sonar-judge2](../runs/sonar-judge2/log.jsonl) | b05 | 4.5%, 4.5%, then 37.5% | 2, in the same Tirion session | taken out |
 | [sonar-judge2](../runs/sonar-judge2/log.jsonl) | b06 | 4.8% | 1, refused by the Verifier | taken out |
+| [sonar-judge5](../runs/sonar-judge5/log.jsonl) | b01 | 26.0%, 37.3%, then 38.8% | 2, in the same Tirion session | taken out |
+| [shift 8](../runs/shift8-sonar-bugs/log.jsonl) | b01 | 63.6% | 2, both refused by the Verifier | taken out |
+| [shift 8](../runs/shift8-sonar-bugs/log.jsonl) | b04 | 56.3%, then 61.5% | 3, two of them refused by the Verifier | taken out |
+| [shift 8](../runs/shift8-sonar-bugs/log.jsonl) | b07 | 70.4% | 2, both refused by the Verifier | taken out |
+| [shift 8](../runs/shift8-sonar-bugs/log.jsonl) | b12 | 77.0% | 2, both refused by the Verifier | taken out |
+| [shift 8](../runs/shift8-sonar-bugs/log.jsonl) | b15 | 68.8% | 2, both refused by the Verifier | taken out |
 
 The handoffs between the roles are in each log as `handoff` events, `gate` to `migrator` and back.
 
 ## Rejections fixed without Tirion
 
 PR #15 was merged before its scan had finished. The scan then failed on two findings (S8707 and S8786) and the gate on `main` turned red. [PR #16](https://github.com/Dakshhhhh-ops/landing-crew/pull/16) fixed them by hand and `main` passed again. Since then we wait for the scan before merging.
+
+PR #40 published the logs of shifts 4 to 8. SonarQube [failed it](https://github.com/Dakshhhhh-ops/landing-crew/runs/158042572087): the log of a failing test held the password hash of seerr's own test user (S8215). We took the hash out by hand and [the next scan passed](https://github.com/Dakshhhhh-ops/landing-crew/runs/158043852869).
