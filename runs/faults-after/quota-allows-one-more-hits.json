@@ -1,0 +1,21 @@
+{
+  "unit": "behaviour change",
+  "hits": [
+    {
+      "id": "user-quota-used-up",
+      "file": "server/entity/User.ts",
+      "line": 373,
+      "symbol": "user-quota-used-up",
+      "group": "body.movie.restricted:boolean>boolean",
+      "behaviour": {
+        "id": "user-quota-used-up",
+        "kind": "silent",
+        "seerrSource": "server/entity/User.ts:373",
+        "old": "result.body.movie.restricted = true",
+        "new": "result.body.movie.restricted = false"
+      },
+      "problem": "GET /user/2/quota changed. Before the upgrade: result.body.movie.restricted = true. Now: result.body.movie.restricted = false. Make it behave as before."
+    }
+  ],
+  "needsHuman": []
+}

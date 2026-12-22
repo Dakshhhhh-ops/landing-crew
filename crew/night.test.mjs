@@ -8,8 +8,10 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { FileOmegaProofReceiptStore } from '@future-agi/omega-core';
 import { FileSubagentSessionStore } from '@future-agi/omega-core/subagents';
-import { prompt, sh } from './night.mjs';
+import { receiptMismatches } from '../evaluation/check-claims.mjs';
+import { prompt, receiptsPath, sh, shAsync } from './night.mjs';
 import { SPEND_CAP_USD, classify, reservationUsd, routesOf } from './providers.mjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
@@ -90,6 +92,7 @@ test('plug: a night killed mid-batch resumes without redoing or re-committing fi
   assert.match(commits, /Tirion-Session: sess_fakeb02/);
   assert.match(readFileSync(join(runs, 'night0', 'morning-report.md'), 'utf8'), /2 of 2 batches landed/);
   assert.match(report, /\| Planned deprecated uses \| 3 \| 0 \|/);
+  assert.match(report, /^## Not checked\n(Routes the changed files|Every route the changed files|The impact map could not be made)/m);
   assert.match(report, /^# NOT READY: .*SonarQube gate did not run/, 'a night without SonarQube is never called ready');
   assert.equal(g(['status', '--porcelain']).stdout.trim(), '', 'working tree is clean');
 });
@@ -331,9 +334,52 @@ test('a source-only batch runs the tests that import it, says so when none do, a
 
   n.g(['reset', '-q', '--hard', 'HEAD~2']);
   const bad = n.run({ night: 'night1', more, env: { TEST_LOG, RELATED_EXIT: '1', FULL_EXIT: '1' } });
-  assert.deepEqual(n.journal('b01', 'night1').landed, { status: 'refused', reasons: ['tests failed (exit 1): src/app.test.ts'] });
+  assert.equal(n.journal('b01', 'night1').landed.status, 'refused');
+  assert.match(n.journal('b01', 'night1').landed.reasons.join(), /^tests failed \(exit 1\): src\/app\.test\.ts; src\/app\.test\.ts already failed before this change, at [0-9a-f]{8}$/);
   assert.equal(bad.status, 1, 'a failing full suite is not a clean night');
   assert.equal(n.log('night1').at(-1).status, 'full test suite failed');
+});
+
+test('related tests that fail run once more; failing twice, they run once on the code from before the batch, beside the untouched change', () => {
+  const night = (runs) => {
+    const n = setup({ 'app.test.ts': "import './app';\n" });
+    const runner = join(n.dir, 'runner.mjs');
+    // RUNS: the exit code of each test run in turn, or 'seerr': a failure in the summary with exit code 0, like seerr's runner;
+    // every run records where it ran and Tirion's app.ts at that moment
+    writeFileSync(runner, "import { appendFileSync, existsSync, readFileSync } from 'node:fs';\nconst done = existsSync(process.env.TEST_LOG) ? readFileSync(process.env.TEST_LOG, 'utf8').trim().split('\\n').length : 0;\nappendFileSync(process.env.TEST_LOG, JSON.stringify({ files: process.argv.slice(2), before: process.cwd().endsWith('.landing-crew-before'), app: readFileSync(process.env.APP, 'utf8') }) + '\\n');\nconst code = JSON.parse(process.env.RUNS)[done] ?? 0;\nif (code === 'seerr') { console.log('# fail 1'); process.exit(0); }\nif (code) console.log('boom ' + done);\nprocess.exit(code);\n");
+    const TEST_LOG = join(n.dir, 'tests.jsonl');
+    const r = n.run({ more: ['--test', `"${process.execPath}" "${runner}"`], env: { TEST_LOG, APP: join(n.repo, 'src', 'app.ts'), RUNS: JSON.stringify(runs) } });
+    assert.equal(r.status, 0, r.all);
+    assert.equal(n.journal('b01').landed.status, 'committed');
+    assert.ok(n.clean());
+    return { ...n, runs: lines(TEST_LOG) };
+  };
+  const migrated = (app) => app.includes('exists();') && !/\bexist\(/.test(app);
+
+  const flaky = night([1, 0]);
+  assert.deepEqual(flaky.journal('b01').verified.tests, { files: ['src/app.test.ts'], exit: 0, unstable: true, firstFailure: 'exit 1: boom 0' });
+  assert.ok(flaky.log().some((l) => l.event === 'verify.unstable-tests' && l.batch === 'b01' && l.files.join() === 'src/app.test.ts'));
+  assert.deepEqual(flaky.runs.map((x) => x.before), [false, false, false], 'one extra run, then the full suite');
+  assert.ok(flaky.journal('b01').repairReasons === undefined);
+
+  const broken = night([1, 1, 0]);
+  assert.deepEqual(broken.journal('b01').repairReasons[0], ['tests failed (exit 1): src/app.test.ts\nboom 1']);
+  const old = broken.runs[2];
+  assert.deepEqual([old.before, old.files], [true, ['src/app.test.ts']]);
+  assert.ok(migrated(old.app), "Tirion's change stays in the working tree while the old code is tested");
+
+  const already = night([1, 1, 1]);
+  assert.match(already.journal('b01').repairReasons[0].join(), /^tests failed \(exit 1\): src\/app\.test\.ts; src\/app\.test\.ts already failed before this change, at [0-9a-f]{8}\nboom 1$/);
+  assert.equal(already.runs.filter((x) => x.before).length, 1);
+
+  // seerr's runner ends with exit code 0 even when a test failed: its summary decides
+  const seerrFlaky = night(['seerr', 0]);
+  assert.deepEqual(seerrFlaky.journal('b01').verified.tests, { files: ['src/app.test.ts'], exit: 0, unstable: true, firstFailure: 'exit 0: # fail 1' });
+  assert.ok(seerrFlaky.log().some((l) => l.event === 'verify.unstable-tests' && l.batch === 'b01'));
+
+  const seerrAlready = night(['seerr', 'seerr', 'seerr']);
+  assert.match(seerrAlready.journal('b01').repairReasons[0].join(), /^tests failed \(exit 0\): src\/app\.test\.ts; src\/app\.test\.ts already failed before this change, at [0-9a-f]{8}\n# fail 1$/);
+  assert.deepEqual(seerrAlready.runs.slice(0, 3).map((x) => x.before), [false, false, true]);
 });
 
 test('a rejected change goes back to the same Tirion session, then lands; a hopeless one is refused after two repairs', () => {
@@ -359,8 +405,14 @@ for (const [how, extra, repairs] of [
   ['', {}, 1],
   [', which commits by itself,', { FAKE_TIRION_STAGES: 'commit' }, 1],
   [', whose first repair the Verifier refuses,', { FAKE_TIRION_BAD_GATE_REPAIR: 'b01' }, 2],
+  [', whose repair passes its tests only when run again,', { UNSTABLE_IN_REPAIR: '1' }, 1],
+  [', which reads the rule and issue through SonarQube\'s MCP server,', { FAKE_TIRION_MCP: 'show_rule,show_rule,search_sonar_issues_in_projects' }, 1],
 ]) test(`SonarQube findings go back to Tirion${how} and are scanned again; a batch that still fails is reverted`, async () => {
-  const n = setup();
+  const n = setup(extra.UNSTABLE_IN_REPAIR ? { 'app.test.ts': "import './app';\n" } : {});
+  // b01's related tests: the first check passes, the repair's first run fails and its second passes
+  const runner = join(n.dir, 'runner.mjs');
+  writeFileSync(runner, "import { appendFileSync, existsSync, readFileSync } from 'node:fs';\nconst related = process.argv.length > 2;\nconst done = existsSync(process.env.TEST_LOG) ? readFileSync(process.env.TEST_LOG, 'utf8').trim().split('\\n').length : 0;\nif (related) appendFileSync(process.env.TEST_LOG, 'run\\n');\nprocess.exit(related && done === 1 ? 1 : 0);\n");
+  const tests = extra.UNSTABLE_IN_REPAIR ? ['--test', `"${process.execPath}" "${runner}"`] : [];
   const remote = join(n.dir, 'remote.git');
   n.g(['init', '-q', '--bare', remote]);
   n.g(['remote', 'add', 'fork', remote]);
@@ -386,8 +438,8 @@ writeFileSync(d + '/report-task.txt', 'ceTaskId=T\\n');`);
     res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(body));
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
-  const env = { ...n.env, SONAR_TOKEN: 'secret-token', SONAR_PROJECT_KEY: 'k', SONAR_ORGANIZATION: 'o', SONAR_HOST_URL: `http://127.0.0.1:${server.address().port}`, SONAR_SCANNER_CMD: `"${process.execPath}" "${scanner}"`, ...extra };
-  const child = spawn(process.execPath, n.argsFor({ more: ['--pr-repo', 'me/fork', '--pr', '7', '--push-remote', 'fork'] }), { env });
+  const env = { ...n.env, TEST_LOG: join(n.dir, 'tests.txt'), SONAR_TOKEN: 'secret-token', SONAR_PROJECT_KEY: 'k', SONAR_ORGANIZATION: 'o', SONAR_HOST_URL: `http://127.0.0.1:${server.address().port}`, SONAR_SCANNER_CMD: `"${process.execPath}" "${scanner}"`, ...extra };
+  const child = spawn(process.execPath, n.argsFor({ more: ['--pr-repo', 'me/fork', '--pr', '7', '--push-remote', 'fork', ...tests] }), { env });
   let out = '';
   for (const s of [child.stdout, child.stderr]) s.on('data', (d) => { out += d; });
   const code = await new Promise((r) => child.on('close', r));
@@ -408,6 +460,17 @@ writeFileSync(d + '/report-task.txt', 'ceTaskId=T\\n');`);
   assert.ok(n.clean());
   assert.doesNotMatch(n.g(['log', '--format=%s']).stdout, /^mine$/m, "Tirion's own commit was taken apart");
   assert.doesNotMatch(out, /secret-token/);
+  // the fake session calls only the MCP tools its prompt names; the night reads them back from the session export
+  const used = extra.FAKE_TIRION_MCP ? [{ tool: 'show_rule', count: 2 }, { tool: 'search_sonar_issues_in_projects', count: 1 }] : [];
+  // one gate repair in every case: a later repair the Verifier asks for is not the Gate's
+  assert.deepEqual(b01.gateRepairs.map((r) => r.sonarMcp.calls), [used]);
+  const gateLine = readFileSync(join(n.runs, 'night0', 'morning-report.md'), 'utf8').split('\n').find((l) => l.startsWith('- b01: passed'));
+  assert.ok(gateLine.endsWith(used.length ? "; repair 1: Tirion read the rule and issue through SonarQube's MCP server: show_rule x2, search_sonar_issues_in_projects x1"
+    : "did not use SonarQube's MCP server (`none in the session export`)"), gateLine);
+  if (extra.UNSTABLE_IN_REPAIR) {
+    assert.deepEqual(b01.unstableRepairs.map((u) => u.files), [['src/app.test.ts']]);
+    assert.match(readFileSync(join(n.runs, 'night0', 'morning-report.md'), 'utf8'), /- \[ \] b01: `src\/app\.test\.ts` failed once and passed when run again/);
+  }
 });
 
 test('a SonarQube scan that never finishes stops the night, and the next start scans again and lands', async () => {
@@ -538,12 +601,76 @@ test('a changed line that no test runs is sent back for a test; the new test fil
   assert.ok(never.clean());
 });
 
-test('a command that hangs is stopped, with the reason in its output', () => {
+test('a landed and a refused batch get one Omega proof receipt each, also when the night is killed right after saving one', async () => {
+  const n = setup();
+  // b02 (src/other.ts) never compiles once Tirion has changed it, so it is refused after two repairs
+  const tsc = join(n.dir, 'tsc.mjs');
+  writeFileSync(tsc, "import { readFileSync } from 'node:fs';\nif (readFileSync('src/other.ts', 'utf8').includes('exists')) { console.log('src/other.ts(2,1): error TS2322: refused on purpose'); process.exit(1); }\n");
+  const plan = ['after-receipt lc-night0-b01', 'after-receipt lc-night0-b02'];
+  const killed = join(n.dir, 'killed.txt');
+  const env = { ...n.env, KILL_AT: JSON.stringify(plan), KILL_LOG: killed };
+  const start = () => spawnSync(process.execPath, ['--import', pathToFileURL(join(here, 'test-fixture', 'kill-at.mjs')).href, ...n.argsFor({ tscCmd: `"${process.execPath}" "${tsc}"` })], { env, encoding: 'utf8' });
+  let r = start();
+  for (let starts = 1; r.status !== 0 && starts < 5; starts += 1) r = start();
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.deepEqual(readFileSync(killed, 'utf8').trim().split('\n'), plan, 'killed once after each save');
+
+  const runDir = join(n.runs, 'night0');
+  const records = await new FileOmegaProofReceiptStore(receiptsPath(runDir)).list();
+  assert.deepEqual(records.map((x) => x.id), ['lc-night0-b01', 'lc-night0-b02']);
+  const [landed, refused] = records.map((x) => x.receipt);
+  const sha = n.journal('b01').landed.sha;
+  assert.deepEqual([landed.status, landed.subject, landed.metadata.session, landed.metadata.status], ['passed', { kind: 'batch', id: 'night0/b01', ref: sha }, 'sess_fakeb01', 'committed']);
+  assert.deepEqual(landed.checks.map((c) => `${c.id} ${c.status}`), ['tsc passed', 'deprecated-uses passed', 'related-tests skipped', 'verifier passed', 'sonarqube skipped']);
+  assert.match(landed.checks.at(-1).assertions[0], /SKIPPED: no --pr-repo/);
+  assert.deepEqual([refused.status, refused.subject, refused.metadata.session, refused.metadata.status], ['failed', { kind: 'batch', id: 'night0/b02' }, 'sess_fakeb02', 'refused']);
+  assert.deepEqual(refused.checks.map((c) => `${c.id} ${c.status}`), ['tsc failed', 'deprecated-uses passed', 'related-tests skipped', 'verifier failed', 'sonarqube skipped']);
+  assert.deepEqual(await receiptMismatches(runDir, n.repo), []);
+});
+
+const alive = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } };
+
+test('a command that hangs is stopped, with the reason in its output, and so is everything it started', async () => {
   const started = Date.now();
   const r = sh('node -e "require(\'child_process\').spawnSync(\'node\',[\'-e\',\'setTimeout(()=>{},60000)\'],{stdio:\'inherit\'})"', process.cwd(), 2000);
   assert.ok(Date.now() - started < 30_000);
   assert.notEqual(r.code, 0);
   assert.match(r.all, /still running after 2 s/);
+
+  const hang = `"${process.execPath}" -e "const c = require('child_process').spawn(process.execPath, ['-e', 'setTimeout(() => {}, 60000)'], { stdio: 'ignore' }); console.log(c.pid); setTimeout(() => {}, 60000)"`;
+  for (const run of [sh, shAsync]) {
+    const t = await run(hang, process.cwd(), 3000);
+    assert.deepEqual([t.code, t.stopped], [null, true]);
+    const pid = Number(t.out.trim());
+    assert.ok(pid > 0, t.all);
+    for (let i = 0; i < 25 && alive(pid); i += 1) await new Promise((done) => setTimeout(done, 200));
+    assert.equal(alive(pid), false, `${run.name}: the child the command started was ended too`);
+  }
+});
+
+test('related tests stopped at the limit run once more; stopped twice, the batch is refused without a repair round or a run on the old code', () => {
+  const n = setup({ 'app.test.ts': "import './app';\n" });
+  const runner = join(n.dir, 'hang.mjs');
+  const PIDS = join(n.dir, 'pids.txt');
+  // related tests hang, with a child of their own; the full suite (no files) ends at once
+  writeFileSync(runner, "import { spawn } from 'node:child_process';\nimport { appendFileSync } from 'node:fs';\nif (process.argv.length > 2) {\n  const child = spawn(process.execPath, ['-e', 'setTimeout(() => {}, 120000)'], { stdio: 'ignore' });\n  appendFileSync(process.env.PIDS, child.pid + ' ' + Date.now() + '\\n');\n  setTimeout(() => {}, 120000);\n}\n");
+  const r = n.run({ more: ['--test', `"${process.execPath}" "${runner}"`, '--test-limit', '3'], env: { PIDS } });
+  const j = n.journal('b01');
+  assert.equal(j.landed.status, 'refused', r.all);
+  assert.match(j.landed.reasons.join(), /^tests did not finish: stopped twice after 3 s: src\/app\.test\.ts\. This says nothing about the change/);
+  assert.equal(j.verified.tests.unfinished, true);
+  assert.equal(j.repairReasons, undefined);
+  assert.deepEqual(n.calls().map((c) => c.batch), ['b01', 'b02'], 'Tirion is not asked to repair it');
+  const runs = readFileSync(PIDS, 'utf8').trim().split('\n').map((l) => l.split(' ').map(Number));
+  assert.equal(runs.length, 2, 'run once more, and not on the code from before the batch');
+  // a stop that left the tests' children running would wait for their 120 s
+  assert.ok(runs[1][1] - runs[0][1] < 60_000, `the second run started ${runs[1][1] - runs[0][1]} ms after the first`);
+  assert.deepEqual(runs.map(([pid]) => pid).filter(alive), [], 'nothing the tests started is left');
+  const report = readFileSync(join(n.runs, 'night0', 'morning-report.md'), 'utf8');
+  assert.match(report, /1 batch refused because the related tests did not finish in time, which says nothing about the change: b01/);
+  assert.match(report, /- \[ \] b01: the related tests did not finish in time, twice/);
+  assert.equal(n.commits().length, 1, 'only b02 landed');
+  assert.ok(n.clean());
 });
 
 test('a SonarQube-bug batch gets the rule text in its prompt; other prompts do not change', () => {
@@ -629,4 +756,65 @@ test('parallel: a later batch made beside a refused one is checked only after it
   assert.deepEqual(n.calls().map((c) => c.batch), ['b01', 'b02', 'b01', 'b01']);
   assert.deepEqual(n.commits(), ['Landing-Crew-Batch: night0/b02']);
   assert.ok(n.clean());
+});
+
+// --skeptic: the project as it was before the night, beside the repo
+const withBefore = (n) => { const before = join(n.dir, 'before'); cpSync(n.repo, before, { recursive: true }); return before; };
+const skepticCalls = (n) => n.calls().filter((c) => c.batch === 'skeptic');
+const inOrder = (n, events) => { const where = events.map((e) => n.log().findIndex((l) => l.event === e)); return where.every((i, k) => i >= 0 && (k === 0 || i > where[k - 1])); };
+const reportOf = (n, night = 'night0') => readFileSync(join(n.runs, night, 'morning-report.md'), 'utf8');
+
+test('--skeptic is off by default; on, its difference reaches the report and the verdict, and a resumed night does not ask again', () => {
+  const off = setup();
+  assert.equal(off.run({ more: free }).status, 0);
+  assert.doesNotMatch(reportOf(off), /skeptic/i);
+  assert.ok(!existsSync(join(off.runs, 'night0', 'skeptic.json')));
+  assert.ok(!off.log().some((l) => /skeptic/i.test(JSON.stringify(l))), 'nothing in the log or the graph');
+
+  const n = setup();
+  const before = withBefore(n);
+  const found = { session: 'sess_skeptic', model: A, tried: 8, refusedBefore: 6, refused: 0, proposals: [], counterexamples: [
+    { id: 'skeptic-3', why: 'an issue without mediaId', requests: [{ method: 'POST', url: '/issue', body: {}, user: 1 }], kind: 'silent', before: 'result.0.status = 201', after: 'result.0.status = 400' }] };
+  const killed = join(n.dir, 'killed.txt');
+  const env = { ...n.env, SKEPTIC_CMD: `${process.execPath}|${join(here, 'test-fixture', 'fake-skeptic.mjs')}`, FAKE_SKEPTIC_RESULT: JSON.stringify(found), KILL_AT: JSON.stringify(['after-answer skeptic herald']), KILL_LOG: killed };
+  const start = () => spawnSync(process.execPath, ['--import', pathToFileURL(join(here, 'test-fixture', 'kill-at.mjs')).href, ...n.argsFor({ more: [...free, '--skeptic', before] })], { env, encoding: 'utf8' });
+  assert.notEqual(start().status, 0);
+  assert.equal(readFileSync(killed, 'utf8').trim(), 'after-answer skeptic herald', 'killed once the Skeptic had handed over');
+  const resumed = start();
+  assert.equal(resumed.status, 0, resumed.stdout + resumed.stderr);
+
+  const calls = skepticCalls(n);
+  assert.deepEqual(calls.map((c) => c.model), [A], 'asked once, not again after the resume');
+  assert.equal(calls[0].before, before);
+  assert.match(calls[0].diff, /^\+.*\bexists\(\)/m, 'the diff from the plan\'s base to HEAD');
+  assert.ok(n.log().some((l) => l.event === 'skeptic.skip'));
+  assert.ok(inOrder(n, ['tests.full', 'skeptic', 'report.written']));
+  const saved = JSON.parse(readFileSync(join(n.runs, 'night0', 'skeptic.json'), 'utf8'));
+  assert.deepEqual([saved.status, saved.head], ['done', n.g(['rev-parse', 'HEAD']).stdout.trim()]);
+
+  const report = reportOf(n);
+  assert.match(report, /^# NOT READY: the SonarQube gate did not run for b01, b02; 1 Skeptic difference unexplained$/m);
+  assert.match(report, /## Skeptic\n8 attempts by `gemini-a-flash`, 6 refused by the app before the change too, 1 answered differently\./);
+  assert.match(report, /- \[ \] Skeptic `skeptic-3`: `POST \/issue \(user 1\)` answered `result\.0\.status = 201` before and `result\.0\.status = 400` after/);
+  assert.match(report, /skeptic -> herald: `8 attempts, 1 answered differently, 6 refused before the change too`$/m);
+  const { deliveries } = JSON.parse(readFileSync(join(n.runs, 'night0', 'mailbox.json'), 'utf8'));
+  assert.deepEqual(deliveries.filter((d) => d.message.from.id === 'skeptic').map((d) => [d.message.to.id, d.acknowledgement?.status]), [['herald', 'handled']]);
+});
+
+test('--skeptic with --parallel: with no quota on any model it is not run, with the reason; with nothing landed it is skipped', () => {
+  const n = parallelNight();
+  // the real skeptic.mjs, with the fake Tirion
+  const r = n.run({ more: [...n.more, ...free, '--skeptic', withBefore(n)], env: { FAKE_TIRION_SKEPTIC_MODES: JSON.stringify({ [A]: 'quota', [B]: 'quota' }) } });
+  assert.equal(r.status, 0, r.all);
+  assert.deepEqual(skepticCalls(n).map((c) => c.model), [A, B], 'the next model was tried');
+  assert.equal(JSON.parse(readFileSync(join(n.runs, 'night0', 'skeptic.json'), 'utf8')).reason, `${A}: quota; ${B}: quota`);
+  assert.ok(inOrder(n, ['tests.full', 'skeptic', 'report.written']));
+  assert.match(reportOf(n), /## Skeptic\nNot run: `gemini-a-flash: quota; gemini-b-flash: quota`\./);
+  assert.match(reportOf(n), /- The Skeptic did not run: `gemini-a-flash: quota; gemini-b-flash: quota`/);
+
+  const none = setup();
+  const nothing = none.run({ more: [...free, '--skeptic', withBefore(none)], modes: { [A]: 'quota', [B]: 'quota' } });
+  assert.equal(nothing.status, 0, nothing.all);
+  assert.deepEqual(skepticCalls(none), []);
+  assert.match(reportOf(none), /## Skeptic\nSkipped: nothing landed\./);
 });

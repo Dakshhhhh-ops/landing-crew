@@ -8,7 +8,7 @@ Evidence: [built with Tirion](docs/built-with-tirion.md) · [SonarQube rejection
 
 1. **The job:** seerr's stuck upgrade from TypeORM 0.3 to 1.1, a major version with 76 compile errors.
 2. **The crew:** Tirion writes every fix. Omega runs the night and the handoffs. SonarQube scans the PR after every landed batch.
-3. **The run:** [6 hours without a stop](#the-6-hour-run), then more. 27 of 29 batches landed and 18 of the 29 were sent back at least once first.
+3. **The run:** [6 hours without a stop](#the-6-hour-run), then more with restarts. 27 of 29 batches landed (committed after every check passed, then scanned by SonarQube; a person still merges) and 18 of the 29 were sent back at least once first.
 4. **The catch:** it compares the app's answers before and after the upgrade, and found a bug that compiles fine: a 412 that turned into a 409.
 5. **The finish:** that run ended NOT READY. [Shift 3](#shift-3-finishing-the-upgrade) fixed what was left. The final code passes [every check in a clean copy](#the-final-check), and a person still has to review and merge it.
 
@@ -193,7 +193,7 @@ If the shift ends before it is done, [crew/watchdog.mjs](crew/watchdog.mjs) writ
 
 ## The 6-hour run
 
-`shift2` worked on seerr without a stop from 18:10 to past 00:10 IST on 20 December 2026 (12:40 to 18:40 UTC). Nobody touched the crew in that time and the watchdog had nothing to restart. The proof is [the log](runs/shift2/night-shift.log), from line 76 on. The longest silence in it is 21.5 minutes, while seerr's tests ran.
+`shift2` worked on seerr without a stop from 18:10 IST on 20 December to past 00:10 IST on 21 December 2026 (12:40 to 18:40 UTC, 20 December). Nobody touched the crew in that time and the watchdog had nothing to restart. The proof is [the log](runs/shift2/night-shift.log), from line 76 on. The longest silence in it is 21.5 minutes, while seerr's tests ran.
 
 | Phase | Result | Report |
 |---|---|---|
@@ -256,11 +256,11 @@ The raw output is in [runs/final-check/](runs/final-check/). Run the database ch
 
 ### Ten planted bugs: 7 caught
 
-To see where the checks are blind, we put ten bugs we chose beforehand into the final code, one at a time. The behaviour comparison caught 6, and for 4 of those nothing else noticed. SonarQube caught 1 that nothing else saw. seerr's own related tests caught none.
+To see where the checks are blind, we put ten bugs we chose beforehand into the final code, one at a time. The behaviour comparison caught 6, and SonarQube 1 that nothing else saw. seerr's own tests failed for 4 of those 6, but its test runner ends with exit code 0 even when tests fail, and our check only read that code. It reads the printed count now. A second list of 24 faults, with its misses, is in [docs/evaluation-results.md](docs/evaluation-results.md).
 
 Three got past everything: a missing owner check (a security hole: anyone who may create issues can edit other people's comments), a wrong field in a notification, and a copy-paste mistake in a default. The full table is in [runs/planted-bugs/](runs/planted-bugs/). Ten hand-made bugs are not a detection rate.
 
-Afterwards we tried [a Skeptic](runs/skeptic/) on those three: a second, read-only Tirion session proposes requests, and plain code compares the answers before and after. It found the copy-paste mistake and missed the other two, the security hole included. We knew the bugs when we wrote its prompt, so this does not change the 7 of 10. It is not part of the night yet.
+Afterwards we tried [a Skeptic](runs/skeptic/) on those three: a second, read-only Tirion session proposes requests, and plain code compares the answers before and after. It found the copy-paste mistake and missed the other two, the security hole included. We knew the bugs when we wrote its prompt, so this does not change the 7 of 10. Since 22 December `--skeptic <the project before the upgrade>` runs it at the end of a night. No real night has used that option yet.
 
 ## When SonarQube says no
 
@@ -296,12 +296,13 @@ Everything in [runs/](runs/) is raw output, failures included.
 | [sonar-judge](runs/sonar-judge/), [2](runs/sonar-judge2/), [3](runs/sonar-judge3/), [4](runs/sonar-judge4/), [5](runs/sonar-judge5/) | [Small nights](#when-sonarqube-says-no) to see SonarQube reject real work. |
 | [planted-bugs](runs/planted-bugs/) | Not a night: [ten bugs planted on purpose](#ten-planted-bugs-7-caught). |
 | [skeptic](runs/skeptic/) | Not a night: a second Tirion session tries to break the finished change. |
+| [zod-compile-errors](runs/zod-compile-errors/) | A second project, [Zod 3 to 4](docs/second-target.md). Nothing landed: the last repair left a syntax error and the Verifier refused it. |
 | [final-check](runs/final-check/) | Not a night: every check again on the final commit, in a fresh clone. |
 | [tirion-build](runs/tirion-build/) | The Tirion sessions that changed Landing Crew itself, from 21 December. |
 
 ## Limits
 
-- Only TypeScript repos, and only tried on seerr so far.
+- Only TypeScript repos. Only the seerr upgrade is finished; [one night on a second project](docs/second-target.md) landed nothing.
 - The behaviour scenarios were written for seerr by hand. Another repo needs its own.
 - Behaviour was compared on SQLite, not Postgres.
 - AI tools that fix breaking upgrades already exist. In the docs we read (GitLab Duo, GitHub's agents, AWS Transform, bumpgen), we did not find one that compares old and new behaviour.
@@ -310,12 +311,13 @@ Everything in [runs/](runs/) is raw output, failures included.
 
 | Tool | Version | What it does here |
 |---|---|---|
-| [Tirion](https://www.tirioncode.com/) by Sonar | 0.5.0 | The Migrator: the only model-driven role. It wrote every seerr fix; one setting it had added was [taken out by hand](#shift-3-finishing-the-upgrade). It also wrote most of the changes to Landing Crew's own code since 21 December ([sessions](runs/tirion-build/)). |
+| [Tirion](https://www.tirioncode.com/) by Sonar | 0.5.0 | The Migrator: the only model-driven role. It wrote every seerr fix; one setting it had added was [taken out by hand](#shift-3-finishing-the-upgrade). In Landing Crew's own code it wrote part of the changes since 21 December: [how much, counted](docs/built-with-tirion.md#how-much-of-it-counted). |
 | [Omega](https://github.com/future-agi/omega) by Future AGI | `@future-agi/omega-core` 1.4.2 | The workflow, checkpoints, tool journal, mailbox, worker supervisor, sandbox that starts Tirion, and trace. |
 | [SonarQube Cloud](https://sonarcloud.io/) | | The Gate: a PR scan after every landed batch; also the source of the bugs phase. |
 | OpenAI gpt-6-luna | | The model Tirion used in shift2, behind a hard spending cap (`crew/providers.mjs`). |
 | Google Gemini (free tier) | gemini-3.6-flash in shift2; mostly gemini-3.5-flash-lite in shift3 | Tirion's fallback model in shift2, its only one in shift3. Google often answered with gemini-3.5-flash-lite when another model was asked for; `served_model` in each `*.tirion.json` says which one answered. |
-| Claude Code | | Wrote most of Landing Crew's own code until 21 December 2026. Since then it writes the prompts for Tirion, reviews and tests what comes back, makes small edits and writes the docs. It wrote `crew/cheats.test.mjs`, because [Tirion's version](runs/tirion-build/cheats.json) never ran the Verifier. It also wrote `evaluation/check-claims.mjs`, because [Tirion's version](runs/tirion-build/check-claims.json) compared nothing. It also watched shift 3 and the small SonarQube nights, stopped and restarted them, and found and removed the [unsafe setting](#shift-3-finishing-the-upgrade). |
+| Claude Code | | Wrote most of Landing Crew's own code until 21 December 2026. On 21 December it still wrote more new lines than Tirion, among them the certificate and the Zod check. From 22 December every change to the crew's code is written by Tirion, as [docs/built-with-tirion.md](docs/built-with-tirion.md) lists, and Claude Code only reviews it. It also writes the prompts for Tirion, reviews and tests what comes back, makes small edits and writes the docs. It wrote `crew/cheats.test.mjs`, because [Tirion's version](runs/tirion-build/cheats.json) never ran the Verifier. It also wrote `evaluation/check-claims.mjs`, because [Tirion's version](runs/tirion-build/check-claims.json) compared nothing. It also watched shift 3 and the small SonarQube nights, stopped and restarted them, and found and removed the [unsafe setting](#shift-3-finishing-the-upgrade). |
+| Claude Opus 5.5 | | The model Tirion used from 22 December for Landing Crew's own code, through Tirion's Claude plan provider. The nights do not use it. |
 | OpenRouter (free models) | flint-v1.1, glm-5.3 | Tried as Tirion's model at the start of sonar-judge5. No change came out of it. |
 | Node.js, pnpm, TypeScript, ESLint, git, GitHub CLI | Node 24 | The checks the Verifier runs, and the commits and PR. |
 

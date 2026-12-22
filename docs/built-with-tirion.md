@@ -8,7 +8,7 @@ Tirion made the fixes that landed on [the upgrade branch](https://github.com/Dak
 
 ## Landing Crew's own code
 
-Until 21 December 2026 we have no Tirion records for this repository, so treat that code as not written by Tirion. From then on Tirion made these changes. Each record holds the prompt, the model, the session id and the result. A person or Claude Code wrote the prompts, reviewed the results and committed them, sometimes after small edits.
+Until 21 December 2026 we have no Tirion records for this repository, so treat that code as not written by Tirion. From then on Tirion made these changes. Each record holds the prompt, the model, the session id and the result. A person or Claude Code wrote the prompts, reviewed the results and committed them, sometimes after small edits. The model behind Tirion is in each record. Since 22 December that is mostly Claude Opus 5.5 on Daksh's own Claude plan, which Tirion supports as a provider.
 
 | Change | Files | Tirion session | Commit |
 |---|---|---|---|
@@ -31,6 +31,20 @@ Until 21 December 2026 we have no Tirion records for this repository, so treat t
 | Use OpenRouter's free models | `crew/providers.mjs` | [openrouter-free](../runs/tirion-build/openrouter-free.json) | `cefe296` |
 | Kill the plug test only once there is a session to resume | `crew/night.test.mjs` | [plug-race](../runs/tirion-build/plug-race.json) | `3e13ed7` |
 | Fix what SonarQube rejected on PR #14 | `crew/test-fixture/cheat-tirion.mjs` | [cheats-s4036](../runs/tirion-build/cheats-s4036.json) | `3b19897` |
+| The Skeptic as a role in the night | `crew/night.mjs`, `crew/report.mjs`, `crew/handoffs.mjs` | [skeptic-night](../runs/tirion-build/skeptic-night.json) | `7d60e76` |
+| Fix what SonarQube rejected on PR #26 | `crew/night.mjs` | [skeptic-gate](../runs/tirion-build/skeptic-gate.json) | `1cb9131` |
+| Fix the test that failed on GitHub in PR #26: a fresh clone has no `work/` | `crew/paths.cjs`, `crew/behaviour/`, `crew/night.mjs` | [skeptic-ci](../runs/tirion-build/skeptic-ci.json) | `2986aa7` |
+| A file per behaviour difference that a person can check alone | `crew/reproduce.mjs`, `crew/report.mjs`, `crew/behaviour/` | [reproduce](../runs/tirion-build/reproduce.json) | `33ccd47` |
+| Refuse a cast through `unknown` and a new test that checks nothing | `crew/guards.mjs`, `crew/behaviour/scenarios.cjs` | [last-guards](../runs/tirion-build/last-guards.json) | `7b62ba7` |
+| Run failed tests again, on the old code too, and never blame a stopped test on the change | `crew/limit.mjs`, `crew/night.mjs`, `crew/report.mjs` | [unstable-tests](../runs/tirion-build/unstable-tests.json), [join](../runs/tirion-build/join.json) | `0743e08`, `fb425e9` |
+| Fix what SonarQube rejected on PR #29 | `crew/limit.mjs`, `crew/limit-worker.mjs`, `crew/night.mjs` | [limit-fix](../runs/tirion-build/limit-fix.json) | `f72d139` |
+| Killed between a commit, push, pull request or revert and its record: find it, never do it twice | `crew/night.mjs`, `crew/reconcile.test.mjs` | [reconcile](../runs/tirion-build/reconcile.json) | `aff4c01` |
+| Prove that a revert killed before its commit is cleared on the next start | `crew/reconcile.test.mjs` | [half-revert](../runs/tirion-build/half-revert.json) | `f96535f` |
+| Map what an upgrade can reach, and which routes no scenario checks | `crew/impact.mjs` | [impact](../runs/tirion-build/impact.json) | `b9014a3` |
+| 'Not checked' in the morning report: routes the night's changes reach that no scenario checks | `crew/report.mjs`, `crew/impact.mjs`, `crew/night.mjs` | [risk](../runs/tirion-build/risk.json), [2](../runs/tirion-build/risk-2.json) | `573fb08` |
+| One Omega proof receipt per finished batch, checked against journals and git | `crew/night.mjs`, `evaluation/check-claims.mjs` | [receipts](../runs/tirion-build/receipts.json) | `3cec8cd` |
+| Fix what SonarQube rejected on PR #33 | `evaluation/check-claims.mjs` | [receipts-sonar](../runs/tirion-build/receipts-sonar.json) | `dd1416a` |
+| Tirion reads SonarQube's rules and issues through its MCP server, and the night records whether it did | `crew/sonar-gate.mjs`, `crew/night.mjs`, `crew/report.mjs` | [sonar-mcp](../runs/tirion-build/sonar-mcp.json), [2](../runs/tirion-build/sonar-mcp-2.json) | `378474e` |
 
 `changed` in a record is what git listed right after the session. It is empty when nothing was left uncommitted in that copy of the repository, so check the commit as well.
 
@@ -42,3 +56,17 @@ Until 21 December 2026 we have no Tirion records for this repository, so treat t
 | `evaluation/check-claims.mjs` | It compared nothing ([record](../runs/tirion-build/check-claims.json)). |
 
 Claude Code wrote both. It also wrote most of the code from before 21 December and the docs.
+
+It also wrote the benchmark of 22 December and what the benchmark showed was missing: `evaluation/faults.json` and its runner, `crew/guards.mjs`, its tests, and 13 scenarios in `crew/behaviour/scenarios.cjs`. Tirion did not take part in those.
+
+## How much of it, counted
+
+Counted from git on 22 December 2026, 04:38 IST, on `main` after PR #31. A commit counts as Tirion's if it is in the first table above, small edits by others included. Lines on `main` are counted with `git blame` over every `.js`, `.mjs` and `.cjs` file outside `docs/`; the same count gave 1,122 of 7,063 (16%) at `c06fb0d`, the `main` of the earlier count.
+
+| Code | Tirion | Everyone else |
+|---|---|---|
+| seerr's upgrade, `.ts` lines added on the branch | 2,080 | 0, and 15 lines removed by hand |
+| Landing Crew, `.js` lines on `main` today, tests included | 2,687 of 9,044 (30%) | 6,357 (70%) |
+| Landing Crew, `.js` lines added since 21 December | 2,809 in 34 commits | 3,475 in 34 commits, none of them after 01:00 IST on 22 December except a 1-line fixture fix and a merge |
+
+Until 22 December the README said that Tirion wrote most of the changes to Landing Crew since 21 December. That was wrong.

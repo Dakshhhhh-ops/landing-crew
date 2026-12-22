@@ -1,26 +1,34 @@
 // Stand-in for `tirion --prompt` in keyless tests. Applies the two fixture
 // migrations to the files named in the prompt, writes a result-json, and logs
 // every call. FAKE_TIRION_HANG=<batch> makes a fresh (non-resumed) call hang.
-// FAKE_TIRION_MODES={"<model>":"<mode>"} makes a model fail: quota, quota-once, stall, crash.
+// FAKE_TIRION_MODES={"<model>":"<mode>"} makes a model fail: quota, quota-once, stall, crash. FAKE_TIRION_SKEPTIC_MODES: the same for the Skeptic.
 // FAKE_TIRION_STAGES=add|commit: it stages or commits its work, though told not to.
 // FAKE_TIRION_LEAVES_STAGED=<file>: with BAD_FIRST, stages a bad line in this file; the repair takes it back in the working tree only.
 // FAKE_TIRION_KILLS_CREW=<marker file>: the first repair kills the crew that started it, then ends.
 // FAKE_TIRION_BAD_FIRST=<batch>: its first edit does not compile; the repair is right.
 // FAKE_TIRION_BAD_GATE_REPAIR=<batch>: its first repair after a SonarQube finding does not compile.
+// FAKE_TIRION_MCP=<tool>,<tool>: a repair after a SonarQube finding calls these sonarqube MCP tools, those its prompt names.
+// `sessions export <id> --json --output <file>` writes the tool events of that session, as the real one does.
 import { spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const argv = process.argv.slice(2);
+const eventsFile = `${process.env.FAKE_TIRION_LOG}.events.jsonl`;
+if (argv[0] === 'sessions' && argv[1] === 'export') {
+  const events = existsSync(eventsFile) ? readFileSync(eventsFile, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];
+  writeFileSync(argv[argv.indexOf('--output') + 1], JSON.stringify({ events: events.filter((e) => e.session === argv[2]) }));
+  process.exit(0);
+}
 const arg = (k) => argv[argv.indexOf(k) + 1];
-const prompt = arg('--prompt');
-const batch = /batch (b\d+)/.exec(prompt)[1];
+const prompt = arg('--prompt') === '-' ? readFileSync(0, 'utf8') : arg('--prompt');
+const batch = /batch (b\d+)/.exec(prompt)?.[1] ?? 'skeptic'; // the Skeptic sends its prompt on stdin
 const resumed = argv.includes('--resume');
 const model = arg('--build-base-model');
 const log = process.env.FAKE_TIRION_LOG;
 const earlier = existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];
 appendFileSync(log, `${JSON.stringify({ batch, resumed, model, configSet: argv.includes('--config-set') ? arg('--config-set') : null })}\n`);
 const session = resumed ? arg('--resume') : `sess_fake${batch}`;
-const mode = JSON.parse(process.env.FAKE_TIRION_MODES ?? '{}')[model];
+const mode = JSON.parse((batch === 'skeptic' ? process.env.FAKE_TIRION_SKEPTIC_MODES : process.env.FAKE_TIRION_MODES) ?? '{}')[model];
 
 // like the real one: usage.turn is this run, usage.session adds up over every run of the session
 const before = earlier.filter((c) => c.batch === batch).length;
@@ -78,6 +86,10 @@ else if (mode === 'stall') {
     if (process.env.FAKE_TIRION_STAGES) process.on('exit', () => spawnSync(process.env.GIT_EXE ?? 'git', process.env.FAKE_TIRION_STAGES === 'commit' ? ['commit', '-qam', 'mine'] : ['add', '-A']));
     const broken = process.env.FAKE_TIRION_BAD_GATE_REPAIR === batch ? "\nexport const broken: number = 'x';\n" : '';
     writeFileSync(f, prompt.includes('SonarQube found') ? `${src}// tidied\n${broken}` : src);
+  }
+  const tools = prompt.includes('SonarQube found') ? (process.env.FAKE_TIRION_MCP ?? '').split(',').filter((t) => t && prompt.includes(`mcp__sonarqube__${t}`)) : [];
+  for (const tool of ['read_slice', ...tools.map((t) => `mcp__sonarqube__${t}`)]) {
+    appendFileSync(eventsFile, `${JSON.stringify({ session, kind: 'tool_started', ts_unix_ms: Date.now(), payload: { tool } })}\n`);
   }
   finish(0);
 }

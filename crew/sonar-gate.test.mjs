@@ -167,6 +167,17 @@ test('the fix prompt lists every finding and forbids hiding them', () => {
   assert.match(p, /never run a git command that changes anything \(add, commit, reset,/);
 });
 
+test('the fix prompt names the SonarQube MCP tools with the project key, pull request and issue keys, and keeps the pasted findings', () => {
+  const issue = { key: 'AX1', rule: 'typescript:S1874', severity: 'LOW', file: 'a.ts', line: 3, message: 'deprecated' };
+  const p = tirionFixPrompt([issue], ['a.ts'], [], [], [], { projectKey: 'k', pullRequest: 7 });
+  assert.match(p, /- a\.ts:3 \[typescript:S1874, LOW\] deprecated/);
+  assert.match(p, /read each rule with mcp__sonarqube__show_rule \(key: the rule key above\)/);
+  assert.match(p, /mcp__sonarqube__search_sonar_issues_in_projects \(projectKeys: \["k"\], pullRequest: "7", issueKey: \["AX1"\]\)/);
+  assert.match(p, /Without them, the rule keys and messages above are enough\./);
+  assert.doesNotMatch(tirionFixPrompt([issue], ['a.ts']), /mcp__sonarqube__/, 'no project key: nothing to look up');
+  assert.doesNotMatch(tirionFixPrompt([], ['a.ts'], [], [], [], { projectKey: 'k' }), /mcp__sonarqube__/, 'no issues: no rule to read');
+});
+
 test('a failed coverage condition with no issues asks for tests in the file beside the change', () => {
   const p = tirionFixPrompt([], ['a.ts'], [{ status: 'ERROR', metricKey: 'new_coverage', actualValue: '0.0', errorThreshold: '80' }], ['a.test.ts'], ['a.ts:4', 'a.ts:7']);
   assert.doesNotMatch(p, /found these issues/);

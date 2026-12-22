@@ -116,11 +116,24 @@ export function coverageOf({ issues, conditions }) {
   return { coverage: Number.isNaN(coverage) ? null : coverage, onlyCoverage: !issues.length && failed.length > 0 && failed.every((c) => c.metricKey === 'new_coverage') };
 }
 
-export function tirionFixPrompt(issues, files, conditions = [], testFiles = [], uncovered = []) {
+// The tools of SonarQube's MCP server, as Tirion names them when the server is configured as "sonarqube".
+export const SONAR_MCP = 'mcp__sonarqube__';
+
+// The MCP server is optional: with it Tirion reads the rules and issues itself; the pasted lines are the fallback.
+function mcpLines(issues, { projectKey, pullRequest } = {}) {
+  if (!issues.length || !projectKey) return [];
+  const keys = issues.map((i) => i.key).filter(Boolean);
+  const where = [`projectKeys: ["${projectKey}"]`, ...(pullRequest ? [`pullRequest: "${pullRequest}"`] : []), ...(keys.length ? [`issueKey: [${keys.map((k) => `"${k}"`).join(', ')}]`] : [])];
+  return [`If you have SonarQube's MCP tools, use them before you edit: read each rule with ${SONAR_MCP}show_rule (key: the rule key above) and the issues with ${SONAR_MCP}search_sonar_issues_in_projects (${where.join(', ')}). Without them, the rule keys and messages above are enough.`];
+}
+
+// sonar: { projectKey, pullRequest } of the scan that found the issues
+export function tirionFixPrompt(issues, files, conditions = [], testFiles = [], uncovered = [], sonar = {}) {
   const coverage = conditions.some((c) => c.metricKey === 'new_coverage') && testFiles.length;
   return [
     ...(issues.length ? ['SonarQube found these issues in the change you just made. Fix exactly these and nothing else:',
       ...issues.map((i) => `- ${i.file}${i.line ? `:${i.line}` : ''} [${i.rule}, ${i.severity}] ${i.message}`)] : []),
+    ...mcpLines(issues, sonar),
     ...(conditions.length ? ['SonarQube\'s quality gate failed on the change you just made:',
       ...conditions.map((c) => `- ${c.metricKey} is ${c.actualValue}, the limit is ${c.errorThreshold}`)] : []),
     ...(coverage ? [`new_coverage is the share of your new lines that tests run. Add tests that run every line you added or changed and check its result, in ${testFiles.join(', ')} (create it if it does not exist, follow the style of the tests near it, remove nothing).`] : []),

@@ -1,6 +1,6 @@
 // Landing Crew: one night = one durable Omega workflow.
 //
-//   scout -> [migrate -> verify -> land -> gate] per batch -> full test suite -> report
+//   scout -> [migrate -> verify -> land -> gate] per batch -> full test suite -> [skeptic] -> report
 //
 // The roles hand work to each other through a durable Omega mailbox (crew/handoffs.mjs): each one acts only on a delivery
 // it claimed, and its answer is the next delivery. A failed check (Verifier -> Migrator) or a SonarQube finding
@@ -19,7 +19,9 @@
 //     [--models gemini-a-flash,gemini-b-flash] [--config-set luna] [--wait-for-quota] [--max-night-requests N] \
 //     [--pr-repo <you>/<fork> --pr-base develop --push-remote fork] [--lint "<command, gets the changed files>"] [--coverage "<test args with {file}>"] \
 //     [--repo-url https://github.com/<you>/<fork>] [--max-crashes 3] [--retry-backoff 30] [--retry-stall 120] [--scan-retry-wait 60] \
-//     [--test-files-at-once 4 [--test-private-dir CONFIG_DIRECTORY]] [--parallel 2]
+//     [--test-files-at-once 4 [--test-private-dir CONFIG_DIRECTORY]] [--parallel 2] [--test-limit 2700] \
+//     [--skeptic <the project before the upgrade>]
+// --test-limit: seconds the related tests of one batch may run before they are stopped (default 45 minutes).
 // --models: free models, tried in order. --config-set: a paid Tirion config set, tried before them, under the
 // project's spend cap; on its own it has no free fallback.
 // --test-files-at-once: run a node:test repo's test files side by side (crew/fast-tests.cjs); --test-private-dir names the
@@ -27,26 +29,31 @@
 // --parallel 2: Tirion edits the next batch in a second worktree (<repo>.landing-crew-lane) while this one is checked; batches
 // still land one by one, each checked on top of everything landed before it. Batches that may touch the same files never overlap.
 // If no model is available the batch is deferred: run the same command again later to pick it up.
+// --skeptic: after the full test suite, crew/behaviour/skeptic.mjs gets the diff from the plan's base to HEAD and a free
+// model of --models (the next one when a model has no quota); its result is runs/<night>/skeptic.json and goes in the report.
 // --scout: another scout for the upgrade phase (crew/scout-tsc.mjs, crew/behaviour/scout.mjs); it gets <repo> <out.json>
 // and writes {hits:[{id,file,line,symbol,problem}]}. --edit-under <dir/>: let Tirion follow a cause into other files there.
 // --pr-repo: turns on the SonarQube gate. Each landed batch is pushed and scanned as part of one PR inside that
 // repo, opened by the crew (or given with --pr <number>). Needs SONAR_TOKEN, SONAR_PROJECT_KEY and SONAR_ORGANIZATION.
 // Env: TIRION_CMD (default "tirion"; "|" separates a program from its leading args),
-//      LANDING_CREW_SPEND_FILE (default ~/.landing-crew-spend.json)
-import { spawn, spawnSync } from 'node:child_process';
-import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+//      LANDING_CREW_SPEND_FILE (default ~/.landing-crew-spend.json), SKEPTIC_CMD (default node crew/behaviour/skeptic.mjs),
+//      GH_EXE (default "gh"; "|" as in TIRION_CMD)
+import { spawnSync } from 'node:child_process';
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { dirname, join, relative, resolve } from 'node:path';
+import { dirname, join, parse, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   AgentWorkflowRunner,
   FileOmegaDurableTaskJournalStore,
+  FileOmegaProofReceiptStore,
   FileSubagentSessionStore,
   LocalSandbox,
   OmegaRuntime,
   ProviderRegistry,
   SubagentSupervisor,
   ToolRegistry,
+  createOmegaEvidenceProofReceipt,
   defineWorkflow,
   inputStep,
   outputStep,
@@ -56,16 +63,18 @@ import {
 } from '@future-agi/omega-core';
 import { addedLines, changedLineCoverage, currentRecords } from './coverage.mjs';
 import { renderComic } from './comic.mjs';
+import { downgrades, guardReasons, onlyLoaded, proofVerdict, testsFailed } from './guards.mjs';
+import { runLimited, runLimitedSync } from './limit.mjs';
 import { Mailbox } from './handoffs.mjs';
 import { alive, takeLock } from './lock.mjs';
 import { waitForNetwork } from './network.mjs';
 import { classify, ledgerEntries, providerState, reserve, routesOf, settle } from './providers.mjs';
 import { nightCost } from './costs.mjs';
-import { renderReport } from './report.mjs';
+import { impactFor, renderReport } from './report.mjs';
 import { discordMessage, sendToDiscord } from './discord.mjs';
 import { toSonar } from './sonar-external.mjs';
 import { nightTrace } from './trace.mjs';
-import { MAX_COVERAGE_REPAIRS, MAX_REPAIRS, coverageOf, mayRepairAgain, sonarGate, sonarMeasures, sonarRule, tirionFixPrompt } from './sonar-gate.mjs';
+import { MAX_COVERAGE_REPAIRS, MAX_REPAIRS, SONAR_MCP, coverageOf, mayRepairAgain, sonarGate, sonarMeasures, sonarRule, tirionFixPrompt } from './sonar-gate.mjs';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
 // TypeORM 1 refuses missing search values; 'ignore' turns that off for the whole database.
@@ -90,6 +99,7 @@ export function parseArgs(argv) {
     throw new Error('--pr-repo needs SONAR_TOKEN, SONAR_PROJECT_KEY and SONAR_ORGANIZATION');
   }
   if (![undefined, '1', '2'].includes(a.parallel)) throw new Error('--parallel must be 1 or 2');
+  if (a.skeptic && !existsSync(a.skeptic)) throw new Error(`--skeptic: no such folder: ${a.skeptic}`);
   const runDir = resolve(a.runs ?? join(HERE, '..', 'runs'), a.night);
   return {
     repo: resolve(a.repo),
@@ -103,12 +113,14 @@ export function parseArgs(argv) {
     // crew (default): the Verifier refuses changed lines no test runs. sonarqube: the lcov still goes to SonarQube, whose new-code coverage condition is then the only judge
     coverageJudge: a['coverage-judge'] ?? 'crew',
     testFilesAtOnce: num('test-files-at-once', 1),
+    testLimit: num('test-limit', COMMAND_LIMIT / 1000) * 1000,
     parallel: num('parallel', 1),
     testPrivateDir: a['test-private-dir'],
     coverageFrom: (a['coverage-from'] ?? '').split(',').filter(Boolean).map((night) => resolve(a.runs ?? join(HERE, '..', 'runs'), night)),
     lintCmd: a.lint,
     scoutCmd: a.scout,
     editUnder: a['edit-under'],
+    skeptic: a.skeptic ? resolve(a.skeptic) : null, // the project before the upgrade
     gate: a['pr-repo'] ? {
       prRepo: a['pr-repo'], prBase: a['pr-base'] ?? 'main', remote: a['push-remote'] ?? 'origin',
       token: process.env.SONAR_TOKEN, projectKey: process.env.SONAR_PROJECT_KEY, organization: process.env.SONAR_ORGANIZATION,
@@ -144,28 +156,15 @@ export const testEnv = (cfg, nodeOptions = process.env.NODE_OPTIONS ?? '') => cf
 const withoutSecrets = () => Object.fromEntries(Object.entries(process.env).filter(([k]) => !/(_API_KEY|_TOKEN|_WEBHOOK_URL)$/.test(k)));
 // A hung test must not hang the night: seerr's whole suite takes minutes, so nothing honest needs this long.
 const COMMAND_LIMIT = 45 * 60_000;
+const PROOF_LIMIT = 10 * 60_000;
+// Through crew/limit.mjs, so a stop at the limit ends what the command started too, not only its shell.
 export const sh = (cmd, cwd, limit = COMMAND_LIMIT, env = {}) => {
-  const r = spawnSync(cmd, { cwd, shell: true, env: { ...withoutSecrets(), ...env }, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, timeout: limit });
-  const stopped = r.error?.code === 'ETIMEDOUT' ? `\nstopped: still running after ${Math.round(limit / 1000)} s` : '';
-  // out = stdout only (git file lists); all = stdout + stderr (tool output to scan)
-  return { code: r.status, out: r.stdout ?? '', all: `${r.stdout ?? ''}${r.stderr ?? ''}${stopped}` };
+  const r = runLimitedSync(cmd, cwd, limit, { ...withoutSecrets(), ...env });
+  // out = stdout only (git file lists); all = stdout + stderr (tool output to scan); a command that could not start or died by a signal: 1
+  return { code: r.stopped ? null : r.code ?? 1, out: r.out, all: r.all, stopped: r.stopped };
 };
 // The same as sh, without blocking: with --parallel, Tirion's lane must keep running while the tests do.
-export const shAsync = (cmd, cwd, limit = COMMAND_LIMIT, env = {}) => new Promise((done) => {
-  const child = spawn(cmd, { cwd, shell: true, env: { ...withoutSecrets(), ...env } });
-  let out = '';
-  let err = '';
-  child.stdout.setEncoding('utf8').on('data', (d) => { out += d; });
-  child.stderr.setEncoding('utf8').on('data', (d) => { err += d; });
-  const finish = (code, stopped = '') => { clearTimeout(timer); done({ code, out, all: `${out}${err}${stopped}` }); };
-  const timer = setTimeout(() => {
-    if (process.platform === 'win32') spawnSync(join(process.env.SystemRoot, 'System32', 'taskkill.exe'), ['/pid', String(child.pid), '/T', '/F']);
-    else child.kill('SIGKILL');
-    finish(null, `\nstopped: still running after ${Math.round(limit / 1000)} s`);
-  }, limit);
-  child.on('error', () => finish(null));
-  child.on('close', (code) => finish(code));
-});
+export const shAsync = (cmd, cwd, limit = COMMAND_LIMIT, env = {}) => runLimited(cmd, cwd, limit, { ...withoutSecrets(), ...env });
 const shFor = (cfg) => (cfg.parallel > 1 ? shAsync : sh);
 const git = (cfg, args) => sh(`git ${args}`, cfg.repo);
 const list = (cfg, args) => git(cfg, args).out.split('\n').map((s) => s.trim()).filter(Boolean);
@@ -227,6 +226,7 @@ export function scout(cfg) {
   const plan = {
     createdAt: new Date().toISOString(),
     pkg: cfg.pkg,
+    base: git(cfg, 'rev-parse HEAD').out.trim(), // the Skeptic's diff starts here
     total: hits.length,
     untracked: untracked(cfg),
     ...(needsHuman && { needsHuman }),
@@ -312,7 +312,7 @@ export async function migrate(cfg, batchId) {
   const j = readJournal(cfg, batchId);
   // Landed as deferred means an earlier pass gave up on it: this pass starts the batch over.
   if (j.landed?.status === 'deferred') {
-    for (const k of ['migrated', 'verified', 'landed', 'sessionId', 'crashes', 'lastExit', 'repairReasons', 'startSha', 'checked', 'patch', 'adopted']) delete j[k];
+    for (const k of ['migrated', 'verified', 'landed', 'sessionId', 'crashes', 'lastExit', 'repairReasons', 'startSha', 'checked', 'patch', 'adopted', 'unstableRepairs']) delete j[k];
     saveJournal(cfg, j);
   }
   if (j.migrated) { log(cfg, 'migrate.skip', { batch: batchId, reason: 'already migrated' }); return j.migrated; }
@@ -533,6 +533,28 @@ function uncoveredLines(cfg, batchId, j) {
   return changedLineCoverage(git(cfg, `diff -U0 ${j.baseSha} ${j.landed.sha}`).out, currentRecords(readFileSync(lcov, 'utf8'), (f) => !isTest(f))).uncovered;
 }
 
+// Which SonarQube MCP tools the session called since a moment. Tirion's result JSON only counts tool calls, so this reads
+// the session export, where each call has a tool_started event with the real tool name.
+function sonarMcpCalls(cfg, sessionId, since) {
+  if (!sessionId) return { calls: [], reason: 'no Tirion session recorded' };
+  const file = join(cfg.runDir, 'batches', `${sessionId}.export.json`);
+  const [cmd, ...pre] = (process.env.TIRION_CMD ?? 'tirion').split('|');
+  const r = spawnSync(cmd, [...pre, 'sessions', 'export', sessionId, '--json', '--output', file], { cwd: cfg.repo, encoding: 'utf8', timeout: 120_000, windowsHide: true });
+  try {
+    const why = (r.error?.message ?? '') + (r.stderr ?? '');
+    if (r.status !== 0) return { calls: [], reason: `tirion sessions export failed: ${why.trim().slice(-300)}` };
+    const tools = JSON.parse(readFileSync(file, 'utf8')).events
+      .filter((e) => e.kind === 'tool_started' && e.ts_unix_ms >= since && e.payload?.tool?.startsWith(SONAR_MCP))
+      .map((e) => e.payload.tool.slice(SONAR_MCP.length));
+    const calls = [...Map.groupBy(tools, (t) => t)].map(([tool, list]) => ({ tool, count: list.length }));
+    return { calls, reason: calls.length ? null : 'none in the session export' };
+  } catch (e) {
+    return { calls: [], reason: `the session export could not be read: ${e.message}` };
+  } finally {
+    rmSync(file, { force: true });
+  }
+}
+
 // The Migrator's turn: a fresh batch from Scout, or something the Verifier or the Gate sent back.
 export async function migrator(cfg, batchId, work, d) {
   const j = readJournal(cfg, batchId);
@@ -544,8 +566,11 @@ export async function migrator(cfg, batchId, work, d) {
   const sender = d.message.from.id;
   const batch = batchOf(cfg, batchId);
   if (j.repaired?.id !== d.id) {
-    const text = sender === 'gate' ? tirionFixPrompt(work.issues, [...new Set([...batch.files, ...work.issues.map((i) => i.file)])], work.conditions, besideTests(batch.files), uncoveredLines(cfg, batchId, j)) : repairPrompt(cfg, work.reasons, batch);
+    const sonar = { projectKey: cfg.gate?.projectKey, pullRequest: work.pullRequest };
+    const text = sender === 'gate' ? tirionFixPrompt(work.issues, [...new Set([...batch.files, ...work.issues.map((i) => i.file)])], work.conditions, besideTests(batch.files), uncoveredLines(cfg, batchId, j), sonar) : repairPrompt(cfg, work.reasons, batch);
+    const since = Date.now();
     j.repaired = { id: d.id, ok: await repair(cfg, batch, j, text) };
+    if (sender === 'gate') (j.gateRepairs ??= []).push({ round: work.round, sonarMcp: sonarMcpCalls(cfg, j.sessionId, since) });
     saveJournal(cfg, j);
   }
   if (j.repaired.ok) return { to: 'verifier', text: `repair ${work.round} done`, session: j.sessionId };
@@ -584,6 +609,8 @@ export async function verifier(cfg, batchId, work, d) {
   const { ok, reasons, tests } = await check(cfg, batchId, d.id, { repairing });
   if (ok) return { to: 'lander', text: `checks passed${tests?.files.length ? `, ${tests.files.length} test file${tests.files.length === 1 ? '' : 's'} run` : ', no related tests'}`, ok, repair: repairing, session };
   const what = `${reasons.length} check${reasons.length === 1 ? '' : 's'} failed: ${reasons.join('; ')}`;
+  // tests that did not finish say nothing about the change: no repair round is spent on them
+  if (tests?.unfinished) return repairing ? { to: 'gate', text: `repair rejected, ${what}`, reasons, session } : { to: 'lander', text: `refused, ${what}`, reasons, session };
   if (repairing) {
     const repairs = await repairsSinceLanding(cfg, batchId);
     return repairs < MAX_REPAIRS
@@ -606,6 +633,67 @@ const repairPrompt = (cfg, reasons, batch) => [
   'Do not run builds or linters, and never run a git command that changes anything (add, commit, reset, checkout, restore, stash). The crew verifies and commits your change itself; if you did commit, it has already undone that commit and kept your edits.',
 ].join('\n');
 
+// A test that fails now and then must not send good work back: a failure is run once more on the same tree.
+// If that passes the batch goes on, with the tests on record as unstable; coverage is then from the run that passed.
+// A run stopped at the limit is no verdict on the change (a busy machine), so it is run once more too, and is not unstable.
+async function testsTwiceIfFailed(cfg, batchId, files, cmd, env) {
+  const run = () => shFor(cfg)(cmd, cfg.repo, cfg.testLimit, env);
+  const first = await run();
+  if (!testsFailed(first)) return first;
+  const again = await run();
+  if (testsFailed(again) || first.stopped) return again;
+  log(cfg, 'verify.unstable-tests', { batch: batchId, files });
+  return { ...again, unstable: { unstable: true, firstFailure: `exit ${first.code}: ${first.all.trim().slice(-1500)}` } };
+}
+
+// Tests that failed twice run once more on the code from before the batch, in a worktree of its own like the lane:
+// Tirion's change in the working tree is never touched, so a kill at any moment cannot lose it or leave the old code in place.
+async function failedBefore(cfg, sha, files) {
+  const before = beforeOf(cfg);
+  try { worktreeAt(cfg, before, sha); } catch (error) { return `; could not run them on the code from before this change: ${error.message}`; }
+  const there = new Set(list(cfg, `ls-tree -r --name-only ${sha}`));
+  const old = files.filter((f) => there.has(f)); // test files the batch made are not there
+  if (!old.length) return '';
+  const t = await shFor(cfg)(`${cfg.testCmd} ${old.map((f) => `"${f}"`).join(' ')}`, before.repo, cfg.testLimit, testEnv(cfg));
+  rollback(before); // in case the tests rewrote a tracked file
+  if (t.stopped) return `; on the code from before this change, at ${sha.slice(0, 8)}, they did not finish in time`;
+  return testsFailed(t) ? `; ${old.join(', ')} already failed before this change, at ${sha.slice(0, 8)}` : '';
+}
+
+// The git tree a commit of these files would have, made in an index of its own.
+function treeOf(cfg, files) {
+  const env = { GIT_INDEX_FILE: join(cfg.runDir, 'check.index') };
+  rmSync(env.GIT_INDEX_FILE, { force: true });
+  sh('git read-tree HEAD', cfg.repo, COMMAND_LIMIT, env);
+  if (files.length) sh(`git add -- ${files.map((f) => `"${f}"`).join(' ')}`, cfg.repo, COMMAND_LIMIT, env);
+  return sh('git write-tree', cfg.repo, COMMAND_LIMIT, env).out.trim();
+}
+
+function packageReasons(cfg, file) {
+  const before = git(cfg, `show "HEAD:${file}"`);
+  if (before.code !== 0 || !existsSync(join(cfg.repo, file))) return [];
+  try { return downgrades(before.out, readFileSync(join(cfg.repo, file), 'utf8')); } catch (error) { return [`cannot read ${file}: ${error.message}`]; }
+}
+
+// Do the batch's new or changed tests fail without its product change? They run in a worktree of their own (<repo>.landing-crew-proof)
+// on the code from before the batch, so a kill can never leave the checked files half undone. A warning, never a refusal.
+async function provesFix(cfg, changed, before) {
+  const tests = changed.filter((f) => /\.(test|spec)\.tsx?$/.test(f) && existsSync(join(cfg.repo, f)));
+  if (!tests.length) return 'not feasible: the batch changed no test';
+  if (changed.every(isTest)) return 'not feasible: the batch changed only tests';
+  const old = new Proxy(cfg, { get: (night, key) => (key === 'repo' ? `${night.repo}.landing-crew-proof` : night[key]) });
+  try {
+    worktreeAt(cfg, old, git(cfg, `rev-parse ${before}`).out.trim());
+    for (const f of tests) {
+      mkdirSync(dirname(join(old.repo, f)), { recursive: true });
+      copyFileSync(join(cfg.repo, f), join(old.repo, f));
+    }
+    return proofVerdict(await shFor(cfg)(`${cfg.testCmd} ${tests.map((f) => `"${f}"`).join(' ')}`, old.repo, PROOF_LIMIT, testEnv(cfg)));
+  } catch (error) {
+    return `not feasible: ${error.message}`;
+  }
+}
+
 async function check(cfg, batchId, deliveryId, { repairing }) {
   const j = readJournal(cfg, batchId);
   if (j.checked?.id === deliveryId) { log(cfg, 'verify.skip', { batch: batchId }); return j.checked.result; }
@@ -621,6 +709,7 @@ async function check(cfg, batchId, deliveryId, { repairing }) {
   const changed = changedFiles(cfg);
   for (const f of newFiles(cfg)) git(cfg, `add -N -- "${f}"`); // so a new file shows up in the diffs below
   const diff = git(cfg, 'diff HEAD -U0').out;
+  const tree = treeOf(cfg, changed); // what is judged from here on; the Lander compares its commit with it
   for (const f of changed.filter((x) => isTest(x) && !batch.files.includes(x))) {
     // a longer import list shows up as a removed line; that is not a removed test
     // in a gate repair, tests this batch added itself may still change
@@ -635,6 +724,8 @@ async function check(cfg, batchId, deliveryId, { repairing }) {
   for (const line of diff.split('\n')) {
     if (line.startsWith('+') && !line.startsWith('+++') && GUARD.test(line)) reasons.push(`diff guard: ${line.slice(1).trim().slice(0, 120)}`);
   }
+
+  reasons.push(...guardReasons(diff, batch.files), ...changed.filter((f) => /(^|\/)package\.json$/.test(f)).flatMap((f) => packageReasons(cfg, f)));
 
   const tsc = await shFor(cfg)(cfg.tscCmd, cfg.repo);
   let tscErrors = (tsc.all.match(/error TS\d+/g) ?? []).length;
@@ -669,6 +760,8 @@ async function check(cfg, batchId, deliveryId, { repairing }) {
   }
 
   let tests = null;
+  let proof;
+  const warnings = [];
   if (cfg.testCmd && !reasons.length) { // an already failed batch is not worth minutes of tests
     try {
       const testFiles = relatedTests(cfg, changed);
@@ -677,9 +770,13 @@ async function check(cfg, batchId, deliveryId, { repairing }) {
         const coverage = cfg.coverage ? ` ${cfg.coverage.replaceAll('{file}', `"${lcov}"`)}` : '';
         // without source maps, Node reports coverage of TypeScript on the line numbers of the compiled JavaScript
         const maps = cfg.coverage ? { NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ''} --enable-source-maps`.trim() } : {};
-        const t = await shFor(cfg)(`${cfg.testCmd}${coverage} ${testFiles.map((f) => `"${f}"`).join(' ')}`, cfg.repo, COMMAND_LIMIT, { ...maps, ...testEnv(cfg, maps.NODE_OPTIONS) });
-        tests = { files: testFiles, exit: t.code };
-        if (t.code === 0 && cfg.coverage && cfg.coverageJudge !== 'sonarqube') {
+        const t = await testsTwiceIfFailed(cfg, batchId, testFiles, `${cfg.testCmd}${coverage} ${testFiles.map((f) => `"${f}"`).join(' ')}`, { ...maps, ...testEnv(cfg, maps.NODE_OPTIONS) });
+        const failed = testsFailed(t); // a stop at the limit counts here too, so it gets no coverage or proof
+        tests = { files: testFiles, exit: failed ? t.code || 1 : 0, ...t.unstable };
+        if (!failed && cfg.coverage && existsSync(lcov)) {
+          for (const f of onlyLoaded(readFileSync(lcov, 'utf8'), changed.filter((x) => !isTest(x)))) warnings.push(`${f}: no test calls a function in it; line hits may only come from loading the module`);
+        }
+        if (!failed && cfg.coverage && cfg.coverageJudge !== 'sonarqube') {
           // SonarQube asks for 80% on new code, so find untested changes now and not after they are committed
           const covered = changedLineCoverage(diff, currentRecords(readFileSync(lcov, 'utf8'), (f) => !isTest(f)));
           tests.changedLines = covered;
@@ -687,7 +784,11 @@ async function check(cfg, batchId, deliveryId, { repairing }) {
             reasons.push(`no test runs these changed lines: ${covered.uncovered.join(', ')}. Add tests that run them and check the result, in ${besideTests([...new Set(covered.uncovered.map((x) => x.replace(/:\d+$/, '')))]).join(' and ')} (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: ${cfg.testCmd} <test file>`);
           }
         }
-        if (t.code !== 0) reasons.push(`tests failed (exit ${t.code}): ${testFiles.join(', ')}\n${t.all.trim().slice(-1500)}`.trim());
+        if (!failed && !reasons.length) proof = await provesFix(cfg, changed, repairing ? j.baseSha : 'HEAD');
+        if (t.stopped) {
+          tests.unfinished = true;
+          reasons.push(`tests did not finish: stopped twice after ${Math.round(cfg.testLimit / 1000)} s: ${testFiles.join(', ')}. This says nothing about the change; the machine may have been too busy`);
+        } else if (failed) reasons.push(`tests failed (exit ${t.code}): ${testFiles.join(', ')}${await failedBefore(cfg, repairing ? j.baseSha : headSha(cfg), testFiles)}\n${t.all.trim().slice(-1500)}`.trim());
       } else {
         tests = { files: [], exit: null, reason: 'no related tests' };
         log(cfg, 'verify.not-tested', { batch: batchId, reason: tests.reason });
@@ -697,10 +798,11 @@ async function check(cfg, batchId, deliveryId, { repairing }) {
     }
   }
 
-  const verified = { ok: reasons.length === 0, reasons, tscErrors, deprecatedLeft: left, tests };
-  log(cfg, verified.ok ? 'verify.pass' : 'verify.fail', { batch: batchId, reasons });
+  const verified = { ok: reasons.length === 0, reasons, tscErrors, deprecatedLeft: left, tests, warnings, proof, tree, files: changed };
+  log(cfg, verified.ok ? 'verify.pass' : 'verify.fail', { batch: batchId, reasons, ...(warnings.length && { warnings }), ...(proof && { proof }) });
   j.checked = { id: deliveryId, result: verified };
   if (!repairing) j.verified = verified;
+  else if (tests?.unstable) (j.unstableRepairs ??= []).push({ files: tests.files, firstFailure: tests.firstFailure }); // a later repair's check replaces j.checked
   saveJournal(cfg, j);
   return verified;
 }
@@ -718,12 +820,24 @@ export function lander(cfg, batchId, work, d) {
 // The delivery that asked for a commit is named in it, so a kill between the commit and the journal cannot make a second one.
 const handoffMark = (d) => `Landing-Crew-Handoff: ${d.id}`;
 const alreadyCommitted = (cfg, d) => git(cfg, 'log -1 --format=%B').out.split('\n').some((l) => l.trim() === handoffMark(d));
+// The repo's own commit hook may reformat files after the check. Then the commit is not what was checked, and the report says so.
+function notAsChecked(cfg, j) {
+  const { tree } = j.checked?.result ?? {};
+  if (!tree || git(cfg, 'log -1 --format=%T').out.trim() === tree) return {};
+  const differs = list(cfg, `diff --name-only ${tree} HEAD`);
+  log(cfg, 'land.differs-from-checked', { batch: j.id, files: differs });
+  return { differs };
+}
 const headSha = (cfg) => git(cfg, 'rev-parse HEAD').out.trim();
 
 function commitChange(cfg, batchId, d, lines) {
-  if (alreadyCommitted(cfg, d)) return headSha(cfg);
-  // all inside the batch's scope, or it would not be verified
-  git(cfg, `add -- ${changedFiles(cfg).map((f) => `"${f}"`).join(' ')}`);
+  if (alreadyCommitted(cfg, d)) {
+    const [sha, parent, subject] = git(cfg, 'log -1 --format=%H%n%P%n%s').out.split('\n');
+    log(cfg, 'land.reconciled', { batch: batchId, found: `commit ${sha.slice(0, 8)} on ${parent.slice(0, 8)} was already made: ${subject}`, sha });
+    return sha;
+  }
+  // all inside the batch's scope, or it would not be verified; a file that a check left behind is not part of it
+  git(cfg, `add -- ${(readJournal(cfg, batchId).checked?.result.files ?? changedFiles(cfg)).map((f) => `"${f}"`).join(' ')}`);
   const msgFile = join(cfg.runDir, 'batches', `${batchId}.msg`);
   writeFileSync(msgFile, [...lines, `Landing-Crew-Batch: ${cfg.night}/${batchId}`, handoffMark(d)].join('\n'));
   const c = git(cfg, `commit -q -F "${msgFile}"`);
@@ -735,6 +849,7 @@ function landRepair(cfg, batchId, j, d) {
   const round = (j.gateHistory ?? []).length;
   j.landed.sha = commitChange(cfg, batchId, d, [`refactor(${cfg.pkg}): fix scan findings in ${batchId}, round ${round}`, '', `Tirion-Session: ${j.sessionId ?? 'unknown'}`]);
   j.verified = j.checked.result;
+  Object.assign(j.landed, { differs: undefined }, notAsChecked(cfg, j));
   saveJournal(cfg, j);
   log(cfg, 'land.committed', { batch: batchId, ...j.landed, repair: round });
   return { to: 'gate', text: `repair commit ${j.landed.sha.slice(0, 8)}`, sha: j.landed.sha, session: j.sessionId };
@@ -753,7 +868,7 @@ function land(cfg, batchId, j, d) {
       '',
       `Tirion-Session: ${j.sessionId ?? 'unknown'}`,
     ]);
-    j.landed = { status: 'committed', sha };
+    j.landed = { status: 'committed', sha, ...notAsChecked(cfg, j) };
   } else {
     // refused or deferred: put the files back exactly as they were
     rollback(cfg);
@@ -789,7 +904,7 @@ export async function gate(cfg, batchId, work, d) {
   };
   if (!cfg.gate) return save({ status: 'SKIPPED', reason: 'no --pr-repo: this batch was NOT scanned by SonarQube' }, 'landed, not scanned by SonarQube');
   const branch = git(cfg, 'branch --show-current').out.trim();
-  rollback(cfg); // a repair that was rejected leaves uncommitted edits
+  rollback(cfg); // a repair that was rejected, or a revert killed before its commit, leaves uncommitted edits
   const rounds = await repairsSinceLanding(cfg, batchId);
   if (d.message.from.id === 'lander') {
     if (j.scan?.id !== d.id) {
@@ -814,23 +929,39 @@ export async function gate(cfg, batchId, work, d) {
     const conditions = j.scan.sonar.conditions.filter((c) => c.status === 'ERROR');
     const found = [`${issues.length} SonarQube issue${issues.length === 1 ? '' : 's'}`, ...issues.map((i) => `${i.rule} ${i.file}:${i.line}`), ...conditions.map((c) => `failed condition ${c.metricKey} ${c.actualValue} (limit ${c.errorThreshold})`)].join(', ');
     if (status === 'OK' && !issues.length) return save(j.scan.sonar, 'SonarQube gate passed, 0 issues');
-    if ((issues.length || conditions.length) && mayRepairAgain(rounds, j.gateHistory)) return { to: 'migrator', text: found, job: 'repair', round: rounds + 1, issues, conditions, sha: j.landed.sha, session };
+    if ((issues.length || conditions.length) && mayRepairAgain(rounds, j.gateHistory)) return { to: 'migrator', text: found, job: 'repair', round: rounds + 1, issues, conditions, sha: j.landed.sha, pullRequest: j.scan.sonar.pullRequest, session };
   } // otherwise the repair did not hold up: judge the batch as it landed
   const sonar = { ...j.scan.sonar, rounds };
   if (!sonar.conditions.some((c) => c.status === 'ERROR')) return save(sonar, `landed, but SonarQube says: ${sonar.reason}, ${sonar.issues.length} issues`);
   if (j.landed.status === 'committed') {
-    // nothing left to undo: an earlier run was killed right after the revert
-    if (git(cfg, `diff --quiet ${j.baseSha} HEAD`).code !== 0) {
-      const undo = git(cfg, `revert --no-edit ${j.baseSha}..HEAD`);
-      if (undo.code !== 0) throw new Error(`could not revert ${batchId}: ${tail(undo)}`);
-    }
+    revertBatch(cfg, j, d, sonar.reason);
     const push = await pushBranch(cfg, branch);
     if (push.code !== 0) throw new Error(`push of the revert failed for ${batchId}: ${tail(push)}`);
-    j.landed = { status: 'refused', reasons: [`SonarQube ${sonar.reason}`] };
+    j.landed = { status: 'refused', reasons: [`SonarQube ${sonar.reason}`], reverted: j.landed.sha }; // the receipt names the commit the gate judged
     saveJournal(cfg, j);
     log(cfg, 'gate.reverted', { batch: batchId, reason: sonar.reason });
   }
   return save(sonar, `taken out again: ${sonar.reason}`);
+}
+
+// The whole batch comes out in one commit, so a kill cannot leave half a revert. Its handoff mark lets a resumed gate find it,
+// and a commit that is not the batch's own is never reverted.
+function revertBatch(cfg, j, d, reason) {
+  if (alreadyCommitted(cfg, d)) {
+    log(cfg, 'gate.reconciled', { batch: j.id, found: `revert ${headSha(cfg).slice(0, 8)} was already committed` });
+    return;
+  }
+  const ours = `Landing-Crew-Batch: ${cfg.night}/${j.id}`;
+  const others = list(cfg, `rev-list ${j.baseSha}..HEAD`).filter((sha) => !git(cfg, `log -1 --format=%B ${sha}`).out.split('\n').some((l) => l.trim() === ours));
+  if (others.length) {
+    throw new Error(`${j.id} failed SonarQube but was not reverted: after its base ${j.baseSha.slice(0, 8)} come commits that are not its own: ${others.map((s) => s.slice(0, 8)).join(', ')}. Look at git log ${j.baseSha.slice(0, 8)}..HEAD and take the batch out by hand.`);
+  }
+  const undo = git(cfg, `revert --no-commit ${j.baseSha}..HEAD`);
+  if (undo.code !== 0) throw new Error(`could not revert ${j.id}: ${tail(undo)}`);
+  const msgFile = join(cfg.runDir, 'batches', `${j.id}.revert.msg`);
+  writeFileSync(msgFile, [`revert(${cfg.pkg}): take ${j.id} out again`, '', `SonarQube ${reason}`, '', `Landing-Crew-Revert: ${cfg.night}/${j.id}`, handoffMark(d)].join('\n'));
+  const c = git(cfg, `commit -q -F "${msgFile}"`);
+  if (c.code !== 0) throw new Error(`could not commit the revert of ${j.id}: ${tail(c)}`);
 }
 
 // git push, again once the internet is back if that was the reason
@@ -856,22 +987,81 @@ async function scanBatch(cfg, batchId, j, branch, round) {
   const { token, projectKey, organization, hostUrl } = cfg.gate;
   const sonar = await sonarGate({ repo: cfg.repo, projectKey, organization, token, hostUrl, branch, pullRequest, externalIssues: external, changedFiles: git(cfg, `diff --name-only ${j.baseSha} HEAD`).out.split('\n').map((f) => f.trim()).filter(Boolean), params: cfg.coverage ? { 'sonar.javascript.lcov.reportPaths': lcov } : {} });
   if (!sonar.conditions.length && sonar.status !== 'OK' && await waitForNetwork((event, data) => log(cfg, event, data))) return scanBatch(cfg, batchId, j, branch, round);
-  return sonar;
+  return { ...sonar, pullRequest };
 }
 
 // The night's one PR, always inside --pr-repo. Opened after the first push, found again on later batches.
 function pullRequestOf(cfg, branch) {
   if (cfg.gate.pr) return cfg.gate.pr;
-  const gh = (args) => { const r = spawnSync(process.env.GH_EXE ?? 'gh', args, { cwd: cfg.repo, encoding: 'utf8' }); return { ...r, all: `${r.stdout ?? ''}${r.stderr ?? ''}` }; };
+  const [exe, ...pre] = (process.env.GH_EXE ?? 'gh').split('|');
+  const gh = (args) => { const r = spawnSync(exe, [...pre, ...args], { cwd: cfg.repo, encoding: 'utf8' }); return { ...r, all: `${r.stdout ?? ''}${r.stderr ?? ''}` }; };
   const { prRepo, prBase } = cfg.gate;
   const find = () => Number(gh(['pr', 'list', '--repo', prRepo, '--head', branch, '--base', prBase, '--state', 'open', '--json', 'number', '--jq', '.[0].number']).stdout?.trim());
   const found = find();
+  // opened before this start, perhaps by a run killed before it could log the number: logged once per start
+  if (found && cfg.pullRequestSeen !== found) log(cfg, 'gate.pull-request', { number: found, repo: prRepo, found: `already open for ${branch}` });
+  cfg.pullRequestSeen = found;
   if (found) return found;
   const made = gh(['pr', 'create', '--repo', prRepo, '--base', prBase, '--head', branch, '--title', `Landing Crew ${cfg.night}: ${cfg.pkg} migration`, '--body', `Opened by Landing Crew. One commit per verified batch; the morning report is in runs/${cfg.night}. Needs human review before merging.`]);
   const number = Number(/\/pull\/(\d+)/.exec(made.stdout ?? '')?.[1]) || find();
   if (!number) throw new Error(`could not open the pull request: ${tail(made)}`);
   log(cfg, 'gate.pull-request', { number, repo: prRepo });
+  cfg.pullRequestSeen = number;
   return number;
+}
+
+// ---------- Proof receipts: one Omega receipt per batch that landed and was gated, or was refused ----------
+export const receiptsPath = (runDir) => join(runDir, 'proof-receipts.json');
+export const receiptId = (night, batchId) => `lc-${night}-${batchId}`;
+const isFinal = (j) => Boolean(j.sonar) || j.landed?.status === 'refused';
+const checkStatus = (ran, ok) => {
+  if (!ran) return 'skipped';
+  return ok ? 'passed' : 'failed';
+};
+
+function verifierChecks(v) {
+  if (!v) return [{ id: 'verifier', status: 'skipped', assertions: ['the Verifier did not check this batch'] }];
+  return [
+    { id: 'tsc', status: checkStatus(Number.isInteger(v.tscErrors), v.tscErrors === 0), assertions: [`tsc errors: ${v.tscErrors ?? 'not counted'}`] },
+    { id: 'deprecated-uses', status: checkStatus(Number.isInteger(v.deprecatedLeft), v.deprecatedLeft === 0), assertions: [`left in the batch: ${v.deprecatedLeft ?? 'not counted'}`] },
+    { id: 'related-tests', status: checkStatus(Number.isInteger(v.tests?.exit), v.tests?.exit === 0), assertions: [v.tests ? `${v.tests.files.length} test files, exit ${v.tests.exit ?? 'none'}` : 'not run'] },
+    { id: 'verifier', status: v.ok ? 'passed' : 'failed', assertions: v.reasons.length ? v.reasons : ['every check passed'] },
+  ];
+}
+
+const SONAR_STATUS = { OK: 'passed', SKIPPED: 'skipped' };
+function gateCheck(sonar) {
+  if (!sonar) return { id: 'sonarqube', status: 'skipped', assertions: ['not scanned: refused before it landed'] };
+  const failed = sonar.conditions?.some((c) => c.status === 'ERROR');
+  return {
+    id: 'sonarqube',
+    status: SONAR_STATUS[sonar.status] ?? (failed ? 'failed' : 'warning'),
+    assertions: [`quality gate ${sonar.status}${sonar.reason ? `: ${sonar.reason}` : ''}`],
+    metadata: { issues: sonar.issues?.length ?? 0, rounds: sonar.rounds ?? 0 },
+  };
+}
+
+function batchReceipt(cfg, j) {
+  const commit = j.landed.sha ?? j.landed.reverted;
+  return createOmegaEvidenceProofReceipt({
+    surface: 'landing-crew-batch',
+    subject: { kind: 'batch', id: `${cfg.night}/${j.id}`, ...(commit && { ref: commit }) },
+    ...(j.landed.status === 'refused' && { status: 'failed' }),
+    checks: [...verifierChecks(j.verified), gateCheck(j.sonar)],
+    evidenceRefs: { journal: [`batches/${j.id}.json`] },
+    metadata: { night: cfg.night, batch: j.id, session: j.sessionId ?? null, status: j.landed.status, reasons: j.landed.reasons ?? [] },
+  });
+}
+
+// Saved once: a night killed after the save and started again finds the receipt and keeps it.
+export async function storeReceipt(cfg, batchId) {
+  const j = readJournal(cfg, batchId);
+  if (!isFinal(j)) return;
+  const store = new FileOmegaProofReceiptStore(receiptsPath(cfg.runDir));
+  const id = receiptId(cfg.night, batchId);
+  if (await store.get(id)) return;
+  const record = await store.save({ id, receipt: batchReceipt(cfg, j), source: `landing-crew ${cfg.night}` });
+  log(cfg, 'receipt.saved', { batch: batchId, id, status: record.status });
 }
 
 // ---------- the whole test suite, once, on everything that landed ----------
@@ -886,12 +1076,79 @@ export function fullTests(cfg) {
   else {
     log(cfg, 'tests.full.started', { head });
     const t = sh(cfg.testCmd, cfg.repo, COMMAND_LIMIT, testEnv(cfg));
-    result = { status: t.code === 0 ? 'passed' : 'failed', head, exit: t.code, ...(t.code === 0 ? {} : { output: tail(t) }) };
+    const failed = testsFailed(t);
+    result = { status: failed ? 'failed' : 'passed', head, exit: failed ? t.code || 1 : 0, ...(!failed ? {} : { output: tail(t) }) };
     rollback(cfg); // in case the tests rewrote a tracked file
   }
   writeJsonAtomic(fullTestsPath(cfg), result);
   log(cfg, 'tests.full', result);
   return result;
+}
+
+// ---------- Skeptic (--skeptic): a read-only Tirion session proposes requests; code compares the answers before and after ----------
+const skepticPath = (cfg) => join(cfg.runDir, 'skeptic.json');
+// skeptic.mjs takes only paths inside the folder it runs in
+// The deepest folder that holds them all: '/' or 'C:\' when only the root is shared, an error across Windows drives.
+export const commonDir = (first, ...rest) => {
+  const { root } = parse(resolve(first));
+  const parts = resolve(first).slice(root.length).split(sep).filter(Boolean);
+  const shared = rest.reduce((n, dir) => {
+    const full = resolve(dir);
+    if (parse(full).root !== root) throw new Error(`${resolve(first)} and ${full} have no folder in common`);
+    const other = full.slice(root.length).split(sep);
+    let i = 0;
+    while (i < n && parts[i] === other[i]) i++;
+    return i;
+  }, parts.length);
+  return join(root, ...parts.slice(0, shared));
+};
+
+function askSkeptic(cfg, diff, model) {
+  const out = join(cfg.runDir, 'skeptic.answer.json');
+  rmSync(out, { force: true });
+  const [cmd, ...pre] = (process.env.SKEPTIC_CMD ?? `${process.execPath}|${join(HERE, 'behaviour', 'skeptic.mjs')}`).split('|');
+  const r = spawnSync(cmd, [...pre, cfg.skeptic, cfg.repo, diff, out, '--model', model], { cwd: commonDir(cfg.skeptic, cfg.repo, cfg.runDir), encoding: 'utf8', timeout: COMMAND_LIMIT, maxBuffer: 1 << 28 });
+  if (r.status === 0 && existsSync(out)) return { ...readJson(out), status: 'done' };
+  const outcome = /did not answer \(([a-z-]+)\)/.exec(r.stderr ?? '')?.[1];
+  const error = (r.stderr ?? '').split('\n').find((l) => l.startsWith('Error: '))?.slice(7) ?? r.error?.message ?? tail(r);
+  return { outcome, reason: `${model}: ${outcome ?? error}` };
+}
+
+function runSkeptic(cfg, head) {
+  const plan = scout(cfg);
+  if (!plan.batches.some((b) => readJournal(cfg, b.id).landed?.status === 'committed')) return { status: 'skipped', head, reason: 'nothing landed' };
+  if (!plan.base) return { status: 'not run', head, reason: 'the plan has no base commit' };
+  const diff = join(cfg.runDir, 'skeptic.diff');
+  writeFileSync(diff, git(cfg, `diff ${plan.base} HEAD`).out);
+  const tried = [];
+  for (const { model } of cfg.routes.filter((r) => !r.paid)) {
+    log(cfg, 'skeptic.started', { model, base: plan.base, head });
+    const r = askSkeptic(cfg, diff, model);
+    if (r.status === 'done') return { ...r, head, base: plan.base };
+    tried.push(r.reason);
+    if (!['quota', 'rate-limited'].includes(r.outcome)) break;
+  }
+  return { status: 'not run', head, base: plan.base, reason: tried.join('; ') || 'no free model in --models' };
+}
+
+const skepticText = (s) => (s.status === 'done'
+  ? `${s.tried} attempts, ${s.counterexamples.length} answered differently, ${s.refusedBefore} refused before the change too`
+  : `${s.status}: ${s.reason}`);
+
+// A finished result for this HEAD is never asked for again, so a resumed night does not call the model twice.
+export async function skeptic(cfg) {
+  const head = headSha(cfg);
+  const saved = readJson(skepticPath(cfg), null);
+  const s = saved?.status === 'done' && saved.head === head ? saved : runSkeptic(cfg, head);
+  if (s === saved) log(cfg, 'skeptic.skip', { head });
+  else writeJsonAtomic(skepticPath(cfg), s);
+  log(cfg, 'skeptic', { status: s.status, differences: s.counterexamples?.length ?? null, ...(s.reason && { reason: s.reason }) });
+  // The result belongs to the whole night, not to a batch: like the herald's own handoff to a person, it gets a thread named after who receives it.
+  const box = mailbox(cfg);
+  const sent = await box.chain('herald');
+  const step = (sent.findIndex((d) => d.message.content.sha === head && d.message.content.status === s.status) + 1) || sent.length + 1;
+  await box.send('skeptic', 'herald', 'herald', skepticText(s), { status: s.status, sha: head, session: s.session }, undefined, step);
+  return { status: s.status, differences: s.counterexamples?.length ?? null };
 }
 
 // ---------- SonarQube's numbers for the whole project: once when the night starts, again for the report ----------
@@ -918,7 +1175,7 @@ export async function report(cfg) {
   const box = mailbox(cfg);
   const plan = scout(cfg);
   const inbox = [];
-  for (const { id } of plan.batches) { const d = await box.take(id, ['herald']); if (d) inbox.push(d); }
+  for (const id of [...plan.batches.map((b) => b.id), 'herald']) { const d = await box.take(id, ['herald']); if (d) inbox.push(d); }
   const journals = plan.batches.map((b) => readJournal(cfg, b.id));
   const events = readFileSync(join(cfg.runDir, 'log.jsonl'), 'utf8').split('\n').filter(Boolean)
     .flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } }); // a kill can leave a half-written line
@@ -926,9 +1183,11 @@ export async function report(cfg) {
   const nightEntries = entries.filter((e) => e.night === cfg.night);
   const meta = {
     repoUrl: cfg.repoUrl, headSha: headSha(cfg), sonar: await measureAfter(cfg, events),
+    ...(cfg.skeptic && { skeptic: readJson(skepticPath(cfg), undefined) }),
     ...(nightEntries.length ? nightCost(entries, cfg.night) : {}),
   };
-  const render = async () => renderReport({ night: cfg.night, plan, journals, events, meta, handoffs: await box.timeline() });
+  const impact = await impactFor(cfg.repo, cfg.pkg);
+  const render = async () => renderReport({ night: cfg.night, plan, journals, events, meta, impact, handoffs: await box.timeline() });
   const { summary } = await render();
   // The step is the number of handoffs so far, so a repeated report does not hand the same night over twice.
   const step = (await box.all()).filter((d) => d.message.to.id !== 'human').length;
@@ -950,10 +1209,12 @@ export async function report(cfg) {
 // ---------- --parallel 2: Tirion works on the next batch in a second worktree, the lane ----------
 // The lane is the same night with another checkout: everything but the repo is shared, and what Tirion sets (supervisor) lands on the night.
 const laneOf = (cfg) => (cfg.lane ??= new Proxy(cfg, { get: (night, key) => (key === 'repo' ? `${night.repo}.landing-crew-lane` : night[key]) }));
+// The same for the code from before a batch, where the Verifier runs tests that failed twice: separate, as the lane may be busy.
+const beforeOf = (cfg) => (cfg.before ??= new Proxy(cfg, { get: (night, key) => (key === 'repo' ? `${night.repo}.landing-crew-before` : night[key]) }));
 
-// Put the lane on a commit of the real branch, with nothing of an earlier batch left in it.
-function laneAt(cfg, sha) {
-  const lane = laneOf(cfg);
+// Put the lane (or another worktree: before, proof) on a commit of the real branch, with nothing of an earlier batch left in it.
+const laneAt = (cfg, sha) => worktreeAt(cfg, laneOf(cfg), sha);
+function worktreeAt(cfg, lane, sha) {
   if (!existsSync(join(lane.repo, '.git'))) {
     git(cfg, 'worktree prune');
     const r = git(cfg, `worktree add -q --detach "${lane.repo}" ${sha}`);
@@ -1002,6 +1263,8 @@ const overlaps = (cfg, a, b) => { const fa = footprint(cfg, a); const fb = footp
 const oneTirion = (cfg, fn) => { const run = (cfg.tirionTurn ?? Promise.resolve()).then(fn); cfg.tirionTurn = run.catch(() => {}); return run; };
 
 // ---------- the Omega workflow ----------
+const skepticSteps = (cfg) => (cfg.skeptic ? [toolStep('skeptic', 'skeptic', { arguments: {} })] : []);
+
 export function nightWorkflow(cfg) {
   const plan = scout(cfg);
   if (cfg.parallel > 1) return pipelineWorkflow(cfg, plan);
@@ -1014,7 +1277,7 @@ export function nightWorkflow(cfg) {
       toolStep(`gate_${id}`, 'gate', { arguments: { batchId: id } }),
     );
   }
-  steps.push(toolStep('full_tests', 'full_tests', { arguments: {} }), toolStep('report', 'report', { arguments: {} }), outputStep('final', { inputFrom: 'nodes.report.content' }));
+  steps.push(toolStep('full_tests', 'full_tests', { arguments: {} }), ...skepticSteps(cfg), toolStep('report', 'report', { arguments: {} }), outputStep('final', { inputFrom: 'nodes.report.content' }));
   return defineWorkflow({ id: `landing-crew-${cfg.night}`, name: `Landing Crew ${cfg.night}`, steps }).workflow;
 }
 
@@ -1034,8 +1297,9 @@ function pipelineWorkflow(cfg, plan) {
     if (prev && overlaps(cfg, prev, b)) edges.push(workflowEdge(`land_${prev.id}`, `migrate_${b.id}`));
     last = `land_${b.id}`;
   });
-  steps.push(toolStep('full_tests', 'full_tests', { arguments: {} }), toolStep('report', 'report', { arguments: {} }), outputStep('final', { inputFrom: 'nodes.report.content' }));
-  edges.push(workflowEdge(last, 'full_tests'), workflowEdge('full_tests', 'report'), workflowEdge('report', 'final'));
+  steps.push(toolStep('full_tests', 'full_tests', { arguments: {} }), ...skepticSteps(cfg), toolStep('report', 'report', { arguments: {} }), outputStep('final', { inputFrom: 'nodes.report.content' }));
+  const toReport = cfg.skeptic ? [workflowEdge('full_tests', 'skeptic'), workflowEdge('skeptic', 'report')] : [workflowEdge('full_tests', 'report')];
+  edges.push(workflowEdge(last, 'full_tests'), ...toReport, workflowEdge('report', 'final'));
   return defineWorkflow({ id: `landing-crew-${cfg.night}`, name: `Landing Crew ${cfg.night}`, steps, edges }).workflow;
 }
 
@@ -1051,6 +1315,7 @@ function createRunner(cfg) {
   // One step of the night: these roles answer the batch's deliveries until the next one belongs to a later step.
   const turnIn = (where, ...names) => async ({ batchId }) => {
     await mailbox(cfg).work(batchId, Object.fromEntries(names.map((n) => [n, (work, d) => crew[n](where, batchId, work, d)])));
+    await storeReceipt(cfg, batchId);
     const j = readJournal(cfg, batchId);
     return { landed: j.landed ?? null, sonar: j.sonar?.status ?? null, handoffs: (await mailbox(cfg).chain(batchId)).length };
   };
@@ -1072,6 +1337,7 @@ function createRunner(cfg) {
     reg('land_in_turn', 'Verify, land and gate one batch on the real branch, after every batch before it.', { batchId: 'string' }, turn('verifier', 'migrator', 'lander', 'gate'), { idempotencyKeyArgument: 'batchId', ...long(2 * ((MAX_COVERAGE_REPAIRS + 1) * 3 * 3600 + MAX_COVERAGE_REPAIRS * (cfg.tirionTimeout + 130)) + migrateTimeout) });
   }
   reg('full_tests', 'Run the whole test suite on the final commit.', {}, () => fullTests(cfg), long(3600));
+  reg('skeptic', 'Have a read-only Tirion session propose requests that answer differently after the change.', {}, () => skeptic(cfg), long(3600 * (cfg.routes.length + 1)));
   reg('report', 'Write the morning report.', {}, () => report(cfg));
 
   const ckpt = join(cfg.runDir, 'checkpoint.json');
