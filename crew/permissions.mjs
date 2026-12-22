@@ -1,8 +1,7 @@
 // Which role of the crew may change the world outside the working tree. Omega answers before each such act,
 // every answer goes into runs/<night>/audit.json (hash-chained), and only an allowed act is done.
-import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FileOmegaAuditLogStore, authorizeOmegaOperation } from '@future-agi/omega-core';
@@ -62,10 +61,26 @@ export function openAudit(runDir, night) {
 }
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
+// Read from the files rather than asked of git, so no program is started (and none is looked up on PATH).
+// A worktree's .git is a file `gitdir: <path>`; that folder's commondir names the shared one.
+const sharedGit = (gitdir) => {
+  const named = join(gitdir, 'commondir');
+  return existsSync(named) ? resolve(gitdir, readFileSync(named, 'utf8').trim()) : gitdir;
+};
+const gitDirOf = (dot) => {
+  if (statSync(dot).isDirectory()) return dot;
+  const line = readFileSync(dot, 'utf8').trim();
+  return line.startsWith('gitdir:') ? sharedGit(resolve(dirname(dot), line.slice('gitdir:'.length).trim())) : null;
+};
 // The repository's shared .git folder, so a worktree of the crew's repository counts as the crew's repository.
-const gitHome = (dir) => {
-  const r = spawnSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], { cwd: dir, encoding: 'utf8' });
-  return realpathSync.native(r.status === 0 ? r.stdout.trim() : resolve(dir));
+// Outside any repository, the folder itself.
+export const gitHome = (dir) => {
+  for (let at = resolve(dir); ; at = dirname(at)) {
+    const dot = join(at, '.git');
+    const found = existsSync(dot) && gitDirOf(dot);
+    if (found) return realpathSync.native(found);
+    if (dirname(at) === at) return realpathSync.native(resolve(dir));
+  }
 };
 let own;
 export const isOwnRepo = (repo) => gitHome(repo) === (own ??= gitHome(ROOT));
