@@ -1,0 +1,119 @@
+diff --git a/server/entity/MediaRequest.ts b/server/entity/MediaRequest.ts
+index ec2d64aa..22c51fd5 100644
+--- a/server/entity/MediaRequest.ts
++++ b/server/entity/MediaRequest.ts
+@@ -28,8 +28,8 @@ import {
+   ManyToOne,
+   OneToMany,
+   PrimaryGeneratedColumn,
+-  RelationCount,
+   UpdateDateColumn,
++  VirtualColumn,
+ } from 'typeorm';
+ import Media from './Media';
+ import SeasonRequest from './SeasonRequest';
+@@ -176,7 +176,7 @@ export class MediaRequest {
+         tmdbId: requestBody.mediaId,
+         mediaType: requestBody.mediaType,
+       },
+-      relations: ['requests'],
++      relations: { requests: true },
+     });
+ 
+     if (!media) {
+@@ -556,7 +556,10 @@ export class MediaRequest {
+   @Column({ type: 'varchar' })
+   public type: MediaType;
+ 
+-  @RelationCount((request: MediaRequest) => request.seasons)
++  @VirtualColumn({
++    query: (alias) =>
++      `SELECT COUNT(*) FROM "season_request" WHERE "season_request"."requestId" = ${alias}."id"`,
++  })
+   public seasonCount: number;
+ 
+   @OneToMany(() => SeasonRequest, (season) => season.request, {
+diff --git a/server/entity/User.ts b/server/entity/User.ts
+index cd9f8778..e4cff54e 100644
+--- a/server/entity/User.ts
++++ b/server/entity/User.ts
+@@ -22,8 +22,8 @@ import {
+   OneToMany,
+   OneToOne,
+   PrimaryGeneratedColumn,
+-  RelationCount,
+   UpdateDateColumn,
++  VirtualColumn,
+ } from 'typeorm';
+ import Issue from './Issue';
+ import { MediaRequest } from './MediaRequest';
+@@ -115,7 +115,10 @@ export class User {
+   @Column({ type: 'varchar', nullable: true })
+   public avatarVersion?: string | null;
+ 
+-  @RelationCount((user: User) => user.requests)
++  @VirtualColumn({
++    query: (alias) =>
++      `SELECT COUNT(*) FROM "media_request" WHERE "media_request"."requestedById" = ${alias}."id"`,
++  })
+   public requestCount: number;
+ 
+   @OneToMany(() => MediaRequest, (request) => request.requestedBy)
+diff --git a/server/routes/user/usersettings.ts b/server/routes/user/usersettings.ts
+index 0ecf3ea5..5961700a 100644
+--- a/server/routes/user/usersettings.ts
++++ b/server/routes/user/usersettings.ts
+@@ -177,7 +177,7 @@ userSettingsRoutes.get<{ id: string }, { hasPassword: boolean }>(
+     try {
+       const user = await userRepository.findOne({
+         where: { id: Number(req.params.id) },
+-        select: ['id', 'password'],
++        select: { id: true, password: true },
+       });
+ 
+       if (!user) {
+@@ -204,7 +204,7 @@ userSettingsRoutes.post<
+     });
+ 
+     const userWithPassword = await userRepository.findOne({
+-      select: ['id', 'password'],
++      select: { id: true, password: true },
+       where: { id: Number(req.params.id) },
+     });
+ 
+@@ -289,7 +289,7 @@ userSettingsRoutes.post<{ authToken: string }>(
+     const account = await plextv.getUser();
+ 
+     // Do not allow linking of an already linked account
+-    if (await userRepository.exist({ where: { plexId: account.id } })) {
++    if (await userRepository.exists({ where: { plexId: account.id } })) {
+       return res.status(422).json({
+         message: 'This Plex account is already linked to a Seerr user',
+       });
+@@ -395,7 +395,7 @@ userSettingsRoutes.post<{ username: string; password: string }>(
+ 
+     // Do not allow linking of an already linked account
+     if (
+-      await userRepository.exist({
++      await userRepository.exists({
+         where: { jellyfinUsername: req.body.username },
+       })
+     ) {
+@@ -430,7 +430,7 @@ userSettingsRoutes.post<{ username: string; password: string }>(
+ 
+       // Do not allow linking of an already linked account
+       if (
+-        await userRepository.exist({
++        await userRepository.exists({
+           where: { jellyfinUserId: account.User.Id },
+         })
+       ) {
+@@ -574,7 +574,7 @@ userSettingsRoutes.post<{ secret: string }>(
+       const account = await jellyfinServer.authenticateQuickConnect(secret);
+ 
+       if (
+-        await userRepository.exist({
++        await userRepository.exists({
+           where: { jellyfinUserId: account.User.Id },
+         })
+       ) {
