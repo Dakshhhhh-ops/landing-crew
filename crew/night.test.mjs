@@ -8,10 +8,11 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { FileOmegaProofReceiptStore } from '@future-agi/omega-core';
+import { FileOmegaAuditLogStore, FileOmegaProofReceiptStore } from '@future-agi/omega-core';
 import { FileSubagentSessionStore } from '@future-agi/omega-core/subagents';
 import { receiptMismatches } from '../evaluation/check-claims.mjs';
 import { prompt, receiptsPath, sh, shAsync } from './night.mjs';
+import { auditKey, auditPath } from './permissions.mjs';
 import { SPEND_CAP_USD, classify, reservationUsd, routesOf } from './providers.mjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
@@ -144,6 +145,30 @@ test('plug: killed before a claim, after a claim, around every answer and during
 
   t.diagnostic(`Tirion is a stand-in here. The crew was killed ${starts - 1} times. Its handoffs:`);
   for (const d of deliveries) t.diagnostic(`${d.message.from.id} -> ${d.message.to.id} ${d.message.taskId}: ${d.message.contentSummary}`);
+});
+
+test('plug: a night killed mid-batch between two git actions, and inside an audit write, keeps one whole audit chain', async () => {
+  const n = setup();
+  // killed while the first commit's decision is being written, and again between the two commits
+  const plan = ['before-anchor 1', 'after-claim migrator b02'];
+  const killed = join(n.dir, 'killed.txt');
+  const env = { ...n.env, KILL_AT: JSON.stringify(plan), KILL_LOG: killed };
+  const start = () => spawnSync(process.execPath, ['--import', pathToFileURL(join(here, 'test-fixture', 'kill-at.mjs')).href, ...n.args], { env, encoding: 'utf8' });
+  let r = start();
+  for (let starts = 1; r.status !== 0 && starts < 5; starts += 1) r = start();
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.deepEqual(readFileSync(killed, 'utf8').trim().split('\n'), plan, 'killed at both moments');
+  assert.equal(n.commits().length, 2);
+
+  const runDir = join(n.runs, 'night0');
+  const audit = new FileOmegaAuditLogStore(auditPath(runDir), auditKey('night0'));
+  assert.deepEqual(await audit.verifyChain(), { ok: true, length: 3 }, 'whole, with its height anchor');
+  const entries = (await audit.list()).sort((a, b) => a.entryId.localeCompare(b.entryId));
+  // the decision written before the first kill stays, and the chain goes on from it
+  assert.deepEqual(entries.map((e) => `${e.authorization.principalId} ${e.authorization.action} ${e.authorization.resourceId.split('@')[0]} ${e.authorization.decision}`),
+    ['landing-crew/lander commit night0/b01 allow', 'landing-crew/lander commit night0/b01 allow', 'landing-crew/lander commit night0/b02 allow']);
+  assert.ok(n.log().some((l) => l.event === 'audit.lock-freed'), 'the lock of the killed write was moved aside');
+  assert.equal(existsSync(`${auditPath(runDir)}.lock`), false);
 });
 
 const A = 'gemini-a-flash';
