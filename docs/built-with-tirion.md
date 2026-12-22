@@ -48,7 +48,7 @@ Until 21 December 2026 we have no Tirion records for this repository, so treat t
 | Clear a stale git lock, and never go on after a failed rollback (found in shift 5) | `crew/night.mjs`, `crew/git-lock.test.mjs` | [stale-lock](../runs/tirion-build/stale-lock.json) | `a542e15` |
 | Give a repair to the next model when its model cannot take it (found in shifts 6 and 7) | `crew/night.mjs`, `crew/night.test.mjs` | [repair-fallback](../runs/tirion-build/repair-fallback.json) | `9b31057` |
 | Ask Omega before every commit, push, pull request and revert, keep the answers in a chained audit log, mask keys in the log, and `npm run verify` | `crew/permissions.mjs`, `crew/night.mjs`, `evaluation/verify.mjs` | [omega-audit](../runs/tirion-build/omega-audit.json) | `b19a2cb` |
-| Each batch holds an Omega worktree lease on the files it may edit. The Verifier compares what git says was changed with the lease before any check runs. A batch that SonarQube rejects comes out through compensateOmegaDurableTaskEpoch: one revert per commit, newest first, with the receipt in runs/<night>/undo.json. | Lease a batch's files to its worker, check the change against the lease, and take a rejected batch out through Omega's compensation | [omega-lease](../runs/tirion-build/omega-lease.json) | `c4ce966` |
+| Lease a batch's files to its worker, check the change against the lease, and take a rejected batch out through Omega's compensation | `crew/night.mjs` | [omega-lease](../runs/tirion-build/omega-lease.json) | `c4ce966` |
 
 `changed` in a record is what git listed right after the session. It is empty when nothing was left uncommitted in that copy of the repository, so check the commit as well.
 
