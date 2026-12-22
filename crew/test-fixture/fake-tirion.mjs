@@ -7,10 +7,11 @@
 // FAKE_TIRION_KILLS_CREW=<marker file>: the first repair kills the crew that started it, then ends.
 // FAKE_TIRION_BAD_FIRST=<batch>: its first edit does not compile; the repair is right.
 // FAKE_TIRION_BAD_GATE_REPAIR=<batch>: its first repair after a SonarQube finding does not compile.
+// FAKE_TIRION_OUTSIDE_FIRST=<batch>: its first edit also writes src/away.ts, a file it was not given; the repair takes it back.
 // FAKE_TIRION_MCP=<tool>,<tool>: a repair after a SonarQube finding calls these sonarqube MCP tools, those its prompt names.
 // `sessions export <id> --json --output <file>` writes the tool events of that session, as the real one does.
 import { spawnSync } from 'node:child_process';
-import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const argv = process.argv.slice(2);
 const eventsFile = `${process.env.FAKE_TIRION_LOG}.events.jsonl`;
@@ -88,6 +89,10 @@ else if (mode === 'stall') {
     if (process.env.FAKE_TIRION_STAGES) process.on('exit', () => spawnSync(process.env.GIT_EXE ?? 'git', process.env.FAKE_TIRION_STAGES === 'commit' ? ['commit', '-qam', 'mine'] : ['add', '-A']));
     const broken = process.env.FAKE_TIRION_BAD_GATE_REPAIR === batch ? "\nexport const broken: number = 'x';\n" : '';
     writeFileSync(f, prompt.includes('SonarQube found') ? `${src}// tidied\n${broken}` : src);
+  }
+  if (process.env.FAKE_TIRION_OUTSIDE_FIRST === batch) {
+    if (resumed) rmSync('src/away.ts', { force: true });
+    else writeFileSync('src/away.ts', 'export const more = 1;\n');
   }
   const tools = prompt.includes('SonarQube found') ? (process.env.FAKE_TIRION_MCP ?? '').split(',').filter((t) => t && prompt.includes(`mcp__sonarqube__${t}`)) : [];
   for (const tool of ['read_slice', ...tools.map((t) => `mcp__sonarqube__${t}`)]) {
