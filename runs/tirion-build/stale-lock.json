@@ -1,0 +1,22 @@
+[
+  {
+    "started": "2026-12-22T12:12:03.394Z",
+    "minutes": 4.2,
+    "session": "sess_9371f975f72e51a5",
+    "resumed": false,
+    "model": "claude-opus-5-5",
+    "provider": "Claude plan, through Tirion",
+    "exit": 0,
+    "outcome": "completed",
+    "tokens": {
+      "input": 691799,
+      "output": 12900
+    },
+    "changed": [
+      "M crew/night.mjs",
+      " M package.json",
+      "?? crew/git-lock.test.mjs"
+    ],
+    "prompt": "A real night just broke, and this must be fixed before the next one starts.\n\nWhat happened (Windows, 22 December): during a repair of batch b01, a git command inside the Tirion session was cut off and left `.git/index.lock` behind (written 12:06:25 UTC, no git process alive afterwards). From then on every git command that writes the index fails with \"Unable to create '.../index.lock': File exists\". `rollback` in crew/night.mjs ignores the exit codes of `git reset -q` and `git checkout -- .`, so when b01 was refused its edits stayed in the working tree, batch b02 started on top of them, and nobody was told. No commit could have worked for the rest of the night either.\n\nFix it in crew/night.mjs, in the shared `git` helper so that every caller is covered:\n1. When a git command fails because `index.lock` exists, wait briefly and try again (another git may really be running). If the same lock file is still there, unchanged, after about 10 seconds, it is stale: delete that one file, log an event `git.stale-lock` with its age, and run the command once more. This is safe because the night holds `landing-crew.lock` for this checkout and runs git one command at a time. Find the lock through `git rev-parse --git-path index.lock`, because a checkout can be a worktree. Never delete any other lock. `git` is synchronous: wait with Atomics.wait, not a busy loop.\n2. `rollback` must not continue silently: if the reset or the checkout still fails, throw an error with git's own message, so the night stops with the reason and the watchdog starts it again.\n3. Check the other callers that ignore a failing `reset` or `add` (`git(cfg, 'reset -q')` in the verifier, `git(cfg, `add -- ...`)` in the lander): a failure there must also throw rather than go on.\n\nTests with node:test, small and fast, without a whole night if you can: a repository with a stale index.lock is rolled back and the lock is gone; a lock that disappears by itself is waited for and never deleted; a rollback that cannot work throws. Export what you need for that. Each must fail without your change. Keep the waiting time a parameter so the tests do not wait 10 seconds.\n\nRules for this repository:\n- Read the code you touch first and follow its style: small functions, few comments that say why, plain words in messages. No new dependency.\n- The smallest complete change. Do not refactor or reformat other code.\n- Add tests with node:test. A test must fail without your change: check that once, and never print an expected result from a stand-in instead of measuring it. New test files must be added to the \"test\" script in package.json.\n- Everything must also work on Linux in a fresh clone: no work/ folder exists there, git hooks need the executable bit, paths use '/'.\n- SonarQube must pass: no nested ternaries, no unused code, no regular expressions that can backtrack badly, low complexity per function, reduce with a first value, and no test without an assertion.\n- Do not commit, push, use the network, or change anything outside this folder. Do not touch runs/, docs/ or README.md. Other tasks are running on this machine, so run single test files, not the whole suite, and leave no command running when you finish.\n- At the end say what you changed, which tests you ran with their real result, and what you did not check.\n"
+  }
+]
