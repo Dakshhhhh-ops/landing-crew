@@ -1,7 +1,7 @@
 // Stand-in for `tirion --prompt` in keyless tests. Applies the two fixture
 // migrations to the files named in the prompt, writes a result-json, and logs
 // every call. FAKE_TIRION_HANG=<batch> makes a fresh (non-resumed) call hang.
-// FAKE_TIRION_MODES={"<model>":"<mode>"} makes a model fail: quota, quota-once, stall, crash. FAKE_TIRION_SKEPTIC_MODES: the same for the Skeptic.
+// FAKE_TIRION_MODES={"<model>":"<mode>"} makes a model fail: quota, quota-once, stall, crash, or in a repair only: repair-down (server error), repair-busy (rate limit, retry in 0s). FAKE_TIRION_SKEPTIC_MODES: the same for the Skeptic.
 // FAKE_TIRION_STAGES=add|commit: it stages or commits its work, though told not to.
 // FAKE_TIRION_LEAVES_STAGED=<file>: with BAD_FIRST, stages a bad line in this file; the repair takes it back in the working tree only.
 // FAKE_TIRION_KILLS_CREW=<marker file>: the first repair kills the crew that started it, then ends.
@@ -55,7 +55,9 @@ if (killMark && prompt.includes('repair.') && !existsSync(killMark)) {
 else if (mode === 'crash') {
   process.stderr.write("thread 'tokio-rt-worker' has overflowed its stack\n");
   process.exitCode = 101;
-} else if (mode === 'quota' || (mode === 'quota-once' && !earlier.some((c) => c.model === model))) finish(1, { error: quota });
+} else if (mode === 'repair-down' && prompt.includes('repair.')) finish(1, { error: 'provider request failed: Google rejected request (UNAVAILABLE): The service is currently unavailable.' });
+else if (mode === 'repair-busy' && prompt.includes('repair.')) finish(1, { error: 'provider request failed: Google rejected request (RESOURCE_EXHAUSTED): rate limit reached. Please retry in 0s.' });
+else if (mode === 'quota' || (mode === 'quota-once' && !earlier.some((c) => c.model === model))) finish(1, { error: quota });
 else if (mode === 'stall') {
   process.stderr.write('tirion: provider retry 1, server error, retrying in 0s, The model is overloaded. Please try again later.\n');
   hang();

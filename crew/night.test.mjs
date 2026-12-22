@@ -222,6 +222,34 @@ test('a model stuck on provider retries is stopped and the next one takes over',
   assert.equal(n.commits().length, 2);
 });
 
+const repairCalls = (n) => n.calls().filter((c) => c.batch === 'b01').map((c) => [c.model, c.resumed]);
+
+test('a repair whose model fails at its provider is finished by the next model, in the same session and round', () => {
+  const n = setup();
+  const r = n.run({ more: free, modes: { [A]: 'repair-down' }, env: { FAKE_TIRION_BAD_FIRST: 'b01' } });
+  assert.equal(r.status, 0, r.all);
+  const j = n.journal('b01');
+  assert.deepEqual(outcomes(j), [`${A} ok`, `${A} connection`, `${B} ok`]);
+  assert.deepEqual(repairCalls(n), [[A, false], [A, true], [B, true]]);
+  assert.equal(j.landed.status, 'committed');
+  assert.equal(j.repairReasons.length, 1, 'one repair round');
+  assert.ok(!n.log().some((l) => l.event === 'repair.unavailable'));
+  assert.equal(n.commits().length, 2);
+});
+
+test('a repair that every model fails at its provider refuses the batch once, and asks each model once', () => {
+  const n = setup();
+  // B's rate limit says "retry in 0s": B is free again at once, and must still not be asked twice
+  const r = n.run({ more: free, modes: { [A]: 'repair-down', [B]: 'repair-busy' }, env: { FAKE_TIRION_BAD_FIRST: 'b01' } });
+  assert.equal(r.status, 0, r.all);
+  assert.deepEqual(repairCalls(n), [[A, false], [A, true], [B, true]]);
+  assert.equal(n.journal('b01').landed.status, 'refused');
+  const unavailable = n.log().filter((l) => l.event === 'repair.unavailable');
+  assert.deepEqual(unavailable.map((l) => l.batch), ['b01']);
+  assert.deepEqual(unavailable[0].reasons, [A, B].map((m) => `${m}: already asked for this repair`));
+  assert.equal(n.journal('b02').landed.status, 'committed');
+});
+
 test('the request cap defers the rest of the night', () => {
   const n = setup();
   const r = n.run({ more: [...free, '--max-night-requests', '1'] });

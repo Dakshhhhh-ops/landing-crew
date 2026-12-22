@@ -1,0 +1,22 @@
+[
+  {
+    "started": "2026-12-22T16:03:33.482Z",
+    "minutes": 10.5,
+    "session": "sess_437005e5983bddd3",
+    "resumed": false,
+    "model": "claude-opus-5-5",
+    "provider": "Claude plan, through Tirion",
+    "exit": 0,
+    "outcome": "completed",
+    "tokens": {
+      "input": 1177154,
+      "output": 15288
+    },
+    "changed": [
+      "M crew/night.mjs",
+      " M crew/night.test.mjs",
+      " M crew/test-fixture/fake-tirion.mjs"
+    ],
+    "prompt": "A real night lost a good batch to this, and the next night starts as soon as it is fixed.\n\nWhat happened (runs/shift6-compile-errors/log.jsonl, 22 December): batch b01 was sent back by the Verifier. `repair` in crew/night.mjs picked gemini-3.8-flash, whose server was failing. Tirion ended with the outcome \"connection\" while our own network was fine, so `repair` marked that model down and returned false. The batch was refused at once, although three more models in --models were free and had not been asked. The first migration of a batch does fall over to the next model in the same situation (`migrate.retryable`, then `migrate.started` with the next model); a repair does not.\n\nFix `repair` in crew/night.mjs:\n1. When the outcome is about the model or its provider and not about our network or the change itself (the outcomes for which it already calls `markDown`: for example quota, connection with a working network, provider errors), mark the model down as now and then try the same repair again with the next model that `providers.pick` offers, in the same Tirion session. Stop when `pick` offers none: then log `repair.unavailable` and return false, as now.\n2. It must end: every such try marks a model down, and the night's request cap still applies. Do not ask the same model twice for one repair. Check how long markDown keeps a model away for each outcome, and make sure a short wait cannot bring the same model straight back into this loop.\n3. A 'crash' or 'setup' outcome keeps today's behaviour.\n4. A repair that moved to another model is still one repair: it must not use up one of the batch's two repair rounds.\n\nTests with node:test in crew/night.test.mjs, with the fake Tirion the other tests use (see \"quota on model A falls over to model B\"): a repair whose first model fails with a provider error is finished by the second model and the batch lands; when every model fails, the batch is refused once, with no endless loop. Each must fail without your change. Run only your new tests and the two existing quota tests, by name.\n\nRules for this repository:\n- Read the code you touch first and follow its style: small functions, few comments that say why, plain words in messages. No new dependency.\n- The smallest complete change. Do not refactor or reformat other code.\n- Add tests with node:test. A test must fail without your change: check that once, and never print an expected result from a stand-in instead of measuring it. New test files must be added to the \"test\" script in package.json.\n- Everything must also work on Linux in a fresh clone: no work/ folder exists there, git hooks need the executable bit, paths use '/'.\n- SonarQube must pass: no nested ternaries, no unused code, no regular expressions that can backtrack badly, low complexity per function, reduce with a first value, and no test without an assertion.\n- Do not commit, push, use the network, or change anything outside this folder. Do not touch runs/, docs/ or README.md. Other tasks are running on this machine, so run single test files, not the whole suite, and leave no command running when you finish.\n- At the end say what you changed, which tests you ran with their real result, and what you did not check.\n"
+  }
+]
