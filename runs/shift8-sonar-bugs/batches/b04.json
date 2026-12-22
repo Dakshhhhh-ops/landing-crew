@@ -1,0 +1,266 @@
+{
+  "id": "b04",
+  "attempts": 5,
+  "startSha": "a5779c9b58bbe6c487580ee60c98070bda88d591",
+  "sessionId": "sess_5b962b2d04d06db2",
+  "usage": {
+    "input": 633172,
+    "output": 5339,
+    "requests": 35
+  },
+  "sessionUsage": {
+    "id": "sess_5b962b2d04d06db2",
+    "input": 633172,
+    "output": 5339,
+    "requests": 35
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_5b962b2d04d06db2",
+    "changedFiles": [
+      "server/entity/MediaRequest.ts"
+    ],
+    "usage": {
+      "input": 633172,
+      "output": 5339,
+      "requests": 35
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "shift8-sonar-bugs/b04/14",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr\\server\\entity\\MediaRequest.test.ts\n  214:13  error  'media' is assigned a value but never used  @typescript-eslint/no-unused-vars\n\n✖ 1 problem (1 error, 0 warnings)"
+      ],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": null,
+      "warnings": [],
+      "tree": "39a4713f1fe1057b2f664916b593009a30305a01",
+      "files": [
+        "server/entity/MediaRequest.test.ts"
+      ]
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/entity/MediaRequest.test.ts"
+      ],
+      "exit": 0
+    },
+    "warnings": [],
+    "proof": "not feasible: the batch changed only tests",
+    "tree": "5a3edf154782e30b96043512a43bb53df3485ab8",
+    "files": [
+      "server/entity/MediaRequest.test.ts"
+    ]
+  },
+  "repairReasons": [
+    [
+      "still broken: server/entity/MediaRequest.ts:757 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    ]
+  ],
+  "repaired": {
+    "id": "shift8-sonar-bugs/b04/13",
+    "ok": true
+  },
+  "baseSha": "a5779c9b58bbe6c487580ee60c98070bda88d591",
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "SonarQube quality gate failed: new_coverage 61.5 (limit 80)"
+    ],
+    "reverted": "e798d9ef8757454810520651d2cfcec28797e95d"
+  },
+  "scan": {
+    "id": "shift8-sonar-bugs/b04/12",
+    "sonar": {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 61.5 (limit 80)",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "ERROR",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "61.5"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "issues": [],
+      "analysisId": "c75139b7-8340-44b9-9e64-2d113505eaa4",
+      "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+      "pullRequest": 10,
+      "rounds": 2
+    }
+  },
+  "gateHistory": [
+    {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 56.3 (limit 80)",
+      "issues": [],
+      "analysisId": "f82f726b-c46e-430b-b7ae-7acd5de1c5cb",
+      "coverage": 56.3,
+      "onlyCoverage": true
+    },
+    {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 61.5 (limit 80)",
+      "issues": [],
+      "analysisId": "c75139b7-8340-44b9-9e64-2d113505eaa4",
+      "coverage": 61.5,
+      "onlyCoverage": true
+    }
+  ],
+  "gateRepairs": [
+    {
+      "round": 1,
+      "sonarMcp": {
+        "calls": [],
+        "reason": "none in the session export"
+      }
+    },
+    {
+      "round": 3,
+      "sonarMcp": {
+        "calls": [],
+        "reason": "none in the session export"
+      }
+    }
+  ],
+  "sonar": {
+    "status": "ERROR",
+    "reason": "quality gate failed: new_coverage 61.5 (limit 80)",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "ERROR",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "61.5"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "c75139b7-8340-44b9-9e64-2d113505eaa4",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+    "pullRequest": 10,
+    "rounds": 3
+  }
+}

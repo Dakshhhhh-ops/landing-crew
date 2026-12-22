@@ -1,0 +1,102 @@
+{
+  "id": "b01",
+  "attempts": 3,
+  "startSha": "a60e1da63d94d28c417141ce49eeb25faaaf4b5a",
+  "sessionId": "sess_74c0f24ffeb24cb7",
+  "usage": {
+    "input": 690271,
+    "output": 2244,
+    "requests": 38
+  },
+  "sessionUsage": {
+    "id": "sess_74c0f24ffeb24cb7",
+    "input": 690271,
+    "output": 2244,
+    "requests": 38
+  },
+  "lastExit": {
+    "exit": 1,
+    "classification": "incomplete"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "incomplete"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_74c0f24ffeb24cb7",
+    "changedFiles": [
+      "server/entity/MediaRequest.ts"
+    ],
+    "usage": {
+      "input": 690271,
+      "output": 2244,
+      "requests": 38
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "shift5-deprecations/b01/6",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "2 deprecated uses still in the batch files"
+      ],
+      "tscErrors": 0,
+      "deprecatedLeft": 2,
+      "tests": null,
+      "warnings": [],
+      "tree": "4311ea6e0080a49d5260151f3a54932a3c62d529",
+      "files": [
+        "server/entity/MediaRequest.ts",
+        "server/entity/User.ts"
+      ]
+    }
+  },
+  "verified": {
+    "ok": false,
+    "reasons": [
+      "2 deprecated uses still in the batch files"
+    ],
+    "tscErrors": 0,
+    "deprecatedLeft": 2,
+    "tests": null,
+    "warnings": [],
+    "tree": "4311ea6e0080a49d5260151f3a54932a3c62d529",
+    "files": [
+      "server/entity/MediaRequest.ts",
+      "server/entity/User.ts"
+    ]
+  },
+  "repairReasons": [
+    [
+      "3 deprecated uses still in the batch files"
+    ],
+    [
+      "2 deprecated uses still in the batch files"
+    ]
+  ],
+  "repaired": {
+    "id": "shift5-deprecations/b01/5",
+    "ok": true
+  },
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "2 deprecated uses still in the batch files"
+    ]
+  }
+}

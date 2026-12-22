@@ -1,0 +1,387 @@
+2026-12-22T16:28:07.793Z watchdog: started (pid 27380)
+2026-12-22T16:28:07.990Z shift started: sonar-bugs
+2026-12-22T16:28:07.995Z sonar-bugs: started
+2026-12-22T16:28:27.427Z scout.planned deprecatedUses=47 batches=16
+2026-12-22T16:28:29.003Z sonar.measured when=before ok=true
+2026-12-22T16:28:29.900Z night.started repo=C:\Users\daksh\OneDrive\Desktop\nightshift\lcw-night\work\seerr head=03abd169
+2026-12-22T16:28:30.110Z handoff scout -> migrator b01: 1 SonarQube bug in 1 file
+2026-12-22T16:28:30.270Z handoff scout -> migrator b02: 2 SonarQube bugs in 1 file
+2026-12-22T16:28:30.382Z handoff scout -> migrator b03: 1 SonarQube bug in 1 file
+2026-12-22T16:28:30.451Z handoff scout -> migrator b04: 6 SonarQube bugs in 1 file
+2026-12-22T16:28:30.508Z handoff scout -> migrator b05: 3 SonarQube bugs in 1 file
+2026-12-22T16:28:30.560Z handoff scout -> migrator b06: 13 SonarQube bugs in 1 file
+2026-12-22T16:28:30.644Z handoff scout -> migrator b07: 4 SonarQube bugs in 1 file
+2026-12-22T16:28:30.748Z handoff scout -> migrator b08: 1 SonarQube bug in 1 file
+2026-12-22T16:28:30.881Z handoff scout -> migrator b09: 2 SonarQube bugs in 1 file
+2026-12-22T16:28:30.958Z handoff scout -> migrator b10: 1 SonarQube bug in 1 file
+2026-12-22T16:28:31.052Z handoff scout -> migrator b11: 1 SonarQube bug in 1 file
+2026-12-22T16:28:31.110Z handoff scout -> migrator b12: 1 SonarQube bug in 1 file
+2026-12-22T16:28:31.190Z handoff scout -> migrator b13: 2 SonarQube bugs in 1 file
+2026-12-22T16:28:31.251Z handoff scout -> migrator b14: 1 SonarQube bug in 1 file
+2026-12-22T16:28:31.435Z handoff scout -> migrator b15: 3 SonarQube bugs in 1 file
+2026-12-22T16:28:31.577Z handoff scout -> migrator b16: 5 SonarQube bugs in 1 file
+2026-12-22T16:28:35.833Z migrate.started batch=b01 files=["server/api/rating/rottentomatoes.ts"] uses=1 attempt=1 model=gemini-3.5-flash-lite resume=null
+2026-12-22T16:28:56.670Z migrate.session batch=b01 session=sess_bab469e31ad16376
+2026-12-22T16:33:34.538Z migrate.done batch=b01 model=gemini-3.5-flash-lite exit=1 classification=incomplete session=sess_bab469e31ad16376 changed=["server/api/rating/rottentomatoes.ts"] stderr=entomatoes.ts for S7727" && git status --short
+2026-12-22T16:33:34.561Z handoff migrator -> verifier b01: 1 file changed
+2026-12-22T16:36:17.823Z verify.pass batch=b01 reasons=[] warnings=["server/api/rating/rottentomatoes.ts: no test calls a function in it; line hits may only come from loading the module"] proof=not feasible: the batch changed no test
+2026-12-22T16:36:17.849Z handoff verifier -> lander b01: checks passed, 1 test file run
+2026-12-22T16:36:48.651Z land.committed batch=b01 status=committed sha=e65ef15d83c348d00a060b3e25d10c910ac1706a
+2026-12-22T16:36:48.674Z handoff lander -> gate b01: commit e65ef15d
+2026-12-22T16:36:54.688Z gate.pull-request number=10 repo=Dakshhhhh-ops/seerr found=already open for landing-crew/shift6
+2026-12-22T16:36:55.997Z gate.started batch=b01 pullRequest=10 round=0
+2026-12-22T16:39:06.183Z handoff gate -> migrator b01: 0 SonarQube issues, failed condition new_coverage 63.6 (limit 80)
+2026-12-22T16:39:06.525Z migrate.started batch=b01 files=["server/api/rating/rottentomatoes.ts"] uses=1 attempt=2 model=gemini-3.5-flash-lite resume=sess_bab469e31ad16376
+2026-12-22T16:39:26.201Z repair.done batch=b01 model=gemini-3.5-flash-lite outcome=ok exit=0
+2026-12-22T16:39:28.546Z handoff migrator -> verifier b01: repair 1 done
+2026-12-22T16:40:11.301Z verify.fail batch=b01 reasons=["tests failed (exit 0): server/api/rating/rottentomatoes.test.ts\n---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nℹ all files                 |  63.84 |    81.58 |   20.45 | \nℹ -------------------------------------------------------------------------------------------------------------------------------------------------------------------
+2026-12-22T16:40:11.332Z handoff verifier -> migrator b01: 1 check failed: tests failed (exit 0): server/api/rating/rottentomatoes.test.ts --------------------------------------------------------------------------------...
+2026-12-22T16:40:11.419Z migrate.started batch=b01 files=["server/api/rating/rottentomatoes.ts"] uses=1 attempt=3 model=gemini-3.5-flash-lite resume=sess_bab469e31ad16376
+2026-12-22T16:40:33.605Z repair.done batch=b01 model=gemini-3.5-flash-lite outcome=ok exit=0
+2026-12-22T16:40:33.626Z handoff migrator -> verifier b01: repair 2 done
+2026-12-22T16:41:15.323Z verify.fail batch=b01 reasons=["tests failed (exit 0): server/api/rating/rottentomatoes.test.ts\n-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nℹ all files                 |  65.71 |    70.00 |   23.66 | \nℹ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+2026-12-22T16:41:15.366Z handoff verifier -> gate b01: repair rejected, 1 check failed: tests failed (exit 0): server/api/rating/rottentomatoes.test.ts ---------------------------------------------------------------...
+2026-12-22T16:41:36.576Z gate.reverted batch=b01 reason=quality gate failed: new_coverage 63.6 (limit 80)
+2026-12-22T16:41:36.579Z gate.done batch=b01 status=ERROR reason=quality gate failed: new_coverage 63.6 (limit 80) issues=0 rounds=2
+2026-12-22T16:41:36.600Z handoff gate -> herald b01: taken out again: quality gate failed: new_coverage 63.6 (limit 80)
+2026-12-22T16:41:36.637Z receipt.saved batch=b01 id=lc-shift8-sonar-bugs-b01 status=failed
+2026-12-22T16:41:38.567Z migrate.started batch=b02 files=["server/api/servarr/radarr.ts"] uses=2 attempt=1 model=gemini-3.5-flash-lite resume=null
+2026-12-22T16:41:42.496Z migrate.session batch=b02 session=sess_b5a70f9690527c7d
+2026-12-22T16:43:09.509Z migrate.done batch=b02 model=gemini-3.5-flash-lite exit=1 classification=incomplete session=sess_b5a70f9690527c7d changed=["server/api/servarr/radarr.ts"] stderr=fy S9383"
+2026-12-22T16:43:09.533Z handoff migrator -> verifier b02: 1 file changed
+2026-12-22T16:46:22.482Z verify.pass batch=b02 reasons=[] proof=not feasible: the batch changed no test
+2026-12-22T16:46:22.505Z handoff verifier -> lander b02: checks passed, 20 test files run
+2026-12-22T16:46:39.343Z land.committed batch=b02 status=committed sha=a8a9a731dbbcdc82d0f189b995c9ca09feee8662
+2026-12-22T16:46:39.364Z handoff lander -> gate b02: commit a8a9a731
+2026-12-22T16:46:46.649Z gate.started batch=b02 pullRequest=10 round=0
+2026-12-22T16:48:40.547Z gate.done batch=b02 status=OK reason=quality gate passed issues=0 rounds=0
+2026-12-22T16:48:40.572Z handoff gate -> herald b02: SonarQube gate passed, 0 issues
+2026-12-22T16:48:40.610Z receipt.saved batch=b02 id=lc-shift8-sonar-bugs-b02 status=passed
+2026-12-22T16:48:41.311Z migrate.started batch=b03 files=["server/api/servarr/sonarr.ts"] uses=1 attempt=1 model=gemini-3.5-flash-lite resume=null
+2026-12-22T16:48:45.672Z migrate.session batch=b03 session=sess_b11c6f2f3a4c08af
+2026-12-22T16:51:03.928Z migrate.done batch=b03 model=gemini-3.5-flash-lite exit=0 classification=success session=sess_b11c6f2f3a4c08af changed=["server/api/servarr/sonarr.ts"]
+2026-12-22T16:51:03.960Z handoff migrator -> verifier b03: 1 file changed
+2026-12-22T16:54:27.883Z verify.pass batch=b03 reasons=[] proof=not feasible: the batch changed no test
+2026-12-22T16:54:27.910Z handoff verifier -> lander b03: checks passed, 20 test files run
+2026-12-22T16:54:48.380Z land.committed batch=b03 status=committed sha=6ac6bf7a2e92501b2d7bc6832a85506fbdd870f3
+2026-12-22T16:54:48.410Z handoff lander -> gate b03: commit 6ac6bf7a
+2026-12-22T16:54:55.998Z gate.started batch=b03 pullRequest=10 round=0
+2026-12-22T16:56:52.986Z handoff gate -> migrator b03: 0 SonarQube issues, failed condition new_coverage 52.9 (limit 80)
+2026-12-22T16:56:53.384Z migrate.started batch=b03 files=["server/api/servarr/sonarr.ts"] uses=1 attempt=2 model=gemini-3.5-flash-lite resume=sess_b11c6f2f3a4c08af
+2026-12-22T16:57:37.205Z repair.done batch=b03 model=gemini-3.5-flash-lite outcome=ok exit=0
+2026-12-22T16:57:39.374Z handoff migrator -> verifier b03: repair 1 done
+2026-12-22T16:57:53.611Z verify.fail batch=b03 reasons=["tsc: 1 errors: server/api/servarr/sonarr.test.ts(140,43): error TS2345: Argument of type '{ tvdbid: number; title: string; profileId: number; languageProfileId: number; seasons: number[]; rootFolderPath: string; searchNow: true; }' is not assignable to parameter of type 'AddSeriesOptions'.\r"]
+2026-12-22T16:57:53.643Z handoff verifier -> migrator b03: 1 check failed: tsc: 1 errors: server/api/servarr/sonarr.test.ts(140,43): error TS2345: Argument of type '{ tvdbid: number; title: string; profileId: number; la...
+2026-12-22T16:57:53.712Z migrate.started batch=b03 files=["server/api/servarr/sonarr.ts"] uses=1 attempt=3 model=gemini-3.5-flash-lite resume=sess_b11c6f2f3a4c08af
+2026-12-22T16:58:33.326Z repair.done batch=b03 model=gemini-3.5-flash-lite outcome=ok exit=0
+2026-12-22T16:58:33.353Z handoff migrator -> verifier b03: repair 2 done
+2026-12-22T16:59:02.503Z verify.pass batch=b03 reasons=[] proof=not feasible: the batch changed only tests
+2026-12-22T16:59:02.547Z handoff verifier -> lander b03: checks passed, 1 test file run
+2026-12-22T16:59:19.441Z land.differs-from-checked batch=b03 files=["server/api/servarr/sonarr.test.ts"]
+2026-12-22T16:59:19.443Z land.committed batch=b03 status=committed sha=a5779c9b58bbe6c487580ee60c98070bda88d591 differs=["server/api/servarr/sonarr.test.ts"] repair=1
+2026-12-22T16:59:19.469Z handoff lander -> gate b03: repair commit a5779c9b
+2026-12-22T16:59:25.815Z gate.started batch=b03 pullRequest=10 round=2
+2026-12-22T17:01:18.332Z gate.done batch=b03 status=OK reason=quality gate passed issues=0 rounds=2
+2026-12-22T17:01:18.359Z handoff gate -> herald b03: SonarQube gate passed, 0 issues
+2026-12-22T17:01:18.405Z receipt.saved batch=b03 id=lc-shift8-sonar-bugs-b03 status=passed
+2026-12-22T17:01:19.149Z migrate.started batch=b04 files=["server/entity/MediaRequest.ts"] uses=6 attempt=1 model=gemini-3.5-flash-lite resume=null
+2026-12-22T17:01:23.359Z migrate.session batch=b04 session=sess_5b962b2d04d06db2
+2026-12-22T17:03:55.772Z migrate.done batch=b04 model=gemini-3.5-flash-lite exit=0 classification=success session=sess_5b962b2d04d06db2 changed=["server/entity/MediaRequest.ts"]
+2026-12-22T17:03:55.797Z handoff migrator -> verifier b04: 1 file changed
+2026-12-22T17:04:12.731Z verify.fail batch=b04 reasons=["still broken: server/entity/MediaRequest.ts:757 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."]
+2026-12-22T17:04:12.765Z handoff verifier -> migrator b04: 1 check failed: still broken: server/entity/MediaRequest.ts:757 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then ...
+2026-12-22T17:04:12.841Z migrate.started batch=b04 files=["server/entity/MediaRequest.ts"] uses=6 attempt=2 model=gemini-3.5-flash-lite resume=sess_5b962b2d04d06db2
+2026-12-22T17:05:10.685Z repair.done batch=b04 model=gemini-3.5-flash-lite outcome=ok exit=0
+2026-12-22T17:05:10.717Z handoff migrator -> verifier b04: repair 1 done
+2026-12-22T17:08:45.241Z verify.pass batch=b04 reasons=[] proof=not feasible: the batch changed no test
+2026-12-22T17:08:45.299Z handoff verifier -> lander b04: checks passed, 19 test files run
+2026-12-22T17:09:27.771Z land.differs-from-checked batch=b04 files=["server/entity/MediaRequest.ts"]
+2026-12-22T17:09:27.774Z land.committed batch=b04 status=committed sha=a552160aff2d181d3d7f4bc942f791f18ca00b1e differs=["server/entity/MediaRequest.ts"]
+2026-12-22T17:09:27.853Z handoff lander -> gate b04: commit a552160a
+2026-12-22T17:09:35.503Z gate.started batch=b04 pullRequest=10 round=0
+2026-12-22T17:11:52.499Z handoff gate -> migrator b04: 0 SonarQube issues, failed condition new_coverage 56.3 (limit 80)
+2026-12-22T17:11:52.977Z migrate.started batch=b04 files=["server/entity/MediaRequest.ts"] uses=6 attempt=3 model=gemini-3.5-flash-lite resume=sess_5b962b2d04d06db2
+2026-12-22T17:12:53.652Z repair.done batch=b04 model=gemini-3.5-flash-lite outcome=ok exit=0
+2026-12-22T17:12:58.509Z handoff migrator -> verifier b04: repair 1 done
+2026-12-22T17:13:37.695Z verify.fail batch=b04 reasons=["a new test checks nothing: server/entity/MediaRequest.test.ts adds a test without any assert or expect"]
+2026-12-22T17:13:37.766Z handoff verifier -> migrator b04: 1 check failed: a new test checks nothing: server/entity/MediaRequest.test.ts adds a test without any assert or expect
+2026-12-22T17:13:37.868Z migrate.started batch=b04 files=["server/entity/MediaRequest.ts"] uses=6 attempt=4 model=gemini-3.5-flash-lite resume=sess_5b962b2d04d06db2
+2026-12-22T17:14:19.015Z repair.done batch=b04 model=gemini-3.5-flash-lite outcome=ok exit=0
+2026-12-22T17:14:19.044Z handoff migrator -> verifier b04: repair 2 done
+2026-12-22T17:14:59.665Z verify.pass batch=b04 reasons=[] proof=not feasible: the batch changed only tests
+2026-12-22T17:14:59.697Z handoff verifier -> lander b04: checks passed, 1 test file run
+2026-12-22T17:15:24.753Z land.differs-from-checked batch=b04 files=["server/entity/MediaRequest.test.ts"]
+2026-12-22T17:15:24.756Z land.committed batch=b04 status=committed sha=e798d9ef8757454810520651d2cfcec28797e95d differs=["server/entity/MediaRequest.test.ts"] repair=1
+2026-12-22T17:15:24.790Z handoff lander -> gate b04: repair commit e798d9ef
+2026-12-22T17:15:33.935Z gate.started batch=b04 pullRequest=10 round=2
+2026-12-22T17:17:53.975Z handoff gate -> migrator b04: 0 SonarQube issues, failed condition new_coverage 61.5 (limit 80)
+2026-12-22T17:17:54.466Z migrate.started batch=b04 files=["server/entity/MediaRequest.ts"] uses=6 attempt=5 model=gemini-3.5-flash-lite resume=sess_5b962b2d04d06db2
+2026-12-22T17:18:57.042Z repair.done batch=b04 model=gemini-3.5-flash-lite outcome=ok exit=0
+2026-12-22T17:19:03.317Z handoff migrator -> verifier b04: repair 3 done
+2026-12-22T17:19:33.744Z verify.fail batch=b04 reasons=["lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr\\server\\entity\\MediaRequest.test.ts\n  214:13  error  'media' is assigned a value but never used  @typescript-eslint/no-unused-vars\n\n✖ 1 problem (1 error, 0 warnings)"]
+2026-12-22T17:19:33.786Z handoff verifier -> gate b04: repair rejected, 1 check failed: lint failed (exit 1): C:\Users\daksh\OneDrive\Desktop\nightshift\lcw-night\work\seerr\server\entity\MediaRequest.test.ts 214:13...
+2026-12-22T17:20:00.348Z gate.reverted batch=b04 reason=quality gate failed: new_coverage 61.5 (limit 80)
+2026-12-22T17:20:00.352Z gate.done batch=b04 status=ERROR reason=quality gate failed: new_coverage 61.5 (limit 80) issues=0 rounds=3
+2026-12-22T17:20:00.407Z handoff gate -> herald b04: taken out again: quality gate failed: new_coverage 61.5 (limit 80)
+2026-12-22T17:20:00.467Z receipt.saved batch=b04 id=lc-shift8-sonar-bugs-b04 status=failed
+2026-12-22T17:20:01.922Z migrate.started batch=b05 files=["server/i18n/extractMessages.ts"] uses=3 attempt=1 model=gemini-3.5-flash-lite resume=null
+2026-12-22T17:20:06.718Z migrate.session batch=b05 session=sess_e026ae29dcf85b25
+2026-12-22T17:20:24.289Z migrate.done batch=b05 model=gemini-3.5-flash-lite exit=0 classification=success session=sess_e026ae29dcf85b25 changed=["server/i18n/extractMessages.ts"]
+2026-12-22T17:20:24.323Z handoff migrator -> verifier b05: 1 file changed
+2026-12-22T17:20:41.051Z verify.fail batch=b05 reasons=["diff guard: // eslint-disable-next-line no-console","still broken: server/i18n/extractMessages.ts:99 typescript:S2871: Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically."]
+2026-12-22T17:20:41.093Z handoff verifier -> migrator b05: 2 checks failed: diff guard: // eslint-disable-next-line no-console; still broken: server/i18n/extractMessages.ts:99 typescript:S2871: Provide a compare functio...
+2026-12-22T17:20:41.191Z migrate.started batch=b05 files=["server/i18n/extractMessages.ts"] uses=3 attempt=2 model=gemini-3.5-flash-lite resume=sess_e026ae29dcf85b25
+2026-12-22T17:20:57.070Z repair.done batch=b05 model=gemini-3.5-flash-lite outcome=ok exit=0
+2026-12-22T17:20:57.102Z handoff migrator -> verifier b05: repair 1 done
+2026-12-22T17:21:13.085Z verify.not-tested batch=b05 reason=no related tests
+2026-12-22T17:21:13.085Z verify.pass batch=b05 reasons=[]
+2026-12-22T17:21:13.141Z handoff verifier -> lander b05: checks passed, no related tests
+2026-12-22T17:21:33.309Z land.differs-from-checked batch=b05 files=["server/i18n/extractMessages.ts"]
+2026-12-22T17:21:33.313Z land.committed batch=b05 status=committed sha=fe16be26e119701ad5d0fe5880d531389175770f differs=["server/i18n/extractMessages.ts"]
+2026-12-22T17:21:33.345Z handoff lander -> gate b05: commit fe16be26
+2026-12-22T17:21:40.454Z gate.started batch=b05 pullRequest=10 round=0
+2026-12-22T17:23:48.666Z handoff gate -> migrator b05: 0 SonarQube issues, failed condition new_coverage 58.6 (limit 80)
+2026-12-22T17:23:49.156Z migrate.started batch=b05 files=["server/i18n/extractMessages.ts"] uses=3 attempt=3 model=gemini-3.5-flash-lite resume=sess_e026ae29dcf85b25
+2026-12-22T17:25:38.556Z repair.done batch=b05 model=gemini-3.5-flash-lite outcome=incomplete exit=1
+2026-12-22T17:25:41.267Z handoff migrator -> verifier b05: repair 1 done
+2026-12-22T17:26:29.457Z verify.pass batch=b05 reasons=[] proof=not feasible: the tests do not load without the change
+2026-12-22T17:26:29.508Z handoff verifier -> lander b05: checks passed, 1 test file run
+2026-12-22T17:26:53.546Z land.differs-from-checked batch=b05 files=["server/i18n/extractMessages.test.ts"]
+2026-12-22T17:26:53.550Z land.committed batch=b05 status=committed sha=ab5e50b05a867198387acb4eccb6e8e86716bd2b differs=["server/i18n/extractMessages.test.ts"] repair=1
+2026-12-22T17:26:53.590Z handoff lander -> gate b05: repair commit ab5e50b0
+2026-12-22T17:27:00.570Z gate.started batch=b05 pullRequest=10 round=1
+2026-12-22T17:28:57.956Z handoff gate -> migrator b05: 0 SonarQube issues, failed condition new_coverage 78.0 (limit 80)
+2026-12-22T17:28:58.577Z migrate.started batch=b05 files=["server/i18n/extractMessages.ts"] uses=3 attempt=4 model=gemini-3.5-flash-lite resume=sess_e026ae29dcf85b25
+2026-12-22T17:31:15.891Z repair.done batch=b05 model=gemini-3.5-flash-lite outcome=incomplete exit=1
+2026-12-22T17:31:18.733Z handoff migrator -> verifier b05: repair 2 done
+2026-12-22T17:31:48.007Z verify.pass batch=b05 reasons=[] proof=not feasible: the batch changed only tests
+2026-12-22T17:31:48.041Z handoff verifier -> lander b05: checks passed, 1 test file run
+2026-12-22T17:32:07.109Z land.differs-from-checked batch=b05 files=["server/i18n/extractMessages.test.ts"]
+2026-12-22T17:32:07.112Z land.committed batch=b05 status=committed sha=7c2af245b052d215f974fef5f075c781ba7458a6 differs=["server/i18n/extractMessages.test.ts"] repair=2
+2026-12-22T17:32:07.142Z handoff lander -> gate b05: repair commit 7c2af245
+2026-12-22T17:32:15.056Z gate.started batch=b05 pullRequest=10 round=2
+2026-12-22T17:34:13.503Z gate.done batch=b05 status=OK reason=quality gate passed issues=1 rounds=2
+2026-12-22T17:34:13.538Z handoff gate -> herald b05: landed, but SonarQube says: quality gate passed, 1 issues
+2026-12-22T17:34:13.593Z receipt.saved batch=b05 id=lc-shift8-sonar-bugs-b05 status=passed
+2026-12-22T17:34:14.385Z migrate.started batch=b06 files=["server/job/schedule.ts"] uses=13 attempt=1 model=gemini-3.5-flash-lite resume=null
+2026-12-22T17:34:18.735Z migrate.session batch=b06 session=sess_620b57eaa6ad1755
+2026-12-22T17:36:39.891Z migrate.done batch=b06 model=gemini-3.5-flash-lite exit=0 classification=success session=sess_620b57eaa6ad1755 changed=["server/job/schedule.ts"]
+2026-12-22T17:36:39.927Z handoff migrator -> verifier b06: 1 file changed
+2026-12-22T17:37:07.198Z verify.fail batch=b06 reasons=["tsc: 2 errors: server/job/schedule.ts(252,41): error TS2339: Property 'catch' does not exist on type 'void'.\r | server/job/schedule.ts(252,48): error TS7006: Parameter 'e' implicitly has an 'any' type.\r","still broken: server/job/schedule.ts:293 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this fil
+2026-12-22T17:37:07.262Z handoff verifier -> migrator b06: 4 checks failed: tsc: 2 errors: server/job/schedule.ts(252,41): error TS2339: Property 'catch' does not exist on type 'void'. | server/job/schedule.ts(252,48): ...
+2026-12-22T17:37:07.387Z migrate.started batch=b06 files=["server/job/schedule.ts"] uses=13 attempt=2 model=gemini-3.5-flash-lite resume=sess_620b57eaa6ad1755
+2026-12-22T17:39:22.311Z repair.done batch=b06 model=gemini-3.5-flash-lite outcome=incomplete exit=1
+2026-12-22T17:39:22.352Z handoff migrator -> verifier b06: repair 1 done
+2026-12-22T17:39:40.055Z verify.fail batch=b06 reasons=["tsc: 2 errors: server/job/schedule.ts(252,41): error TS2339: Property 'catch' does not exist on type 'void'.\r | server/job/schedule.ts(252,48): error TS7006: Parameter 'e' implicitly has an 'any' type.\r"]
+2026-12-22T17:39:40.100Z handoff verifier -> migrator b06: 1 check failed: tsc: 2 errors: server/job/schedule.ts(252,41): error TS2339: Property 'catch' does not exist on type 'void'. | server/job/schedule.ts(252,48): e...
+2026-12-22T17:39:40.201Z migrate.started batch=b06 files=["server/job/schedule.ts"] uses=13 attempt=3 model=gemini-3.5-flash-lite resume=sess_620b57eaa6ad1755
+2026-12-22T17:40:02.508Z repair.done batch=b06 model=gemini-3.5-flash-lite outcome=ok exit=0
+2026-12-22T17:40:02.547Z handoff migrator -> verifier b06: repair 2 done
+2026-12-22T17:40:18.162Z verify.fail batch=b06 reasons=["tsc: 2 errors: server/job/schedule.ts(252,41): error TS2339: Property 'catch' does not exist on type 'void'.\r | server/job/schedule.ts(252,48): error TS7006: Parameter 'e' implicitly has an 'any' type.\r"]
+2026-12-22T17:40:18.206Z handoff verifier -> lander b06: refused after 2 repairs, 1 check failed: tsc: 2 errors: server/job/schedule.ts(252,41): error TS2339: Property 'catch' does not exist on type 'void'. | server/j...
+2026-12-22T17:40:18.870Z land.refused batch=b06 status=refused reasons=["tsc: 2 errors: server/job/schedule.ts(252,41): error TS2339: Property 'catch' does not exist on type 'void'.\r | server/job/schedule.ts(252,48): error TS7006: Parameter 'e' implicitly has an 'any' type.\r"]
+2026-12-22T17:40:18.901Z handoff lander -> herald b06: refused, nothing committed: tsc: 2 errors: server/job/schedule.ts(252,41): error TS2339: Property 'catch' does not exist on type 'void'. | server/job/schedule.t...
+2026-12-22T17:40:18.956Z receipt.saved batch=b06 id=lc-shift8-sonar-bugs-b06 status=failed
+2026-12-22T17:40:19.776Z migrate.started batch=b07 files=["server/lib/downloadtracker.ts"] uses=4 attempt=1 model=gemini-3.5-flash-lite resume=null
+2026-12-22T17:40:23.854Z migrate.session batch=b07 session=sess_4cf113dbc0cf6428
+2026-12-22T17:42:11.945Z migrate.done batch=b07 model=gemini-3.5-flash-lite exit=0 classification=success session=sess_4cf113dbc0cf6428 changed=["server/lib/downloadtracker.ts"]
+2026-12-22T17:42:11.981Z handoff migrator -> verifier b07: 1 file changed
+2026-12-22T17:46:27.235Z verify.pass batch=b07 reasons=[] proof=not feasible: the batch changed no test
+2026-12-22T17:46:27.293Z handoff verifier -> lander b07: checks passed, 19 test files run
+2026-12-22T17:47:05.329Z land.committed batch=b07 status=committed sha=0387fe658c2a7ac4b2d2f19bd4558a18ee5a043c
+2026-12-22T17:47:05.366Z handoff lander -> gate b07: commit 0387fe65
+2026-12-22T17:47:12.027Z gate.started batch=b07 pullRequest=10 round=0
+2026-12-22T17:50:18.283Z handoff gate -> migrator b07: 0 SonarQube issues, failed condition new_coverage 70.4 (limit 80)
+2026-12-22T17:50:18.808Z migrate.started batch=b07 files=["server/lib/downloadtracker.ts"] uses=4 attempt=2 model=gemini-3.5-flash-lite resume=sess_4cf113dbc0cf6428
+2026-12-22T17:50:43.990Z repair.done batch=b07 model=gemini-3.5-flash-lite outcome=ok exit=0
+2026-12-22T17:50:48.427Z handoff migrator -> verifier b07: repair 1 done
+2026-12-22T17:51:34.552Z verify.fail batch=b07 reasons=["diff guard: ] as any;","diff guard: ] as any;","diff guard: ] as any;","diff guard: ] as any;"]
+2026-12-22T17:51:34.615Z handoff verifier -> migrator b07: 4 checks failed: diff guard: ] as any;; diff guard: ] as any;; diff guard: ] as any;; diff guard: ] as any;
+2026-12-22T17:51:34.756Z migrate.started batch=b07 files=["server/lib/downloadtracker.ts"] uses=4 attempt=3 model=gemini-3.5-flash-lite resume=sess_4cf113dbc0cf6428
+2026-12-22T17:52:09.352Z repair.done batch=b07 model=gemini-3.5-flash-lite outcome=ok exit=0
+2026-12-22T17:52:09.408Z handoff migrator -> verifier b07: repair 2 done
+2026-12-22T17:52:32.618Z verify.fail batch=b07 reasons=["tsc: 4 errors: server/lib/downloadtracker.test.ts(24,9): error TS2353: Object literal may only specify known properties, and 'activeServer' does not exist in type 'RadarrSettings'.\r | server/lib/downloadtracker.test.ts(38,9): error TS2353: Object literal may only specify known properties, and 'activeServer' does not exist in type 'SonarrSettings'.\r | server/lib/downloadtracker.test.ts(129,9): error TS2353: Object literal may only specify known properties, and 'activeServer' does not exist in type 'RadarrSettings'.\r | server/lib/downlo
+2026-12-22T17:52:32.675Z handoff verifier -> gate b07: repair rejected, 1 check failed: tsc: 4 errors: server/lib/downloadtracker.test.ts(24,9): error TS2353: Object literal may only specify known properties, and 'a...
+2026-12-22T17:53:10.800Z gate.reverted batch=b07 reason=quality gate failed: new_coverage 70.4 (limit 80)
+2026-12-22T17:53:10.803Z gate.done batch=b07 status=ERROR reason=quality gate failed: new_coverage 70.4 (limit 80) issues=0 rounds=2
+2026-12-22T17:53:10.838Z handoff gate -> herald b07: taken out again: quality gate failed: new_coverage 70.4 (limit 80)
+2026-12-22T17:53:10.904Z receipt.saved batch=b07 id=lc-shift8-sonar-bugs-b07 status=failed
+2026-12-22T17:53:12.489Z migrate.started batch=b08 files=["server/lib/email/openpgpEncrypt.ts"] uses=1 attempt=1 model=gemini-3.5-flash-lite resume=null
+2026-12-22T17:53:17.901Z migrate.session batch=b08 session=sess_1e7a594a2cf61445
+2026-12-22T17:55:15.687Z migrate.done batch=b08 model=gemini-3.5-flash-lite exit=1 classification=incomplete session=sess_1e7a594a2cf61445 changed=["server/lib/email/openpgpEncrypt.ts"] stderr=erver): resolve SonarQube typescript:S6544 in openpgpEncrypt" && git status --short
+2026-12-22T17:55:15.728Z handoff migrator -> verifier b08: 1 file changed
+2026-12-22T17:55:36.739Z verify.fail batch=b08 reasons=["diff guard: return function (mail: any, callback: (err?: Error | null, res?: unknown) => void): void {","still broken: server/lib/email/openpgpEncrypt.ts:40 typescript:S6544: Promise-returning method provided where a void return was expected by extended/implemented type 'Transform'."]
+2026-12-22T17:55:36.796Z handoff verifier -> migrator b08: 2 checks failed: diff guard: return function (mail: any, callback: (err?: Error | null, res?: unknown) => void): void {; still broken: server/lib/email/openpgpE...
+2026-12-22T17:55:36.915Z migrate.started batch=b08 files=["server/lib/email/openpgpEncrypt.ts"] uses=1 attempt=2 model=gemini-3.5-flash-lite resume=sess_1e7a594a2cf61445
+2026-12-22T17:55:58.877Z repair.done batch=b08 model=gemini-3.5-flash-lite outcome=ok exit=0
+2026-12-22T17:55:58.936Z handoff migrator -> verifier b08: repair 1 done
+2026-12-22T18:00:11.021Z verify.pass batch=b08 reasons=[] warnings=["server/lib/email/openpgpEncrypt.ts: no test calls a function in it; line hits may only come from loading the module"] proof=not feasible: the batch changed no test
+2026-12-22T18:00:11.120Z handoff verifier -> lander b08: checks passed, 19 test files run
+2026-12-22T18:00:40.965Z land.committed batch=b08 status=committed sha=3028f2e51d50d6e5d9799cdd6464ca43e5105df1
+2026-12-22T18:00:41.012Z handoff lander -> gate b08: commit 3028f2e5
+2026-12-22T18:00:49.713Z gate.started batch=b08 pullRequest=10 round=0
+2026-12-22T18:03:26.510Z gate.done batch=b08 status=OK reason=quality gate passed issues=0 rounds=0
+2026-12-22T18:03:26.556Z handoff gate -> herald b08: SonarQube gate passed, 0 issues
+2026-12-22T18:03:26.630Z receipt.saved batch=b08 id=lc-shift8-sonar-bugs-b08 status=passed
+2026-12-22T18:03:28.580Z migrate.started batch=b09 files=["server/lib/imageproxy.ts"] uses=2 attempt=1 model=gemini-3.5-flash-lite resume=null
+2026-12-22T18:03:34.638Z migrate.session batch=b09 session=sess_12bb541d6528d04c
+2026-12-22T18:04:44.185Z migrate.done batch=b09 model=gemini-3.5-flash-lite exit=0 classification=success session=sess_12bb541d6528d04c changed=["server/lib/imageproxy.ts"]
+2026-12-22T18:04:44.226Z handoff migrator -> verifier b09: 1 file changed
+2026-12-22T18:05:04.936Z verify.fail batch=b09 reasons=["still broken: server/lib/imageproxy.ts:74 typescript:S1751: Invalid loop. Its body allows only one iteration."]
+2026-12-22T18:05:04.988Z handoff verifier -> migrator b09: 1 check failed: still broken: server/lib/imageproxy.ts:74 typescript:S1751: Invalid loop. Its body allows only one iteration.
+2026-12-22T18:05:05.094Z migrate.started batch=b09 files=["server/lib/imageproxy.ts"] uses=2 attempt=2 model=gemini-3.5-flash-lite resume=sess_12bb541d6528d04c
+2026-12-22T18:05:51.060Z repair.done batch=b09 model=gemini-3.5-flash-lite outcome=ok exit=0
+2026-12-22T18:05:51.108Z handoff migrator -> verifier b09: repair 1 done
+2026-12-22T18:06:05.359Z verify.fail batch=b09 reasons=["still broken: server/lib/imageproxy.ts:76 typescript:S1751: Invalid loop. Its body allows only one iteration."]
+2026-12-22T18:06:05.408Z handoff verifier -> migrator b09: 1 check failed: still broken: server/lib/imageproxy.ts:76 typescript:S1751: Invalid loop. Its body allows only one iteration.
+2026-12-22T18:06:05.513Z migrate.started batch=b09 files=["server/lib/imageproxy.ts"] uses=2 attempt=3 model=gemini-3.5-flash-lite resume=sess_12bb541d6528d04c
+2026-12-22T18:07:22.779Z repair.done batch=b09 model=gemini-3.5-flash-lite outcome=ok exit=0
+2026-12-22T18:07:23.111Z handoff migrator -> verifier b09: repair 2 done
+2026-12-22T18:07:54.611Z verify.fail batch=b09 reasons=["still broken: server/lib/imageproxy.ts:76 typescript:S1751: Invalid loop. Its body allows only one iteration."]
+2026-12-22T18:07:54.662Z handoff verifier -> lander b09: refused after 2 repairs, 1 check failed: still broken: server/lib/imageproxy.ts:76 typescript:S1751: Invalid loop. Its body allows only one iteration.
+2026-12-22T18:07:55.411Z land.refused batch=b09 status=refused reasons=["still broken: server/lib/imageproxy.ts:76 typescript:S1751: Invalid loop. Its body allows only one iteration."]
+2026-12-22T18:07:55.448Z handoff lander -> herald b09: refused, nothing committed: still broken: server/lib/imageproxy.ts:76 typescript:S1751: Invalid loop. Its body allows only one iteration.
+2026-12-22T18:07:55.508Z receipt.saved batch=b09 id=lc-shift8-sonar-bugs-b09 status=failed
+2026-12-22T18:07:56.359Z migrate.started batch=b10 files=["server/lib/notifications/index.ts"] uses=1 attempt=1 model=gemini-3.5-flash-lite resume=null
+2026-12-22T18:08:01.410Z migrate.session batch=b10 session=sess_7b2bc8639d4d5391
+2026-12-22T18:10:09.550Z migrate.done batch=b10 model=gemini-3.5-flash-lite exit=1 classification=incomplete session=sess_7b2bc8639d4d5391 changed=["server/lib/notifications/index.test.ts","server/lib/notifications/index.ts"] stderr=l" commit -m "Fix typescript:S9383 in notifications"
+2026-12-22T18:10:09.618Z handoff migrator -> verifier b10: 2 files changed
+2026-12-22T18:10:48.909Z verify.fail batch=b10 reasons=["tsc: 5 errors: server/lib/notifications/index.test.ts(5,1): error TS2582: Cannot find name 'describe'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha`.\r | server/lib/notifications/index.test.ts(6,3): error TS2582: Cannot find name 'it'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha`.\r | server/lib/notifications/index.test.ts(9,13): error TS2304: Cannot find name 'jest'.\r | s
+2026-12-22T18:10:48.975Z handoff verifier -> migrator b10: 1 check failed: tsc: 5 errors: server/lib/notifications/index.test.ts(5,1): error TS2582: Cannot find name 'describe'. Do you need to install type definitions f...
+2026-12-22T18:10:49.107Z migrate.started batch=b10 files=["server/lib/notifications/index.ts"] uses=1 attempt=2 model=gemini-3.5-flash-lite resume=sess_7b2bc8639d4d5391
+2026-12-22T18:11:09.644Z repair.done batch=b10 model=gemini-3.5-flash-lite outcome=ok exit=0
+2026-12-22T18:11:09.685Z handoff migrator -> verifier b10: repair 1 done
+2026-12-22T18:16:38.693Z verify.pass batch=b10 reasons=[] proof=not feasible: the tests do not load without the change
+2026-12-22T18:16:38.855Z handoff verifier -> lander b10: checks passed, 20 test files run
+2026-12-22T18:18:15.214Z land.differs-from-checked batch=b10 files=["server/lib/notifications/index.test.ts","server/lib/notifications/index.ts"]
+2026-12-22T18:18:15.218Z land.committed batch=b10 status=committed sha=5e4e2749840812bdd9bc11aac933d1caeb025d23 differs=["server/lib/notifications/index.test.ts","server/lib/notifications/index.ts"]
+2026-12-22T18:18:15.317Z handoff lander -> gate b10: commit 5e4e2749
+2026-12-22T18:18:23.385Z gate.started batch=b10 pullRequest=10 round=0
+2026-12-22T18:23:28.435Z gate.done batch=b10 status=OK reason=quality gate passed issues=0 rounds=0
+2026-12-22T18:23:28.566Z handoff gate -> herald b10: SonarQube gate passed, 0 issues
+2026-12-22T18:23:28.722Z receipt.saved batch=b10 id=lc-shift8-sonar-bugs-b10 status=passed
+2026-12-22T18:23:30.533Z migrate.started batch=b11 files=["server/lib/refreshToken.ts"] uses=1 attempt=1 model=gemini-3.5-flash-lite resume=null
+2026-12-22T18:23:49.129Z migrate.session batch=b11 session=sess_3c852ef779d3071e
+2026-12-22T18:28:01.738Z migrate.done batch=b11 model=gemini-3.5-flash-lite exit=1 classification=incomplete session=sess_3c852ef779d3071e changed=[] stderr=oken): handle pingToken promise rejection properly" && git status --short, failed: exit 1
+2026-12-22T18:28:01.807Z handoff migrator -> verifier b11: 0 files changed
+2026-12-22T18:33:04.590Z verify.pass batch=b11 reasons=[] warnings=["server/lib/refreshToken.ts: no test calls a function in it; line hits may only come from loading the module"] proof=not feasible: the batch changed no test
+2026-12-22T18:33:04.656Z handoff verifier -> lander b11: checks passed, 8 test files run
+2026-12-22T18:34:05.407Z land.committed batch=b11 status=committed sha=99bf24aec70c5cf551183b775119dd7a26031aa7
+2026-12-22T18:34:05.463Z handoff lander -> gate b11: commit 99bf24ae
+2026-12-22T18:34:12.129Z gate.started batch=b11 pullRequest=10 round=0
+2026-12-22T18:37:32.901Z gate.done batch=b11 status=OK reason=quality gate passed issues=0 rounds=0
+2026-12-22T18:37:32.958Z handoff gate -> herald b11: SonarQube gate passed, 0 issues
+2026-12-22T18:37:33.037Z receipt.saved batch=b11 id=lc-shift8-sonar-bugs-b11 status=passed
+2026-12-22T18:37:33.978Z migrate.started batch=b12 files=["server/lib/scanners/plex/index.ts"] uses=1 attempt=1 model=gemini-3.5-flash-lite resume=null
+2026-12-22T18:37:40.836Z migrate.session batch=b12 session=sess_df56218ef7f82834
+2026-12-22T18:37:45.365Z migrate.retryable batch=b12 model=gemini-3.5-flash-lite outcome=quota exit=1 session=sess_df56218ef7f82834 stderr=gleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 13h22m15.389325093s. · wait for Google's daily reset or ask Google for more quota
+2026-12-22T18:37:45.371Z migrate.started batch=b12 files=["server/lib/scanners/plex/index.ts"] uses=1 attempt=2 model=gemini-3.1-flash-lite resume=sess_df56218ef7f82834
+2026-12-22T18:39:22.212Z migrate.done batch=b12 model=gemini-3.1-flash-lite exit=1 classification=incomplete session=sess_df56218ef7f82834 changed=["server/lib/scanners/plex/index.ts"] stderr=ndle unhandled promise in PlexScanner" && git status --short
+2026-12-22T18:39:22.266Z handoff migrator -> verifier b12: 1 file changed
+2026-12-22T18:43:57.926Z verify.pass batch=b12 reasons=[] proof=not feasible: the batch changed no test
+2026-12-22T18:43:57.984Z handoff verifier -> lander b12: checks passed, 9 test files run
+2026-12-22T18:44:43.990Z land.committed batch=b12 status=committed sha=e4c90dfdfd6c24ac356d35d89196554d48685a98
+2026-12-22T18:44:44.050Z handoff lander -> gate b12: commit e4c90dfd
+2026-12-22T18:44:52.925Z gate.started batch=b12 pullRequest=10 round=0
+2026-12-22T18:49:30.985Z handoff gate -> migrator b12: 0 SonarQube issues, failed condition new_coverage 77.0 (limit 80)
+2026-12-22T18:49:32.090Z migrate.started batch=b12 files=["server/lib/scanners/plex/index.ts"] uses=1 attempt=3 model=gemini-3.1-flash-lite resume=sess_df56218ef7f82834
+2026-12-22T18:52:09.652Z repair.done batch=b12 model=gemini-3.1-flash-lite outcome=ok exit=0
+2026-12-22T18:52:25.967Z handoff migrator -> verifier b12: repair 1 done
+2026-12-22T18:54:37.589Z verify.fail batch=b12 reasons=["edited a file outside the batch: server/lib/scanners/plex/plex.test.ts","tsc: 1 errors: server/lib/scanners/plex/plex.test.ts(787,44): error TS2322: Type 'Promise<{ totalSize: number; items: { ratingKey: string; title: string; type: \"show\"; addedAt: number; updatedAt: number; Media: never[]; }[]; }>' is not assignable to type 'Promise<{ totalSize: number; items: PlexLibraryItem[]; }>'.\r","lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr\\server\\lib\\scanners\\plex\\plex.test.ts\n  759:13  
+2026-12-22T18:54:37.760Z handoff verifier -> migrator b12: 3 checks failed: edited a file outside the batch: server/lib/scanners/plex/plex.test.ts; tsc: 1 errors: server/lib/scanners/plex/plex.test.ts(787,44): error TS2...
+2026-12-22T18:54:38.124Z migrate.started batch=b12 files=["server/lib/scanners/plex/index.ts"] uses=1 attempt=4 model=gemini-3.1-flash-lite resume=sess_df56218ef7f82834
+2026-12-22T18:54:58.174Z repair.done batch=b12 model=gemini-3.1-flash-lite outcome=ok exit=0
+2026-12-22T18:54:58.274Z handoff migrator -> verifier b12: repair 2 done
+2026-12-22T18:55:23.541Z verify.fail batch=b12 reasons=["edited a file outside the batch: server/lib/scanners/plex/plex.test.ts"]
+2026-12-22T18:55:23.660Z handoff verifier -> gate b12: repair rejected, 1 check failed: edited a file outside the batch: server/lib/scanners/plex/plex.test.ts
+2026-12-22T18:56:22.242Z gate.reverted batch=b12 reason=quality gate failed: new_coverage 77.0 (limit 80)
+2026-12-22T18:56:22.247Z gate.done batch=b12 status=ERROR reason=quality gate failed: new_coverage 77.0 (limit 80) issues=0 rounds=2
+2026-12-22T18:56:22.327Z handoff gate -> herald b12: taken out again: quality gate failed: new_coverage 77.0 (limit 80)
+2026-12-22T18:56:22.428Z receipt.saved batch=b12 id=lc-shift8-sonar-bugs-b12 status=failed
+2026-12-22T18:56:23.562Z migrate.started batch=b13 files=["server/routes/settings/index.ts"] uses=2 attempt=1 model=gemini-3.1-flash-lite resume=null
+2026-12-22T18:56:29.707Z migrate.session batch=b13 session=sess_0dbcca9d51acbbb8
+2026-12-22T18:58:03.536Z migrate.done batch=b13 model=gemini-3.1-flash-lite exit=0 classification=success session=sess_0dbcca9d51acbbb8 changed=["server/routes/settings/index.ts"]
+2026-12-22T18:58:03.612Z handoff migrator -> verifier b13: 1 file changed
+2026-12-22T18:58:31.274Z verify.not-tested batch=b13 reason=no related tests
+2026-12-22T18:58:31.275Z verify.pass batch=b13 reasons=[]
+2026-12-22T18:58:31.342Z handoff verifier -> lander b13: checks passed, no related tests
+2026-12-22T18:59:04.592Z land.committed batch=b13 status=committed sha=795d506314f22cd4486df9b5adc009768cffbaa8
+2026-12-22T18:59:04.658Z handoff lander -> gate b13: commit 795d5063
+2026-12-22T18:59:12.919Z gate.started batch=b13 pullRequest=10 round=0
+2026-12-22T19:01:43.207Z handoff gate -> migrator b13: 0 SonarQube issues, failed condition new_coverage 77.8 (limit 80)
+2026-12-22T19:01:44.887Z migrate.started batch=b13 files=["server/routes/settings/index.ts"] uses=2 attempt=2 model=gemini-3.1-flash-lite resume=sess_0dbcca9d51acbbb8
+2026-12-22T19:04:47.394Z repair.done batch=b13 model=gemini-3.1-flash-lite outcome=ok exit=0
+2026-12-22T19:04:53.075Z handoff migrator -> verifier b13: repair 1 done
+2026-12-22T19:07:41.479Z verify.pass batch=b13 reasons=[] proof=not feasible: the batch changed only tests
+2026-12-22T19:07:41.525Z handoff verifier -> lander b13: checks passed, 1 test file run
+2026-12-22T19:08:31.187Z land.differs-from-checked batch=b13 files=["server/routes/settings/index.test.ts"]
+2026-12-22T19:08:31.191Z land.committed batch=b13 status=committed sha=cb38c8101113816f2a7ecfc2842f0de16c12e287 differs=["server/routes/settings/index.test.ts"] repair=1
+2026-12-22T19:08:31.254Z handoff lander -> gate b13: repair commit cb38c810
+2026-12-22T19:08:38.723Z gate.started batch=b13 pullRequest=10 round=1
+2026-12-22T19:11:33.473Z gate.done batch=b13 status=OK reason=quality gate passed issues=0 rounds=1
+2026-12-22T19:11:33.522Z handoff gate -> herald b13: SonarQube gate passed, 0 issues
+2026-12-22T19:11:33.590Z receipt.saved batch=b13 id=lc-shift8-sonar-bugs-b13 status=passed
+2026-12-22T19:11:34.423Z migrate.started batch=b14 files=["server/scripts/prepareTestDb.ts"] uses=1 attempt=1 model=gemini-3.1-flash-lite resume=null
+2026-12-22T19:11:40.665Z migrate.session batch=b14 session=sess_94c1035241370e5f
+2026-12-22T19:14:33.668Z migrate.done batch=b14 model=gemini-3.1-flash-lite exit=1 classification=incomplete session=sess_94c1035241370e5f changed=["server/scripts/prepareTestDb.ts"] stderr=t status --short
+2026-12-22T19:14:33.746Z handoff migrator -> verifier b14: 1 file changed
+2026-12-22T19:17:36.303Z verify.not-tested batch=b14 reason=no related tests
+2026-12-22T19:17:36.304Z verify.pass batch=b14 reasons=[]
+2026-12-22T19:17:36.504Z handoff verifier -> lander b14: checks passed, no related tests
+2026-12-22T19:18:18.459Z land.differs-from-checked batch=b14 files=["server/scripts/prepareTestDb.ts"]
+2026-12-22T19:18:18.462Z land.committed batch=b14 status=committed sha=0b29225f412b180b2bbc4a49025954bbdd9533a1 differs=["server/scripts/prepareTestDb.ts"]
+2026-12-22T19:18:18.511Z handoff lander -> gate b14: commit 0b29225f
+2026-12-22T19:18:27.453Z gate.started batch=b14 pullRequest=10 round=0
+2026-12-22T19:23:56.281Z gate.done batch=b14 status=OK reason=quality gate passed issues=0 rounds=0
+2026-12-22T19:23:56.364Z handoff gate -> herald b14: SonarQube gate passed, 0 issues
+2026-12-22T19:23:56.450Z receipt.saved batch=b14 id=lc-shift8-sonar-bugs-b14 status=passed
+2026-12-22T19:23:58.125Z migrate.started batch=b15 files=["server/subscriber/IssueSubscriber.ts"] uses=3 attempt=1 model=gemini-3.1-flash-lite resume=null
+2026-12-22T19:24:09.320Z migrate.session batch=b15 session=sess_de41766605b0d25b
+2026-12-22T19:28:03.698Z migrate.done batch=b15 model=gemini-3.1-flash-lite exit=0 classification=success session=sess_de41766605b0d25b changed=[]
+2026-12-22T19:28:03.754Z handoff migrator -> verifier b15: 0 files changed
+2026-12-22T19:29:37.887Z verify.fail batch=b15 reasons=["tsc: 2 errors: server/subscriber/IssueSubscriber.ts(135,20): error TS18048: 'event.entity' is possibly 'undefined'.\r | server/subscriber/IssueSubscriber.ts(149,20): error TS18048: 'event.entity' is possibly 'undefined'.\r"]
+2026-12-22T19:29:37.958Z handoff verifier -> migrator b15: 1 check failed: tsc: 2 errors: server/subscriber/IssueSubscriber.ts(135,20): error TS18048: 'event.entity' is possibly 'undefined'. | server/subscriber/IssueSub...
+2026-12-22T19:29:38.119Z migrate.started batch=b15 files=["server/subscriber/IssueSubscriber.ts"] uses=3 attempt=2 model=gemini-3.1-flash-lite resume=sess_de41766605b0d25b
+2026-12-22T19:29:59.720Z repair.done batch=b15 model=gemini-3.1-flash-lite outcome=ok exit=0
+2026-12-22T19:29:59.772Z handoff migrator -> verifier b15: repair 1 done
+2026-12-22T19:35:03.670Z verify.pass batch=b15 reasons=[] proof=not feasible: the batch changed no test
+2026-12-22T19:35:03.856Z handoff verifier -> lander b15: checks passed, 21 test files run
+2026-12-22T19:36:07.766Z land.differs-from-checked batch=b15 files=["server/subscriber/IssueSubscriber.ts"]
+2026-12-22T19:36:07.770Z land.committed batch=b15 status=committed sha=5f0c914c8c12393459b3b32bf2a45530bb999ee3 differs=["server/subscriber/IssueSubscriber.ts"]
+2026-12-22T19:36:07.817Z handoff lander -> gate b15: commit 5f0c914c
+2026-12-22T19:36:20.138Z gate.started batch=b15 pullRequest=10 round=0
+2026-12-22T19:41:53.126Z handoff gate -> migrator b15: 0 SonarQube issues, failed condition new_coverage 68.8 (limit 80)
+2026-12-22T19:41:53.858Z migrate.started batch=b15 files=["server/subscriber/IssueSubscriber.ts"] uses=3 attempt=3 model=gemini-3.1-flash-lite resume=sess_de41766605b0d25b
+2026-12-22T19:43:27.706Z repair.done batch=b15 model=gemini-3.1-flash-lite outcome=ok exit=0
+2026-12-22T19:43:42.233Z handoff migrator -> verifier b15: repair 1 done
+2026-12-22T19:46:07.146Z verify.fail batch=b15 reasons=["diff guard: const spy = jest.spyOn(subscriber as any, 'sendIssueNotification');","diff guard: const entity = { id: 1, status: 1 } as any; // 1 = RESOLVED","diff guard: const databaseEntity = { status: 0 } as any; // 0 = OPEN","diff guard: const spy = jest.spyOn(subscriber as any, 'sendIssueNotification');","diff guard: const entity = { id: 1, status: 0 } as any; // 0 = OPEN","diff guard: const databaseEntity = { status: 1 } as any; // 1 = RESOLVED","diff guard: const spy = jest.spyOn(subscriber as any, 'sendIssueNotification');","tsc: 26
+2026-12-22T19:46:07.214Z handoff verifier -> migrator b15: 9 checks failed: diff guard: const spy = jest.spyOn(subscriber as any, 'sendIssueNotification');; diff guard: const entity = { id: 1, status: 1 } as any; // 1 =...
+2026-12-22T19:46:07.398Z migrate.started batch=b15 files=["server/subscriber/IssueSubscriber.ts"] uses=3 attempt=4 model=gemini-3.1-flash-lite resume=sess_de41766605b0d25b
+2026-12-22T19:47:26.202Z repair.done batch=b15 model=gemini-3.1-flash-lite outcome=ok exit=0
+2026-12-22T19:47:26.259Z handoff migrator -> verifier b15: repair 2 done
+2026-12-22T19:48:43.965Z verify.fail batch=b15 reasons=["diff guard: let IssueSubscriberClass: any;","diff guard: let subscriber: any;","tsc: 30 errors: server/subscriber/IssueSubscriber.test.ts(7,1): error TS2304: Cannot find name 'jest'.\r | server/subscriber/IssueSubscriber.test.ts(8,21): error TS2304: Cannot find name 'jest'.\r | server/subscriber/IssueSubscriber.test.ts(11,1): error TS2304: Cannot find name 'jest'.\r | server/subscriber/IssueSubscriber.test.ts(12,10): error TS2304: Cannot find name 'jest'.\r | server/subscriber/IssueSubscriber.test.ts(15,1): error TS2304: Cannot find name
+2026-12-22T19:48:44.072Z handoff verifier -> gate b15: repair rejected, 4 checks failed: diff guard: let IssueSubscriberClass: any;; diff guard: let subscriber: any;; tsc: 30 errors: server/subscriber/IssueSubscribe...
+2026-12-22T19:50:28.887Z gate.reverted batch=b15 reason=quality gate failed: new_coverage 68.8 (limit 80)
+2026-12-22T19:50:28.897Z gate.done batch=b15 status=ERROR reason=quality gate failed: new_coverage 68.8 (limit 80) issues=0 rounds=2
+2026-12-22T19:50:29.026Z handoff gate -> herald b15: taken out again: quality gate failed: new_coverage 68.8 (limit 80)
+2026-12-22T19:50:29.199Z receipt.saved batch=b15 id=lc-shift8-sonar-bugs-b15 status=failed
+2026-12-22T19:50:31.493Z migrate.started batch=b16 files=["server/subscriber/MediaRequestSubscriber.ts"] uses=5 attempt=1 model=gemini-3.1-flash-lite resume=null
+2026-12-22T19:50:51.865Z migrate.session batch=b16 session=sess_21091160530751bb
+2026-12-22T19:56:37.717Z migrate.done batch=b16 model=gemini-3.1-flash-lite exit=0 classification=success session=sess_21091160530751bb changed=[]
+2026-12-22T19:56:37.817Z handoff migrator -> verifier b16: 0 files changed
+2026-12-22T20:09:16.908Z verify.pass batch=b16 reasons=[] proof=not feasible: the batch changed no test
+2026-12-22T20:09:17.905Z handoff verifier -> lander b16: checks passed, 21 test files run
+2026-12-22T20:13:46.330Z land.committed batch=b16 status=committed sha=a5d10a851c7d50e80eb867decfaf30fc56182017
+2026-12-22T20:13:46.458Z handoff lander -> gate b16: commit a5d10a85
+2026-12-22T20:14:16.305Z gate.started batch=b16 pullRequest=10 round=0
+2026-12-22T20:39:30.973Z gate.done batch=b16 status=OK reason=quality gate passed issues=0 rounds=0
+2026-12-22T20:39:31.193Z handoff gate -> herald b16: SonarQube gate passed, 0 issues
+2026-12-22T20:39:31.854Z receipt.saved batch=b16 id=lc-shift8-sonar-bugs-b16 status=passed
+2026-12-22T20:39:33.270Z tests.full.started head=a5d10a851c7d50e80eb867decfaf30fc56182017
+2026-12-22T20:48:30.635Z tests.full status=passed head=a5d10a851c7d50e80eb867decfaf30fc56182017 exit=0
+2026-12-22T20:48:37.152Z sonar.measured when=after ok=true pullRequest=10
+2026-12-22T20:48:39.576Z handoff herald -> human human: NOT READY: 9 of 16 batches landed, 7 refused, 0 deferred; read morning-report.md
+2026-12-22T20:48:40.429Z report.written verdict=NOT READY reasons=["7 batches refused"] resume={"resumes":0,"skippedSteps":0,"resumedCalls":1,"repeatedCalls":0,"doubleCommits":0,"handoffsTakenAgain":0} fixed=17 committed=9 refused=7 deferred=0 unfinished=0 activeMs=15603637
+2026-12-22T20:48:40.882Z night.finished status=succeeded output={"verdict":"NOT READY","reasons":["7 batches refused"],"resume":{"resumes":0,"skippedSteps":0,"resumedCalls":1,"repeatedCalls":0,"doubleCommits":0,"handoffsTakenAgain":0},"fixed":17,"committed":9,"refused":7,"deferred":0,"unfinished":0,"activeMs":15603637}
+2026-12-22T20:48:41.258Z sonar-bugs: finished with exit 0
+2026-12-22T20:48:41.267Z shift finished

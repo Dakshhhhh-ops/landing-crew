@@ -1,0 +1,108 @@
+{
+  "id": "b07",
+  "attempts": 3,
+  "startSha": "57b7e0c83da0ba129262657c9e76258f6fc5264b",
+  "sessionId": "sess_2b967b657ad08f5b",
+  "usage": {
+    "input": 530991,
+    "output": 3773,
+    "requests": 25
+  },
+  "sessionUsage": {
+    "id": "sess_2b967b657ad08f5b",
+    "input": 530991,
+    "output": 3773,
+    "requests": 25
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_2b967b657ad08f5b",
+    "changedFiles": [
+      "server/lib/settings/migrations/0002_migrate_apitokens.ts",
+      "server/routes/discover.ts",
+      "server/routes/settings/index.ts"
+    ],
+    "usage": {
+      "input": 530991,
+      "output": 3773,
+      "requests": 25
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "shift6-deprecations/b07/6",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "diff guard: // eslint-disable-next-line @typescript-eslint/no-unused-vars"
+      ],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": null,
+      "warnings": [],
+      "tree": "e0d86ecd59d1443e3786bf90f4efc43dba11df7e",
+      "files": [
+        "server/lib/settings/migrations/0002_migrate_apitokens.ts",
+        "server/routes/discover.ts",
+        "server/routes/settings/index.ts",
+        "server/routes/discover.test.ts"
+      ]
+    }
+  },
+  "verified": {
+    "ok": false,
+    "reasons": [
+      "diff guard: // eslint-disable-next-line @typescript-eslint/no-unused-vars"
+    ],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": null,
+    "warnings": [],
+    "tree": "e0d86ecd59d1443e3786bf90f4efc43dba11df7e",
+    "files": [
+      "server/lib/settings/migrations/0002_migrate_apitokens.ts",
+      "server/routes/discover.ts",
+      "server/routes/settings/index.ts",
+      "server/routes/discover.test.ts"
+    ]
+  },
+  "repairReasons": [
+    [
+      "no test runs these changed lines: server/routes/discover.ts:952, server/routes/discover.ts:953, server/routes/discover.ts:954, server/routes/discover.ts:955. Add tests that run them and check the result, in server/routes/discover.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+    ],
+    [
+      "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr\\server\\lib\\settings\\migrations\\0002_migrate_apitokens.ts\n  8:43  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any\n\nC:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr\\server\\routes\\discover.test.ts\n  35:7  error  '_next' is defined but never used  @typescript-eslint/no-unused-vars\n\nC:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr\\server\\routes\\discover.ts\n  752:26  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any\n\n✖ 3 problems (1 error, 2 warnings)"
+    ]
+  ],
+  "repaired": {
+    "id": "shift6-deprecations/b07/5",
+    "ok": true
+  },
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "diff guard: // eslint-disable-next-line @typescript-eslint/no-unused-vars"
+    ]
+  }
+}

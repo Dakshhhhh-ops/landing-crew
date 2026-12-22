@@ -1,0 +1,251 @@
+{
+  "id": "b12",
+  "attempts": 4,
+  "startSha": "99bf24aec70c5cf551183b775119dd7a26031aa7",
+  "sessionId": "sess_df56218ef7f82834",
+  "usage": {
+    "input": 877158,
+    "output": 4044,
+    "requests": 37
+  },
+  "sessionUsage": {
+    "id": "sess_df56218ef7f82834",
+    "input": 877158,
+    "output": 4044,
+    "requests": 37
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "quota"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "incomplete"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_df56218ef7f82834",
+    "changedFiles": [
+      "server/lib/scanners/plex/index.ts"
+    ],
+    "usage": {
+      "input": 877158,
+      "output": 4044,
+      "requests": 37
+    },
+    "exit": 1,
+    "classification": "incomplete",
+    "outcome": {
+      "status": "incomplete",
+      "reason": "step_limit"
+    }
+  },
+  "checked": {
+    "id": "shift8-sonar-bugs/b12/8",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "edited a file outside the batch: server/lib/scanners/plex/plex.test.ts"
+      ],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": null,
+      "warnings": [],
+      "tree": "5dd46282890c6e385c727432d4d14c1e5df7853e",
+      "files": [
+        "server/lib/scanners/plex/plex.test.ts"
+      ]
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/lib/scanners/plex/plex.test.ts",
+        "server/routes/auth.test.ts",
+        "server/routes/blocklist.test.ts",
+        "server/routes/issue.test.ts",
+        "server/routes/media.test.ts",
+        "server/routes/mediaInfo.test.ts",
+        "server/routes/request.test.ts",
+        "server/routes/user/index.test.ts",
+        "server/routes/user/usersettings.test.ts"
+      ],
+      "exit": 0
+    },
+    "warnings": [],
+    "proof": "not feasible: the batch changed no test",
+    "tree": "5fb7d46c96a2031a0544fe1cb924d0575ae809a7",
+    "files": [
+      "server/lib/scanners/plex/index.ts"
+    ]
+  },
+  "baseSha": "99bf24aec70c5cf551183b775119dd7a26031aa7",
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "SonarQube quality gate failed: new_coverage 77.0 (limit 80)"
+    ],
+    "reverted": "e4c90dfdfd6c24ac356d35d89196554d48685a98"
+  },
+  "scan": {
+    "id": "shift8-sonar-bugs/b12/4",
+    "sonar": {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 77.0 (limit 80)",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "ERROR",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "77.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "issues": [],
+      "analysisId": "22302d82-9bb7-4543-a018-0d4cdbc3774a",
+      "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+      "pullRequest": 10,
+      "rounds": 0
+    }
+  },
+  "gateHistory": [
+    {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 77.0 (limit 80)",
+      "issues": [],
+      "analysisId": "22302d82-9bb7-4543-a018-0d4cdbc3774a",
+      "coverage": 77,
+      "onlyCoverage": true
+    }
+  ],
+  "repaired": {
+    "id": "shift8-sonar-bugs/b12/7",
+    "ok": true
+  },
+  "gateRepairs": [
+    {
+      "round": 1,
+      "sonarMcp": {
+        "calls": [],
+        "reason": "none in the session export"
+      }
+    }
+  ],
+  "sonar": {
+    "status": "ERROR",
+    "reason": "quality gate failed: new_coverage 77.0 (limit 80)",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "ERROR",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "77.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "22302d82-9bb7-4543-a018-0d4cdbc3774a",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+    "pullRequest": 10,
+    "rounds": 2
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "id": "b01",
+  "attempts": 4,
+  "startSha": "767c6ff88c4d0723f53f297cbfee77d127e28a81",
+  "sessionId": "sess_79b797ab9e188166",
+  "usage": {
+    "input": 886694,
+    "output": 41357,
+    "requests": 26
+  },
+  "sessionUsage": {
+    "id": "sess_79b797ab9e188166",
+    "requests": 26,
+    "input": 886694,
+    "output": 41357
+  },
+  "lastExit": {
+    "exit": 1,
+    "classification": "failure"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.6-flash",
+      "outcome": "quota"
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "outcome": "connection"
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "outcome": "quota"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_79b797ab9e188166",
+    "changedFiles": [
+      "server/datasource.ts",
+      "server/entity/MediaRequest.ts",
+      "server/entity/User.ts",
+      "server/lib/settings/migrations/0002_migrate_apitokens.ts",
+      "server/routes/discover.ts",
+      "server/routes/movie.ts",
+      "server/routes/settings/index.ts",
+      "server/routes/tv.ts",
+      "server/routes/user/index.ts",
+      "server/utils/nestedTransaction.ts"
+    ],
+    "usage": {
+      "input": 886694,
+      "output": 41357,
+      "requests": 26
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "shift7-compile-errors/b01/2",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts; server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts already failed before this change, at 767c6ff8\n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nℹ end of coverage report\n\n✖ failing tests:\n\ntest at server\\routes\\request.test.ts:670:5\n✖ rejects adding seasons beyond the season limit (547.8917ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  200 !== 403\n  \n      at TestContext.<anonymous> (C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr-up\\server\\routes\\request.test.ts:681:12)\n      at processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1439:7)\n      at async Promise.all (index 0)\n      at async Suite.run (node:internal/test_runner/test:1935:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 200,\n    expected: 403,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+      ],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": {
+        "files": [
+          "server/api/jellyfin.test.ts",
+          "server/entity/MediaRequest.test.ts",
+          "server/lib/availabilitySync.test.ts",
+          "server/lib/scanners/baseScanner.test.ts",
+          "server/lib/scanners/jellyfin/jellyfin.test.ts",
+          "server/lib/scanners/plex/plex.test.ts",
+          "server/lib/scanners/radarr/radarr.test.ts",
+          "server/lib/scanners/sonarr/sonarr.test.ts",
+          "server/lib/watchlistsync.test.ts",
+          "server/routes/auth.test.ts",
+          "server/routes/blocklist.test.ts",
+          "server/routes/issue.test.ts",
+          "server/routes/media.test.ts",
+          "server/routes/mediaInfo.test.ts",
+          "server/routes/request.test.ts",
+          "server/routes/user/index.test.ts",
+          "server/routes/user/usersettings.test.ts",
+          "server/subscriber/MediaSubscriber.test.ts",
+          "server/utils/seedTestDb.test.ts"
+        ],
+        "exit": 1
+      },
+      "warnings": [],
+      "tree": "f356e3c214daddd88a9c546a93c2214063ad4570",
+      "files": [
+        "server/datasource.ts",
+        "server/entity/MediaRequest.ts",
+        "server/entity/User.ts",
+        "server/lib/settings/migrations/0002_migrate_apitokens.ts",
+        "server/routes/discover.ts",
+        "server/routes/movie.ts",
+        "server/routes/settings/index.ts",
+        "server/routes/tv.ts",
+        "server/routes/user/index.ts",
+        "server/utils/nestedTransaction.ts"
+      ]
+    }
+  },
+  "verified": {
+    "ok": false,
+    "reasons": [
+      "tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts; server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts already failed before this change, at 767c6ff8\n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nℹ end of coverage report\n\n✖ failing tests:\n\ntest at server\\routes\\request.test.ts:670:5\n✖ rejects adding seasons beyond the season limit (547.8917ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  200 !== 403\n  \n      at TestContext.<anonymous> (C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr-up\\server\\routes\\request.test.ts:681:12)\n      at processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1439:7)\n      at async Promise.all (index 0)\n      at async Suite.run (node:internal/test_runner/test:1935:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 200,\n    expected: 403,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+    ],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/api/jellyfin.test.ts",
+        "server/entity/MediaRequest.test.ts",
+        "server/lib/availabilitySync.test.ts",
+        "server/lib/scanners/baseScanner.test.ts",
+        "server/lib/scanners/jellyfin/jellyfin.test.ts",
+        "server/lib/scanners/plex/plex.test.ts",
+        "server/lib/scanners/radarr/radarr.test.ts",
+        "server/lib/scanners/sonarr/sonarr.test.ts",
+        "server/lib/watchlistsync.test.ts",
+        "server/routes/auth.test.ts",
+        "server/routes/blocklist.test.ts",
+        "server/routes/issue.test.ts",
+        "server/routes/media.test.ts",
+        "server/routes/mediaInfo.test.ts",
+        "server/routes/request.test.ts",
+        "server/routes/user/index.test.ts",
+        "server/routes/user/usersettings.test.ts",
+        "server/subscriber/MediaSubscriber.test.ts",
+        "server/utils/seedTestDb.test.ts"
+      ],
+      "exit": 1
+    },
+    "warnings": [],
+    "tree": "f356e3c214daddd88a9c546a93c2214063ad4570",
+    "files": [
+      "server/datasource.ts",
+      "server/entity/MediaRequest.ts",
+      "server/entity/User.ts",
+      "server/lib/settings/migrations/0002_migrate_apitokens.ts",
+      "server/routes/discover.ts",
+      "server/routes/movie.ts",
+      "server/routes/settings/index.ts",
+      "server/routes/tv.ts",
+      "server/routes/user/index.ts",
+      "server/utils/nestedTransaction.ts"
+    ]
+  },
+  "repairReasons": [
+    [
+      "tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts; server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts already failed before this change, at 767c6ff8\n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nℹ end of coverage report\n\n✖ failing tests:\n\ntest at server\\routes\\request.test.ts:670:5\n✖ rejects adding seasons beyond the season limit (547.8917ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  200 !== 403\n  \n      at TestContext.<anonymous> (C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr-up\\server\\routes\\request.test.ts:681:12)\n      at processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1439:7)\n      at async Promise.all (index 0)\n      at async Suite.run (node:internal/test_runner/test:1935:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 200,\n    expected: 403,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+    ]
+  ],
+  "repaired": {
+    "id": "shift7-compile-errors/b01/3",
+    "ok": false
+  },
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts; server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/request.test.ts, server/routes/user/index.test.ts, server/routes/user/usersettings.test.ts, server/subscriber/MediaSubscriber.test.ts, server/utils/seedTestDb.test.ts already failed before this change, at 767c6ff8\n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\nℹ end of coverage report\n\n✖ failing tests:\n\ntest at server\\routes\\request.test.ts:670:5\n✖ rejects adding seasons beyond the season limit (547.8917ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  200 !== 403\n  \n      at TestContext.<anonymous> (C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr-up\\server\\routes\\request.test.ts:681:12)\n      at processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1439:7)\n      at async Promise.all (index 0)\n      at async Suite.run (node:internal/test_runner/test:1935:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 200,\n    expected: 403,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+    ]
+  }
+}

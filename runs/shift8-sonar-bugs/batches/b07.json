@@ -1,0 +1,256 @@
+{
+  "id": "b07",
+  "attempts": 3,
+  "startSha": "7c2af245b052d215f974fef5f075c781ba7458a6",
+  "sessionId": "sess_4cf113dbc0cf6428",
+  "usage": {
+    "input": 380598,
+    "output": 3761,
+    "requests": 21
+  },
+  "sessionUsage": {
+    "id": "sess_4cf113dbc0cf6428",
+    "input": 380598,
+    "output": 3761,
+    "requests": 21
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_4cf113dbc0cf6428",
+    "changedFiles": [
+      "server/lib/downloadtracker.ts"
+    ],
+    "usage": {
+      "input": 380598,
+      "output": 3761,
+      "requests": 21
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "shift8-sonar-bugs/b07/8",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "tsc: 4 errors: server/lib/downloadtracker.test.ts(24,9): error TS2353: Object literal may only specify known properties, and 'activeServer' does not exist in type 'RadarrSettings'.\r | server/lib/downloadtracker.test.ts(38,9): error TS2353: Object literal may only specify known properties, and 'activeServer' does not exist in type 'SonarrSettings'.\r | server/lib/downloadtracker.test.ts(129,9): error TS2353: Object literal may only specify known properties, and 'activeServer' does not exist in type 'RadarrSettings'.\r | server/lib/downloadtracker.test.ts(143,9): error TS2353: Object literal may only specify known properties, and 'activeServer' does not exist in type 'SonarrSettings'.\r"
+      ],
+      "tscErrors": 4,
+      "deprecatedLeft": 0,
+      "tests": null,
+      "warnings": [],
+      "tree": "ddf6ae570d0b6fd62c5dfa237f294a426d9f01b5",
+      "files": [
+        "server/lib/downloadtracker.test.ts"
+      ]
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/api/jellyfin.test.ts",
+        "server/entity/MediaRequest.test.ts",
+        "server/lib/availabilitySync.test.ts",
+        "server/lib/scanners/baseScanner.test.ts",
+        "server/lib/scanners/jellyfin/jellyfin.test.ts",
+        "server/lib/scanners/plex/plex.test.ts",
+        "server/lib/scanners/radarr/radarr.test.ts",
+        "server/lib/scanners/sonarr/sonarr.test.ts",
+        "server/lib/watchlistsync.test.ts",
+        "server/routes/auth.test.ts",
+        "server/routes/blocklist.test.ts",
+        "server/routes/issue.test.ts",
+        "server/routes/media.test.ts",
+        "server/routes/mediaInfo.test.ts",
+        "server/routes/request.test.ts",
+        "server/routes/user/index.test.ts",
+        "server/routes/user/usersettings.test.ts",
+        "server/subscriber/MediaSubscriber.test.ts",
+        "server/utils/seedTestDb.test.ts"
+      ],
+      "exit": 0
+    },
+    "warnings": [],
+    "proof": "not feasible: the batch changed no test",
+    "tree": "e18058a25ddd4d0c1678a64443459892106150aa",
+    "files": [
+      "server/lib/downloadtracker.ts"
+    ]
+  },
+  "baseSha": "7c2af245b052d215f974fef5f075c781ba7458a6",
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "SonarQube quality gate failed: new_coverage 70.4 (limit 80)"
+    ],
+    "reverted": "0387fe658c2a7ac4b2d2f19bd4558a18ee5a043c"
+  },
+  "scan": {
+    "id": "shift8-sonar-bugs/b07/4",
+    "sonar": {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 70.4 (limit 80)",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "ERROR",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "70.4"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "issues": [],
+      "analysisId": "96f0779d-de98-4c26-a491-8d730b30dd7b",
+      "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+      "pullRequest": 10,
+      "rounds": 0
+    }
+  },
+  "gateHistory": [
+    {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 70.4 (limit 80)",
+      "issues": [],
+      "analysisId": "96f0779d-de98-4c26-a491-8d730b30dd7b",
+      "coverage": 70.4,
+      "onlyCoverage": true
+    }
+  ],
+  "repaired": {
+    "id": "shift8-sonar-bugs/b07/7",
+    "ok": true
+  },
+  "gateRepairs": [
+    {
+      "round": 1,
+      "sonarMcp": {
+        "calls": [],
+        "reason": "none in the session export"
+      }
+    }
+  ],
+  "sonar": {
+    "status": "ERROR",
+    "reason": "quality gate failed: new_coverage 70.4 (limit 80)",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "ERROR",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "70.4"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "96f0779d-de98-4c26-a491-8d730b30dd7b",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+    "pullRequest": 10,
+    "rounds": 2
+  }
+}

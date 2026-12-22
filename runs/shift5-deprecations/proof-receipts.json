@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "id": "lc-shift5-deprecations-b01",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift5-deprecations",
+      "generatedAt": "2026-12-22T12:08:14.665Z",
+      "createdAt": "2026-12-22T12:08:14.672Z",
+      "fingerprint": "09bf7ec58c1843c3078a71595c9c3deb01d643753d118767c7be6b5994569c4e",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T12:08:14.665Z",
+        "checks": 5,
+        "failedChecks": 2,
+        "warningChecks": 0,
+        "skippedChecks": 2,
+        "summary": "omega-evidence-proof/v0 status=failed surface=landing-crew-batch subject=batch:shift5-deprecations/b01 checks=5 failed=2 skipped=2",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-22T12:08:14.665Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift5-deprecations/b01"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "passed",
+            "assertions": [
+              "tsc errors: 0"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "failed",
+            "assertions": [
+              "left in the batch: 2"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "skipped",
+            "assertions": [
+              "not run"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "failed",
+            "assertions": [
+              "2 deprecated uses still in the batch files"
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "skipped",
+            "assertions": [
+              "not scanned: refused before it landed"
+            ]
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b01.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift5-deprecations",
+          "batch": "b01",
+          "session": "sess_74c0f24ffeb24cb7",
+          "status": "refused",
+          "reasons": [
+            "2 deprecated uses still in the batch files"
+          ]
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "70ebe65f2c733d5d42481f419aed925a2b0ec45db793fa20879fb3fa41f7ebfa"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "failed"
+      ]
+    }
+  ]
+}

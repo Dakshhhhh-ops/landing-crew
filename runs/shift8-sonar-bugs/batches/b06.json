@@ -1,0 +1,103 @@
+{
+  "id": "b06",
+  "attempts": 3,
+  "startSha": "7c2af245b052d215f974fef5f075c781ba7458a6",
+  "sessionId": "sess_620b57eaa6ad1755",
+  "usage": {
+    "input": 670239,
+    "output": 2987,
+    "requests": 32
+  },
+  "sessionUsage": {
+    "id": "sess_620b57eaa6ad1755",
+    "input": 670239,
+    "output": 2987,
+    "requests": 32
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "incomplete"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_620b57eaa6ad1755",
+    "changedFiles": [
+      "server/job/schedule.ts"
+    ],
+    "usage": {
+      "input": 670239,
+      "output": 2987,
+      "requests": 32
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "shift8-sonar-bugs/b06/6",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "tsc: 2 errors: server/job/schedule.ts(252,41): error TS2339: Property 'catch' does not exist on type 'void'.\r | server/job/schedule.ts(252,48): error TS7006: Parameter 'e' implicitly has an 'any' type.\r"
+      ],
+      "tscErrors": 2,
+      "deprecatedLeft": 0,
+      "tests": null,
+      "warnings": [],
+      "tree": "50aebd044f2e3a4adf4e86852a43d0f8950938a6",
+      "files": [
+        "server/job/schedule.ts"
+      ]
+    }
+  },
+  "verified": {
+    "ok": false,
+    "reasons": [
+      "tsc: 2 errors: server/job/schedule.ts(252,41): error TS2339: Property 'catch' does not exist on type 'void'.\r | server/job/schedule.ts(252,48): error TS7006: Parameter 'e' implicitly has an 'any' type.\r"
+    ],
+    "tscErrors": 2,
+    "deprecatedLeft": 0,
+    "tests": null,
+    "warnings": [],
+    "tree": "50aebd044f2e3a4adf4e86852a43d0f8950938a6",
+    "files": [
+      "server/job/schedule.ts"
+    ]
+  },
+  "repairReasons": [
+    [
+      "tsc: 2 errors: server/job/schedule.ts(252,41): error TS2339: Property 'catch' does not exist on type 'void'.\r | server/job/schedule.ts(252,48): error TS7006: Parameter 'e' implicitly has an 'any' type.\r",
+      "still broken: server/job/schedule.ts:293 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "still broken: server/job/schedule.ts:294 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "still broken: server/job/schedule.ts:297 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    ],
+    [
+      "tsc: 2 errors: server/job/schedule.ts(252,41): error TS2339: Property 'catch' does not exist on type 'void'.\r | server/job/schedule.ts(252,48): error TS7006: Parameter 'e' implicitly has an 'any' type.\r"
+    ]
+  ],
+  "repaired": {
+    "id": "shift8-sonar-bugs/b06/5",
+    "ok": true
+  },
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "tsc: 2 errors: server/job/schedule.ts(252,41): error TS2339: Property 'catch' does not exist on type 'void'.\r | server/job/schedule.ts(252,48): error TS7006: Parameter 'e' implicitly has an 'any' type.\r"
+    ]
+  }
+}

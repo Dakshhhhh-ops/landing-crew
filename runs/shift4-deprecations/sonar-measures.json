@@ -1,0 +1,10 @@
+{
+  "before": {
+    "coverage": "0.0",
+    "bugs": "392",
+    "duplicated_lines_density": "11.6",
+    "code_smells": "36",
+    "violations": "430",
+    "vulnerabilities": "2"
+  }
+}

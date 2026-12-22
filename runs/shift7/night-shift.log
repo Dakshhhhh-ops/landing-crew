@@ -1,0 +1,53 @@
+2026-12-22T15:46:46.679Z watchdog: started (pid 17840)
+2026-12-22T15:46:46.806Z shift started: compile-errors, behaviour, sonar-bugs
+2026-12-22T15:46:46.808Z compile-errors: started
+2026-12-22T15:46:58.272Z scout.planned deprecatedUses=11 batches=1
+2026-12-22T15:46:59.279Z sonar.measured when=before ok=true
+2026-12-22T15:46:59.598Z night.started repo=C:\Users\daksh\OneDrive\Desktop\nightshift\lcw-night\work\seerr-up head=767c6ff8
+2026-12-22T15:46:59.647Z handoff scout -> migrator b01: 11 TypeScript errors in 10 files
+2026-12-22T15:47:00.508Z migrate.started batch=b01 files=["server/datasource.ts","server/entity/MediaRequest.ts","server/entity/User.ts","server/lib/settings/migrations/0002_migrate_apitokens.ts","server/routes/discover.ts","server/routes/movie.ts","server/routes/settings/index.ts","server/routes/tv.ts","server/routes/user/index.ts","server/utils/nestedTransaction.ts"] uses=11 attempt=1 model=gemini-3.6-flash resume=null
+2026-12-22T15:47:03.854Z migrate.session batch=b01 session=sess_79b797ab9e188166
+2026-12-22T15:47:07.776Z migrate.retryable batch=b01 model=gemini-3.6-flash outcome=quota exit=1 session=sess_79b797ab9e188166 stderr=ge.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 16h12m54.292022186s. · wait for Google's daily reset or ask Google for more quota
+2026-12-22T15:47:07.783Z migrate.started batch=b01 files=["server/datasource.ts","server/entity/MediaRequest.ts","server/entity/User.ts","server/lib/settings/migrations/0002_migrate_apitokens.ts","server/routes/discover.ts","server/routes/movie.ts","server/routes/settings/index.ts","server/routes/tv.ts","server/routes/user/index.ts","server/utils/nestedTransaction.ts"] uses=11 attempt=2 model=gemini-3.8-flash resume=sess_79b797ab9e188166
+2026-12-22T15:49:20.014Z migrate.retryable batch=b01 model=gemini-3.8-flash outcome=connection exit=null session=sess_79b797ab9e188166 stderr=tirion: resuming a session recorded under google/gemini-3.6-flash with google/gemini-3.8-flash; provider-specific continuation state may not apply
+2026-12-22T15:49:20.822Z migrate.started batch=b01 files=["server/datasource.ts","server/entity/MediaRequest.ts","server/entity/User.ts","server/lib/settings/migrations/0002_migrate_apitokens.ts","server/routes/discover.ts","server/routes/movie.ts","server/routes/settings/index.ts","server/routes/tv.ts","server/routes/user/index.ts","server/utils/nestedTransaction.ts"] uses=11 attempt=3 model=gemini-3-flash-preview resume=sess_79b797ab9e188166
+2026-12-22T15:55:07.998Z migrate.done batch=b01 model=gemini-3-flash-preview exit=0 classification=success session=sess_79b797ab9e188166 changed=["server/datasource.ts","server/entity/MediaRequest.ts","server/entity/User.ts","server/lib/settings/migrations/0002_migrate_apitokens.ts","server/routes/discover.ts","server/routes/movie.ts","server/routes/settings/index.ts","server/routes/tv.ts","server/routes/user/index.ts","server/utils/nestedTransaction.ts"]
+2026-12-22T15:55:08.020Z handoff migrator -> verifier b01: 10 files changed
+2026-12-22T16:02:51.266Z verify.fail batch=b01 reasons=["tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/reque
+2026-12-22T16:02:51.326Z handoff verifier -> migrator b01: 1 check failed: tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners...
+2026-12-22T16:02:51.398Z migrate.started batch=b01 files=["server/datasource.ts","server/entity/MediaRequest.ts","server/entity/User.ts","server/lib/settings/migrations/0002_migrate_apitokens.ts","server/routes/discover.ts","server/routes/movie.ts","server/routes/settings/index.ts","server/routes/tv.ts","server/routes/user/index.ts","server/utils/nestedTransaction.ts"] uses=11 attempt=4 model=gemini-3.8-flash resume=sess_79b797ab9e188166
+2026-12-22T16:04:48.855Z repair.done batch=b01 model=gemini-3.8-flash outcome=quota exit=1
+2026-12-22T16:04:48.887Z handoff migrator -> lander b01: refused: no model could take the repair of: tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync....
+2026-12-22T16:04:49.685Z land.refused batch=b01 status=refused reasons=["tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, ser
+2026-12-22T16:04:49.709Z handoff lander -> herald b01: refused, nothing committed: tests failed (exit 0): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/...
+2026-12-22T16:04:49.754Z receipt.saved batch=b01 id=lc-shift7-compile-errors-b01 status=failed
+2026-12-22T16:04:50.106Z tests.full status=not run head=767c6ff88c4d0723f53f297cbfee77d127e28a81 exit=null reason=nothing landed
+2026-12-22T16:04:51.124Z sonar.measured when=after ok=true pullRequest=null
+2026-12-22T16:04:52.316Z handoff herald -> human human: NOTHING LANDED: 0 of 1 batches landed, 1 refused, 0 deferred; read morning-report.md
+2026-12-22T16:04:52.343Z report.written verdict=NOTHING LANDED reasons=["Tirion failed with exit 1 (1 of 1 batch)","1 batch refused"] resume={"resumes":0,"skippedSteps":0,"resumedCalls":2,"repeatedCalls":0,"doubleCommits":0,"handoffsTakenAgain":0} fixed=0 committed=0 refused=1 deferred=0 unfinished=0 activeMs=1071886
+2026-12-22T16:04:52.508Z night.finished status=succeeded output={"verdict":"NOTHING LANDED","reasons":["Tirion failed with exit 1 (1 of 1 batch)","1 batch refused"],"resume":{"resumes":0,"skippedSteps":0,"resumedCalls":2,"repeatedCalls":0,"doubleCommits":0,"handoffsTakenAgain":0},"fixed":0,"committed":0,"refused":1,"deferred":0,"unfinished":0,"activeMs":1071886}
+2026-12-22T16:04:52.576Z compile-errors: finished with exit 0
+2026-12-22T16:04:52.580Z behaviour: started
+2026-12-22T16:05:03.019Z behaviour: finished with exit 1: Error: scout failed: the scenarios could not run: TypeError: (0 , typeorm_1.RelationCount) is not a function
+2026-12-22T16:05:03.020Z sonar-bugs: started
+2026-12-22T16:05:11.109Z scout.planned deprecatedUses=47 batches=16
+2026-12-22T16:05:12.076Z sonar.measured when=before ok=true
+2026-12-22T16:05:12.383Z night.started repo=C:\Users\daksh\OneDrive\Desktop\nightshift\lcw-night\work\seerr-up head=767c6ff8
+2026-12-22T16:05:12.431Z handoff scout -> migrator b01: 1 SonarQube bug in 1 file
+2026-12-22T16:05:12.455Z handoff scout -> migrator b02: 2 SonarQube bugs in 1 file
+2026-12-22T16:05:12.475Z handoff scout -> migrator b03: 1 SonarQube bug in 1 file
+2026-12-22T16:05:12.495Z handoff scout -> migrator b04: 6 SonarQube bugs in 1 file
+2026-12-22T16:05:12.515Z handoff scout -> migrator b05: 3 SonarQube bugs in 1 file
+2026-12-22T16:05:12.535Z handoff scout -> migrator b06: 13 SonarQube bugs in 1 file
+2026-12-22T16:05:12.556Z handoff scout -> migrator b07: 4 SonarQube bugs in 1 file
+2026-12-22T16:05:12.578Z handoff scout -> migrator b08: 1 SonarQube bug in 1 file
+2026-12-22T16:05:12.600Z handoff scout -> migrator b09: 2 SonarQube bugs in 1 file
+2026-12-22T16:05:12.619Z handoff scout -> migrator b10: 1 SonarQube bug in 1 file
+2026-12-22T16:05:12.642Z handoff scout -> migrator b11: 1 SonarQube bug in 1 file
+2026-12-22T16:05:12.663Z handoff scout -> migrator b12: 1 SonarQube bug in 1 file
+2026-12-22T16:05:12.689Z handoff scout -> migrator b13: 2 SonarQube bugs in 1 file
+2026-12-22T16:05:12.730Z handoff scout -> migrator b14: 1 SonarQube bug in 1 file
+2026-12-22T16:05:12.752Z handoff scout -> migrator b15: 3 SonarQube bugs in 1 file
+2026-12-22T16:05:12.777Z handoff scout -> migrator b16: 5 SonarQube bugs in 1 file
+2026-12-22T16:05:13.961Z migrate.started batch=b01 files=["server/api/rating/rottentomatoes.ts"] uses=1 attempt=1 model=gemini-3.5-flash-lite resume=null
+2026-12-22T16:05:18.976Z migrate.session batch=b01 session=sess_1d8155ea6c8de02e

@@ -1,0 +1,269 @@
+{
+  "id": "b15",
+  "attempts": 4,
+  "startSha": "0b29225f412b180b2bbc4a49025954bbdd9533a1",
+  "sessionId": "sess_de41766605b0d25b",
+  "usage": {
+    "input": 639792,
+    "output": 5928,
+    "requests": 33
+  },
+  "sessionUsage": {
+    "id": "sess_de41766605b0d25b",
+    "input": 639792,
+    "output": 5928,
+    "requests": 33
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_de41766605b0d25b",
+    "changedFiles": [],
+    "usage": {
+      "input": 639792,
+      "output": 5928,
+      "requests": 33
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "shift8-sonar-bugs/b15/10",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "diff guard: let IssueSubscriberClass: any;",
+        "diff guard: let subscriber: any;",
+        "tsc: 30 errors: server/subscriber/IssueSubscriber.test.ts(7,1): error TS2304: Cannot find name 'jest'.\r | server/subscriber/IssueSubscriber.test.ts(8,21): error TS2304: Cannot find name 'jest'.\r | server/subscriber/IssueSubscriber.test.ts(11,1): error TS2304: Cannot find name 'jest'.\r | server/subscriber/IssueSubscriber.test.ts(12,10): error TS2304: Cannot find name 'jest'.\r | server/subscriber/IssueSubscriber.test.ts(15,1): error TS2304: Cannot find name 'jest'.\r | server/subscriber/IssueSubscriber.test.ts(16,10): error TS2304: Cannot find name 'jest'.\r | server/subscriber/IssueSubscriber.test.ts(17,15): error TS2304: Cannot find name 'jest'.\r | server/subscriber/IssueSubscriber.test.ts(18,16): error TS2304: Cannot find name 'jest'.\r",
+        "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr\\server\\subscriber\\IssueSubscriber.test.ts\n   1:15  error    'IssueSubscriber' is defined but never used  @typescript-eslint/no-unused-vars\n  23:29  warning  Unexpected any. Specify a different type     @typescript-eslint/no-explicit-any\n  24:19  warning  Unexpected any. Specify a different type     @typescript-eslint/no-explicit-any\n\n✖ 3 problems (1 error, 2 warnings)"
+      ],
+      "tscErrors": 30,
+      "deprecatedLeft": 0,
+      "tests": null,
+      "warnings": [],
+      "tree": "c272fe36ef525a014644ea39a57e893d66a35c5c",
+      "files": [
+        "server/subscriber/IssueSubscriber.ts",
+        "server/subscriber/IssueSubscriber.test.ts"
+      ]
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/api/jellyfin.test.ts",
+        "server/entity/MediaRequest.test.ts",
+        "server/lib/availabilitySync.test.ts",
+        "server/lib/notifications/index.test.ts",
+        "server/lib/scanners/baseScanner.test.ts",
+        "server/lib/scanners/jellyfin/jellyfin.test.ts",
+        "server/lib/scanners/plex/plex.test.ts",
+        "server/lib/scanners/radarr/radarr.test.ts",
+        "server/lib/scanners/sonarr/sonarr.test.ts",
+        "server/lib/watchlistsync.test.ts",
+        "server/routes/auth.test.ts",
+        "server/routes/blocklist.test.ts",
+        "server/routes/issue.test.ts",
+        "server/routes/media.test.ts",
+        "server/routes/mediaInfo.test.ts",
+        "server/routes/request.test.ts",
+        "server/routes/settings/index.test.ts",
+        "server/routes/user/index.test.ts",
+        "server/routes/user/usersettings.test.ts",
+        "server/subscriber/MediaSubscriber.test.ts",
+        "server/utils/seedTestDb.test.ts"
+      ],
+      "exit": 0
+    },
+    "warnings": [],
+    "proof": "not feasible: the batch changed no test",
+    "tree": "35549dd2b29673bf590e3646ec41f646e63ad869",
+    "files": [
+      "server/subscriber/IssueSubscriber.ts"
+    ]
+  },
+  "repairReasons": [
+    [
+      "tsc: 2 errors: server/subscriber/IssueSubscriber.ts(135,20): error TS18048: 'event.entity' is possibly 'undefined'.\r | server/subscriber/IssueSubscriber.ts(149,20): error TS18048: 'event.entity' is possibly 'undefined'.\r"
+    ]
+  ],
+  "repaired": {
+    "id": "shift8-sonar-bugs/b15/9",
+    "ok": true
+  },
+  "baseSha": "0b29225f412b180b2bbc4a49025954bbdd9533a1",
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "SonarQube quality gate failed: new_coverage 68.8 (limit 80)"
+    ],
+    "reverted": "5f0c914c8c12393459b3b32bf2a45530bb999ee3"
+  },
+  "scan": {
+    "id": "shift8-sonar-bugs/b15/6",
+    "sonar": {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 68.8 (limit 80)",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "ERROR",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "68.8"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "issues": [],
+      "analysisId": "cb9821d8-44ff-4da9-8f11-4377268cb5ac",
+      "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+      "pullRequest": 10,
+      "rounds": 0
+    }
+  },
+  "gateHistory": [
+    {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 68.8 (limit 80)",
+      "issues": [],
+      "analysisId": "cb9821d8-44ff-4da9-8f11-4377268cb5ac",
+      "coverage": 68.8,
+      "onlyCoverage": true
+    }
+  ],
+  "gateRepairs": [
+    {
+      "round": 1,
+      "sonarMcp": {
+        "calls": [],
+        "reason": "none in the session export"
+      }
+    }
+  ],
+  "sonar": {
+    "status": "ERROR",
+    "reason": "quality gate failed: new_coverage 68.8 (limit 80)",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "ERROR",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "68.8"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "cb9821d8-44ff-4da9-8f11-4377268cb5ac",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+    "pullRequest": 10,
+    "rounds": 2
+  }
+}

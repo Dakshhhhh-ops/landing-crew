@@ -1,0 +1,7 @@
+[
+  {
+    "name": "sonar-bugs",
+    "run": "node crew/night.mjs --repo work/seerr --night shift8-sonar-bugs --push-remote origin --pkg typeorm --tsconfig server/tsconfig.json --tsc \"pnpm -s typecheck:server\" --lint \"pnpm -s exec eslint\" --test \"pnpm -s test\" --coverage \"--coverage --test-reporter spec --test-reporter-destination stdout --test-reporter lcov --test-reporter-destination {file}\" --tirion-max-requests 16 --pr-repo Dakshhhhh-ops/seerr --pr-base develop --repo-url https://github.com/Dakshhhhh-ops/seerr --test-files-at-once 4 --test-private-dir CONFIG_DIRECTORY --wait-for-quota --models gemini-3.5-flash-lite,gemini-3.1-flash-lite --scout \"node crew/scout-sonar.mjs Dakshhhhh-ops_seerr server/\" --batch-size 1 --coverage-judge sonarqube --coverage-from shift6-deprecations",
+    "goOn": true
+  }
+]

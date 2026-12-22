@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "id": "lc-shift6-compile-errors-b01",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift6-compile-errors",
+      "generatedAt": "2026-12-22T15:37:05.790Z",
+      "createdAt": "2026-12-22T15:37:05.799Z",
+      "fingerprint": "a795103009d73eeef07364548722d3b6647ad300f75e627296f54e54b24389ab",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-22T15:37:05.790Z",
+        "checks": 5,
+        "failedChecks": 1,
+        "warningChecks": 0,
+        "skippedChecks": 2,
+        "summary": "omega-evidence-proof/v0 status=failed surface=landing-crew-batch subject=batch:shift6-compile-errors/b01 checks=5 failed=1 skipped=2",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-22T15:37:05.790Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift6-compile-errors/b01"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "passed",
+            "assertions": [
+              "tsc errors: 0"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "skipped",
+            "assertions": [
+              "not run"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "failed",
+            "assertions": [
+              "lint failed (exit 1): 'eslint' is not recognized as an internal or external command,\r\noperable program or batch file."
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "skipped",
+            "assertions": [
+              "not scanned: refused before it landed"
+            ]
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b01.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift6-compile-errors",
+          "batch": "b01",
+          "session": "sess_f4a2c3736b460747",
+          "status": "refused",
+          "reasons": [
+            "lint failed (exit 1): 'eslint' is not recognized as an internal or external command,\r\noperable program or batch file."
+          ]
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "fd4ce226b359e4188512ca03dfc4b5e8cc1b432f647cd1502a16d029b4a872a7"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "failed"
+      ]
+    }
+  ]
+}

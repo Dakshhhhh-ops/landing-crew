@@ -1,0 +1,250 @@
+{
+  "id": "b02",
+  "attempts": 2,
+  "startSha": "a60e1da63d94d28c417141ce49eeb25faaaf4b5a",
+  "sessionId": "sess_c155d903ff64887e",
+  "usage": {
+    "input": 532183,
+    "output": 3844,
+    "requests": 25
+  },
+  "sessionUsage": {
+    "id": "sess_c155d903ff64887e",
+    "input": 532183,
+    "output": 3844,
+    "requests": 25
+  },
+  "lastExit": {
+    "exit": 1,
+    "classification": "incomplete"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "incomplete"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_c155d903ff64887e",
+    "changedFiles": [
+      "server/routes/user/usersettings.ts"
+    ],
+    "usage": {
+      "input": 532183,
+      "output": 3844,
+      "requests": 25
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "shift6-deprecations/b02/4",
+    "result": {
+      "ok": true,
+      "reasons": [],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": {
+        "files": [
+          "server/routes/user/index.test.ts",
+          "server/routes/user/usersettings.test.ts"
+        ],
+        "exit": 0,
+        "changedLines": {
+          "total": 6,
+          "uncovered": [
+            "server/routes/user/usersettings.ts:433"
+          ]
+        }
+      },
+      "warnings": [],
+      "proof": "passes without the fix (weak test)",
+      "tree": "0354bf1b38900de1effea462178abdc96c8bec69",
+      "files": [
+        "server/routes/user/usersettings.test.ts",
+        "server/routes/user/usersettings.ts"
+      ]
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/routes/user/index.test.ts",
+        "server/routes/user/usersettings.test.ts"
+      ],
+      "exit": 0,
+      "changedLines": {
+        "total": 6,
+        "uncovered": [
+          "server/routes/user/usersettings.ts:433"
+        ]
+      }
+    },
+    "warnings": [],
+    "proof": "passes without the fix (weak test)",
+    "tree": "0354bf1b38900de1effea462178abdc96c8bec69",
+    "files": [
+      "server/routes/user/usersettings.test.ts",
+      "server/routes/user/usersettings.ts"
+    ]
+  },
+  "repairReasons": [
+    [
+      "no test runs these changed lines: server/routes/user/usersettings.ts:180, server/routes/user/usersettings.ts:292, server/routes/user/usersettings.ts:398, server/routes/user/usersettings.ts:433. Add tests that run them and check the result, in server/routes/user/usersettings.test.ts (create it if it does not exist, follow the style of the tests there, remove nothing). For this you may run: pnpm -s test <test file>"
+    ]
+  ],
+  "repaired": {
+    "id": "shift6-deprecations/b02/3",
+    "ok": true
+  },
+  "baseSha": "a60e1da63d94d28c417141ce49eeb25faaaf4b5a",
+  "landed": {
+    "status": "committed",
+    "sha": "a1ee41d0a34fad85af67d740e7c38b13dd6e5eb2",
+    "differs": [
+      "server/routes/user/usersettings.test.ts"
+    ]
+  },
+  "scan": {
+    "id": "shift6-deprecations/b02/6",
+    "sonar": {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "83.3"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "issues": [],
+      "analysisId": "d02d6aae-e7f1-4eef-bbab-27a33246b34f",
+      "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+      "pullRequest": 10,
+      "rounds": 0
+    }
+  },
+  "gateHistory": [
+    {
+      "status": "OK",
+      "reason": "quality gate passed",
+      "issues": [],
+      "analysisId": "d02d6aae-e7f1-4eef-bbab-27a33246b34f",
+      "coverage": 83.3,
+      "onlyCoverage": false
+    }
+  ],
+  "sonar": {
+    "status": "OK",
+    "reason": "quality gate passed",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "83.3"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "d02d6aae-e7f1-4eef-bbab-27a33246b34f",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+    "pullRequest": 10,
+    "rounds": 0
+  }
+}

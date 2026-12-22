@@ -1,0 +1,90 @@
+{
+  "package": "typeorm",
+  "total": 11,
+  "inTests": 3,
+  "bySymbol": {
+    "RelationCount": 2,
+    "exist": 2,
+    "FindOptionsRelationByString (type alias)": 1,
+    "FindOptionsSelectByString (type alias)": 6
+  },
+  "hits": [
+    {
+      "file": "server/entity/MediaRequest.ts",
+      "line": 559,
+      "col": 4,
+      "symbol": "RelationCount",
+      "test": false
+    },
+    {
+      "file": "server/entity/User.ts",
+      "line": 118,
+      "col": 4,
+      "symbol": "RelationCount",
+      "test": false
+    },
+    {
+      "file": "server/routes/movie.ts",
+      "line": 27,
+      "col": 60,
+      "symbol": "exist",
+      "test": false
+    },
+    {
+      "file": "server/routes/tv.ts",
+      "line": 35,
+      "col": 60,
+      "symbol": "exist",
+      "test": false
+    },
+    {
+      "file": "server/entity/MediaRequest.ts",
+      "line": 179,
+      "col": 18,
+      "symbol": "FindOptionsRelationByString (type alias)",
+      "test": false
+    },
+    {
+      "file": "server/routes/user/index.ts",
+      "line": 767,
+      "col": 17,
+      "symbol": "FindOptionsSelectByString (type alias)",
+      "test": false
+    },
+    {
+      "file": "server/routes/user/index.ts",
+      "line": 801,
+      "col": 19,
+      "symbol": "FindOptionsSelectByString (type alias)",
+      "test": false
+    },
+    {
+      "file": "server/routes/user/index.ts",
+      "line": 987,
+      "col": 15,
+      "symbol": "FindOptionsSelectByString (type alias)",
+      "test": false
+    },
+    {
+      "file": "server/routes/user/usersettings.test.ts",
+      "line": 188,
+      "col": 15,
+      "symbol": "FindOptionsSelectByString (type alias)",
+      "test": true
+    },
+    {
+      "file": "server/routes/user/usersettings.test.ts",
+      "line": 230,
+      "col": 15,
+      "symbol": "FindOptionsSelectByString (type alias)",
+      "test": true
+    },
+    {
+      "file": "server/routes/user/usersettings.test.ts",
+      "line": 250,
+      "col": 15,
+      "symbol": "FindOptionsSelectByString (type alias)",
+      "test": true
+    }
+  ]
+}

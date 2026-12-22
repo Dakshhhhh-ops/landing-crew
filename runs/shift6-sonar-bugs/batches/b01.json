@@ -1,0 +1,43 @@
+{
+  "id": "b01",
+  "attempts": 1,
+  "startSha": "767c6ff88c4d0723f53f297cbfee77d127e28a81",
+  "sessionId": "sess_e9b15253372913f1",
+  "usage": {
+    "input": 51491,
+    "output": 400,
+    "requests": 4
+  },
+  "sessionUsage": {
+    "id": "sess_e9b15253372913f1",
+    "input": 51491,
+    "output": 400,
+    "requests": 4
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_e9b15253372913f1",
+    "changedFiles": [
+      "server/api/rating/rottentomatoes.ts"
+    ],
+    "usage": {
+      "input": 51491,
+      "output": 400,
+      "requests": 4
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  }
+}

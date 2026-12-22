@@ -1,0 +1,100 @@
+{
+  "id": "b09",
+  "attempts": 3,
+  "startSha": "3028f2e51d50d6e5d9799cdd6464ca43e5105df1",
+  "sessionId": "sess_12bb541d6528d04c",
+  "usage": {
+    "input": 318963,
+    "output": 2706,
+    "requests": 19
+  },
+  "sessionUsage": {
+    "id": "sess_12bb541d6528d04c",
+    "input": 318963,
+    "output": 2706,
+    "requests": 19
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_12bb541d6528d04c",
+    "changedFiles": [
+      "server/lib/imageproxy.ts"
+    ],
+    "usage": {
+      "input": 318963,
+      "output": 2706,
+      "requests": 19
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "shift8-sonar-bugs/b09/6",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "still broken: server/lib/imageproxy.ts:76 typescript:S1751: Invalid loop. Its body allows only one iteration."
+      ],
+      "tscErrors": 0,
+      "deprecatedLeft": 1,
+      "tests": null,
+      "warnings": [],
+      "tree": "50204844a49e9fcfff10010e7dc9aeec9c6675a7",
+      "files": [
+        "server/lib/imageproxy.ts"
+      ]
+    }
+  },
+  "verified": {
+    "ok": false,
+    "reasons": [
+      "still broken: server/lib/imageproxy.ts:76 typescript:S1751: Invalid loop. Its body allows only one iteration."
+    ],
+    "tscErrors": 0,
+    "deprecatedLeft": 1,
+    "tests": null,
+    "warnings": [],
+    "tree": "50204844a49e9fcfff10010e7dc9aeec9c6675a7",
+    "files": [
+      "server/lib/imageproxy.ts"
+    ]
+  },
+  "repairReasons": [
+    [
+      "still broken: server/lib/imageproxy.ts:74 typescript:S1751: Invalid loop. Its body allows only one iteration."
+    ],
+    [
+      "still broken: server/lib/imageproxy.ts:76 typescript:S1751: Invalid loop. Its body allows only one iteration."
+    ]
+  ],
+  "repaired": {
+    "id": "shift8-sonar-bugs/b09/5",
+    "ok": true
+  },
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "still broken: server/lib/imageproxy.ts:76 typescript:S1751: Invalid loop. Its body allows only one iteration."
+    ]
+  }
+}

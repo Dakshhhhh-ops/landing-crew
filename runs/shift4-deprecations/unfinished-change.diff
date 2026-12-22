@@ -1,0 +1,87 @@
+diff --git a/server/entity/MediaRequest.ts b/server/entity/MediaRequest.ts
+index ec2d64aa..ce62a29f 100644
+--- a/server/entity/MediaRequest.ts
++++ b/server/entity/MediaRequest.ts
+@@ -28,8 +28,8 @@ import {
+   ManyToOne,
+   OneToMany,
+   PrimaryGeneratedColumn,
+-  RelationCount,
+   UpdateDateColumn,
++  VirtualColumn,
+ } from 'typeorm';
+ import Media from './Media';
+ import SeasonRequest from './SeasonRequest';
+@@ -176,7 +176,7 @@ export class MediaRequest {
+         tmdbId: requestBody.mediaId,
+         mediaType: requestBody.mediaType,
+       },
+-      relations: ['requests'],
++      relations: { requests: true },
+     });
+ 
+     if (!media) {
+@@ -556,7 +556,10 @@ export class MediaRequest {
+   @Column({ type: 'varchar' })
+   public type: MediaType;
+ 
+-  @RelationCount((request: MediaRequest) => request.seasons)
++  @VirtualColumn({
++    query: (alias: string) =>
++      `SELECT COUNT(*) FROM season_request WHERE "requestId" = ${alias}.id`,
++  })
+   public seasonCount: number;
+ 
+   @OneToMany(() => SeasonRequest, (season) => season.request, {
+diff --git a/server/entity/User.ts b/server/entity/User.ts
+index cd9f8778..fd1f31d8 100644
+--- a/server/entity/User.ts
++++ b/server/entity/User.ts
+@@ -22,8 +22,8 @@ import {
+   OneToMany,
+   OneToOne,
+   PrimaryGeneratedColumn,
+-  RelationCount,
+   UpdateDateColumn,
++  VirtualColumn,
+ } from 'typeorm';
+ import Issue from './Issue';
+ import { MediaRequest } from './MediaRequest';
+@@ -115,7 +115,10 @@ export class User {
+   @Column({ type: 'varchar', nullable: true })
+   public avatarVersion?: string | null;
+ 
+-  @RelationCount((user: User) => user.requests)
++  @VirtualColumn({
++    query: (alias: string) =>
++      `SELECT COUNT(*) FROM media_request WHERE "requestedById" = ${alias}.id`,
++  })
+   public requestCount: number;
+ 
+   @OneToMany(() => MediaRequest, (request) => request.requestedBy)
+diff --git a/server/routes/movie.ts b/server/routes/movie.ts
+index affd2d54..ed11c1b3 100644
+--- a/server/routes/movie.ts
++++ b/server/routes/movie.ts
+@@ -24,7 +24,7 @@ movieRoutes.get('/:id', async (req, res, next) => {
+ 
+     const media = await Media.getMedia(tmdbMovie.id, MediaType.MOVIE);
+ 
+-    const onUserWatchlist = await getRepository(Watchlist).exist({
++    const onUserWatchlist = await getRepository(Watchlist).exists({
+       where: {
+         tmdbId: Number(req.params.id),
+         mediaType: MediaType.MOVIE,
+diff --git a/server/routes/tv.ts b/server/routes/tv.ts
+index 865564ba..8662f382 100644
+--- a/server/routes/tv.ts
++++ b/server/routes/tv.ts
+@@ -32,7 +32,7 @@ tvRoutes.get('/:id', async (req, res, next) => {
+     });
+     const media = await Media.getMedia(tv.id, MediaType.TV);
+ 
+-    const onUserWatchlist = await getRepository(Watchlist).exist({
++    const onUserWatchlist = await getRepository(Watchlist).exists({
+       where: {
+         tmdbId: Number(req.params.id),
+         mediaType: MediaType.TV,

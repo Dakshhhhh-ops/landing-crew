@@ -1,0 +1,128 @@
+{
+  "id": "b01",
+  "attempts": 4,
+  "startSha": "767c6ff88c4d0723f53f297cbfee77d127e28a81",
+  "sessionId": "sess_f4a2c3736b460747",
+  "usage": {
+    "input": 685034,
+    "output": 17615,
+    "requests": 25
+  },
+  "sessionUsage": {
+    "id": "sess_f4a2c3736b460747",
+    "input": 685034,
+    "output": 17615,
+    "requests": 25
+  },
+  "lastExit": {
+    "exit": null,
+    "classification": null
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.6-flash",
+      "outcome": "quota"
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "outcome": "connection"
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "outcome": "connection"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_f4a2c3736b460747",
+    "changedFiles": [
+      "server/datasource.ts",
+      "server/entity/MediaRequest.ts",
+      "server/entity/User.ts",
+      "server/lib/settings/migrations/0002_migrate_apitokens.ts",
+      "server/routes/discover.ts",
+      "server/routes/movie.ts",
+      "server/routes/settings/index.ts",
+      "server/routes/tv.ts",
+      "server/routes/user/index.ts",
+      "server/utils/nestedTransaction.ts"
+    ],
+    "usage": {
+      "input": 685034,
+      "output": 17615,
+      "requests": 25
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "shift6-compile-errors/b01/2",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "lint failed (exit 1): 'eslint' is not recognized as an internal or external command,\r\noperable program or batch file."
+      ],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": null,
+      "warnings": [],
+      "tree": "62de7dfc7634bc84f76903122980cbb651d9da61",
+      "files": [
+        "server/datasource.ts",
+        "server/entity/MediaRequest.ts",
+        "server/entity/User.ts",
+        "server/lib/settings/migrations/0002_migrate_apitokens.ts",
+        "server/routes/discover.ts",
+        "server/routes/movie.ts",
+        "server/routes/settings/index.ts",
+        "server/routes/tv.ts",
+        "server/routes/user/index.ts",
+        "server/utils/nestedTransaction.ts"
+      ]
+    }
+  },
+  "verified": {
+    "ok": false,
+    "reasons": [
+      "lint failed (exit 1): 'eslint' is not recognized as an internal or external command,\r\noperable program or batch file."
+    ],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": null,
+    "warnings": [],
+    "tree": "62de7dfc7634bc84f76903122980cbb651d9da61",
+    "files": [
+      "server/datasource.ts",
+      "server/entity/MediaRequest.ts",
+      "server/entity/User.ts",
+      "server/lib/settings/migrations/0002_migrate_apitokens.ts",
+      "server/routes/discover.ts",
+      "server/routes/movie.ts",
+      "server/routes/settings/index.ts",
+      "server/routes/tv.ts",
+      "server/routes/user/index.ts",
+      "server/utils/nestedTransaction.ts"
+    ]
+  },
+  "repairReasons": [
+    [
+      "lint failed (exit 1): 'eslint' is not recognized as an internal or external command,\r\noperable program or batch file."
+    ]
+  ],
+  "repaired": {
+    "id": "shift6-compile-errors/b01/3",
+    "ok": false
+  },
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "lint failed (exit 1): 'eslint' is not recognized as an internal or external command,\r\noperable program or batch file."
+    ]
+  }
+}

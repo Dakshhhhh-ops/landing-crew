@@ -1,0 +1,26 @@
+[
+  {
+    "name": "deprecations",
+    "run": "node crew/night.mjs --repo work/seerr --night shift5-deprecations --push-remote origin --pkg typeorm --tsconfig server/tsconfig.json --tsc \"pnpm -s typecheck:server\" --lint \"pnpm -s exec eslint\" --test \"pnpm -s test\" --coverage \"--coverage --test-reporter spec --test-reporter-destination stdout --test-reporter lcov --test-reporter-destination {file}\" --tirion-max-requests 16 --pr-repo Dakshhhhh-ops/seerr --pr-base develop --repo-url https://github.com/Dakshhhhh-ops/seerr --test-files-at-once 4 --test-private-dir CONFIG_DIRECTORY --wait-for-quota --models gemini-3.5-flash-lite,gemini-3.1-flash-lite --batch-size 5",
+    "goOn": true
+  },
+  {
+    "name": "bump",
+    "run": "git -C work/seerr-up fetch -q origin landing-crew/shift5 && git -C work/seerr-up checkout -q -B landing-crew/shift5-upgrade FETCH_HEAD && git -C work/seerr-up cherry-pick 96fa70495667dc1f5d439f553bb0ac9baa46af24"
+  },
+  {
+    "name": "compile-errors",
+    "run": "node crew/night.mjs --repo work/seerr-up --night shift5-compile-errors --push-remote origin --pkg typeorm --tsconfig server/tsconfig.json --tsc \"pnpm -s typecheck:server\" --lint \"pnpm -s exec eslint\" --test \"pnpm -s test\" --coverage \"--coverage --test-reporter spec --test-reporter-destination stdout --test-reporter lcov --test-reporter-destination {file}\" --tirion-max-requests 16 --pr-repo Dakshhhhh-ops/seerr --pr-base develop --repo-url https://github.com/Dakshhhhh-ops/seerr --test-files-at-once 4 --test-private-dir CONFIG_DIRECTORY --wait-for-quota --models gemini-3.6-flash,gemini-3.8-flash,gemini-3-flash-preview,gemini-3.5-flash-lite,gemini-3.1-flash-lite --scout \"node crew/scout-tsc.mjs \\\"pnpm -s typecheck:server\\\"\" --batch-size 100 --coverage-from shift5-deprecations",
+    "goOn": true
+  },
+  {
+    "name": "behaviour",
+    "run": "node crew/night.mjs --repo work/seerr-up --night shift5-behaviour --push-remote origin --pkg typeorm --tsconfig server/tsconfig.json --tsc \"pnpm -s typecheck:server\" --lint \"pnpm -s exec eslint\" --test \"pnpm -s test\" --coverage \"--coverage --test-reporter spec --test-reporter-destination stdout --test-reporter lcov --test-reporter-destination {file}\" --tirion-max-requests 16 --pr-repo Dakshhhhh-ops/seerr --pr-base develop --repo-url https://github.com/Dakshhhhh-ops/seerr --test-files-at-once 4 --test-private-dir CONFIG_DIRECTORY --wait-for-quota --models gemini-3.6-flash,gemini-3.8-flash,gemini-3-flash-preview,gemini-3.5-flash-lite,gemini-3.1-flash-lite --scout \"node crew/behaviour/scout.mjs\" --edit-under server/ --batch-size 1 --coverage-judge sonarqube --coverage-from shift5-deprecations,shift5-compile-errors",
+    "goOn": true
+  },
+  {
+    "name": "sonar-bugs",
+    "run": "node crew/night.mjs --repo work/seerr-up --night shift5-sonar-bugs --push-remote origin --pkg typeorm --tsconfig server/tsconfig.json --tsc \"pnpm -s typecheck:server\" --lint \"pnpm -s exec eslint\" --test \"pnpm -s test\" --coverage \"--coverage --test-reporter spec --test-reporter-destination stdout --test-reporter lcov --test-reporter-destination {file}\" --tirion-max-requests 16 --pr-repo Dakshhhhh-ops/seerr --pr-base develop --repo-url https://github.com/Dakshhhhh-ops/seerr --test-files-at-once 4 --test-private-dir CONFIG_DIRECTORY --wait-for-quota --models gemini-3.5-flash-lite,gemini-3.1-flash-lite --scout \"node crew/scout-sonar.mjs Dakshhhhh-ops_seerr server/\" --batch-size 1 --coverage-judge sonarqube --coverage-from shift5-deprecations,shift5-compile-errors,shift5-behaviour --skeptic C:/Users/daksh/OneDrive/Desktop/nightshift/lcw-bench/work/old",
+    "goOn": true
+  }
+]

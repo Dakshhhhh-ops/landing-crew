@@ -1,0 +1,6 @@
+{
+  "typescript:S7727": {
+    "name": "Function references should not be passed directly to iterator methods",
+    "text": "This is an issue when passing a function reference directly to array iterator methods like map , forEach , filter , find , some , every , reduce , reduceRight , or flatMap . Array iterator methods in JavaScript pass multiple arguments to their callback functions: the current element, the index, and the entire array. When you pass a function reference directly to these methods, the function..."
+  }
+}

@@ -1,0 +1,31 @@
+2026-12-21T19:13:50.905Z watchdog: started (pid 30848)
+2026-12-21T19:13:51.488Z shift started: deprecations, bump, compile-errors, behaviour, sonar-bugs
+2026-12-21T19:13:51.497Z deprecations: started
+2026-12-21T19:16:45.463Z scout.planned deprecatedUses=72 batches=9
+2026-12-21T19:16:46.650Z sonar.measured when=before ok=true
+2026-12-21T19:16:49.074Z night.started repo=C:\Users\daksh\OneDrive\Desktop\nightshift\lcw-night\work\seerr head=a60e1da6
+2026-12-21T19:16:50.156Z handoff scout -> migrator b01: 5 deprecated uses in 4 files
+2026-12-21T19:16:50.678Z handoff scout -> migrator b02: 6 deprecated uses in 1 file
+2026-12-21T19:16:50.943Z handoff scout -> migrator b03: 28 deprecated uses in 1 file
+2026-12-21T19:16:51.310Z handoff scout -> migrator b04: 5 deprecated uses in 3 files
+2026-12-21T19:16:51.630Z handoff scout -> migrator b05: 2 deprecated uses in 1 file
+2026-12-21T19:16:51.791Z handoff scout -> migrator b06: 15 deprecated uses in 1 file
+2026-12-21T19:16:51.952Z handoff scout -> migrator b07: 5 deprecated uses in 3 files
+2026-12-21T19:16:52.069Z handoff scout -> migrator b08: 3 deprecated uses in 1 file
+2026-12-21T19:16:52.180Z handoff scout -> migrator b09: 3 deprecated uses in 1 file
+2026-12-21T19:16:56.692Z migrate.started batch=b01 files=["server/entity/MediaRequest.ts","server/entity/User.ts","server/routes/movie.ts","server/routes/tv.ts"] uses=5 attempt=1 model=gemini-3.5-flash-lite resume=null
+2026-12-21T19:17:29.657Z migrate.session batch=b01 session=sess_a6aff4969585d76a
+2026-12-21T19:17:37.056Z migrate.retryable batch=b01 model=gemini-3.5-flash-lite outcome=quota exit=1 session=sess_a6aff4969585d76a stderr=gleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits. Please retry in 12h41m47.764352369s. · wait for Google's daily reset or ask Google for more quota
+2026-12-21T19:17:37.078Z migrate.started batch=b01 files=["server/entity/MediaRequest.ts","server/entity/User.ts","server/routes/movie.ts","server/routes/tv.ts"] uses=5 attempt=2 model=gemini-3.1-flash-lite resume=sess_a6aff4969585d76a
+2026-12-21T19:19:19.562Z migrate.done batch=b01 model=gemini-3.1-flash-lite exit=0 classification=success session=sess_a6aff4969585d76a changed=["server/entity/MediaRequest.ts","server/entity/User.ts","server/routes/movie.ts","server/routes/tv.ts"]
+2026-12-21T19:19:19.614Z handoff migrator -> verifier b01: 4 files changed
+2026-12-21T19:22:51.706Z verify.fail batch=b01 reasons=["tsc: 4 errors: server/entity/MediaRequest.ts(559,4): error TS2304: Cannot find name 'VirtualColumn'.\r | server/entity/MediaRequest.ts(560,13): error TS7006: Parameter 'alias' implicitly has an 'any' type.\r | server/entity/User.ts(118,4): error TS2304: Cannot find name 'VirtualColumn'.\r | server/entity/User.ts(119,13): error TS7006: Parameter 'alias' implicitly has an 'any' type.\r","lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\seerr\\server\\entity\\MediaRequest.ts\n  31:3  error  'RelationCo
+2026-12-21T19:22:52.541Z handoff verifier -> migrator b01: 2 checks failed: tsc: 4 errors: server/entity/MediaRequest.ts(559,4): error TS2304: Cannot find name 'VirtualColumn'. | server/entity/MediaRequest.ts(560,13): e...
+2026-12-21T19:22:53.114Z migrate.started batch=b01 files=["server/entity/MediaRequest.ts","server/entity/User.ts","server/routes/movie.ts","server/routes/tv.ts"] uses=5 attempt=3 model=gemini-3.1-flash-lite resume=sess_a6aff4969585d76a
+2026-12-21T19:24:01.173Z repair.done batch=b01 model=gemini-3.1-flash-lite outcome=ok exit=0
+2026-12-21T19:24:01.535Z handoff migrator -> verifier b01: repair 1 done
+2026-12-21T20:23:23.093Z verify.fail batch=b01 reasons=["tests failed (exit null): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scanners/baseScanner.test.ts, server/lib/scanners/jellyfin/jellyfin.test.ts, server/lib/scanners/plex/plex.test.ts, server/lib/scanners/radarr/radarr.test.ts, server/lib/scanners/sonarr/sonarr.test.ts, server/lib/watchlistsync.test.ts, server/routes/auth.test.ts, server/routes/blocklist.test.ts, server/routes/issue.test.ts, server/routes/media.test.ts, server/routes/mediaInfo.test.ts, server/routes/re
+2026-12-21T20:23:24.366Z handoff verifier -> migrator b01: 1 check failed: tests failed (exit null): server/api/jellyfin.test.ts, server/entity/MediaRequest.test.ts, server/lib/availabilitySync.test.ts, server/lib/scann...
+2026-12-21T20:23:27.619Z migrate.started batch=b01 files=["server/entity/MediaRequest.ts","server/entity/User.ts","server/routes/movie.ts","server/routes/tv.ts"] uses=5 attempt=4 model=gemini-3.1-flash-lite resume=sess_a6aff4969585d76a
+2026-12-21T20:25:15.093Z repair.done batch=b01 model=gemini-3.1-flash-lite outcome=ok exit=0
+2026-12-21T20:25:15.639Z handoff migrator -> verifier b01: repair 2 done
