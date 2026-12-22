@@ -465,17 +465,32 @@ async function runBatch(cfg, batch, j, route, maxRequests, providers, repairText
 }
 
 // Send a problem back to the Tirion session that made the change. Returns false when no model could take it.
+// A model that fails on its provider's side hands the repair to the next one. Each model is asked once:
+// a short markDown (a rate limit can say "retry in 0s") must not bring it back, so this always ends.
 async function repair(cfg, batch, j, text) {
   const providers = providerState(cfg.runDir);
-  const { left } = providers.requestsLeft(cfg.maxNightRequests);
-  const { route, reasons } = left > 0 ? providers.pick(cfg.routes, cfg.tirionMaxRequests) : { reasons: ['night request cap'] };
-  if (!route) { log(cfg, 'repair.unavailable', { batch: batch.id, reasons }); return false; }
+  const asked = new Set();
+  for (;;) {
+    const { left } = providers.requestsLeft(cfg.maxNightRequests);
+    const routes = cfg.routes.filter((route) => !asked.has(route.model));
+    const { route, reasons } = left > 0 ? providers.pick(routes, cfg.tirionMaxRequests) : { reasons: ['night request cap'] };
+    if (!route) { log(cfg, 'repair.unavailable', { batch: batch.id, reasons: [...[...asked].map((m) => `${m}: already asked for this repair`), ...reasons] }); return false; }
+    const { outcome, down } = await repairWith(cfg, batch, j, text, providers, route, left);
+    if (outcome === 'ok' || outcome === 'incomplete') return true;
+    if (['crash', 'setup'].includes(outcome)) return false;
+    for (const model of down) asked.add(model);
+  }
+}
+
+// One try of a repair. down: the models it marked down, none when our own line was down.
+async function repairWith(cfg, batch, j, text, providers, route, left) {
   const { r, outcome, waitMs, quotaModel } = await runBatch(cfg, batch, j, route, Math.min(cfg.tirionMaxRequests, left), providers, `Landing Crew batch ${batch.id}, repair.\n${text}`);
   log(cfg, 'repair.done', { batch: batch.id, model: route.model, outcome, exit: r.status });
-  if (outcome === 'ok' || outcome === 'incomplete') return true;
-  if (outcome === 'connection' && await waitForNetwork((event, data) => log(cfg, event, data))) return repair(cfg, batch, j, text);
-  if (!['crash', 'setup'].includes(outcome)) for (const model of new Set([route.model, quotaModel ?? route.model])) providers.markDown(model, outcome, waitMs);
-  return false;
+  if (['ok', 'incomplete', 'crash', 'setup'].includes(outcome)) return { outcome, down: [] };
+  if (outcome === 'connection' && await waitForNetwork((event, data) => log(cfg, event, data))) return { outcome, down: [] };
+  const down = [...new Set([route.model, quotaModel ?? route.model])];
+  for (const model of down) providers.markDown(model, outcome, waitMs);
+  return { outcome, down };
 }
 
 // Tirion's usage.session is a running total over every resume of a session, so only the growth is added.
