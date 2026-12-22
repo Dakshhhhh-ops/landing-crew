@@ -47,6 +47,7 @@ Until 21 December 2026 we have no Tirion records for this repository, so treat t
 | Tirion reads SonarQube's rules and issues through its MCP server, and the night records whether it did | `crew/sonar-gate.mjs`, `crew/night.mjs`, `crew/report.mjs` | [sonar-mcp](../runs/tirion-build/sonar-mcp.json), [2](../runs/tirion-build/sonar-mcp-2.json) | `378474e` |
 | Clear a stale git lock, and never go on after a failed rollback (found in shift 5) | `crew/night.mjs`, `crew/git-lock.test.mjs` | [stale-lock](../runs/tirion-build/stale-lock.json) | `a542e15` |
 | Give a repair to the next model when its model cannot take it (found in shifts 6 and 7) | `crew/night.mjs`, `crew/night.test.mjs` | [repair-fallback](../runs/tirion-build/repair-fallback.json) | `9b31057` |
+| Ask Omega before every commit, push, pull request and revert, keep the answers in a chained audit log, mask keys in the log, and `npm run verify` | `crew/permissions.mjs`, `crew/night.mjs`, `evaluation/verify.mjs` | [omega-audit](../runs/tirion-build/omega-audit.json) | `b19a2cb` |
 
 `changed` in a record is what git listed right after the session. It is empty when nothing was left uncommitted in that copy of the repository, so check the commit as well.
 
