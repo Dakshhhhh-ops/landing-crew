@@ -13,3 +13,5 @@
 - 21:08 IST: we stopped it by hand, finished the package install and ran the remaining stages as shift 7.
 
 From 18:44:59 to 21:08 nobody touched it: 2 hours 23 minutes.
+
+One thing in these records was changed after the night. SonarQube's scan of this repository found a password hash in the log of a failing test (rule S8215). It belongs to seerr's own test user, `server/utils/seedTestDb.ts` line 18, so it opens nothing. We replaced it with `[test password hash removed]` in `log.jsonl`, `mailbox.json` and `batches/b01.json`. Nothing else was touched.
