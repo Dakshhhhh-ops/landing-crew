@@ -71,7 +71,7 @@ None.
 
 ## Not landed
 - **Refused** b01, b03 (3 behaviour changes): the code does not compile (b01 7 TypeScript errors, b03 13 TypeScript errors).
-- **Refused** b02 (2 behaviour changes): it edited a file outside its batch (2 times); it moved a package back to an older version; the code does not compile; it broke something that worked before; our checks refused it (b02 `package-lock.json`, `package.json` and 2 more).
+- **Refused** b02 (2 behaviour changes): it edited a file outside its batch (2 times); it moved a package back to an older version; the code does not compile; it broke something that worked before; the app still behaves differently after the upgrade (b02 `package-lock.json`, `package.json` and 2 more).
 - **Refused** b04 (1 behaviour change): it edited a file outside its batch (2 times); it moved a package back to an older version; the code does not compile (b04 `package-lock.json`, `package.json` and 2 more).
 
 <details><summary>Reasons as recorded, files and Tirion sessions</summary>
