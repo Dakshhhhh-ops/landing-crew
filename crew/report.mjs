@@ -331,7 +331,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
 
   const base = meta.baseSha ?? events.find((e) => e.event === 'night.started')?.head;
   const r = resumeStats(events, handoffs);
-  const resumeLine = r.resumes ? `Omega resumed this night ${count(r.resumes, 'time')} and skipped ${count(r.skippedSteps, 'finished step')}. Repeated work: ${count(r.repeatedCalls, 'finished Tirion call')} run again, ${count(r.doubleCommits, 'batch')} committed twice. ${count(r.resumedCalls, 'Tirion call')} cut off by a stop resumed in ${r.resumedCalls === 1 ? 'its' : 'their'} own session; ${count(r.handoffsTakenAgain, 'handoff')} taken up again.` : 'The night ran without a stop.';
+  const resumeLine = r.resumes ? `Omega resumed this night ${count(r.resumes, 'time')} and skipped ${count(r.skippedSteps, 'finished step')}. Repeated work: ${count(r.repeatedCalls, 'finished Tirion call')} run again, ${count(r.doubleCommits, 'batch')} committed twice. ${count(r.resumedCalls, 'Tirion call')} cut off by a stop resumed in ${r.resumedCalls === 1 ? 'its' : 'their'} own session; ${count(r.handoffsTakenAgain, 'handoff')} taken up again.` : 'The crew was not restarted during this night.';
   const compiled = landed.filter(({ j }) => j.verified?.ok && j.verified.tscErrors === 0);
   const testsPassed = landed.filter((b) => tested(b) && b.j.verified.tests.exit === 0 && !unstable.includes(b));
   const fixedDifferences = differences.filter((s) => s.state === 'fixed');

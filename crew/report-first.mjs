@@ -135,9 +135,9 @@ function reviewItem({ landed, untested, pullRequest }) {
   return `Review ${what} ${where}.${order.length ? ` Open ${order.join(', then ')}.` : ''} Risk: ${reviewRisks(landed.length === 1, untested, warned)}.`;
 }
 function reviewRisks(one, untested, warned) {
-  if (one) return [untested.length && 'it landed with no test run', warned.length && 'no test calls the changed code'].filter(Boolean).join('; ') || 'nothing recorded beyond normal review';
+  if (one) return [untested.length && 'it landed with no test run', warned.length && 'no test calls the changed code'].filter(Boolean).join('; ') || 'none recorded for tests; what was not checked is under Not proven';
   const risks = [untested.length && `${count(untested.length, 'batch')} landed with no test run`, warned.length && `in ${count(warned.length, 'batch')} no test calls the changed code`].filter(Boolean);
-  return risks.join('; ') || 'nothing recorded beyond normal review';
+  return risks.join('; ') || 'none recorded for tests; what was not checked is under Not proven';
 }
 
 // At most three things, in a fixed order of what matters most, each with a risk or what was spent, from the records only.

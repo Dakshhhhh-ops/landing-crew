@@ -8,7 +8,7 @@ Landing Crew morning report for `shift9-sonar-bugs`, package `typeorm`. 2 of 7 b
 Time worked: **2 h 22 min**
 Night budget: **3243830** of 12000000 tokens used; 0 batches did not start because of it.
 
-The night ran without a stop.
+The crew was not restarted during this night.
 
 ## Do this first
 
