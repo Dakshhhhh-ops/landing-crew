@@ -100,6 +100,15 @@ This was an interactive session, stopped by hand, and its record says so. Its te
 | The fix: find the shared `.git` folder without starting git | 23:20 | [`ef89102`](https://github.com/Dakshhhhh-ops/landing-crew/commit/ef89102) |
 | SonarQube passes the PR | 23:21:50 | [check on `f3c6381`](https://github.com/Dakshhhhh-ops/landing-crew/runs/158128938248) |
 
+### PR #47: Reliability C
+
+| Step | Time (UTC, 23 Dec) | Proof |
+|---|---|---|
+| SonarQube fails the PR: Reliability C, must be A. Finding S7727: Tirion's new token budget passed a named function straight to `reduce` | 00:45:01 | [check on `7ac0639`](https://github.com/Dakshhhhh-ops/landing-crew/runs/158178583372) |
+| Tirion gets the finding | 00:57:54 | [session `sess_572851b4e94bf220`](../runs/tirion-build/omega-budget-ci.json), prompt included |
+| The fix: a function that takes only the two values | 01:02 | [`3184092`](https://github.com/Dakshhhhh-ops/landing-crew/commit/3184092) |
+| SonarQube passes the PR | 01:04:26 | [check on `8469713`](https://github.com/Dakshhhhh-ops/landing-crew/runs/158189566429) |
+
 ## Rejected inside a night and taken out again
 
 None of these batches passed, so none stayed on the branch.

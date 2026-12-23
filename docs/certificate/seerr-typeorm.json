@@ -413,38 +413,90 @@
     {
       "id": "refusals",
       "what": "SonarQube refusals that ended in a pass, inside a night",
-      "result": "0 of 7",
-      "scope": "Batches the quality gate refused in 11 published nights. A scan that broke off is not counted. SonarQube also refused our own PR #1, and that one was fixed, but in a session started by hand, outside a night.",
+      "result": "3 of 16",
+      "scope": "Batches the quality gate refused in 14 published nights. A scan that broke off is not counted. Tirion also repaired 7 of our own pull requests that SonarQube refused, but outside a night: a person started each of those repairs.",
       "revision": "all published nights",
       "how": "gate lines in the logs",
       "sources": [
         {
-          "label": "night2/log.jsonl, line 40",
+          "label": "night2/log.jsonl, line 40: refused",
           "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/night2/log.jsonl#L40"
         },
         {
-          "label": "night2/log.jsonl, line 69",
+          "label": "night2/log.jsonl, line 69: refused",
           "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/night2/log.jsonl#L69"
         },
         {
-          "label": "trial2-deprecations/log.jsonl, line 23",
+          "label": "trial2-deprecations/log.jsonl, line 23: refused",
           "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/trial2-deprecations/log.jsonl#L23"
         },
         {
-          "label": "sonar-judge2/log.jsonl, line 54",
+          "label": "sonar-judge2/log.jsonl, line 54: refused",
           "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/sonar-judge2/log.jsonl#L54"
         },
         {
-          "label": "sonar-judge2/log.jsonl, line 102",
+          "label": "sonar-judge2/log.jsonl, line 102: refused",
           "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/sonar-judge2/log.jsonl#L102"
         },
         {
-          "label": "sonar-judge2/log.jsonl, line 141",
+          "label": "sonar-judge2/log.jsonl, line 141: refused",
           "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/sonar-judge2/log.jsonl#L141"
         },
         {
-          "label": "sonar-judge2/log.jsonl, line 163",
+          "label": "sonar-judge2/log.jsonl, line 163: refused",
           "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/sonar-judge2/log.jsonl#L163"
+        },
+        {
+          "label": "sonar-judge5/log.jsonl, line 47: refused",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/sonar-judge5/log.jsonl#L47"
+        },
+        {
+          "label": "shift8-sonar-bugs/log.jsonl, line 47: refused",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8-sonar-bugs/log.jsonl#L47"
+        },
+        {
+          "label": "shift8-sonar-bugs/log.jsonl, line 79: refused",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8-sonar-bugs/log.jsonl#L79"
+        },
+        {
+          "label": "line 94: passed",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8-sonar-bugs/log.jsonl#L94"
+        },
+        {
+          "label": "shift8-sonar-bugs/log.jsonl, line 138: refused",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8-sonar-bugs/log.jsonl#L138"
+        },
+        {
+          "label": "shift8-sonar-bugs/log.jsonl, line 171: refused",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8-sonar-bugs/log.jsonl#L171"
+        },
+        {
+          "label": "line 181: passed",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8-sonar-bugs/log.jsonl#L181"
+        },
+        {
+          "label": "shift8-sonar-bugs/log.jsonl, line 232: refused",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8-sonar-bugs/log.jsonl#L232"
+        },
+        {
+          "label": "shift8-sonar-bugs/log.jsonl, line 344: refused",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8-sonar-bugs/log.jsonl#L344"
+        },
+        {
+          "label": "shift8-sonar-bugs/log.jsonl, line 361: refused",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8-sonar-bugs/log.jsonl#L361"
+        },
+        {
+          "label": "line 371: passed",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8-sonar-bugs/log.jsonl#L371"
+        },
+        {
+          "label": "shift8-sonar-bugs/log.jsonl, line 423: refused",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8-sonar-bugs/log.jsonl#L423"
+        },
+        {
+          "label": "docs/sonar-repair-evidence.md, line 41",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/sonar-repair-evidence.md?plain=1#L41"
         }
       ]
     },
@@ -655,8 +707,8 @@
       "detail": "Node counts the functions of a class as covered even when no test creates that class. Here that concerns 5 of 343 changed lines.",
       "sources": [
         {
-          "label": "README.md, line 318",
-          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/README.md?plain=1#L318"
+          "label": "README.md, line 322",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/README.md?plain=1#L322"
         }
       ]
     },
