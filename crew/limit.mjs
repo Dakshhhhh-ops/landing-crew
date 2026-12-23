@@ -35,6 +35,7 @@ export const runLimitedSync = (cmd, cwd, limit, env) => {
   const worker = new Worker(new URL('./limit-worker.mjs', import.meta.url), {
     workerData: { cmd, cwd, limit, env, port: port2, flag }, transferList: [port2],
     env: SHARE_ENV, // the real process.env: a worker's own copy is case-sensitive on Windows and misses SystemRoot for taskkill
+    execArgv: [], // not the parent's --import: the plug tests' kill hook would load Omega again for every command (5 s each)
   });
   // a worker that cannot even start never signals; give up a minute after the limit
   Atomics.wait(flag, 0, 0, limit + 60_000);
