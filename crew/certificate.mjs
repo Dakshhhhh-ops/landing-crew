@@ -17,8 +17,10 @@ const FACTS = 'docs/certificate/sources';
 const SCENARIOS = 'crew/behaviour/scenarios.cjs';
 const HOURS = 6; // the length evaluation/check-claims.mjs checks
 // Every published night in which SonarQube judged a batch. Add a new night here.
-const JUDGED = ['night2', 'trial1-deprecations', 'trial2-deprecations', 'shift2-deprecations', 'shift2-compile-errors', 'shift2-behaviour', 'shift2-sonar-bugs',
-  'shift3-behaviour', 'shift3-sonar-bugs', 'sonar-judge2', 'sonar-judge4'];
+export const JUDGED = ['night2', 'trial1-deprecations', 'trial2-deprecations', 'shift2-deprecations', 'shift2-compile-errors', 'shift2-behaviour', 'shift2-sonar-bugs',
+  'shift3-behaviour', 'shift3-sonar-bugs', 'sonar-judge2', 'sonar-judge4', 'sonar-judge5', 'shift6-deprecations', 'shift8-sonar-bugs'];
+const REPAIRS = 'docs/sonar-repair-evidence.md';
+const BY_HAND = '## While building the crew';
 const fromRepo = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 
 const commitUrl = (sha) => `${SEERR}/commit/${sha}`;
@@ -210,6 +212,7 @@ function crewClaims(src, runs, sixHours, checks) {
   const resumed = (id) => logLine(runs, id, (e) => e.event === 'night.resumed');
   const estimate = add(shift(2).flatMap((r) => r.batches).map((b) => src.json(`runs/${b.night}/batches/${b.id}.tirion.json`).usage?.session?.estimated_usd_micros ?? 0)) / 1e6;
   const refused = refusals(src);
+  const ownPulls = ownRepairs(src);
 
   const start = [
     row('base', 'Commit the work started from', base, {
@@ -253,9 +256,10 @@ function crewClaims(src, runs, sixHours, checks) {
       scope: 'In a repair, Tirion works again because a check said no. A retried call is one that failed at the model provider.', revision: 'shifts 2 and 3', how: 'repair.done and migrate.retryable lines in the logs',
       from: [logLine(runs, 'shift2-behaviour', (e) => e.event === 'repair.done'), logLine(runs, 'shift3-behaviour', (e) => e.event === 'migrate.retryable')],
     }),
-    row('refusals', 'SonarQube refusals that ended in a pass, inside a night', `${refused.filter((r) => r.passed).length} of ${refused.length}`, {
-      scope: `Batches the quality gate refused in ${JUDGED.length} published nights. A scan that broke off is not counted. SonarQube also refused our own PR #1, and that one was fixed, but in a session started by hand, outside a night.`,
-      revision: 'all published nights', how: 'gate lines in the logs', from: refused.map((r) => ({ file: `runs/${r.night}/log.jsonl`, line: r.line })),
+    row('refusals', 'SonarQube refusals that ended in a pass, inside a night', `${refused.filter((r) => r.pass).length} of ${refused.length}`, {
+      scope: `Batches the quality gate refused in ${JUDGED.length} published nights. A scan that broke off is not counted. Tirion also repaired ${ownPulls} of our own pull requests that SonarQube refused, but outside a night: a person started each of those repairs.`,
+      revision: 'all published nights', how: 'gate lines in the logs',
+      from: [...refused.flatMap(refusalLinks), find(REPAIRS, BY_HAND)],
     }),
     row('planted', 'Bugs planted on purpose', `${counted['planted bugs caught']} of ${counted['planted bugs']} caught`, {
       scope: 'Ten hand-made bugs show where the checks are blind. This is not a detection rate. SonarQube scanned them on an earlier commit, 2daf5d86, all ten at once.', revision: `seerr ${short}`, how: 'node evaluation/planted-bugs.mjs', from: [find('runs/planted-bugs/results.md', 'caught'), find('runs/planted-bugs/README.md', 'on the earlier commit'), { file: 'evaluation/planted-bugs.json' }],
@@ -274,14 +278,29 @@ function logLine(runs, id, test) {
   return { file: `runs/${id}/log.jsonl`, line: event?.line, event };
 }
 
-// Each batch SonarQube refused inside a night, at its last refusal, and whether a later scan passed it.
+// Each batch SonarQube refused in one night's log, at its last refusal, and the line of a later scan that passed it.
+export function refusedIn(log) {
+  const gate = readLog(log).filter((e) => e.event === 'gate.done' || (e.event === 'handoff' && e.from === 'gate' && e.to === 'migrator'));
+  const no = gate.filter((e) => e.event === 'handoff' || e.reason?.startsWith('quality gate failed'));
+  return [...Map.groupBy(no, (e) => e.batch).values()].map((l) => l.at(-1))
+    .map((e) => ({ batch: e.batch, line: e.line, pass: gate.find((x) => x.line > e.line && x.batch === e.batch && x.status === 'OK')?.line }));
+}
+
 function refusals(src) {
-  return JUDGED.flatMap((night) => {
-    const gate = readLog(src.text(`runs/${night}/log.jsonl`)).filter((e) => e.event === 'gate.done' || (e.event === 'handoff' && e.from === 'gate' && e.to === 'migrator'));
-    const no = gate.filter((e) => e.event === 'handoff' || e.reason?.startsWith('quality gate failed'));
-    return [...Map.groupBy(no, (e) => e.batch).values()].map((l) => l.at(-1))
-      .map((e) => ({ night, batch: e.batch, line: e.line, passed: gate.some((x) => x.line > e.line && x.batch === e.batch && x.status === 'OK') }));
-  });
+  return JUDGED.flatMap((night) => refusedIn(src.text(`runs/${night}/log.jsonl`)).map((r) => ({ night, ...r })));
+}
+
+// The refusal, then the pass if there was one, so a reader can check both.
+function refusalLinks(r) {
+  const file = `runs/${r.night}/log.jsonl`;
+  const refused = { file, line: r.line, label: `${r.night}/log.jsonl, line ${r.line}: refused` };
+  return r.pass ? [refused, { file, line: r.pass, label: `line ${r.pass}: passed` }] : [refused];
+}
+
+// Our own pull requests that SonarQube refused and Tirion repaired, in sessions a person started.
+function ownRepairs(src) {
+  const part = src.text(REPAIRS).split(BY_HAND)[1]?.split('\n## ')[0] ?? '';
+  return part.split('\n').filter((l) => l.startsWith('### PR #')).length || NM;
 }
 
 function plantedBugs(src) {
