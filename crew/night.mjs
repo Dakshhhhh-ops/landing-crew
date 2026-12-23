@@ -53,13 +53,19 @@ import {
   ProviderRegistry,
   SubagentSupervisor,
   ToolRegistry,
+  compensateOmegaDurableTaskEpoch,
   createOmegaEvidenceProofReceipt,
+  createOmegaWorktreeLease,
   defineWorkflow,
+  evaluateOmegaWorktreeScopeHandoff,
+  omegaDurableTaskCompensationReceiptToJson,
   redactSecretsInText,
   inputStep,
   outputStep,
+  runOmegaDurableTaskEpoch,
   tool,
   toolStep,
+  transitionOmegaWorktreeLease,
   workflowEdge,
 } from '@future-agi/omega-core';
 import { addedLines, changedLineCoverage, currentRecords } from './coverage.mjs';
@@ -318,10 +324,38 @@ async function roundsBy(cfg, batchId, role) {
 // ---------- Migrator: Tirion is the only thing that edits code ----------
 // The test next to a batch's file: Tirion may add to it, or create it, to cover a line it changed.
 const besideTests = (files) => files.filter((f) => !isTest(f)).map((f) => f.replace(/\.ts$/, '.test.ts'));
-const mayEdit = (cfg, batch, f) => batch.files.includes(f) || besideTests(batch.files).includes(f) || Boolean(cfg.editUnder && f.startsWith(cfg.editUnder));
+export const mayEdit = (cfg, batch, f) => batch.files.includes(f) || besideTests(batch.files).includes(f) || Boolean(cfg.editUnder && f.startsWith(cfg.editUnder));
 const scope = (cfg, batch) => (cfg.editUnder
   ? `The cause may be in another file. You may edit any file under ${cfg.editUnder}, but only add to test files; make the smallest change that fixes the cause, in every place it occurs.`
   : [`Edit only these files: ${batch.files.join(', ')}.`, ...(besideTests(batch.files).length ? [`You may also add tests, without removing any, in: ${besideTests(batch.files).join(', ')}.`] : [])].join('\n'));
+
+// The same scope as Omega's worktree lease, held by the batch's Tirion worker. Made once and kept in the batch's journal,
+// so a restarted night finds it; our own guard (mayEdit) stays beside it.
+export const leaseFor = (cfg, batch, baseRef) => createOmegaWorktreeLease({
+  leaseId: `lease-${cfg.night}-${batch.id}`,
+  owner: { id: `migrator/${batch.id}`, kind: 'subagent', name: 'Tirion' },
+  paths: [...batch.files, ...besideTests(batch.files), ...(cfg.editUnder ? [cfg.editUnder] : [])],
+  ...(baseRef && { baseRef }),
+  metadata: { night: cfg.night, batch: batch.id },
+});
+function holdLease(cfg, j, batch) {
+  if (j.lease) return;
+  j.lease = leaseFor(cfg, batch, j.startSha);
+  saveJournal(cfg, j);
+  log(cfg, 'lease.held', { batch: batch.id, lease: j.lease.leaseId, paths: j.lease.paths });
+}
+// The files git says were changed, compared with the lease by Omega. Returns the files outside it.
+export const outsideLease = (lease, changed, sessionId) => evaluateOmegaWorktreeScopeHandoff({
+  writeScope: lease.paths, changedFiles: changed, workerId: lease.owner.id, ...(sessionId && { sessionId }), metadata: { leaseId: lease.leaseId },
+}).outsideWriteScopeFiles;
+// A batch in its final state gives its files back.
+function releaseLease(cfg, batchId) {
+  const j = readJournal(cfg, batchId);
+  if (!isFinal(j) || j.lease?.status !== 'active') return;
+  j.lease = transitionOmegaWorktreeLease({ lease: j.lease, status: 'released', actorId: 'landing-crew/lander', reason: j.landed.status });
+  saveJournal(cfg, j);
+  log(cfg, 'lease.released', { batch: batchId, lease: j.lease.leaseId, status: j.landed.status });
+}
 
 // SonarQube's own text for the rules a batch breaks, fetched once per night (sonar-rules.json) so a resume asks again only for what failed.
 const RULE_KEY = /^\w+:S\d+$/;
@@ -429,6 +463,7 @@ async function runBatch(cfg, batch, j, route, maxRequests, providers, repairText
   const resumed = Boolean(j.sessionId);
   if (!resumed && !repairText) rollback(cfg);
   j.startSha ??= git(cfg, 'rev-parse HEAD').out.trim();
+  holdLease(cfg, j, batch);
   j.attempts += 1;
   saveJournal(cfg, j);
   const resultFile = join(cfg.runDir, 'batches', `${batch.id}.tirion.json`);
@@ -766,6 +801,8 @@ async function check(cfg, batchId, deliveryId, { repairing }) {
   // whatever Tirion staged is dropped from the index, so the Lander commits exactly the working tree that is checked here.
   must(cfg, 'reset -q');
   const changed = changedFiles(cfg);
+  holdLease(cfg, j, batch); // a night started before leases
+  const outside = outsideLease(j.lease, changed, j.sessionId);
   for (const f of newFiles(cfg)) must(cfg, `add -N -- "${f}"`); // so a new file shows up in the diffs below
   const diff = git(cfg, 'diff HEAD -U0').out;
   const tree = treeOf(cfg, changed); // what is judged from here on; the Lander compares its commit with it
@@ -776,7 +813,8 @@ async function check(cfg, batchId, deliveryId, { repairing }) {
     if (removed.length) reasons.push(`removed lines from an existing test file: ${f}; only add to it`);
   }
   if (!changed.length) reasons.push('Tirion changed nothing');
-  for (const f of changed) if (!mayEdit(cfg, batch, f)) reasons.push(`edited a file outside the batch: ${f}`);
+  reasons.push(...outside.map((f) => `edited a file outside the batch's lease ${j.lease.leaseId}: ${f}`));
+  for (const f of changed) if (!mayEdit(cfg, batch, f) && !outside.includes(f)) reasons.push(`edited a file outside the batch: ${f}`);
   for (const f of list(cfg, 'diff HEAD --diff-filter=D --name-only')) {
     if (isTest(f)) reasons.push(`deleted a test file: ${f}`);
   }
@@ -857,8 +895,12 @@ async function check(cfg, batchId, deliveryId, { repairing }) {
     }
   }
 
-  const verified = { ok: reasons.length === 0, reasons, tscErrors, deprecatedLeft: left, tests, warnings, proof, tree, files: changed };
-  log(cfg, verified.ok ? 'verify.pass' : 'verify.fail', { batch: batchId, reasons, ...(warnings.length && { warnings }), ...(proof && { proof }) });
+  return verdict(cfg, j, deliveryId, repairing, { ok: reasons.length === 0, reasons, tscErrors, deprecatedLeft: left, tests, warnings, proof, tree, files: changed });
+}
+
+function verdict(cfg, j, deliveryId, repairing, verified) {
+  const { reasons, warnings, proof, tests } = verified;
+  log(cfg, verified.ok ? 'verify.pass' : 'verify.fail', { batch: j.id, reasons, ...(warnings.length && { warnings }), ...(proof && { proof }) });
   j.checked = { id: deliveryId, result: verified };
   if (!repairing) j.verified = verified;
   else if (tests?.unstable) (j.unstableRepairs ??= []).push({ files: tests.files, firstFailure: tests.firstFailure }); // a later repair's check replaces j.checked
@@ -910,6 +952,7 @@ async function commitChange(cfg, batchId, d, lines) {
 async function landRepair(cfg, batchId, j, d) {
   const round = (j.gateHistory ?? []).length;
   j.landed.sha = await commitChange(cfg, batchId, d, [`refactor(${cfg.pkg}): fix scan findings in ${batchId}, round ${round}`, '', `Tirion-Session: ${j.sessionId ?? 'unknown'}`]);
+  await journalCommit(cfg, j, j.landed.sha);
   j.verified = j.checked.result;
   Object.assign(j.landed, { differs: undefined }, notAsChecked(cfg, j));
   saveJournal(cfg, j);
@@ -930,6 +973,7 @@ async function land(cfg, batchId, j, d) {
       '',
       `Tirion-Session: ${j.sessionId ?? 'unknown'}`,
     ]);
+    await journalCommit(cfg, j, sha);
     j.landed = { status: 'committed', sha, ...notAsChecked(cfg, j) };
   } else {
     // refused or deferred: put the files back exactly as they were
@@ -996,7 +1040,7 @@ export async function gate(cfg, batchId, work, d) {
   const sonar = { ...j.scan.sonar, rounds };
   if (!sonar.conditions.some((c) => c.status === 'ERROR')) return save(sonar, `landed, but SonarQube says: ${sonar.reason}, ${sonar.issues.length} issues`);
   if (j.landed.status === 'committed') {
-    await revertBatch(cfg, j, d, sonar.reason, branch);
+    await takeOut(cfg, j, sonar.reason, branch);
     const push = await pushBranch(cfg, branch, batchId);
     if (push.code !== 0) throw new Error(`push of the revert failed for ${batchId}: ${tail(push)}`);
     j.landed = { status: 'refused', reasons: [`SonarQube ${sonar.reason}`], reverted: j.landed.sha }; // the receipt names the commit the gate judged
@@ -1006,26 +1050,79 @@ export async function gate(cfg, batchId, work, d) {
   return save(sonar, `taken out again: ${sonar.reason}`);
 }
 
-// The whole batch comes out in one commit, so a kill cannot leave half a revert. Its handoff mark lets a resumed gate find it,
-// and a commit that is not the batch's own is never reverted. The Gate decides; the revert is the Lander's to make.
-async function revertBatch(cfg, j, d, reason, branch) {
-  if (alreadyCommitted(cfg, d)) {
-    log(cfg, 'gate.reconciled', { batch: j.id, found: `revert ${headSha(cfg).slice(0, 8)} was already committed` });
+// ---------- the undo: each landed commit is a step of the batch's Omega epoch, with the commit as its rollback reference ----------
+const undoJournal = (cfg) => (cfg.undoJournal ??= new FileOmegaDurableTaskJournalStore(join(cfg.runDir, 'undo-journal.jsonl')));
+const undoPath = (cfg) => join(cfg.runDir, 'undo.json');
+const epochOf = (cfg, j) => ({ taskId: `${cfg.night}/${j.id}`, epochId: 'landed', journal: undoJournal(cfg) });
+
+// After the commit, as a kill between the two makes commitChange find the commit again and this journals it then.
+// The epoch replays the commits it already has, and the night's lock means a started step is never someone else's.
+async function journalCommit(cfg, j, sha) {
+  if (!(j.commits ??= []).includes(sha)) {
+    j.commits.push(sha);
+    saveJournal(cfg, j);
+  }
+  const steps = j.commits.map((commit, i) => ({
+    stepId: `commit-${i + 1}`, stepKind: 'activity', input: { commit },
+    handler: () => ({ result: { commit }, rollbackRefs: { rollbackBundleId: commit } }),
+  }));
+  const epoch = await runOmegaDurableTaskEpoch({ ...epochOf(cfg, j), steps, takeOverStepIds: steps.map((s) => s.stepId) });
+  if (epoch.status !== 'succeeded') throw new Error(`could not journal commit ${sha.slice(0, 8)} of ${j.id}: ${epoch.summary}`);
+}
+
+// The Gate decides, the Lander takes the batch out: Omega compensates its epoch, newest commit first, one revert each.
+// undo.json keeps the receipt. A started night that was killed before it finds the reverts in git and the journal again.
+async function takeOut(cfg, j, reason, branch) {
+  const undo = readJson(undoPath(cfg), {});
+  if (undo[j.id]) {
+    log(cfg, 'gate.reconciled', { batch: j.id, found: `undo.json already names ${undo[j.id].commits.length} reverts` });
     return;
   }
-  const ours = `Landing-Crew-Batch: ${cfg.night}/${j.id}`;
-  const others = list(cfg, `rev-list ${j.baseSha}..HEAD`).filter((sha) => !git(cfg, `log -1 --format=%B ${sha}`).out.split('\n').some((l) => l.trim() === ours));
+  // a night started before the undo epoch has not journaled what it landed: Omega only compensates what it knows
+  if (!j.commits?.includes(j.landed.sha)) await journalCommit(cfg, j, j.landed.sha);
+  const receipt = await compensateOmegaDurableTaskEpoch({
+    ...epochOf(cfg, j),
+    compensate: ({ rollbackRefs }) => revertCommit(cfg, j, rollbackRefs.rollbackBundleId, reason, branch),
+  });
+  // a start killed after a step was compensated leaves it out of this receipt; the journal has every one
+  const done = await undoJournal(cfg).list({ taskId: `${cfg.night}/${j.id}`, epochId: 'landed', status: 'compensated' });
+  const commits = done.sort((a, b) => b.metadata.sequence - a.metadata.sequence).map((r) => r.metadata.compensationResult);
+  const left = notReverted(cfg, j, commits);
+  if (left.length) throw new Error(`${j.id} failed SonarQube but was not taken out: no revert of ${left.map((s) => s.slice(0, 8)).join(', ')}. Look at git log ${j.baseSha.slice(0, 8)}..HEAD and take the batch out by hand.`);
+  undo[j.id] = { ...omegaDurableTaskCompensationReceiptToJson(receipt), commits };
+  writeJsonAtomic(undoPath(cfg), undo);
+  log(cfg, 'gate.undo', { batch: j.id, commits });
+}
+
+const hasLine = (cfg, sha, line) => git(cfg, `log -1 --format=%B ${sha}`).out.split('\n').some((l) => l.trim() === line);
+// The batch's commits since its base, as git has them, that no compensation reverted.
+const notReverted = (cfg, j, compensated) => list(cfg, `rev-list ${j.baseSha}..HEAD`)
+  .filter((s) => hasLine(cfg, s, `Landing-Crew-Batch: ${cfg.night}/${j.id}`) && !compensated.some((c) => c?.commit === s && c.revert));
+
+// One commit out, in a commit of its own. Its marks let a resumed gate find it, and a commit that is not the batch's own
+// is never reverted.
+async function revertCommit(cfg, j, sha, reason, branch) {
+  const ours = [`Landing-Crew-Batch: ${cfg.night}/${j.id}`, `Landing-Crew-Revert: ${cfg.night}/${j.id}`];
+  const mark = `Landing-Crew-Reverts: ${sha}`;
+  const since = list(cfg, `rev-list ${j.baseSha}..HEAD`);
+  const found = since.find((s) => hasLine(cfg, s, mark));
+  if (found) {
+    log(cfg, 'gate.reconciled', { batch: j.id, found: `revert ${found.slice(0, 8)} was already committed` });
+    return { commit: sha, revert: found };
+  }
+  const others = since.filter((s) => !ours.some((line) => hasLine(cfg, s, line)));
   if (others.length) {
     throw new Error(`${j.id} failed SonarQube but was not reverted: after its base ${j.baseSha.slice(0, 8)} come commits that are not its own: ${others.map((s) => s.slice(0, 8)).join(', ')}. Look at git log ${j.baseSha.slice(0, 8)}..HEAD and take the batch out by hand.`);
   }
   await act(cfg, 'lander', 'revert', { batch: j.id, branch }, () => {
-    const undo = git(cfg, `revert --no-commit ${j.baseSha}..HEAD`);
-    if (undo.code !== 0) throw new Error(`could not revert ${j.id}: ${tail(undo)}`);
+    const undo = git(cfg, `revert --no-commit ${sha}`);
+    if (undo.code !== 0) throw new Error(`could not revert ${sha.slice(0, 8)} of ${j.id}: ${tail(undo)}`);
     const msgFile = join(cfg.runDir, 'batches', `${j.id}.revert.msg`);
-    writeFileSync(msgFile, [`revert(${cfg.pkg}): take ${j.id} out again`, '', `SonarQube ${reason}`, '', `Landing-Crew-Revert: ${cfg.night}/${j.id}`, handoffMark(d)].join('\n'));
+    writeFileSync(msgFile, [`revert(${cfg.pkg}): take ${sha.slice(0, 8)} of ${j.id} out again`, '', `SonarQube ${reason}`, '', `Landing-Crew-Revert: ${cfg.night}/${j.id}`, mark].join('\n'));
     const c = git(cfg, `commit -q -F "${msgFile}"`);
-    if (c.code !== 0) throw new Error(`could not commit the revert of ${j.id}: ${tail(c)}`);
+    if (c.code !== 0) throw new Error(`could not commit the revert of ${sha.slice(0, 8)} of ${j.id}: ${tail(c)}`);
   });
+  return { commit: sha, revert: headSha(cfg) };
 }
 
 // git push, again once the internet is back if that was the reason
@@ -1382,6 +1479,7 @@ export function createRunner(cfg) {
   const turnIn = (where, ...names) => async ({ batchId }) => {
     await mailbox(cfg).work(batchId, Object.fromEntries(names.map((n) => [n, (work, d) => crew[n](where, batchId, work, d)])));
     await storeReceipt(cfg, batchId);
+    releaseLease(cfg, batchId);
     const j = readJournal(cfg, batchId);
     return { landed: j.landed ?? null, sonar: j.sonar?.status ?? null, handoffs: (await mailbox(cfg).chain(batchId)).length };
   };

@@ -130,6 +130,7 @@ async function setup(name, { failing = false, killTask = 0, pr = ['--pr', '7'] }
     head: () => g('rev-parse', 'HEAD').trim(),
     pushed: () => spawnSync('git', ['--git-dir', remote, 'rev-parse', branch], { encoding: 'utf8' }).stdout.trim(),
     journal: () => JSON.parse(readFileSync(join(dir, 'runs', 'n', 'batches', 'b01.json'), 'utf8')),
+    undo: () => JSON.parse(readFileSync(join(dir, 'runs', 'n', 'undo.json'), 'utf8')),
     events: (event) => lines(join(dir, 'runs', 'n', 'log.jsonl')).map((l) => JSON.parse(l)).filter((e) => e.event === event),
   };
 }
@@ -176,17 +177,19 @@ for (const [moment, how] of [['post-commit revert', 'committed, before the journ
     const r = await n.night(moment);
     assert.equal(r.code, 0, r.out);
     assert.deepEqual([n.killed(), r.starts], [[moment], 2], r.out);
-    assert.equal(n.reverts().length, 1, 'one revert');
+    assert.equal(n.reverts().length, 3, 'one revert per commit');
     assert.equal(n.commits().length, 3, 'the batch and its two repairs');
     assert.equal(n.g('diff', n.base, 'HEAD'), '', 'all of the batch is out');
     assert.equal(n.pushed(), n.head());
     assert.equal(n.journal().landed.status, 'refused');
     assert.equal(n.events('gate.reverted').length, 1);
-    assert.match(n.events('gate.reconciled').map((e) => e.found).join(), /^revert [0-9a-f]{8} was already committed$/);
+    // after the revert commit the next start finds it in git; after the receipt, the receipt
+    assert.match(n.events('gate.reconciled').map((e) => e.found).join(), moment === 'post-commit revert' ? /^revert [0-9a-f]{8} was already committed$/ : /^undo\.json already names 3 reverts$/);
+    assert.deepEqual(n.undo().b01.commits.map((c) => c.commit), [...n.journal().commits].reverse(), 'one receipt that names each commit');
   });
 }
 
-test('killed between git revert and its commit: the next start puts the half revert back, reverts once and pushes it', async () => {
+test('killed between git revert and its commit: the next start puts the half revert back, reverts each commit once and pushes it', async () => {
   const n = await setup('pre-commit-revert', { failing: true });
   const first = await n.start('pre-commit revert');
   assert.deepEqual(n.killed(), ['pre-commit revert'], first.out);
@@ -195,7 +198,7 @@ test('killed between git revert and its commit: the next start puts the half rev
   const r = await n.night();
   assert.equal(r.code, 0, r.out);
   assert.equal(r.starts, 1, r.out);
-  assert.equal(n.reverts().length, 1, 'one revert');
+  assert.equal(n.reverts().length, 3, 'one revert per commit');
   assert.equal(n.commits().length, 3, 'the batch and its two repairs');
   assert.equal(n.g('diff', n.base, 'HEAD'), '', 'all of the batch is out');
   assert.equal(n.g('status', '--porcelain'), '', 'nothing left over');

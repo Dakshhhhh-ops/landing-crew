@@ -8,10 +8,10 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { FileOmegaAuditLogStore, FileOmegaProofReceiptStore } from '@future-agi/omega-core';
+import { FileOmegaAuditLogStore, FileOmegaDurableTaskJournalStore, FileOmegaProofReceiptStore } from '@future-agi/omega-core';
 import { FileSubagentSessionStore } from '@future-agi/omega-core/subagents';
 import { receiptMismatches } from '../evaluation/check-claims.mjs';
-import { prompt, receiptsPath, sh, shAsync } from './night.mjs';
+import { gate, leaseFor, mayEdit, outsideLease, parseArgs, prompt, receiptsPath, sh, shAsync } from './night.mjs';
 import { auditKey, auditPath } from './permissions.mjs';
 import { SPEND_CAP_USD, classify, reservationUsd, routesOf } from './providers.mjs';
 
@@ -454,13 +454,88 @@ test('a rejected change goes back to the same Tirion session, then lands; a hope
   assert.ok(bad.clean());
 });
 
-for (const [how, extra, repairs] of [
+test('a change outside the Omega lease goes back to the same Tirion session, the next try inside it lands, and the lease is released', () => {
+  const n = setup();
+  const r = n.run({ env: { FAKE_TIRION_OUTSIDE_FIRST: 'b01' } });
+  assert.equal(r.status, 0, r.all);
+  assert.deepEqual(n.calls().map((c) => [c.batch, c.resumed]), [['b01', false], ['b01', true], ['b02', false]]);
+  const j = n.journal('b01');
+  assert.deepEqual(j.repairReasons[0], ["edited a file outside the batch's lease lease-night0-b01: src/away.ts"]);
+  assert.equal(j.landed.status, 'committed');
+  assert.doesNotMatch(n.g(['show', '--stat', '--format=', j.landed.sha]).stdout, /away/);
+  assert.deepEqual([j.lease.protocol, j.lease.leaseId, j.lease.status, j.lease.owner.id, j.lease.paths], ['omega-worktree-lease/v0', 'lease-night0-b01', 'released', 'migrator/b01', ['src/app.ts', 'src/app.test.ts']]);
+  assert.equal(n.journal('b02').lease.status, 'released');
+  assert.ok(n.clean());
+});
+
+test('the Omega lease and our own guard agree on the files a batch may write', () => {
+  const batch = { id: 'b01', files: ['src/app.ts', 'src/old.test.ts'] };
+  const files = ['src/app.ts', 'src/app.test.ts', 'src/old.test.ts', 'src/other.ts', 'src/other.test.ts', 'src/deep/x.ts', 'src/deeper/x.ts', 'srcx/y.ts', 'test/app.ts', 'src/app.ts.bak'];
+  for (const [editUnder, outside] of [
+    [undefined, ['src/other.ts', 'src/other.test.ts', 'src/deep/x.ts', 'src/deeper/x.ts', 'srcx/y.ts', 'test/app.ts', 'src/app.ts.bak']],
+    ['src/deep/', ['src/other.ts', 'src/other.test.ts', 'src/deeper/x.ts', 'srcx/y.ts', 'test/app.ts', 'src/app.ts.bak']],
+  ]) {
+    const cfg = { night: 'n', editUnder };
+    assert.deepEqual(outsideLease(leaseFor(cfg, batch), files), outside, `Omega, --edit-under ${editUnder}`);
+    assert.deepEqual(files.filter((f) => !mayEdit(cfg, batch, f)), outside, `our guard, --edit-under ${editUnder}`);
+  }
+});
+
+test('a night killed while Tirion holds the lease finds the same lease when it starts again, and makes no second one', () => {
+  const n = setup();
+  const killed = join(n.dir, 'killed.txt');
+  const env = { ...n.env, KILL_AT: JSON.stringify(['before-answer migrator b01']), KILL_LOG: killed };
+  const start = () => spawnSync(process.execPath, ['--import', pathToFileURL(join(here, 'test-fixture', 'kill-at.mjs')).href, ...n.args], { env, encoding: 'utf8' });
+  const first = start();
+  assert.notEqual(first.status, 0, 'killed');
+  const held = n.journal('b01').lease;
+  assert.equal(held.status, 'active');
+  const r = start();
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  const { lease } = n.journal('b01');
+  const was = lease.metadata.transition;
+  assert.deepEqual([lease.leaseId, lease.status, was.previousStatus, was.previousFingerprint, was.previousCreatedAt], [held.leaseId, 'released', 'active', held.fingerprint, held.createdAt]);
+  assert.equal(n.log().filter((l) => l.event === 'lease.held' && l.batch === 'b01').length, 1, 'one lease');
+  assert.equal(n.commits().length, 2);
+});
+
+test('a batch landed by a night started before the undo epoch is journaled, then taken out', async () => {
+  const n = setup();
+  assert.equal(n.run().status, 0);
+  const remote = join(n.dir, 'remote.git');
+  n.g(['init', '-q', '--bare', remote]);
+  n.g(['remote', 'add', 'fork', remote]);
+  // as such a night left it: no commits in the journal, no undo journal, and a scan that failed
+  const night = join(n.runs, 'night0');
+  const old = n.journal('b02');
+  delete old.commits;
+  delete old.sonar;
+  old.scan = { id: 'd1', sonar: { status: 'ERROR', reason: 'new_violations 1', issues: [], conditions: [{ status: 'ERROR', metricKey: 'new_violations', actualValue: '1', errorThreshold: '0' }] } };
+  writeFileSync(join(night, 'batches', 'b02.json'), JSON.stringify(old));
+  rmSync(join(night, 'undo-journal.jsonl'));
+  const cfg = { ...parseArgs(n.args.slice(1)), gate: { remote: 'fork' } };
+  // only the take-out is judged here: a push that fails must not wait for the internet
+  const ping = process.env.LANDING_CREW_PING;
+  process.env.LANDING_CREW_PING = 'data:,online';
+  await gate(cfg, 'b02', {}, { id: 'd1', message: { from: { id: 'verifier' } } }).catch((error) => assert.match(error.message, /push of the revert failed/));
+  if (ping === undefined) delete process.env.LANDING_CREW_PING; else process.env.LANDING_CREW_PING = ping;
+  const undo = JSON.parse(readFileSync(join(night, 'undo.json'), 'utf8'));
+  assert.deepEqual(undo.b02.commits.map((c) => c.commit), [old.landed.sha]);
+  assert.equal(n.g(['log', '--format=%H', '-F', `--grep=Landing-Crew-Reverts: ${old.landed.sha}`]).stdout.trim(), undo.b02.commits[0].revert);
+  assert.match(readFileSync(join(n.repo, 'src', 'other.ts'), 'utf8'), /\bexist\b/, 'b02 is back as it was');
+});
+
+for (const [how, extra, repairs, kills] of [
   ['', {}, 1],
   [', which commits by itself,', { FAKE_TIRION_STAGES: 'commit' }, 1],
   [', whose first repair the Verifier refuses,', { FAKE_TIRION_BAD_GATE_REPAIR: 'b01' }, 2],
   [', whose repair passes its tests only when run again,', { UNSTABLE_IN_REPAIR: '1' }, 1],
   [', which reads the rule and issue through SonarQube\'s MCP server,', { FAKE_TIRION_MCP: 'show_rule,show_rule,search_sonar_issues_in_projects' }, 1],
+  // the Omega journal saves of b02's compensation: after a revert commit and before its step is journaled, and after that
+  [', with the crew killed after a revert and before Omega journals it,', {}, 1, ['before-journal compensated night0/b02 commit-2']],
+  [', with the crew killed after Omega journaled a revert and before the receipt,', {}, 1, ['after-journal compensated night0/b02 commit-3']],
 ]) test(`SonarQube findings go back to Tirion${how} and are scanned again; a batch that still fails is reverted`, async () => {
+  const kill = kills ?? [];
   const n = setup(extra.UNSTABLE_IN_REPAIR ? { 'app.test.ts': "import './app';\n" } : {});
   // b01's related tests: the first check passes, the repair's first run fails and its second passes
   const runner = join(n.dir, 'runner.mjs');
@@ -491,12 +566,24 @@ writeFileSync(d + '/report-task.txt', 'ceTaskId=T\\n');`);
     res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(body));
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
-  const env = { ...n.env, TEST_LOG: join(n.dir, 'tests.txt'), SONAR_TOKEN: 'secret-token', SONAR_PROJECT_KEY: 'k', SONAR_ORGANIZATION: 'o', SONAR_HOST_URL: `http://127.0.0.1:${server.address().port}`, SONAR_SCANNER_CMD: `"${process.execPath}" "${scanner}"`, ...extra };
-  const child = spawn(process.execPath, n.argsFor({ more: ['--pr-repo', 'me/fork', '--pr', '7', '--push-remote', 'fork', ...tests] }), { env });
-  let out = '';
-  for (const s of [child.stdout, child.stderr]) s.on('data', (d) => { out += d; });
-  const code = await new Promise((r) => child.on('close', r));
+  const killed = join(n.dir, 'killed.txt');
+  const env = { ...n.env, TEST_LOG: join(n.dir, 'tests.txt'), SONAR_TOKEN: 'secret-token', SONAR_PROJECT_KEY: 'k', SONAR_ORGANIZATION: 'o', SONAR_HOST_URL: `http://127.0.0.1:${server.address().port}`, SONAR_SCANNER_CMD: `"${process.execPath}" "${scanner}"`, ...extra, ...(kill.length && { KILL_AT: JSON.stringify(kill), KILL_LOG: killed }) };
+  const hook = kill.length ? ['--import', pathToFileURL(join(here, 'test-fixture', 'kill-at.mjs')).href] : [];
+  const start = () => new Promise((resolve) => {
+    const child = spawn(process.execPath, [...hook, ...n.argsFor({ more: ['--pr-repo', 'me/fork', '--pr', '7', '--push-remote', 'fork', ...tests] })], { env });
+    let text = '';
+    for (const s of [child.stdout, child.stderr]) s.on('data', (d) => { text += d; });
+    child.on('close', (code) => resolve({ code, text }));
+  });
+  let last = await start();
+  let out = last.text;
+  for (let starts = 1; last.code !== 0 && starts <= kill.length; starts += 1) {
+    last = await start();
+    out += `\n--- next start ---\n${last.text}`;
+  }
+  const { code } = last;
   server.close(); server.closeAllConnections();
+  if (kill.length) assert.deepEqual(readFileSync(killed, 'utf8').trim().split('\n'), kill, out);
 
   const [b01, b02] = [n.journal('b01'), n.journal('b02')];
   assert.equal(code, 0, out);
@@ -511,6 +598,19 @@ writeFileSync(d + '/report-task.txt', 'ceTaskId=T\\n');`);
   const branch = n.g(['branch', '--show-current']).stdout.trim();
   assert.equal(n.g(['--git-dir', remote, 'rev-parse', branch]).stdout, n.g(['rev-parse', 'HEAD']).stdout, 'the revert was pushed');
   assert.ok(n.clean());
+  // Omega's undo: each landed commit a step, the rejected batch's epoch compensated newest first, one revert and one receipt
+  assert.equal(b02.commits.length, 3, 'the batch and its two repairs');
+  const undo = JSON.parse(readFileSync(join(n.runs, 'night0', 'undo.json'), 'utf8'));
+  assert.deepEqual(Object.keys(undo), ['b02'], 'a batch that passes is never compensated');
+  assert.equal(undo.b02.protocol, 'omega-durable-task-compensation/v0');
+  assert.deepEqual(undo.b02.commits.map((c) => c.commit), [...b02.commits].reverse());
+  for (const { commit, revert } of undo.b02.commits) {
+    assert.deepEqual(n.g(['log', '--format=%H', '-F', `--grep=Landing-Crew-Reverts: ${commit}`]).stdout.trim().split('\n'), [revert], `one revert of ${commit}`);
+  }
+  assert.equal(n.g(['log', '--format=%B']).stdout.match(/^Landing-Crew-Revert: night0\/b02$/gm).length, 3, 'one revert per commit');
+  const steps = await new FileOmegaDurableTaskJournalStore(join(n.runs, 'night0', 'undo-journal.jsonl')).list();
+  assert.deepEqual(steps.filter((s) => s.taskId === 'night0/b01').map((s) => [s.status, s.rollbackRefs.rollbackBundleId]), b01.commits.map((c) => ['succeeded', c]));
+  assert.deepEqual(steps.filter((s) => s.taskId === 'night0/b02').map((s) => s.status), ['compensated', 'compensated', 'compensated']);
   assert.doesNotMatch(n.g(['log', '--format=%s']).stdout, /^mine$/m, "Tirion's own commit was taken apart");
   assert.doesNotMatch(out, /secret-token/);
   // the fake session calls only the MCP tools its prompt names; the night reads them back from the session export

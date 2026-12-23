@@ -1,7 +1,8 @@
 // Loaded with --import by the plug tests: kills the whole crew at chosen moments of Omega's mailbox and receipt store, each once.
-// KILL_AT: JSON list of "<before|after>-<claim|answer> <role> <batch>", "<before|after>-receipt <receipt id>" or "<before|after>-anchor <audit entries>". KILL_LOG: file with the kills that happened.
+// KILL_AT: JSON list of "<before|after>-<claim|answer> <role> <batch>", "<before|after>-receipt <receipt id>", "<before|after>-anchor <audit entries>"
+// or "<before|after>-journal <status> <task> <step>" (a durable-task journal save). KILL_LOG: file with the kills that happened.
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
-import { FileOmegaAuditLogStore, FileOmegaProofReceiptStore } from '@future-agi/omega-core';
+import { FileOmegaAuditLogStore, FileOmegaDurableTaskJournalStore, FileOmegaProofReceiptStore } from '@future-agi/omega-core';
 import { FileAgentMailboxStore } from '@future-agi/omega-core/agent-mailbox';
 
 const plan = JSON.parse(process.env.KILL_AT);
@@ -20,6 +21,7 @@ for (const [store, method, name, who] of [
   [FileOmegaProofReceiptStore.prototype, 'save', 'receipt', ({ id }) => id],
   // inside an audit write: the ledger is in place, its lock held, its height anchor not yet written
   [FileOmegaAuditLogStore.prototype, 'commitHeight', 'anchor', (entries) => String(entries.length)],
+  [FileOmegaDurableTaskJournalStore.prototype, 'save', 'journal', ({ status, taskId, stepId }) => `${status} ${taskId} ${stepId}`],
 ]) {
   const real = store[method];
   store[method] = async function killable(...args) {

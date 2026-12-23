@@ -1,0 +1,24 @@
+[
+  {
+    "started": "2026-12-22T23:10:20.842Z",
+    "minutes": 28.9,
+    "session": "sess_718f2f478f535100",
+    "resumed": false,
+    "model": "claude-opus-5-5",
+    "provider": "Claude plan, through Tirion",
+    "exit": 0,
+    "outcome": "completed",
+    "tokens": {
+      "input": 5361288,
+      "output": 49275
+    },
+    "changed": [
+      "M crew/night.mjs",
+      " M crew/night.test.mjs",
+      " M crew/reconcile.test.mjs",
+      " M crew/test-fixture/fake-tirion.mjs",
+      " M crew/test-fixture/kill-at.mjs"
+    ],
+    "prompt": "Landing Crew runs its night on Omega (@future-agi/omega-core 1.4.2, already installed; types in node_modules/@future-agi/omega-core/dist, here delegated-work.d.ts and durable-task.d.ts). Read the parts named below, and their .js where the types leave a question open, before you write anything. If one of them cannot do what is asked here, stop and say so with the line that shows it; do not build a stand-in that only carries the name.\n\n1. The lease. A batch may change only its own files and their tests. Today only our own guard checks this (find it in crew/guards.mjs and crew/night.mjs; in runs/shift8-sonar-bugs batch b12 a repair was refused because it \"edited a file outside the batch\"). Before Tirion gets a batch, make an Omega worktree lease (createOmegaWorktreeLease) for exactly the files it may write, held by the batch's Tirion worker, and store it with the batch. After Tirion returns, let evaluateOmegaWorktreeScopeHandoff compare the files git says were changed with the lease, before the Verifier starts. A file outside it goes back to the same Tirion session as a named reason, through the way a Verifier refusal already takes. Release the lease when the batch reaches its final state (transitionOmegaWorktreeLease). A restarted night finds the same lease and does not make a second one. Our own guard stays; the two must agree, and a test shows it.\n\n2. The undo. When the Gate finally rejects a batch, the Lander reverts its commits. Journal that as Omega means it: each landed commit is a step with a rollback reference, and taking the batch out is compensateOmegaDurableTaskEpoch, whose compensator does the revert we already have (reuse that code, with its recovery after a kill). Its receipt goes to runs/<night>/undo.json and names each commit and its revert. A kill between the revert and the receipt must end with one revert and one receipt. A batch that passes is never compensated.\n\nTests with the fake Tirion already in crew/night.test.mjs: a change outside the lease is sent back and the next try inside it lands; a restart keeps the lease; a rejected batch leaves one receipt and one revert per commit, also with a kill in between.\n\n\nRules for this repository:\n- Read the code you touch first and follow its style: small functions, few comments that say why, plain words in messages. No new dependency.\n- The smallest complete change. Do not refactor or reformat other code.\n- Add tests with node:test. A test must fail without your change: check that once, and never print an expected result from a stand-in instead of measuring it. New test files must be added to the \"test\" script in package.json.\n- Everything must also work on Linux in a fresh clone: no work/ folder exists there, git hooks need the executable bit, paths use '/'.\n- SonarQube must pass: no nested ternaries, no unused code, no regular expressions that can backtrack badly, low complexity per function, reduce with a first value, and no test without an assertion.\n- Do not commit, push, use the network, or change anything outside this folder. Do not touch runs/, docs/ or README.md. Other tasks are running on this machine, so run single test files, not the whole suite, and leave no command running when you finish.\n- At the end say what you changed, which tests you ran with their real result, and what you did not check.\n"
+  }
+]
