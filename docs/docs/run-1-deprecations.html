@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run 1, deprecations | Landing Crew docs</title>
+<meta name="description" content="Landing Crew: Run 1, deprecations">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header><a class="name" href="../">Landing Crew</a><a href="./">Docs</a><a href="../morning/">Dashboard</a><a href="../certificate/">Certificate</a><a class="end" href="https://github.com/Dakshhhhh-ops/landing-crew">Repository</a></header>
+<div class="frame">
+<nav aria-label="Docs"><details open><summary>All pages</summary>
+<p>Start here</p><ul><li><a href="three-runs.html">The three long runs</a></li><li><a href="finishing-the-upgrade.html">Finishing the upgrade</a></li><li><a href="how-it-works.html">How it works</a></li></ul>
+<p>Evidence</p><ul><li><a href="behaviour-findings.html">Behaviour, old and new</a></li><li><a href="migration-verification.html">The same upgrade, three ways</a></li><li><a href="sonar-repair-evidence.html">SonarQube refusals and repairs</a></li><li><a href="recovery-evidence.html">Recovery after a kill</a></li><li><a href="evaluation-results.html">How well the checks work</a></li><li><a href="runs.html">Every raw log</a></li></ul>
+<p>The tools</p><ul><li><a href="omega.html">Omega, part by part</a></li><li><a href="built-with-tirion.html">Built with Tirion</a></li><li><a href="sonarqube-setup.html">SonarQube setup</a></li><li><a href="run-overnight.html">Leave it on overnight</a></li></ul>
+<p>Morning reports</p><ul><li><a href="morning-reports.html">The newer form</a></li><li><a href="run-1-deprecations.html" aria-current="page">Run 1, deprecations</a></li><li><a href="run-2-sonar-bugs.html">Run 2, SonarQube bugs</a></li><li><a href="run-3-zod-compile-errors.html">Run 3, compile errors</a></li><li><a href="run-3-zod-behaviour.html">Run 3, behaviour</a></li><li><a href="run-3-sonar-bugs.html">Run 3, SonarQube bugs</a></li><li><a href="run-3-web-bugs.html">Run 3, web pages</a></li></ul>
+</details></nav>
+<main id="main">
+<article>
+<blockquote>
+<p>Made again on 23 December 2026 from this night&#39;s records in <a href="https://github.com/Dakshhhhh-ops/landing-crew/tree/main/runs/shift2-deprecations">runs/shift2-deprecations</a>, with newer report code. The original: <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-deprecations/morning-report.md">morning-report.md</a>.</p>
+</blockquote>
+<h1 id="ready-for-review-all-9-batches-landed-verified-and-passed-the-sonarqube-gate">READY FOR REVIEW: all 9 batches landed, verified and passed the SonarQube gate</h1>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#do-this-first">Do this first</a></li><li><a href="#the-night-hour-by-hour-utc">The night, hour by hour (UTC)</a></li><li><a href="#proven">Proven</a></li><li><a href="#not-proven">Not proven</a></li><li><a href="#your-decision">Your decision</a></li><li><a href="#landed">Landed</a></li><li><a href="#not-landed">Not landed</a></li><li><a href="#behaviour-differences">Behaviour differences</a></li><li><a href="#quality-gate-sonarqube">Quality gate (SonarQube)</a></li><li><a href="#before-and-after">Before and after</a></li><li><a href="#the-night">The night</a></li><li><a href="#handoffs">Handoffs</a></li><li><a href="#how-the-verdict-is-decided">How the verdict is decided</a></li></ul></details>
+<p>The crew tried all 9 batches in 2 h 56 min of work. All 9 landed and fixed 72 deprecated uses. The full test suite passed on the final commit. Tirion used 2,012,881 tokens; the cost was not measured.</p>
+<p>Landing Crew morning report for <code>shift2-deprecations</code>, package <code>typeorm</code>. 9 of 9 batches landed. Base <a href="https://github.com/Dakshhhhh-ops/seerr/commit/a60e1da6"><code>a60e1da6</code></a>, head <a href="https://github.com/Dakshhhhh-ops/seerr/commit/f37a6874a880f6faeee43590b0ec31e8b4d2e7da"><code>f37a6874</code></a>.
+Time worked: <strong>2 h 56 min</strong></p>
+<p>Omega resumed this night 4 times and skipped 51 finished steps. Repeated work: 0 finished Tirion calls run again, 0 batches committed twice. 2 Tirion calls cut off by a stop resumed in their own session; 0 handoffs taken up again.</p>
+<h2 id="do-this-first">Do this first</h2>
+<ol>
+<li>Review the 9 landed batches in <a href="https://github.com/Dakshhhhh-ops/seerr/pull/4">pull request #4</a>. Risk: none recorded for tests; what was not checked is under Not proven.</li>
+</ol>
+<p><img src="https://raw.githubusercontent.com/Dakshhhhh-ops/landing-crew/main/runs/shift2-deprecations/morning-comic.svg" alt="Morning comic" loading="lazy"></p>
+<h2 id="the-night-hour-by-hour-utc">The night, hour by hour (UTC)</h2>
+<div class="table" tabindex="0"><table><thead><tr><th>Hour</th><th>Landed</th><th>Taken out again</th><th>Refused</th><th>What else happened</th></tr></thead><tbody><tr><td>19 Dec 18:00</td><td>b01, b02</td><td></td><td></td><td>night started at 18:01</td></tr>
+<tr><td>19:00 to 22:00</td><td></td><td></td><td></td><td>no log lines</td></tr>
+<tr><td>22:00</td><td></td><td></td><td></td><td>resumed at 22:32 after 4 h 1 min</td></tr>
+<tr><td>23:00 to 11:00</td><td></td><td></td><td></td><td>no log lines</td></tr>
+<tr><td>20 Dec 11:00</td><td>b03</td><td></td><td></td><td>resumed at 11:25 after 12 h 52 min, resumed at 11:40 after 1 min</td></tr>
+<tr><td>12:00</td><td>b04, b05, b06</td><td></td><td></td><td>resumed at 12:40 after 11 min</td></tr>
+<tr><td>13:00</td><td>b07, b08, b09</td><td></td><td></td><td></td></tr>
+<tr><td>14:00</td><td></td><td></td><td></td><td>full tests passed at 14:01, night finished at 14:01 (<code>succeeded</code>)</td></tr></tbody></table></div>
+<h2 id="proven">Proven</h2>
+<ul>
+<li>9 batches landed with 0 TypeScript errors on record</li>
+<li>9 batches landed with their related tests passing</li>
+<li>9 batches passed the SonarQube gate</li>
+<li>The full test suite passed on the final commit</li>
+</ul>
+<h2 id="not-proven">Not proven</h2>
+<ul>
+<li>9 batches landed without a behaviour comparison: b01, b02, b03, b04, b05, b06, b07, b08 and 1 more</li>
+</ul>
+<h2 id="your-decision">Your decision</h2>
+<ul>
+<li><input disabled="" type="checkbox"> b01, b02, b03, b04, b05, b06, b07, b08 and 1 more: landed without an old/new behaviour comparison. Is that enough for these files?</li>
+</ul>
+<h2 id="landed">Landed</h2>
+<ul>
+<li><strong>b01</strong> <a href="https://github.com/Dakshhhhh-ops/seerr/commit/9c4bae98e261ddf5dfea3c94de10252b5d5106dc"><code>9c4bae98</code></a>: 5 deprecated uses in <code>server/entity/MediaRequest.ts</code>, <code>server/entity/User.ts</code>, <code>server/routes/movie.ts</code>, <code>server/routes/tv.ts</code>. Tirion session <code>sess_fad9139780a9cac1</code>.<br>TypeScript errors: 0, deprecated uses left: 0, tests: passed (19 files), SonarQube: passed, behaviour: not measured</li>
+<li><strong>b02</strong> <a href="https://github.com/Dakshhhhh-ops/seerr/commit/e4f8b67a8800abb3a77c67080886c233467fe984"><code>e4f8b67a</code></a>: 6 deprecated uses in <code>server/routes/user/usersettings.ts</code>. Tirion session <code>sess_17401261c4b1decc</code>.<br>TypeScript errors: 0, deprecated uses left: 0, tests: passed (2 files), SonarQube: passed, behaviour: not measured</li>
+<li><strong>b03</strong> <a href="https://github.com/Dakshhhhh-ops/seerr/commit/10ce26df2b1d4a57dbc6f707943e25411a96c03d"><code>10ce26df</code></a>: 28 deprecated uses in <code>server/lib/availabilitySync.test.ts</code>. Tirion session <code>sess_c68cef62549818e3</code>.<br>TypeScript errors: 0, deprecated uses left: 0, tests: passed (1 file), SonarQube: passed, behaviour: not measured</li>
+<li><strong>b04</strong> <a href="https://github.com/Dakshhhhh-ops/seerr/commit/3028f05d2f775cd4d7bbb4040b48c610a7ef47e7"><code>3028f05d</code></a>: 5 deprecated uses in <code>server/lib/availabilitySync.ts</code>, <code>server/lib/scanners/jellyfin/index.ts</code>, <code>server/lib/scanners/jellyfin/jellyfin.test.ts</code>. Tirion session <code>sess_14ae1f524bef4d25</code>.<br>TypeScript errors: 0, deprecated uses left: 0, tests: passed (12 files), SonarQube: passed, behaviour: not measured</li>
+<li><strong>b05</strong> <a href="https://github.com/Dakshhhhh-ops/seerr/commit/dd341b196a78173bdde358e398fb03bd78432e00"><code>dd341b19</code></a>: 2 deprecated uses in <code>server/lib/scanners/plex/plex.test.ts</code>. Tirion session <code>sess_d7f3350dd1d51953</code>.<br>TypeScript errors: 0, deprecated uses left: 0, tests: passed (1 file), SonarQube: passed, behaviour: not measured</li>
+<li><strong>b06</strong> <a href="https://github.com/Dakshhhhh-ops/seerr/commit/65a1e26c80f734ce52b788316cca7c2cfbdca41c"><code>65a1e26c</code></a>: 15 deprecated uses in <code>server/lib/scanners/sonarr/sonarr.test.ts</code>. Tirion session <code>sess_db6abc6281ff316b</code>.<br>TypeScript errors: 0, deprecated uses left: 0, tests: passed (1 file), SonarQube: passed, behaviour: not measured</li>
+<li><strong>b07</strong> <a href="https://github.com/Dakshhhhh-ops/seerr/commit/2b5a05d26f1246b901a1b9f97b0200050d7716e4"><code>2b5a05d2</code></a>: 5 deprecated uses in <code>server/lib/settings/migrations/0002_migrate_apitokens.ts</code>, <code>server/routes/discover.ts</code>, <code>server/routes/settings/index.ts</code>. Tirion session <code>sess_3d3989e4c02d0ae5</code>.<br>TypeScript errors: 0, deprecated uses left: 0, tests: passed (9 files), SonarQube: passed, behaviour: not measured</li>
+<li><strong>b08</strong> <a href="https://github.com/Dakshhhhh-ops/seerr/commit/0a08d277801baadbf603bd2203eadb119ce8bd45"><code>0a08d277</code></a>: 3 deprecated uses in <code>server/routes/user/index.ts</code>. Tirion session <code>sess_3b06ec1d475afd02</code>.<br>TypeScript errors: 0, deprecated uses left: 0, tests: passed (2 files), SonarQube: passed, behaviour: not measured</li>
+<li><strong>b09</strong> <a href="https://github.com/Dakshhhhh-ops/seerr/commit/f37a6874a880f6faeee43590b0ec31e8b4d2e7da"><code>f37a6874</code></a>: 3 deprecated uses in <code>server/routes/user/usersettings.test.ts</code>. Tirion session <code>sess_ab5bf6a0c91e412c</code>.<br>TypeScript errors: 0, deprecated uses left: 0, tests: passed (1 file), SonarQube: passed, behaviour: not measured</li>
+</ul>
+<h2 id="not-landed">Not landed</h2>
+<p>None.</p>
+<h2 id="behaviour-differences">Behaviour differences</h2>
+<p>Not measured.</p>
+<h2 id="quality-gate-sonarqube">Quality gate (SonarQube)</h2>
+<ul>
+<li>b01: passed, issues: 0, rounds: 0, <code>quality gate passed</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=4">dashboard</a></li>
+<li>b02: passed, issues: 0, rounds: 0, <code>quality gate passed</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=4">dashboard</a></li>
+<li>b03: passed, issues: 0, rounds: 0, <code>quality gate passed</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=4">dashboard</a></li>
+<li>b04: passed, issues: 0, rounds: 0, <code>quality gate passed</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=4">dashboard</a></li>
+<li>b05: passed, issues: 0, rounds: 0, <code>quality gate passed</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=4">dashboard</a></li>
+<li>b06: passed, issues: 0, rounds: 0, <code>quality gate passed</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=4">dashboard</a></li>
+<li>b07: passed, issues: 0, rounds: 0, <code>quality gate passed</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=4">dashboard</a></li>
+<li>b08: passed, issues: 0, rounds: 0, <code>quality gate passed</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=4">dashboard</a></li>
+<li>b09: passed, issues: 0, rounds: 0, <code>quality gate passed</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=4">dashboard</a></li>
+</ul>
+<h2 id="before-and-after">Before and after</h2>
+<div class="table" tabindex="0"><table><thead><tr><th></th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Planned deprecated uses</td><td>72</td><td>0</td></tr>
+<tr><td>TypeScript errors</td><td>not measured</td><td>0 (at b09, the last commit)</td></tr>
+<tr><td>Full test suite</td><td>not measured</td><td>passed</td></tr>
+<tr><td>SonarQube open issues</td><td>main: not measured</td><td>main: not measured</td></tr>
+<tr><td>SonarQube bugs</td><td>main: not measured</td><td>main: not measured</td></tr>
+<tr><td>SonarQube vulnerabilities</td><td>main: not measured</td><td>main: not measured</td></tr>
+<tr><td>SonarQube code smells</td><td>main: not measured</td><td>main: not measured</td></tr>
+<tr><td>Coverage % (SonarQube)</td><td>main: not measured</td><td>main: not measured</td></tr>
+<tr><td>Duplicated lines % (SonarQube)</td><td>main: not measured</td><td>main: not measured</td></tr></tbody></table></div>
+<h2 id="the-night">The night</h2>
+<ul>
+<li>Start: 2026-12-19 18:01 UTC. Last event: 2026-12-20 14:01 UTC (finished, <code>succeeded</code>).</li>
+<li>Unattended work: <strong>2 h 56 min</strong> active. Not counted: 17 h 4 min in 4 gaps.</li>
+<li>Resumes: 4 (4 after a kill or crash, with no finish event before it). Failed Tirion calls retried: 0.</li>
+<li>Batches tried: 9. Extra attempts: 5. Model switches: 0.</li>
+<li>Lessons from earlier nights: 0 used, 0 new.</li>
+<li>Tirion tokens: 2,012,881, all attempts.</li>
+<li>b02: <code>gpt-6-luna</code> (<code>ok</code>), then <code>gpt-6-luna</code> (<code>incomplete</code>)</li>
+<li>b03: <code>gpt-6-luna</code> (<code>ok</code>), then <code>gpt-6-luna</code> (<code>ok</code>)</li>
+<li>b07: <code>gpt-6-luna</code> (<code>ok</code>), then <code>gpt-6-luna</code> (<code>ok</code>)</li>
+<li>b08: <code>gpt-6-luna</code> (<code>ok</code>), then <code>gpt-6-luna</code> (<code>incomplete</code>)</li>
+</ul>
+<h2 id="handoffs">Handoffs</h2>
+<p>40 handoffs in the Omega mailbox, 1 open. Migrator is Tirion; the other roles are code.</p>
+<ul>
+<li>12-20 11:25 scout -&gt; migrator b03: <code>28 deprecated uses in 1 file</code></li>
+<li>12-20 11:25 scout -&gt; migrator b04: <code>5 deprecated uses in 3 files</code></li>
+<li>12-20 11:25 scout -&gt; migrator b05: <code>2 deprecated uses in 1 file</code></li>
+<li>12-20 11:25 scout -&gt; migrator b06: <code>15 deprecated uses in 1 file</code></li>
+<li>12-20 11:25 scout -&gt; migrator b07: <code>5 deprecated uses in 3 files</code></li>
+<li>12-20 11:25 scout -&gt; migrator b08: <code>3 deprecated uses in 1 file</code></li>
+<li>12-20 11:25 scout -&gt; migrator b09: <code>3 deprecated uses in 1 file</code></li>
+<li>12-20 11:25 migrator -&gt; verifier b03: <code>1 file changed</code></li>
+<li>12-20 11:32 verifier -&gt; lander b03: <code>checks passed, 1 test file run</code></li>
+<li>12-20 11:34 lander -&gt; gate b03: <code>commit 10ce26df</code></li>
+<li>12-20 11:39 gate -&gt; herald b03: <code>SonarQube gate passed, 0 issues</code></li>
+<li>12-20 11:40 migrator -&gt; verifier b04: <code>3 files changed</code></li>
+<li>12-20 12:09 verifier -&gt; lander b04: <code>checks passed, 12 test files run</code></li>
+<li>12-20 12:11 lander -&gt; gate b04: <code>commit 3028f05d</code></li>
+<li>12-20 12:18 gate -&gt; herald b04: <code>SonarQube gate passed, 0 issues</code></li>
+<li>12-20 12:20 migrator -&gt; verifier b05: <code>1 file changed</code></li>
+<li>12-20 12:29 verifier -&gt; lander b05: <code>checks passed, 1 test file run</code></li>
+<li>12-20 12:41 lander -&gt; gate b05: <code>commit dd341b19</code></li>
+<li>12-20 12:47 gate -&gt; herald b05: <code>SonarQube gate passed, 0 issues</code></li>
+<li>12-20 12:48 migrator -&gt; verifier b06: <code>1 file changed</code></li>
+</ul>
+<details><summary>20 more handoffs</summary>
+
+<ul>
+<li>12-20 12:51 verifier -&gt; lander b06: <code>checks passed, 1 test file run</code></li>
+<li>12-20 12:51 lander -&gt; gate b06: <code>commit 65a1e26c</code></li>
+<li>12-20 12:57 gate -&gt; herald b06: <code>SonarQube gate passed, 0 issues</code></li>
+<li>12-20 12:57 migrator -&gt; verifier b07: <code>3 files changed</code></li>
+<li>12-20 13:09 verifier -&gt; migrator b07: <code>1 check failed: no test runs these changed lines: server/routes/discover.ts:952. Add tests that run them and check the result, in server/routes/discover.test.ts...</code></li>
+<li>12-20 13:12 migrator -&gt; verifier b07: <code>repair 1 done</code></li>
+<li>12-20 13:22 verifier -&gt; lander b07: <code>checks passed, 9 test files run</code></li>
+<li>12-20 13:23 lander -&gt; gate b07: <code>commit 2b5a05d2</code></li>
+<li>12-20 13:27 gate -&gt; herald b07: <code>SonarQube gate passed, 0 issues</code></li>
+<li>12-20 13:28 migrator -&gt; verifier b08: <code>1 file changed</code></li>
+<li>12-20 13:31 verifier -&gt; migrator b08: <code>1 check failed: no test runs these changed lines: server/routes/user/index.ts:767, server/routes/user/index.ts:768, server/routes/user/index.ts:769, server/rout...</code></li>
+<li>12-20 13:35 migrator -&gt; verifier b08: <code>repair 1 done</code></li>
+<li>12-20 13:38 verifier -&gt; lander b08: <code>checks passed, 2 test files run</code></li>
+<li>12-20 13:38 lander -&gt; gate b08: <code>commit 0a08d277</code></li>
+<li>12-20 13:42 gate -&gt; herald b08: <code>SonarQube gate passed, 0 issues</code></li>
+<li>12-20 13:43 migrator -&gt; verifier b09: <code>1 file changed</code></li>
+<li>12-20 13:45 verifier -&gt; lander b09: <code>checks passed, 1 test file run</code></li>
+<li>12-20 13:46 lander -&gt; gate b09: <code>commit f37a6874</code></li>
+<li>12-20 13:50 gate -&gt; herald b09: <code>SonarQube gate passed, 0 issues</code></li>
+<li>12-20 14:01 herald -&gt; human: <code>READY FOR REVIEW: 9 of 9 batches landed, 0 refused, 0 deferred; read morning-report.md</code> (open)</li>
+</ul>
+</details>
+
+<h2 id="how-the-verdict-is-decided">How the verdict is decided</h2>
+<p>Fixed rules in code; no model has a say.</p>
+<ul>
+<li><strong>NOTHING LANDED</strong>: no batch was committed.</li>
+<li><strong>READY FOR REVIEW</strong>: every planned batch was committed with a passing verification and a SonarQube gate that ran and passed, the full test suite did not fail, and every recorded behaviour difference is fixed.</li>
+<li><strong>NOT READY</strong>: anything else, including a skipped gate or an unfinished, deferred or refused batch. Missing tests or behaviour checks do not block; they are listed for your decision.</li>
+<li>Time between a stop and a resume, and any silence over 35 minutes, is a gap and not counted as work. Neither is waiting for the internet or a model quota.</li>
+</ul>
+
+</article>
+<p class="after"><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/morning-reports/run-1-deprecations.md">This page on GitHub</a><a class="next" href="run-2-sonar-bugs.html">Next: Run 2, SonarQube bugs</a></p>
+</main>
+</div>
+<script>if (matchMedia('(max-width: 900px)').matches) document.querySelector('nav details').open = false;</script>
+</body>
+</html>

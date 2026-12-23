@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run 2, SonarQube bugs | Landing Crew docs</title>
+<meta name="description" content="Landing Crew: Run 2, SonarQube bugs">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header><a class="name" href="../">Landing Crew</a><a href="./">Docs</a><a href="../morning/">Dashboard</a><a href="../certificate/">Certificate</a><a class="end" href="https://github.com/Dakshhhhh-ops/landing-crew">Repository</a></header>
+<div class="frame">
+<nav aria-label="Docs"><details open><summary>All pages</summary>
+<p>Start here</p><ul><li><a href="three-runs.html">The three long runs</a></li><li><a href="finishing-the-upgrade.html">Finishing the upgrade</a></li><li><a href="how-it-works.html">How it works</a></li></ul>
+<p>Evidence</p><ul><li><a href="behaviour-findings.html">Behaviour, old and new</a></li><li><a href="migration-verification.html">The same upgrade, three ways</a></li><li><a href="sonar-repair-evidence.html">SonarQube refusals and repairs</a></li><li><a href="recovery-evidence.html">Recovery after a kill</a></li><li><a href="evaluation-results.html">How well the checks work</a></li><li><a href="runs.html">Every raw log</a></li></ul>
+<p>The tools</p><ul><li><a href="omega.html">Omega, part by part</a></li><li><a href="built-with-tirion.html">Built with Tirion</a></li><li><a href="sonarqube-setup.html">SonarQube setup</a></li><li><a href="run-overnight.html">Leave it on overnight</a></li></ul>
+<p>Morning reports</p><ul><li><a href="morning-reports.html">The newer form</a></li><li><a href="run-1-deprecations.html">Run 1, deprecations</a></li><li><a href="run-2-sonar-bugs.html" aria-current="page">Run 2, SonarQube bugs</a></li><li><a href="run-3-zod-compile-errors.html">Run 3, compile errors</a></li><li><a href="run-3-zod-behaviour.html">Run 3, behaviour</a></li><li><a href="run-3-sonar-bugs.html">Run 3, SonarQube bugs</a></li><li><a href="run-3-web-bugs.html">Run 3, web pages</a></li></ul>
+</details></nav>
+<main id="main">
+<article>
+<blockquote>
+<p>Made again on 23 December 2026 from this night&#39;s records in <a href="https://github.com/Dakshhhhh-ops/landing-crew/tree/main/runs/shift8-sonar-bugs">runs/shift8-sonar-bugs</a>, with newer report code. The original: <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8-sonar-bugs/morning-report.md">morning-report.md</a>.</p>
+</blockquote>
+<h1 id="not-ready-7-batches-refused">NOT READY: 7 batches refused</h1>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#do-this-first">Do this first</a></li><li><a href="#the-night-hour-by-hour-utc">The night, hour by hour (UTC)</a></li><li><a href="#proven">Proven</a></li><li><a href="#not-proven">Not proven</a></li><li><a href="#your-decision">Your decision</a></li><li><a href="#not-checked">Not checked</a></li><li><a href="#landed">Landed</a></li><li><a href="#not-landed">Not landed</a></li><li><a href="#behaviour-differences">Behaviour differences</a></li><li><a href="#quality-gate-sonarqube">Quality gate (SonarQube)</a></li><li><a href="#before-and-after">Before and after</a></li><li><a href="#the-night">The night</a></li><li><a href="#handoffs">Handoffs</a></li><li><a href="#how-the-verdict-is-decided">How the verdict is decided</a></li></ul></details>
+<p>The crew tried all 16 batches in 4 h 20 min of work. 9 landed and fixed 17 SonarQube bugs; 7 did not. Why: 5 times SonarQube turned it down, because tests run too little of the pull request&#39;s new code (it wants 80%); once the code does not compile; once the bug SonarQube reported is still there. The full test suite passed on the final commit. Tirion used 7,294,281 tokens; the cost was not measured.</p>
+<p>Landing Crew morning report for <code>shift8-sonar-bugs</code>, package <code>typeorm</code>. 9 of 16 batches landed. Base <a href="https://github.com/Dakshhhhh-ops/seerr/commit/03abd169"><code>03abd169</code></a>, head <a href="https://github.com/Dakshhhhh-ops/seerr/commit/a5d10a851c7d50e80eb867decfaf30fc56182017"><code>a5d10a85</code></a>.
+Time worked: <strong>4 h 20 min</strong></p>
+<p>The crew was not restarted during this night.</p>
+<h2 id="do-this-first">Do this first</h2>
+<ol>
+<li>Review the 9 landed batches in <a href="https://github.com/Dakshhhhh-ops/seerr/pull/10">pull request #10</a>. Open b14 first (no test run), then b08, b11 (no test calls a function in the changed file). Risk: 1 batch landed with no test run; in 2 batches no test calls the changed code.</li>
+<li>Run b01, b04, b06, b07, b09, b12, b15 again, or do them by hand: <a href="#not-landed">Not landed</a>. Spent so far: 25 Tirion calls.</li>
+</ol>
+<p><img src="https://raw.githubusercontent.com/Dakshhhhh-ops/landing-crew/main/runs/shift8-sonar-bugs/morning-comic.svg" alt="Morning comic" loading="lazy"></p>
+<h2 id="the-night-hour-by-hour-utc">The night, hour by hour (UTC)</h2>
+<div class="table" tabindex="0"><table><thead><tr><th>Hour</th><th>Landed</th><th>Taken out again</th><th>Refused</th><th>What else happened</th></tr></thead><tbody><tr><td>16:00</td><td>b02, b03</td><td>b01</td><td></td><td>night started at 16:28</td></tr>
+<tr><td>17:00</td><td>b05</td><td>b04, b07</td><td>b06</td><td></td></tr>
+<tr><td>18:00</td><td>b08, b10, b11, b13</td><td>b12</td><td>b09</td><td>model quota ran out once (<code>gemini-3.5-flash-lite</code>)</td></tr>
+<tr><td>19:00</td><td>b14</td><td>b15</td><td></td><td></td></tr>
+<tr><td>20:00</td><td>b16</td><td></td><td></td><td>full tests passed at 20:48, night finished at 20:48 (<code>succeeded</code>)</td></tr></tbody></table></div>
+<h2 id="proven">Proven</h2>
+<ul>
+<li>9 batches landed with 0 TypeScript errors on record</li>
+<li>8 batches landed with their related tests passing</li>
+<li>9 batches passed the SonarQube gate</li>
+<li>The full test suite passed on the final commit</li>
+</ul>
+<h2 id="not-proven">Not proven</h2>
+<ul>
+<li>7 batches refused</li>
+<li>1 batch landed without a test run: b14</li>
+<li>9 batches landed without a behaviour comparison: b02, b03, b05, b08, b10, b11, b13, b14 and 1 more</li>
+</ul>
+<details><summary>2 batches where no test calls the changed code, 5 commits a hook reformatted</summary>
+
+<ul>
+<li>b08: server/lib/email/openpgpEncrypt.ts: no test calls a function in it; line hits may only come from loading the module</li>
+<li>b11: server/lib/refreshToken.ts: no test calls a function in it; line hits may only come from loading the module</li>
+<li>b03: the commit is not exactly what was checked (a commit hook reformats files); differs in <code>server/api/servarr/sonarr.test.ts</code></li>
+<li>b05: the commit is not exactly what was checked (a commit hook reformats files); differs in <code>server/i18n/extractMessages.test.ts</code></li>
+<li>b10: the commit is not exactly what was checked (a commit hook reformats files); differs in <code>server/lib/notifications/index.test.ts</code>, <code>server/lib/notifications/index.ts</code></li>
+<li>b13: the commit is not exactly what was checked (a commit hook reformats files); differs in <code>server/routes/settings/index.test.ts</code></li>
+<li>b14: the commit is not exactly what was checked (a commit hook reformats files); differs in <code>server/scripts/prepareTestDb.ts</code></li>
+</ul>
+</details>
+
+<h2 id="your-decision">Your decision</h2>
+<ul>
+<li><input disabled="" type="checkbox"> b01, b04, b06, b07, b09, b12, b15: try again, or migrate by hand?</li>
+<li><input disabled="" type="checkbox"> b14: landed without a test run (no related tests). Review these by hand.</li>
+<li><input disabled="" type="checkbox"> b02, b03, b05, b08, b10, b11, b13, b14 and 1 more: landed without an old/new behaviour comparison. Is that enough for these files?</li>
+</ul>
+<h2 id="not-checked">Not checked</h2>
+<p>The impact map was not made again; see the original report.</p>
+<h2 id="landed">Landed</h2>
+<ul>
+<li><strong>b02</strong> <a href="https://github.com/Dakshhhhh-ops/seerr/commit/a8a9a731dbbcdc82d0f189b995c9ca09feee8662"><code>a8a9a731</code></a>: 2 SonarQube bugs in <code>server/api/servarr/radarr.ts</code>. Tirion session <code>sess_b5a70f9690527c7d</code>.<br>TypeScript errors: 0, SonarQube bugs left: 0, tests: passed (20 files), regression test: not feasible: the batch changed no test, SonarQube: passed, behaviour: not measured</li>
+<li><strong>b03</strong> <a href="https://github.com/Dakshhhhh-ops/seerr/commit/a5779c9b58bbe6c487580ee60c98070bda88d591"><code>a5779c9b</code></a>: 1 SonarQube bug in <code>server/api/servarr/sonarr.ts</code>. Tirion session <code>sess_b11c6f2f3a4c08af</code>.<br>TypeScript errors: 0, SonarQube bugs left: 0, tests: passed (1 file), regression test: not feasible: the batch changed only tests, SonarQube: passed, behaviour: not measured</li>
+<li><strong>b05</strong> <a href="https://github.com/Dakshhhhh-ops/seerr/commit/7c2af245b052d215f974fef5f075c781ba7458a6"><code>7c2af245</code></a>: 3 SonarQube bugs in <code>server/i18n/extractMessages.ts</code>. Tirion session <code>sess_e026ae29dcf85b25</code>.<br>TypeScript errors: 0, SonarQube bugs left: 0, tests: passed (1 file), regression test: not feasible: the batch changed only tests, SonarQube: passed, behaviour: not measured</li>
+<li><strong>b08</strong> <a href="https://github.com/Dakshhhhh-ops/seerr/commit/3028f2e51d50d6e5d9799cdd6464ca43e5105df1"><code>3028f2e5</code></a>: 1 SonarQube bug in <code>server/lib/email/openpgpEncrypt.ts</code>. Tirion session <code>sess_1e7a594a2cf61445</code>.<br>TypeScript errors: 0, SonarQube bugs left: 0, tests: passed (19 files), regression test: not feasible: the batch changed no test, SonarQube: passed, behaviour: not measured</li>
+<li><strong>b10</strong> <a href="https://github.com/Dakshhhhh-ops/seerr/commit/5e4e2749840812bdd9bc11aac933d1caeb025d23"><code>5e4e2749</code></a>: 1 SonarQube bug in <code>server/lib/notifications/index.ts</code>. Tirion session <code>sess_7b2bc8639d4d5391</code>.<br>TypeScript errors: 0, SonarQube bugs left: 0, tests: passed (20 files), regression test: not feasible: the tests do not load without the change, SonarQube: passed, behaviour: not measured</li>
+<li><strong>b11</strong> <a href="https://github.com/Dakshhhhh-ops/seerr/commit/99bf24aec70c5cf551183b775119dd7a26031aa7"><code>99bf24ae</code></a>: 1 SonarQube bug in <code>server/lib/refreshToken.ts</code>. Tirion session <code>sess_3c852ef779d3071e</code>.<br>TypeScript errors: 0, SonarQube bugs left: 0, tests: passed (8 files), regression test: not feasible: the batch changed no test, SonarQube: passed, behaviour: not measured</li>
+<li><strong>b13</strong> <a href="https://github.com/Dakshhhhh-ops/seerr/commit/cb38c8101113816f2a7ecfc2842f0de16c12e287"><code>cb38c810</code></a>: 2 SonarQube bugs in <code>server/routes/settings/index.ts</code>. Tirion session <code>sess_0dbcca9d51acbbb8</code>.<br>TypeScript errors: 0, SonarQube bugs left: 0, tests: passed (1 file), regression test: not feasible: the batch changed only tests, SonarQube: passed, behaviour: not measured</li>
+<li><strong>b14</strong> <a href="https://github.com/Dakshhhhh-ops/seerr/commit/0b29225f412b180b2bbc4a49025954bbdd9533a1"><code>0b29225f</code></a>: 1 SonarQube bug in <code>server/scripts/prepareTestDb.ts</code>. Tirion session <code>sess_94c1035241370e5f</code>.<br>TypeScript errors: 0, SonarQube bugs left: 0, tests: <strong>not tested</strong> (<code>no related tests</code>), SonarQube: passed, behaviour: not measured</li>
+<li><strong>b16</strong> <a href="https://github.com/Dakshhhhh-ops/seerr/commit/a5d10a851c7d50e80eb867decfaf30fc56182017"><code>a5d10a85</code></a>: 5 SonarQube bugs in <code>server/subscriber/MediaRequestSubscriber.ts</code>. Tirion session <code>sess_21091160530751bb</code>.<br>TypeScript errors: 0, SonarQube bugs left: 0, tests: passed (21 files), regression test: not feasible: the batch changed no test, SonarQube: passed, behaviour: not measured</li>
+</ul>
+<h2 id="not-landed">Not landed</h2>
+<ul>
+<li><strong>Refused</strong> b01, b04, b07, b12, b15 (15 SonarQube bugs): SonarQube turned it down, because tests run too little of the pull request&#39;s new code (it wants 80%) (b01 63.6%, b04 61.5%, b07 70.4%, b12 77.0%, b15 68.8%).</li>
+<li><strong>Refused</strong> b06 (13 SonarQube bugs): the code does not compile (b06 2 TypeScript errors).</li>
+<li><strong>Refused</strong> b09 (2 SonarQube bugs): the bug SonarQube reported is still there (b09 S1751 in <code>server/lib/imageproxy.ts:76</code>).</li>
+</ul>
+<details><summary>Reasons as recorded, files and Tirion sessions</summary>
+
+<ul>
+<li>b01: <code>server/api/rating/rottentomatoes.ts</code>; Tirion session <code>sess_bab469e31ad16376</code><br><code>SonarQube quality gate failed: new_coverage 63.6 (limit 80)</code></li>
+<li>b04: <code>server/entity/MediaRequest.ts</code>; Tirion session <code>sess_5b962b2d04d06db2</code><br><code>SonarQube quality gate failed: new_coverage 61.5 (limit 80)</code></li>
+<li>b06: <code>server/job/schedule.ts</code>; Tirion session <code>sess_620b57eaa6ad1755</code><br><code>tsc: 2 errors: server/job/schedule.ts(252,41): error TS2339: Property &#39;catch&#39; does not exist on type &#39;void&#39;. | server/job/schedule.ts(252,48): error TS7006: Parameter &#39;e&#39; implicitly has an &#39;any&#39; type.</code></li>
+<li>b07: <code>server/lib/downloadtracker.ts</code>; Tirion session <code>sess_4cf113dbc0cf6428</code><br><code>SonarQube quality gate failed: new_coverage 70.4 (limit 80)</code></li>
+<li>b09: <code>server/lib/imageproxy.ts</code>; Tirion session <code>sess_12bb541d6528d04c</code><br><code>still broken: server/lib/imageproxy.ts:76 typescript:S1751: Invalid loop. Its body allows only one iteration.</code></li>
+<li>b12: <code>server/lib/scanners/plex/index.ts</code>; Tirion session <code>sess_df56218ef7f82834</code><br><code>SonarQube quality gate failed: new_coverage 77.0 (limit 80)</code></li>
+<li>b15: <code>server/subscriber/IssueSubscriber.ts</code>; Tirion session <code>sess_de41766605b0d25b</code><br><code>SonarQube quality gate failed: new_coverage 68.8 (limit 80)</code></li>
+</ul>
+</details>
+
+<h2 id="behaviour-differences">Behaviour differences</h2>
+<p>Not measured.</p>
+<h2 id="quality-gate-sonarqube">Quality gate (SonarQube)</h2>
+<ul>
+<li>b01: <strong>failed</strong>, issues: 0, rounds: 2, <code>quality gate failed: new_coverage 63.6 (limit 80)</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=10">dashboard</a>; repair 1: did not use SonarQube&#39;s MCP server (<code>none in the session export</code>)</li>
+<li>b02: passed, issues: 0, rounds: 0, <code>quality gate passed</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=10">dashboard</a></li>
+<li>b03: passed, issues: 0, rounds: 2, <code>quality gate passed</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=10">dashboard</a>; repair 1: did not use SonarQube&#39;s MCP server (<code>none in the session export</code>)</li>
+<li>b04: <strong>failed</strong>, issues: 0, rounds: 3, <code>quality gate failed: new_coverage 61.5 (limit 80)</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=10">dashboard</a>; repair 1: did not use SonarQube&#39;s MCP server (<code>none in the session export</code>); repair 3: did not use SonarQube&#39;s MCP server (<code>none in the session export</code>)</li>
+<li>b05: passed, issues: 1, rounds: 2, <code>quality gate passed</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=10">dashboard</a>; repair 1: did not use SonarQube&#39;s MCP server (<code>none in the session export</code>); repair 2: did not use SonarQube&#39;s MCP server (<code>none in the session export</code>)</li>
+<li>b07: <strong>failed</strong>, issues: 0, rounds: 2, <code>quality gate failed: new_coverage 70.4 (limit 80)</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=10">dashboard</a>; repair 1: did not use SonarQube&#39;s MCP server (<code>none in the session export</code>)</li>
+<li>b08: passed, issues: 0, rounds: 0, <code>quality gate passed</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=10">dashboard</a></li>
+<li>b10: passed, issues: 0, rounds: 0, <code>quality gate passed</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=10">dashboard</a></li>
+<li>b11: passed, issues: 0, rounds: 0, <code>quality gate passed</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=10">dashboard</a></li>
+<li>b12: <strong>failed</strong>, issues: 0, rounds: 2, <code>quality gate failed: new_coverage 77.0 (limit 80)</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=10">dashboard</a>; repair 1: did not use SonarQube&#39;s MCP server (<code>none in the session export</code>)</li>
+</ul>
+<details><summary>4 more gate results</summary>
+
+<ul>
+<li>b13: passed, issues: 0, rounds: 1, <code>quality gate passed</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=10">dashboard</a>; repair 1: did not use SonarQube&#39;s MCP server (<code>none in the session export</code>)</li>
+<li>b14: passed, issues: 0, rounds: 0, <code>quality gate passed</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=10">dashboard</a></li>
+<li>b15: <strong>failed</strong>, issues: 0, rounds: 2, <code>quality gate failed: new_coverage 68.8 (limit 80)</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=10">dashboard</a>; repair 1: did not use SonarQube&#39;s MCP server (<code>none in the session export</code>)</li>
+<li>b16: passed, issues: 0, rounds: 0, <code>quality gate passed</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=10">dashboard</a></li>
+</ul>
+</details>
+
+<h2 id="before-and-after">Before and after</h2>
+<div class="table" tabindex="0"><table><thead><tr><th></th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Planned SonarQube bugs</td><td>47</td><td>30</td></tr>
+<tr><td>TypeScript errors</td><td>not measured</td><td>0 (at b16, the last commit)</td></tr>
+<tr><td>Full test suite</td><td>not measured</td><td>passed</td></tr>
+<tr><td>SonarQube open issues</td><td>main: 430</td><td>main: 430; PR #10: 1</td></tr>
+<tr><td>SonarQube bugs</td><td>main: 392</td><td>main: 392; PR #10: 0</td></tr>
+<tr><td>SonarQube vulnerabilities</td><td>main: 2</td><td>main: 2; PR #10: 0</td></tr>
+<tr><td>SonarQube code smells</td><td>main: 36</td><td>main: 36; PR #10: 1</td></tr>
+<tr><td>Coverage % (SonarQube)</td><td>main: 0.0</td><td>main: 0.0; PR #10: 51.2</td></tr>
+<tr><td>Duplicated lines % (SonarQube)</td><td>main: 11.6</td><td>main: 11.6; PR #10: 11.6</td></tr></tbody></table></div>
+<h2 id="the-night">The night</h2>
+<ul>
+<li>Start: 2026-12-22 16:28 UTC. Last event: 2026-12-22 20:48 UTC (finished, <code>succeeded</code>).</li>
+<li>Unattended work: <strong>4 h 20 min</strong> active. Not counted: no gaps found.</li>
+<li>Resumes: 0. Failed Tirion calls retried: 1.</li>
+<li>Batches tried: 16. Extra attempts: 26. Model switches: 1.</li>
+<li>Lessons from earlier nights: 0 used, 0 new.</li>
+<li>Tirion tokens: 7,294,281, all attempts.</li>
+<li>b01: <code>gemini-3.5-flash-lite</code> (<code>incomplete</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>)</li>
+<li>b03: <code>gemini-3.5-flash-lite</code> (<code>ok</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>)</li>
+<li>b04: <code>gemini-3.5-flash-lite</code> (<code>ok</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>)</li>
+<li>b05: <code>gemini-3.5-flash-lite</code> (<code>ok</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>), then <code>gemini-3.5-flash-lite</code> (<code>incomplete</code>), then <code>gemini-3.5-flash-lite</code> (<code>incomplete</code>)</li>
+</ul>
+<details><summary>8 more model histories</summary>
+
+<ul>
+<li>b06: <code>gemini-3.5-flash-lite</code> (<code>ok</code>), then <code>gemini-3.5-flash-lite</code> (<code>incomplete</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>)</li>
+<li>b07: <code>gemini-3.5-flash-lite</code> (<code>ok</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>)</li>
+<li>b08: <code>gemini-3.5-flash-lite</code> (<code>incomplete</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>)</li>
+<li>b09: <code>gemini-3.5-flash-lite</code> (<code>ok</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>)</li>
+<li>b10: <code>gemini-3.5-flash-lite</code> (<code>incomplete</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>)</li>
+<li>b12: <code>gemini-3.5-flash-lite</code> (<code>quota</code>), then <code>gemini-3.1-flash-lite</code> (<code>incomplete</code>), then <code>gemini-3.1-flash-lite</code> (<code>ok</code>), then <code>gemini-3.1-flash-lite</code> (<code>ok</code>)</li>
+<li>b13: <code>gemini-3.1-flash-lite</code> (<code>ok</code>), then <code>gemini-3.1-flash-lite</code> (<code>ok</code>)</li>
+<li>b15: <code>gemini-3.1-flash-lite</code> (<code>ok</code>), then <code>gemini-3.1-flash-lite</code> (<code>ok</code>), then <code>gemini-3.1-flash-lite</code> (<code>ok</code>), then <code>gemini-3.1-flash-lite</code> (<code>ok</code>)</li>
+</ul>
+</details>
+
+<h2 id="handoffs">Handoffs</h2>
+<p>144 handoffs in the Omega mailbox, 1 open. Migrator is Tirion; the other roles are code.</p>
+<ul>
+<li>12-22 16:28 scout -&gt; migrator b01: <code>1 SonarQube bug in 1 file</code></li>
+<li>12-22 16:28 scout -&gt; migrator b02: <code>2 SonarQube bugs in 1 file</code></li>
+<li>12-22 16:28 scout -&gt; migrator b03: <code>1 SonarQube bug in 1 file</code></li>
+<li>12-22 16:28 scout -&gt; migrator b04: <code>6 SonarQube bugs in 1 file</code></li>
+<li>12-22 16:28 scout -&gt; migrator b05: <code>3 SonarQube bugs in 1 file</code></li>
+<li>12-22 16:28 scout -&gt; migrator b06: <code>13 SonarQube bugs in 1 file</code></li>
+<li>12-22 16:28 scout -&gt; migrator b07: <code>4 SonarQube bugs in 1 file</code></li>
+<li>12-22 16:28 scout -&gt; migrator b08: <code>1 SonarQube bug in 1 file</code></li>
+<li>12-22 16:28 scout -&gt; migrator b09: <code>2 SonarQube bugs in 1 file</code></li>
+<li>12-22 16:28 scout -&gt; migrator b10: <code>1 SonarQube bug in 1 file</code></li>
+<li>12-22 16:28 scout -&gt; migrator b11: <code>1 SonarQube bug in 1 file</code></li>
+<li>12-22 16:28 scout -&gt; migrator b12: <code>1 SonarQube bug in 1 file</code></li>
+<li>12-22 16:28 scout -&gt; migrator b13: <code>2 SonarQube bugs in 1 file</code></li>
+<li>12-22 16:28 scout -&gt; migrator b14: <code>1 SonarQube bug in 1 file</code></li>
+<li>12-22 16:28 scout -&gt; migrator b15: <code>3 SonarQube bugs in 1 file</code></li>
+<li>12-22 16:28 scout -&gt; migrator b16: <code>5 SonarQube bugs in 1 file</code></li>
+<li>12-22 16:33 migrator -&gt; verifier b01: <code>1 file changed</code></li>
+<li>12-22 16:36 verifier -&gt; lander b01: <code>checks passed, 1 test file run</code></li>
+<li>12-22 16:36 lander -&gt; gate b01: <code>commit e65ef15d</code></li>
+<li>12-22 16:39 gate -&gt; migrator b01: <code>0 SonarQube issues, failed condition new_coverage 63.6 (limit 80)</code></li>
+</ul>
+<details><summary>124 more handoffs</summary>
+
+<ul>
+<li>12-22 16:39 migrator -&gt; verifier b01: <code>repair 1 done</code></li>
+<li>12-22 16:40 verifier -&gt; migrator b01: <code>1 check failed: tests failed (exit 0): server/api/rating/rottentomatoes.test.ts --------------------------------------------------------------------------------...</code></li>
+<li>12-22 16:40 migrator -&gt; verifier b01: <code>repair 2 done</code></li>
+<li>12-22 16:41 verifier -&gt; gate b01: <code>repair rejected, 1 check failed: tests failed (exit 0): server/api/rating/rottentomatoes.test.ts ---------------------------------------------------------------...</code></li>
+<li>12-22 16:41 gate -&gt; herald b01: <code>taken out again: quality gate failed: new_coverage 63.6 (limit 80)</code></li>
+<li>12-22 16:43 migrator -&gt; verifier b02: <code>1 file changed</code></li>
+<li>12-22 16:46 verifier -&gt; lander b02: <code>checks passed, 20 test files run</code></li>
+<li>12-22 16:46 lander -&gt; gate b02: <code>commit a8a9a731</code></li>
+<li>12-22 16:48 gate -&gt; herald b02: <code>SonarQube gate passed, 0 issues</code></li>
+<li>12-22 16:51 migrator -&gt; verifier b03: <code>1 file changed</code></li>
+<li>12-22 16:54 verifier -&gt; lander b03: <code>checks passed, 20 test files run</code></li>
+<li>12-22 16:54 lander -&gt; gate b03: <code>commit 6ac6bf7a</code></li>
+<li>12-22 16:56 gate -&gt; migrator b03: <code>0 SonarQube issues, failed condition new_coverage 52.9 (limit 80)</code></li>
+<li>12-22 16:57 migrator -&gt; verifier b03: <code>repair 1 done</code></li>
+<li>12-22 16:57 verifier -&gt; migrator b03: <code>1 check failed: tsc: 1 errors: server/api/servarr/sonarr.test.ts(140,43): error TS2345: Argument of type &#39;{ tvdbid: number; title: string; profileId: number; la...</code></li>
+<li>12-22 16:58 migrator -&gt; verifier b03: <code>repair 2 done</code></li>
+<li>12-22 16:59 verifier -&gt; lander b03: <code>checks passed, 1 test file run</code></li>
+<li>12-22 16:59 lander -&gt; gate b03: <code>repair commit a5779c9b</code></li>
+<li>12-22 17:01 gate -&gt; herald b03: <code>SonarQube gate passed, 0 issues</code></li>
+<li>12-22 17:03 migrator -&gt; verifier b04: <code>1 file changed</code></li>
+<li>12-22 17:04 verifier -&gt; migrator b04: <code>1 check failed: still broken: server/entity/MediaRequest.ts:757 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then ...</code></li>
+<li>12-22 17:05 migrator -&gt; verifier b04: <code>repair 1 done</code></li>
+<li>12-22 17:08 verifier -&gt; lander b04: <code>checks passed, 19 test files run</code></li>
+<li>12-22 17:09 lander -&gt; gate b04: <code>commit a552160a</code></li>
+<li>12-22 17:11 gate -&gt; migrator b04: <code>0 SonarQube issues, failed condition new_coverage 56.3 (limit 80)</code></li>
+<li>12-22 17:12 migrator -&gt; verifier b04: <code>repair 1 done</code></li>
+<li>12-22 17:13 verifier -&gt; migrator b04: <code>1 check failed: a new test checks nothing: server/entity/MediaRequest.test.ts adds a test without any assert or expect</code></li>
+<li>12-22 17:14 migrator -&gt; verifier b04: <code>repair 2 done</code></li>
+<li>12-22 17:14 verifier -&gt; lander b04: <code>checks passed, 1 test file run</code></li>
+<li>12-22 17:15 lander -&gt; gate b04: <code>repair commit e798d9ef</code></li>
+<li>12-22 17:17 gate -&gt; migrator b04: <code>0 SonarQube issues, failed condition new_coverage 61.5 (limit 80)</code></li>
+<li>12-22 17:19 migrator -&gt; verifier b04: <code>repair 3 done</code></li>
+<li>12-22 17:19 verifier -&gt; gate b04: <code>repair rejected, 1 check failed: lint failed (exit 1): C:\Users\daksh\OneDrive\Desktop\nightshift\lcw-night\work\seerr\server\entity\MediaRequest.test.ts 214:13...</code></li>
+<li>12-22 17:20 gate -&gt; herald b04: <code>taken out again: quality gate failed: new_coverage 61.5 (limit 80)</code></li>
+<li>12-22 17:20 migrator -&gt; verifier b05: <code>1 file changed</code></li>
+<li>12-22 17:20 verifier -&gt; migrator b05: <code>2 checks failed: diff guard: // eslint-disable-next-line no-console; still broken: server/i18n/extractMessages.ts:99 typescript:S2871: Provide a compare functio...</code></li>
+<li>12-22 17:20 migrator -&gt; verifier b05: <code>repair 1 done</code></li>
+<li>12-22 17:21 verifier -&gt; lander b05: <code>checks passed, no related tests</code></li>
+<li>12-22 17:21 lander -&gt; gate b05: <code>commit fe16be26</code></li>
+<li>12-22 17:23 gate -&gt; migrator b05: <code>0 SonarQube issues, failed condition new_coverage 58.6 (limit 80)</code></li>
+<li>12-22 17:25 migrator -&gt; verifier b05: <code>repair 1 done</code></li>
+<li>12-22 17:26 verifier -&gt; lander b05: <code>checks passed, 1 test file run</code></li>
+<li>12-22 17:26 lander -&gt; gate b05: <code>repair commit ab5e50b0</code></li>
+<li>12-22 17:28 gate -&gt; migrator b05: <code>0 SonarQube issues, failed condition new_coverage 78.0 (limit 80)</code></li>
+<li>12-22 17:31 migrator -&gt; verifier b05: <code>repair 2 done</code></li>
+<li>12-22 17:31 verifier -&gt; lander b05: <code>checks passed, 1 test file run</code></li>
+<li>12-22 17:32 lander -&gt; gate b05: <code>repair commit 7c2af245</code></li>
+<li>12-22 17:34 gate -&gt; herald b05: <code>landed, but SonarQube says: quality gate passed, 1 issues</code></li>
+<li>12-22 17:36 migrator -&gt; verifier b06: <code>1 file changed</code></li>
+<li>12-22 17:37 verifier -&gt; migrator b06: <code>4 checks failed: tsc: 2 errors: server/job/schedule.ts(252,41): error TS2339: Property &#39;catch&#39; does not exist on type &#39;void&#39;. | server/job/schedule.ts(252,48): ...</code></li>
+<li>12-22 17:39 migrator -&gt; verifier b06: <code>repair 1 done</code></li>
+<li>12-22 17:39 verifier -&gt; migrator b06: <code>1 check failed: tsc: 2 errors: server/job/schedule.ts(252,41): error TS2339: Property &#39;catch&#39; does not exist on type &#39;void&#39;. | server/job/schedule.ts(252,48): e...</code></li>
+<li>12-22 17:40 migrator -&gt; verifier b06: <code>repair 2 done</code></li>
+<li>12-22 17:40 verifier -&gt; lander b06: <code>refused after 2 repairs, 1 check failed: tsc: 2 errors: server/job/schedule.ts(252,41): error TS2339: Property &#39;catch&#39; does not exist on type &#39;void&#39;. | server/j...</code></li>
+<li>12-22 17:40 lander -&gt; herald b06: <code>refused, nothing committed: tsc: 2 errors: server/job/schedule.ts(252,41): error TS2339: Property &#39;catch&#39; does not exist on type &#39;void&#39;. | server/job/schedule.t...</code></li>
+<li>12-22 17:42 migrator -&gt; verifier b07: <code>1 file changed</code></li>
+<li>12-22 17:46 verifier -&gt; lander b07: <code>checks passed, 19 test files run</code></li>
+<li>12-22 17:47 lander -&gt; gate b07: <code>commit 0387fe65</code></li>
+<li>12-22 17:50 gate -&gt; migrator b07: <code>0 SonarQube issues, failed condition new_coverage 70.4 (limit 80)</code></li>
+<li>12-22 17:50 migrator -&gt; verifier b07: <code>repair 1 done</code></li>
+<li>12-22 17:51 verifier -&gt; migrator b07: <code>4 checks failed: diff guard: ] as any;; diff guard: ] as any;; diff guard: ] as any;; diff guard: ] as any;</code></li>
+<li>12-22 17:52 migrator -&gt; verifier b07: <code>repair 2 done</code></li>
+<li>12-22 17:52 verifier -&gt; gate b07: <code>repair rejected, 1 check failed: tsc: 4 errors: server/lib/downloadtracker.test.ts(24,9): error TS2353: Object literal may only specify known properties, and &#39;a...</code></li>
+<li>12-22 17:53 gate -&gt; herald b07: <code>taken out again: quality gate failed: new_coverage 70.4 (limit 80)</code></li>
+<li>12-22 17:55 migrator -&gt; verifier b08: <code>1 file changed</code></li>
+<li>12-22 17:55 verifier -&gt; migrator b08: <code>2 checks failed: diff guard: return function (mail: any, callback: (err?: Error | null, res?: unknown) =&gt; void): void {; still broken: server/lib/email/openpgpE...</code></li>
+<li>12-22 17:55 migrator -&gt; verifier b08: <code>repair 1 done</code></li>
+<li>12-22 18:00 verifier -&gt; lander b08: <code>checks passed, 19 test files run</code></li>
+<li>12-22 18:00 lander -&gt; gate b08: <code>commit 3028f2e5</code></li>
+<li>12-22 18:03 gate -&gt; herald b08: <code>SonarQube gate passed, 0 issues</code></li>
+<li>12-22 18:04 migrator -&gt; verifier b09: <code>1 file changed</code></li>
+<li>12-22 18:05 verifier -&gt; migrator b09: <code>1 check failed: still broken: server/lib/imageproxy.ts:74 typescript:S1751: Invalid loop. Its body allows only one iteration.</code></li>
+<li>12-22 18:05 migrator -&gt; verifier b09: <code>repair 1 done</code></li>
+<li>12-22 18:06 verifier -&gt; migrator b09: <code>1 check failed: still broken: server/lib/imageproxy.ts:76 typescript:S1751: Invalid loop. Its body allows only one iteration.</code></li>
+<li>12-22 18:07 migrator -&gt; verifier b09: <code>repair 2 done</code></li>
+<li>12-22 18:07 verifier -&gt; lander b09: <code>refused after 2 repairs, 1 check failed: still broken: server/lib/imageproxy.ts:76 typescript:S1751: Invalid loop. Its body allows only one iteration.</code></li>
+<li>12-22 18:07 lander -&gt; herald b09: <code>refused, nothing committed: still broken: server/lib/imageproxy.ts:76 typescript:S1751: Invalid loop. Its body allows only one iteration.</code></li>
+<li>12-22 18:10 migrator -&gt; verifier b10: <code>2 files changed</code></li>
+<li>12-22 18:10 verifier -&gt; migrator b10: <code>1 check failed: tsc: 5 errors: server/lib/notifications/index.test.ts(5,1): error TS2582: Cannot find name &#39;describe&#39;. Do you need to install type definitions f...</code></li>
+<li>12-22 18:11 migrator -&gt; verifier b10: <code>repair 1 done</code></li>
+<li>12-22 18:16 verifier -&gt; lander b10: <code>checks passed, 20 test files run</code></li>
+<li>12-22 18:18 lander -&gt; gate b10: <code>commit 5e4e2749</code></li>
+<li>12-22 18:23 gate -&gt; herald b10: <code>SonarQube gate passed, 0 issues</code></li>
+<li>12-22 18:28 migrator -&gt; verifier b11: <code>0 files changed</code></li>
+<li>12-22 18:33 verifier -&gt; lander b11: <code>checks passed, 8 test files run</code></li>
+<li>12-22 18:34 lander -&gt; gate b11: <code>commit 99bf24ae</code></li>
+<li>12-22 18:37 gate -&gt; herald b11: <code>SonarQube gate passed, 0 issues</code></li>
+<li>12-22 18:39 migrator -&gt; verifier b12: <code>1 file changed</code></li>
+<li>12-22 18:43 verifier -&gt; lander b12: <code>checks passed, 9 test files run</code></li>
+<li>12-22 18:44 lander -&gt; gate b12: <code>commit e4c90dfd</code></li>
+<li>12-22 18:49 gate -&gt; migrator b12: <code>0 SonarQube issues, failed condition new_coverage 77.0 (limit 80)</code></li>
+<li>12-22 18:52 migrator -&gt; verifier b12: <code>repair 1 done</code></li>
+<li>12-22 18:54 verifier -&gt; migrator b12: <code>3 checks failed: edited a file outside the batch: server/lib/scanners/plex/plex.test.ts; tsc: 1 errors: server/lib/scanners/plex/plex.test.ts(787,44): error TS2...</code></li>
+<li>12-22 18:54 migrator -&gt; verifier b12: <code>repair 2 done</code></li>
+<li>12-22 18:55 verifier -&gt; gate b12: <code>repair rejected, 1 check failed: edited a file outside the batch: server/lib/scanners/plex/plex.test.ts</code></li>
+<li>12-22 18:56 gate -&gt; herald b12: <code>taken out again: quality gate failed: new_coverage 77.0 (limit 80)</code></li>
+<li>12-22 18:58 migrator -&gt; verifier b13: <code>1 file changed</code></li>
+<li>12-22 18:58 verifier -&gt; lander b13: <code>checks passed, no related tests</code></li>
+<li>12-22 18:59 lander -&gt; gate b13: <code>commit 795d5063</code></li>
+<li>12-22 19:01 gate -&gt; migrator b13: <code>0 SonarQube issues, failed condition new_coverage 77.8 (limit 80)</code></li>
+<li>12-22 19:04 migrator -&gt; verifier b13: <code>repair 1 done</code></li>
+<li>12-22 19:07 verifier -&gt; lander b13: <code>checks passed, 1 test file run</code></li>
+<li>12-22 19:08 lander -&gt; gate b13: <code>repair commit cb38c810</code></li>
+<li>12-22 19:11 gate -&gt; herald b13: <code>SonarQube gate passed, 0 issues</code></li>
+<li>12-22 19:14 migrator -&gt; verifier b14: <code>1 file changed</code></li>
+<li>12-22 19:17 verifier -&gt; lander b14: <code>checks passed, no related tests</code></li>
+<li>12-22 19:18 lander -&gt; gate b14: <code>commit 0b29225f</code></li>
+<li>12-22 19:23 gate -&gt; herald b14: <code>SonarQube gate passed, 0 issues</code></li>
+<li>12-22 19:28 migrator -&gt; verifier b15: <code>0 files changed</code></li>
+<li>12-22 19:29 verifier -&gt; migrator b15: <code>1 check failed: tsc: 2 errors: server/subscriber/IssueSubscriber.ts(135,20): error TS18048: &#39;event.entity&#39; is possibly &#39;undefined&#39;. | server/subscriber/IssueSub...</code></li>
+<li>12-22 19:29 migrator -&gt; verifier b15: <code>repair 1 done</code></li>
+<li>12-22 19:35 verifier -&gt; lander b15: <code>checks passed, 21 test files run</code></li>
+<li>12-22 19:36 lander -&gt; gate b15: <code>commit 5f0c914c</code></li>
+<li>12-22 19:41 gate -&gt; migrator b15: <code>0 SonarQube issues, failed condition new_coverage 68.8 (limit 80)</code></li>
+<li>12-22 19:43 migrator -&gt; verifier b15: <code>repair 1 done</code></li>
+<li>12-22 19:46 verifier -&gt; migrator b15: <code>9 checks failed: diff guard: const spy = jest.spyOn(subscriber as any, &#39;sendIssueNotification&#39;);; diff guard: const entity = { id: 1, status: 1 } as any; // 1 =...</code></li>
+<li>12-22 19:47 migrator -&gt; verifier b15: <code>repair 2 done</code></li>
+<li>12-22 19:48 verifier -&gt; gate b15: <code>repair rejected, 4 checks failed: diff guard: let IssueSubscriberClass: any;; diff guard: let subscriber: any;; tsc: 30 errors: server/subscriber/IssueSubscribe...</code></li>
+<li>12-22 19:50 gate -&gt; herald b15: <code>taken out again: quality gate failed: new_coverage 68.8 (limit 80)</code></li>
+<li>12-22 19:56 migrator -&gt; verifier b16: <code>0 files changed</code></li>
+<li>12-22 20:09 verifier -&gt; lander b16: <code>checks passed, 21 test files run</code></li>
+<li>12-22 20:13 lander -&gt; gate b16: <code>commit a5d10a85</code></li>
+<li>12-22 20:39 gate -&gt; herald b16: <code>SonarQube gate passed, 0 issues</code></li>
+<li>12-22 20:48 herald -&gt; human: <code>NOT READY: 9 of 16 batches landed, 7 refused, 0 deferred; read morning-report.md</code> (open)</li>
+</ul>
+</details>
+
+<h2 id="how-the-verdict-is-decided">How the verdict is decided</h2>
+<p>Fixed rules in code; no model has a say.</p>
+<ul>
+<li><strong>NOTHING LANDED</strong>: no batch was committed.</li>
+<li><strong>READY FOR REVIEW</strong>: every planned batch was committed with a passing verification and a SonarQube gate that ran and passed, the full test suite did not fail, and every recorded behaviour difference is fixed.</li>
+<li><strong>NOT READY</strong>: anything else, including a skipped gate or an unfinished, deferred or refused batch. Missing tests or behaviour checks do not block; they are listed for your decision.</li>
+<li>Time between a stop and a resume, and any silence over 35 minutes, is a gap and not counted as work. Neither is waiting for the internet or a model quota.</li>
+</ul>
+
+</article>
+<p class="after"><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/morning-reports/run-2-sonar-bugs.md">This page on GitHub</a><a class="next" href="run-3-zod-compile-errors.html">Next: Run 3, compile errors</a></p>
+</main>
+</div>
+<script>if (matchMedia('(max-width: 900px)').matches) document.querySelector('nav details').open = false;</script>
+</body>
+</html>

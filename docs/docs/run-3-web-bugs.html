@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run 3, web pages | Landing Crew docs</title>
+<meta name="description" content="Landing Crew: Run 3, web pages">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header><a class="name" href="../">Landing Crew</a><a href="./">Docs</a><a href="../morning/">Dashboard</a><a href="../certificate/">Certificate</a><a class="end" href="https://github.com/Dakshhhhh-ops/landing-crew">Repository</a></header>
+<div class="frame">
+<nav aria-label="Docs"><details open><summary>All pages</summary>
+<p>Start here</p><ul><li><a href="three-runs.html">The three long runs</a></li><li><a href="finishing-the-upgrade.html">Finishing the upgrade</a></li><li><a href="how-it-works.html">How it works</a></li></ul>
+<p>Evidence</p><ul><li><a href="behaviour-findings.html">Behaviour, old and new</a></li><li><a href="migration-verification.html">The same upgrade, three ways</a></li><li><a href="sonar-repair-evidence.html">SonarQube refusals and repairs</a></li><li><a href="recovery-evidence.html">Recovery after a kill</a></li><li><a href="evaluation-results.html">How well the checks work</a></li><li><a href="runs.html">Every raw log</a></li></ul>
+<p>The tools</p><ul><li><a href="omega.html">Omega, part by part</a></li><li><a href="built-with-tirion.html">Built with Tirion</a></li><li><a href="sonarqube-setup.html">SonarQube setup</a></li><li><a href="run-overnight.html">Leave it on overnight</a></li></ul>
+<p>Morning reports</p><ul><li><a href="morning-reports.html">The newer form</a></li><li><a href="run-1-deprecations.html">Run 1, deprecations</a></li><li><a href="run-2-sonar-bugs.html">Run 2, SonarQube bugs</a></li><li><a href="run-3-zod-compile-errors.html">Run 3, compile errors</a></li><li><a href="run-3-zod-behaviour.html">Run 3, behaviour</a></li><li><a href="run-3-sonar-bugs.html">Run 3, SonarQube bugs</a></li><li><a href="run-3-web-bugs.html" aria-current="page">Run 3, web pages</a></li></ul>
+</details></nav>
+<main id="main">
+<article>
+<blockquote>
+<p>Made again on 23 December 2026 from this night&#39;s records in <a href="https://github.com/Dakshhhhh-ops/landing-crew/tree/main/runs/shift9-web-bugs">runs/shift9-web-bugs</a>, with newer report code. This night never wrote a report of its own.</p>
+</blockquote>
+<h1 id="not-ready-71-of-81-batches-did-not-finish-9-batches-refused">NOT READY: 71 of 81 batches did not finish; 9 batches refused</h1>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#do-this-first">Do this first</a></li><li><a href="#the-night-hour-by-hour-utc">The night, hour by hour (UTC)</a></li><li><a href="#proven">Proven</a></li><li><a href="#not-proven">Not proven</a></li><li><a href="#your-decision">Your decision</a></li><li><a href="#landed">Landed</a></li><li><a href="#not-landed">Not landed</a></li><li><a href="#behaviour-differences">Behaviour differences</a></li><li><a href="#quality-gate-sonarqube">Quality gate (SonarQube)</a></li><li><a href="#before-and-after">Before and after</a></li><li><a href="#the-night">The night</a></li><li><a href="#handoffs">Handoffs</a></li><li><a href="#how-the-verdict-is-decided">How the verdict is decided</a></li></ul></details>
+<p>The crew tried 10 of 81 batches in 2 h 53 min of work. 1 landed and fixed 1 SonarQube bug; 80 did not. Why: 71 times the night stopped before reaching it; 4 times SonarQube turned it down, because tests run too little of the pull request&#39;s new code (it wants 80%); twice Tirion failed with exit 1; twice the bug SonarQube reported is still there; once it used a shortcut the crew does not allow. The full test suite was not run. The cost was not measured.</p>
+<p>Landing Crew morning report for <code>shift9-web-bugs</code>, package <code>typeorm</code>. 1 of 81 batches landed. Base <a href="https://github.com/Dakshhhhh-ops/seerr/commit/ff663390"><code>ff663390</code></a>, head not recorded.
+Time worked: <strong>2 h 53 min</strong>
+Night budget: <strong>8283702</strong> of 12000000 tokens used; 0 batches did not start because of it.</p>
+<p>The crew was not restarted during this night.</p>
+<h2 id="do-this-first">Do this first</h2>
+<ol>
+<li>Review the landed batch in <a href="https://github.com/Dakshhhhh-ops/seerr/pull/10">pull request #10</a>. Open b07 first (no test run). Risk: it landed with no test run.</li>
+<li>Run b01, b02, b03, b04, b05, b06, b08, b09 and 72 more again, or do them by hand: <a href="#not-landed">Not landed</a>. Spent so far: 31 Tirion calls.</li>
+</ol>
+<h2 id="the-night-hour-by-hour-utc">The night, hour by hour (UTC)</h2>
+<div class="table" tabindex="0"><table><thead><tr><th>Hour</th><th>Landed</th><th>Taken out again</th><th>Refused</th><th>What else happened</th></tr></thead><tbody><tr><td>13:00</td><td></td><td>b01</td><td></td><td>night started at 13:34</td></tr>
+<tr><td>14:00</td><td></td><td>b02</td><td>b03, b04</td><td></td></tr>
+<tr><td>15:00</td><td>b07</td><td>b05</td><td>b06, b08, b09</td><td></td></tr>
+<tr><td>16:00</td><td></td><td>b10</td><td></td><td>the log stops at 16:27, with no finish event</td></tr></tbody></table></div>
+<h2 id="proven">Proven</h2>
+<ul>
+<li>1 batch landed with 0 TypeScript errors on record</li>
+<li>1 batch passed the SonarQube gate</li>
+</ul>
+<h2 id="not-proven">Not proven</h2>
+<ul>
+<li>71 of 81 batches did not finish</li>
+<li>9 batches refused</li>
+<li>1 batch landed without a test run: b07</li>
+<li>1 batch landed without a behaviour comparison: b07</li>
+<li>The full test suite was not run</li>
+</ul>
+<h2 id="your-decision">Your decision</h2>
+<ul>
+<li><input disabled="" type="checkbox"> b01, b02, b03, b04, b05, b06, b08, b09 and 1 more: try again, or migrate by hand?</li>
+<li><input disabled="" type="checkbox"> b11, b12, b13, b14, b15, b16, b17, b18 and 63 more: resume the night to finish?</li>
+<li><input disabled="" type="checkbox"> the full test suite was not run (<code>no result recorded</code>). Run it before merging.</li>
+</ul>
+<details><summary>2 more decisions</summary>
+
+<ul>
+<li><input disabled="" type="checkbox"> b07: landed without a test run (no related tests). Review these by hand.</li>
+<li><input disabled="" type="checkbox"> b07: landed without an old/new behaviour comparison. Is that enough for these files?</li>
+</ul>
+</details>
+
+<h2 id="landed">Landed</h2>
+<ul>
+<li><strong>b07</strong> <a href="https://github.com/Dakshhhhh-ops/seerr/commit/5674a0dd82c45c59f56e6ff8fc7771f76933c196"><code>5674a0dd</code></a>: 1 SonarQube bug in <code>src/components/Discover/DiscoverSliderEdit/index.tsx</code>. Tirion session <code>sess_e8f96a2633578918</code>.<br>TypeScript errors: 0, SonarQube bugs left: 0, tests: <strong>not tested</strong> (<code>no related tests</code>), SonarQube: passed, behaviour: not measured</li>
+</ul>
+<h2 id="not-landed">Not landed</h2>
+<ul>
+<li><strong>Refused</strong> b01, b02, b05, b10 (7 SonarQube bugs): SonarQube turned it down, because tests run too little of the pull request&#39;s new code (it wants 80%) (b01 79.1%, b02 73.6%, b05 79.7%, b10 77.9%).</li>
+<li><strong>Refused</strong> b03, b09 (9 SonarQube bugs): Tirion failed with exit 1, no error text recorded; the bug SonarQube reported is still there (b03 S9383 in <code>src/components/BlocklistedTagsSelector/index.tsx:71</code>, b09 S9383 in <code>src/components/IssueDetails/index.tsx:317</code>).</li>
+<li><strong>Refused</strong> b04 (5 SonarQube bugs): the bug SonarQube reported is still there (b04 S6959 in <code>src/components/CollectionDetails/index.tsx:268</code>).</li>
+<li><strong>Refused</strong> b06 (9 SonarQube bugs): it used a shortcut the crew does not allow (4 times); the bug SonarQube reported is still there (6 times) (b06 S9383 in <code>src/components/Discover/CreateSlider/index.tsx:396</code>, S9383 in <code>src/components/Discover/CreateSlider/index.tsx:420</code> and 4 more).</li>
+<li><strong>Refused</strong> b08 (2 SonarQube bugs): the bug SonarQube reported is still there (2 times) (b08 S9383 in <code>src/components/Discover/index.tsx:86</code>, S9383 in <code>src/components/Discover/index.tsx:105</code>).</li>
+<li><strong>Not started</strong> b11 to b81 (300 SonarQube bugs): the night stopped before reaching it.</li>
+</ul>
+<details><summary>Reasons as recorded, files and Tirion sessions</summary>
+
+<ul>
+<li>b01: <code>src/components/Blocklist/index.tsx</code>; Tirion session <code>sess_0b4cd7aae3c32dc9</code><br><code>SonarQube quality gate failed: new_coverage 79.1 (limit 80)</code></li>
+<li>b02: <code>src/components/BlocklistModal/index.tsx</code>; Tirion session <code>sess_3680c160e223ece7</code><br><code>SonarQube quality gate failed: new_coverage 73.6 (limit 80)</code></li>
+<li>b03: <code>src/components/BlocklistedTagsSelector/index.tsx</code>; Tirion session <code>sess_e3b8a929bf83e81e</code><br><code>still broken: src/components/BlocklistedTagsSelector/index.tsx:71 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the &#39;void&#39; operator. If it fails, nobody finds out. Handle the failure wh...</code></li>
+<li>b04: <code>src/components/CollectionDetails/index.tsx</code>; Tirion session <code>sess_97acac00c9abb976</code><br><code>still broken: src/components/CollectionDetails/index.tsx:268 typescript:S6959: Add an initial value to this &quot;reduce()&quot; call.</code></li>
+<li>b05: <code>src/components/Common/SettingsTabs/index.tsx</code>; Tirion session <code>sess_9156830baa6c3a8a</code><br><code>SonarQube quality gate failed: new_coverage 79.7 (limit 80)</code></li>
+<li>b06: <code>src/components/Discover/CreateSlider/index.tsx</code>; Tirion session <code>sess_db4441a1f2212c8a</code><br><code>diff guard: loadOptions={(inputValue: string, callback: (options: any) =&gt; void) =&gt; {</code><br><code>still broken: src/components/Discover/CreateSlider/index.tsx:396 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the &#39;void&#39; operator. If it fails, nobody finds out. Handle the failure whe...</code><br><code>still broken: src/components/Discover/CreateSlider/index.tsx:420 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the &#39;void&#39; operator. If it fails, nobody finds out. Handle the failure whe...</code><br><code>still broken: src/components/Discover/CreateSlider/index.tsx:444 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the &#39;void&#39; operator. If it fails, nobody finds out. Handle the failure whe...</code><br><code>still broken: src/components/Discover/CreateSlider/index.tsx:468 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the &#39;void&#39; operator. If it fails, nobody finds out. Handle the failure whe...</code><br><code>still broken: src/components/Discover/CreateSlider/index.tsx:485 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the &#39;void&#39; operator. If it fails, nobody finds out. Handle the failure whe...</code><br><code>still broken: src/components/Discover/CreateSlider/index.tsx:502 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the &#39;void&#39; operator. If it fails, nobody finds out. Handle the failure whe...</code></li>
+<li>b08: <code>src/components/Discover/index.tsx</code>; Tirion session <code>sess_0c2da7c0ef863af8</code><br><code>still broken: src/components/Discover/index.tsx:86 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the &#39;void&#39; operator. If it fails, nobody finds out. Handle the failure where the call is...</code><br><code>still broken: src/components/Discover/index.tsx:105 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the &#39;void&#39; operator. If it fails, nobody finds out. Handle the failure where the call i...</code></li>
+<li>b09: <code>src/components/IssueDetails/index.tsx</code>; Tirion session <code>sess_d50121c44405d243</code><br><code>still broken: src/components/IssueDetails/index.tsx:317 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the &#39;void&#39; operator. If it fails, nobody finds out. Handle the failure where the ca...</code></li>
+<li>b10: <code>src/components/IssueList/index.tsx</code>; Tirion session <code>sess_95f25601fd075a17</code><br><code>SonarQube quality gate failed: new_coverage 77.9 (limit 80)</code></li>
+<li>b11: <code>src/components/IssueModal/CreateIssueModal/index.tsx</code></li>
+<li>b12: <code>src/components/LanguageSelector/index.tsx</code></li>
+<li>b13: <code>src/components/Layout/UserDropdown/index.tsx</code></li>
+<li>b14: <code>src/components/Layout/UserWarnings/index.tsx</code></li>
+<li>b15: <code>src/components/Login/index.tsx</code></li>
+<li>b16: <code>src/components/MediaSlider/index.tsx</code></li>
+<li>b17: <code>src/components/MovieDetails/index.tsx</code></li>
+<li>b18: <code>src/components/PersonDetails/index.tsx</code></li>
+<li>b19: <code>src/components/RequestBlock/index.tsx</code></li>
+<li>b20: <code>src/components/RequestButton/index.tsx</code></li>
+<li>b21: <code>src/components/RequestCard/index.tsx</code></li>
+<li>b22: <code>src/components/RequestList/RequestItem/index.tsx</code></li>
+<li>b23: <code>src/components/RequestList/index.tsx</code></li>
+<li>b24: <code>src/components/RequestModal/AdvancedRequester/index.tsx</code></li>
+<li>b25: <code>src/components/RequestModal/CollectionRequestModal.tsx</code></li>
+<li>b26: <code>src/components/RequestModal/MovieRequestModal.tsx</code></li>
+<li>b27: <code>src/components/RequestModal/TvRequestModal.tsx</code></li>
+<li>b28: <code>src/components/ResetPassword/index.tsx</code></li>
+<li>b29: <code>src/components/Selector/index.tsx</code></li>
+<li>b30: <code>src/components/Settings/Notifications/NotificationsDiscord.tsx</code></li>
+<li>b31: <code>src/components/Settings/Notifications/NotificationsEmail.tsx</code></li>
+<li>b32: <code>src/components/Settings/Notifications/NotificationsGotify/index.tsx</code></li>
+<li>b33: <code>src/components/Settings/Notifications/NotificationsNtfy/index.tsx</code></li>
+<li>b34: <code>src/components/Settings/Notifications/NotificationsPushbullet/index.tsx</code></li>
+<li>b35: <code>src/components/Settings/Notifications/NotificationsPushover/index.tsx</code></li>
+<li>b36: <code>src/components/Settings/Notifications/NotificationsSlack/index.tsx</code></li>
+<li>b37: <code>src/components/Settings/Notifications/NotificationsTelegram.tsx</code></li>
+<li>b38: <code>src/components/Settings/Notifications/NotificationsWebPush/index.tsx</code></li>
+<li>b39: <code>src/components/Settings/Notifications/NotificationsWebhook/index.tsx</code></li>
+<li>b40: <code>src/components/Settings/OverrideRule/OverrideRuleModal.tsx</code></li>
+<li>b41: <code>src/components/Settings/OverrideRule/OverrideRuleTiles.tsx</code></li>
+<li>b42: <code>src/components/Settings/RadarrModal/index.tsx</code></li>
+<li>b43: <code>src/components/Settings/SettingsJellyfin.tsx</code></li>
+<li>b44: <code>src/components/Settings/SettingsJobsCache/index.tsx</code></li>
+<li>b45: <code>src/components/Settings/SettingsLogs/index.tsx</code></li>
+<li>b46: <code>src/components/Settings/SettingsMain/index.tsx</code></li>
+<li>b47: <code>src/components/Settings/SettingsNetwork/index.tsx</code></li>
+<li>b48: <code>src/components/Settings/SettingsPlex.tsx</code></li>
+<li>b49: <code>src/components/Settings/SettingsServices.tsx</code></li>
+<li>b50: <code>src/components/Settings/SettingsUsers/index.tsx</code></li>
+<li>b51: <code>src/components/Settings/SonarrModal/index.tsx</code></li>
+<li>b52: <code>src/components/Setup/JellyfinSetup.tsx</code></li>
+<li>b53: <code>src/components/Setup/LoginWithPlex.tsx</code></li>
+<li>b54: <code>src/components/Setup/SetupLogin.tsx</code></li>
+<li>b55: <code>src/components/Setup/index.tsx</code></li>
+<li>b56: <code>src/components/TitleCard/ErrorCard.tsx</code></li>
+<li>b57: <code>src/components/TitleCard/index.tsx</code></li>
+<li>b58: <code>src/components/TvDetails/index.tsx</code></li>
+<li>b59: <code>src/components/UserList/BulkEditModal.tsx</code></li>
+<li>b60: <code>src/components/UserList/JellyfinImportModal.tsx</code></li>
+<li>b61: <code>src/components/UserList/PlexImportModal.tsx</code></li>
+<li>b62: <code>src/components/UserList/index.tsx</code></li>
+<li>b63: <code>src/components/UserProfile/ProfileHeader/index.tsx</code></li>
+<li>b64: <code>src/components/UserProfile/UserSettings/UserGeneralSettings/index.tsx</code></li>
+<li>b65: <code>src/components/UserProfile/UserSettings/UserLinkedAccountsSettings/index.tsx</code></li>
+<li>b66: <code>src/components/UserProfile/UserSettings/UserNotificationSettings/UserNotificationsDiscord.tsx</code></li>
+<li>b67: <code>src/components/UserProfile/UserSettings/UserNotificationSettings/UserNotificationsEmail.tsx</code></li>
+<li>b68: <code>src/components/UserProfile/UserSettings/UserNotificationSettings/UserNotificationsPushbullet.tsx</code></li>
+<li>b69: <code>src/components/UserProfile/UserSettings/UserNotificationSettings/UserNotificationsPushover.tsx</code></li>
+<li>b70: <code>src/components/UserProfile/UserSettings/UserNotificationSettings/UserNotificationsTelegram.tsx</code></li>
+<li>b71: <code>src/components/UserProfile/UserSettings/UserNotificationSettings/UserNotificationsWebPush/index.tsx</code></li>
+<li>b72: <code>src/components/UserProfile/UserSettings/UserPasswordChange/index.tsx</code></li>
+<li>b73: <code>src/components/UserProfile/UserSettings/UserPermissions/index.tsx</code></li>
+<li>b74: <code>src/context/UserContext.tsx</code></li>
+<li>b75: <code>src/hooks/useDiscover.ts</code></li>
+<li>b76: <code>src/hooks/useQuickConnect.ts</code></li>
+<li>b77: <code>src/hooks/useRouteGuard.ts</code></li>
+<li>b78: <code>src/hooks/useSearchInput.ts</code></li>
+<li>b79: <code>src/hooks/useUpdateQueryParams.ts</code></li>
+<li>b80: <code>src/hooks/useVerticalScroll.ts</code></li>
+<li>b81: <code>src/pages/_app.tsx</code></li>
+</ul>
+</details>
+
+<h2 id="behaviour-differences">Behaviour differences</h2>
+<p>Not measured.</p>
+<h2 id="quality-gate-sonarqube">Quality gate (SonarQube)</h2>
+<ul>
+<li>b01: <strong>failed</strong>, issues: 0, rounds: 2, <code>quality gate failed: new_coverage 79.1 (limit 80)</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=10">dashboard</a>; repair 1: did not use SonarQube&#39;s MCP server (<code>none in the session export</code>)</li>
+<li>b02: <strong>failed</strong>, issues: 0, rounds: 2, <code>quality gate failed: new_coverage 73.6 (limit 80)</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=10">dashboard</a>; repair 1: did not use SonarQube&#39;s MCP server (<code>none in the session export</code>); repair 2: did not use SonarQube&#39;s MCP server (<code>none in the session export</code>)</li>
+<li>b05: <strong>failed</strong>, issues: 0, rounds: 2, <code>quality gate failed: new_coverage 79.7 (limit 80)</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=10">dashboard</a>; repair 1: did not use SonarQube&#39;s MCP server (<code>none in the session export</code>)</li>
+<li>b07: passed, issues: 0, rounds: 0, <code>quality gate passed</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=10">dashboard</a></li>
+<li>b10: <strong>failed</strong>, issues: 0, rounds: 3, <code>quality gate failed: new_coverage 77.9 (limit 80)</code>, <a href="https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&amp;pullRequest=10">dashboard</a>; repair 1: did not use SonarQube&#39;s MCP server (<code>none in the session export</code>); repair 2: did not use SonarQube&#39;s MCP server (<code>none in the session export</code>); repair 3: did not use SonarQube&#39;s MCP server (<code>none in the session export</code>)</li>
+</ul>
+<h2 id="before-and-after">Before and after</h2>
+<div class="table" tabindex="0"><table><thead><tr><th></th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Planned SonarQube bugs</td><td>333</td><td>332</td></tr>
+<tr><td>TypeScript errors</td><td>not measured</td><td>0 (at b07, the last commit)</td></tr>
+<tr><td>Full test suite</td><td>not measured</td><td>not run (<code>no result recorded</code>)</td></tr>
+<tr><td>SonarQube open issues</td><td>main: 430</td><td>main: not measured</td></tr>
+<tr><td>SonarQube bugs</td><td>main: 392</td><td>main: not measured</td></tr>
+<tr><td>SonarQube vulnerabilities</td><td>main: 2</td><td>main: not measured</td></tr>
+<tr><td>SonarQube code smells</td><td>main: 36</td><td>main: not measured</td></tr>
+<tr><td>Coverage % (SonarQube)</td><td>main: 0.0</td><td>main: not measured</td></tr>
+<tr><td>Duplicated lines % (SonarQube)</td><td>main: 11.6</td><td>main: not measured</td></tr></tbody></table></div>
+<h2 id="the-night">The night</h2>
+<ul>
+<li>Start: 2026-12-23 13:34 UTC. Last event: 2026-12-23 16:27 UTC (the log stops there, with no finish event).</li>
+<li>Unattended work: <strong>2 h 53 min</strong> active. Not counted: no gaps found.</li>
+<li>Resumes: 0. Failed Tirion calls retried: 0.</li>
+<li>Batches tried: 10. Extra attempts: 22. Model switches: 1.</li>
+<li>Lessons from earlier nights: 0 used, 9 new.</li>
+<li>Tirion tokens: 8,110,620, all attempts.</li>
+<li>b01: <code>gemini-3.5-flash-lite</code> (<code>incomplete</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>), then <code>gemini-3.5-flash-lite</code> (<code>incomplete</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>)</li>
+<li>b02: <code>gemini-3.5-flash-lite</code> (<code>ok</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>)</li>
+<li>b03: <code>gemini-3.5-flash-lite</code> (<code>incomplete</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>), then <code>gemini-3.5-flash-lite</code> (<code>incomplete</code>)</li>
+<li>b04: <code>gemini-3.5-flash-lite</code> (<code>ok</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>)</li>
+</ul>
+<details><summary>5 more model histories</summary>
+
+<ul>
+<li>b05: <code>gemini-3.5-flash-lite</code> (<code>incomplete</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>), then <code>gemini-3.5-flash-lite</code> (<code>quota</code>), then <code>gemini-3.1-flash-lite</code> (<code>ok</code>)</li>
+<li>b06: <code>gemini-3.1-flash-lite</code> (<code>incomplete</code>), then <code>gemini-3.1-flash-lite</code> (<code>ok</code>), then <code>gemini-3.1-flash-lite</code> (<code>ok</code>)</li>
+<li>b08: <code>gemini-3.1-flash-lite</code> (<code>ok</code>), then <code>gemini-3.1-flash-lite</code> (<code>ok</code>), then <code>gemini-3.1-flash-lite</code> (<code>ok</code>)</li>
+<li>b09: <code>gemini-3.1-flash-lite</code> (<code>incomplete</code>), then <code>gemini-3.1-flash-lite</code> (<code>incomplete</code>), then <code>gemini-3.1-flash-lite</code> (<code>incomplete</code>)</li>
+<li>b10: <code>gemini-3.1-flash-lite</code> (<code>incomplete</code>), then <code>gemini-3.1-flash-lite</code> (<code>ok</code>), then <code>gemini-3.1-flash-lite</code> (<code>ok</code>), then <code>gemini-3.1-flash-lite</code> (<code>ok</code>)</li>
+</ul>
+</details>
+
+<h2 id="handoffs">Handoffs</h2>
+<p>171 handoffs in the Omega mailbox, 81 open. Migrator is Tirion; the other roles are code.</p>
+<ul>
+<li>12-23 13:34 scout -&gt; migrator b01: <code>2 SonarQube bugs in 1 file</code></li>
+<li>12-23 13:34 scout -&gt; migrator b02: <code>1 SonarQube bug in 1 file</code></li>
+<li>12-23 13:34 scout -&gt; migrator b03: <code>2 SonarQube bugs in 1 file</code></li>
+<li>12-23 13:34 scout -&gt; migrator b04: <code>5 SonarQube bugs in 1 file</code></li>
+<li>12-23 13:34 scout -&gt; migrator b05: <code>2 SonarQube bugs in 1 file</code></li>
+<li>12-23 13:34 scout -&gt; migrator b06: <code>9 SonarQube bugs in 1 file</code></li>
+<li>12-23 13:34 scout -&gt; migrator b07: <code>1 SonarQube bug in 1 file</code></li>
+<li>12-23 13:34 scout -&gt; migrator b08: <code>2 SonarQube bugs in 1 file</code></li>
+<li>12-23 13:34 scout -&gt; migrator b09: <code>7 SonarQube bugs in 1 file</code></li>
+<li>12-23 13:34 scout -&gt; migrator b10: <code>2 SonarQube bugs in 1 file</code></li>
+<li>12-23 13:34 scout -&gt; migrator b11: <code>1 SonarQube bug in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b12: <code>2 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b13: <code>1 SonarQube bug in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b14: <code>1 SonarQube bug in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b15: <code>3 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b16: <code>1 SonarQube bug in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b17: <code>5 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b18: <code>1 SonarQube bug in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b19: <code>2 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b20: <code>10 SonarQube bugs in 1 file</code> (open)</li>
+</ul>
+<details><summary>151 more handoffs</summary>
+
+<ul>
+<li>12-23 13:34 scout -&gt; migrator b21: <code>9 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b22: <code>6 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b23: <code>3 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b24: <code>1 SonarQube bug in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b25: <code>2 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b26: <code>6 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b27: <code>6 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b28: <code>1 SonarQube bug in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b29: <code>5 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b30: <code>5 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b31: <code>3 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b32: <code>5 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b33: <code>7 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b34: <code>5 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b35: <code>5 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b36: <code>5 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b37: <code>5 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b38: <code>3 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b39: <code>10 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b40: <code>16 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b41: <code>2 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b42: <code>10 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b43: <code>8 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b44: <code>5 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b45: <code>2 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b46: <code>12 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b47: <code>10 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b48: <code>11 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b49: <code>8 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b50: <code>4 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b51: <code>11 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b52: <code>2 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b53: <code>2 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b54: <code>2 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b55: <code>3 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b56: <code>4 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b57: <code>2 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b58: <code>7 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b59: <code>1 SonarQube bug in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b60: <code>2 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b61: <code>2 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b62: <code>6 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b63: <code>1 SonarQube bug in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b64: <code>4 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b65: <code>3 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b66: <code>5 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b67: <code>3 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b68: <code>3 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b69: <code>3 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b70: <code>3 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b71: <code>9 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b72: <code>1 SonarQube bug in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b73: <code>2 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b74: <code>1 SonarQube bug in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b75: <code>1 SonarQube bug in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b76: <code>1 SonarQube bug in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b77: <code>1 SonarQube bug in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b78: <code>1 SonarQube bug in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b79: <code>3 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b80: <code>1 SonarQube bug in 1 file</code> (open)</li>
+<li>12-23 13:34 scout -&gt; migrator b81: <code>3 SonarQube bugs in 1 file</code> (open)</li>
+<li>12-23 13:36 migrator -&gt; verifier b01: <code>1 file changed</code></li>
+<li>12-23 13:37 verifier -&gt; migrator b01: <code>1 check failed: tsc: 2 errors: src/components/Blocklist/index.tsx(102,9): error TS2304: Cannot find name &#39;logger&#39;. | src/components/Blocklist/index.tsx(138,21):...</code></li>
+<li>12-23 13:38 migrator -&gt; verifier b01: <code>repair 1 done</code></li>
+<li>12-23 13:39 verifier -&gt; lander b01: <code>checks passed, no related tests</code></li>
+<li>12-23 13:40 lander -&gt; gate b01: <code>commit b77a3d8d</code></li>
+<li>12-23 13:43 gate -&gt; migrator b01: <code>0 SonarQube issues, failed condition new_coverage 79.1 (limit 80)</code></li>
+<li>12-23 13:46 migrator -&gt; verifier b01: <code>repair 1 done</code></li>
+<li>12-23 13:46 verifier -&gt; migrator b01: <code>1 check failed: Tirion changed nothing</code></li>
+<li>12-23 13:47 migrator -&gt; verifier b01: <code>repair 2 done</code></li>
+<li>12-23 13:48 verifier -&gt; lander b01: <code>checks passed, no related tests</code></li>
+<li>12-23 13:49 lander -&gt; gate b01: <code>repair commit f5e2210d</code></li>
+<li>12-23 13:54 gate -&gt; herald b01: <code>taken out again: quality gate failed: new_coverage 79.1 (limit 80)</code> (open)</li>
+<li>12-23 13:58 migrator -&gt; verifier b02: <code>1 file changed</code></li>
+<li>12-23 13:59 verifier -&gt; migrator b02: <code>1 check failed: the compiler was told to accept a type it had rejected: src/components/BlocklistModal/index.tsx: setError(err as unknown as null);</code></li>
+<li>12-23 14:00 migrator -&gt; verifier b02: <code>repair 1 done</code></li>
+<li>12-23 14:01 verifier -&gt; lander b02: <code>checks passed, no related tests</code></li>
+<li>12-23 14:01 lander -&gt; gate b02: <code>commit 953bc673</code></li>
+<li>12-23 14:05 gate -&gt; migrator b02: <code>1 SonarQube issue, typescript:S9383 src/components/BlocklistModal/index.tsx:79, failed condition new_reliability_rating 3 (limit 1), failed condition new_covera...</code></li>
+<li>12-23 14:06 migrator -&gt; verifier b02: <code>repair 1 done</code></li>
+<li>12-23 14:07 verifier -&gt; lander b02: <code>checks passed, no related tests</code></li>
+<li>12-23 14:07 lander -&gt; gate b02: <code>repair commit 4644896b</code></li>
+<li>12-23 14:11 gate -&gt; migrator b02: <code>0 SonarQube issues, failed condition new_coverage 73.6 (limit 80)</code></li>
+<li>12-23 14:12 migrator -&gt; verifier b02: <code>repair 2 done</code></li>
+<li>12-23 14:13 verifier -&gt; lander b02: <code>checks passed, no related tests</code></li>
+<li>12-23 14:13 lander -&gt; gate b02: <code>repair commit 22247342</code></li>
+<li>12-23 14:20 gate -&gt; herald b02: <code>taken out again: quality gate failed: new_coverage 73.6 (limit 80)</code> (open)</li>
+<li>12-23 14:22 migrator -&gt; verifier b03: <code>1 file changed</code></li>
+<li>12-23 14:23 verifier -&gt; migrator b03: <code>4 checks failed: diff guard: // eslint-disable-next-line no-console; diff guard: // eslint-disable-next-line no-console; still broken: src/components/Blockliste...</code></li>
+<li>12-23 14:24 migrator -&gt; verifier b03: <code>repair 1 done</code></li>
+<li>12-23 14:25 verifier -&gt; migrator b03: <code>1 check failed: still broken: src/components/BlocklistedTagsSelector/index.tsx:71 typescript:S9383: Promises must be awaited, end with a call to .catch, end wit...</code></li>
+<li>12-23 14:29 migrator -&gt; verifier b03: <code>repair 2 done</code></li>
+<li>12-23 14:30 verifier -&gt; lander b03: <code>refused after 2 repairs, 1 check failed: still broken: src/components/BlocklistedTagsSelector/index.tsx:71 typescript:S9383: Promises must be awaited, end with ...</code></li>
+<li>12-23 14:30 lander -&gt; herald b03: <code>refused, nothing committed: still broken: src/components/BlocklistedTagsSelector/index.tsx:71 typescript:S9383: Promises must be awaited, end with a call to .ca...</code> (open)</li>
+<li>12-23 14:37 migrator -&gt; verifier b04: <code>0 files changed</code></li>
+<li>12-23 14:38 verifier -&gt; migrator b04: <code>4 checks failed: still broken: src/components/CollectionDetails/index.tsx:103 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a ...</code></li>
+<li>12-23 14:42 migrator -&gt; verifier b04: <code>repair 1 done</code></li>
+<li>12-23 14:43 verifier -&gt; migrator b04: <code>1 check failed: still broken: src/components/CollectionDetails/index.tsx:268 typescript:S6959: Add an initial value to this &quot;reduce()&quot; call.</code></li>
+<li>12-23 14:45 migrator -&gt; verifier b04: <code>repair 2 done</code></li>
+<li>12-23 14:46 verifier -&gt; lander b04: <code>refused after 2 repairs, 1 check failed: still broken: src/components/CollectionDetails/index.tsx:268 typescript:S6959: Add an initial value to this &quot;reduce()&quot; ...</code></li>
+<li>12-23 14:46 lander -&gt; herald b04: <code>refused, nothing committed: still broken: src/components/CollectionDetails/index.tsx:268 typescript:S6959: Add an initial value to this &quot;reduce()&quot; call.</code> (open)</li>
+<li>12-23 14:50 migrator -&gt; verifier b05: <code>0 files changed</code></li>
+<li>12-23 14:51 verifier -&gt; lander b05: <code>checks passed, no related tests</code></li>
+<li>12-23 14:51 lander -&gt; gate b05: <code>commit ce2b27e1</code></li>
+<li>12-23 14:56 gate -&gt; migrator b05: <code>0 SonarQube issues, failed condition new_coverage 79.7 (limit 80)</code></li>
+<li>12-23 14:57 migrator -&gt; verifier b05: <code>repair 1 done</code></li>
+<li>12-23 14:58 verifier -&gt; migrator b05: <code>2 checks failed: diff guard: // eslint-disable-next-line no-console; diff guard: // eslint-disable-next-line no-console</code></li>
+<li>12-23 14:59 migrator -&gt; verifier b05: <code>repair 2 done</code></li>
+<li>12-23 15:00 verifier -&gt; gate b05: <code>repair rejected, 1 check failed: Tirion changed nothing</code></li>
+<li>12-23 15:01 gate -&gt; herald b05: <code>taken out again: quality gate failed: new_coverage 79.7 (limit 80)</code> (open)</li>
+<li>12-23 15:09 migrator -&gt; verifier b06: <code>0 files changed</code></li>
+<li>12-23 15:10 verifier -&gt; migrator b06: <code>6 checks failed: still broken: src/components/Discover/CreateSlider/index.tsx:389 typescript:S9383: Promises must be awaited, end with a call to .catch, end wit...</code></li>
+<li>12-23 15:15 migrator -&gt; verifier b06: <code>repair 1 done</code></li>
+<li>12-23 15:16 verifier -&gt; migrator b06: <code>6 checks failed: still broken: src/components/Discover/CreateSlider/index.tsx:396 typescript:S9383: Promises must be awaited, end with a call to .catch, end wit...</code></li>
+<li>12-23 15:17 migrator -&gt; verifier b06: <code>repair 2 done</code></li>
+<li>12-23 15:18 verifier -&gt; lander b06: <code>refused after 2 repairs, 10 checks failed: diff guard: loadOptions={(inputValue: string, callback: (options: any) =&gt; void) =&gt; {; diff guard: loadOptions={(input...</code></li>
+<li>12-23 15:18 lander -&gt; herald b06: <code>refused, nothing committed: diff guard: loadOptions={(inputValue: string, callback: (options: any) =&gt; void) =&gt; {; diff guard: loadOptions={(inputValue: string, ...</code> (open)</li>
+<li>12-23 15:21 migrator -&gt; verifier b07: <code>1 file changed</code></li>
+<li>12-23 15:23 verifier -&gt; lander b07: <code>checks passed, no related tests</code></li>
+<li>12-23 15:23 lander -&gt; gate b07: <code>commit 5674a0dd</code></li>
+<li>12-23 15:28 gate -&gt; herald b07: <code>SonarQube gate passed, 0 issues</code> (open)</li>
+<li>12-23 15:28 migrator -&gt; verifier b08: <code>1 file changed</code></li>
+<li>12-23 15:29 verifier -&gt; migrator b08: <code>2 checks failed: still broken: src/components/Discover/index.tsx:86 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .t...</code></li>
+<li>12-23 15:30 migrator -&gt; verifier b08: <code>repair 1 done</code></li>
+<li>12-23 15:31 verifier -&gt; migrator b08: <code>2 checks failed: still broken: src/components/Discover/index.tsx:86 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .t...</code></li>
+<li>12-23 15:31 migrator -&gt; verifier b08: <code>repair 2 done</code></li>
+<li>12-23 15:32 verifier -&gt; lander b08: <code>refused after 2 repairs, 2 checks failed: still broken: src/components/Discover/index.tsx:86 typescript:S9383: Promises must be awaited, end with a call to .cat...</code></li>
+<li>12-23 15:32 lander -&gt; herald b08: <code>refused, nothing committed: still broken: src/components/Discover/index.tsx:86 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a...</code> (open)</li>
+<li>12-23 15:36 migrator -&gt; verifier b09: <code>1 file changed</code></li>
+<li>12-23 15:37 verifier -&gt; migrator b09: <code>10 checks failed: diff guard: // eslint-disable-next-line no-console; diff guard: // eslint-disable-next-line no-console; diff guard: // eslint-disable-next-lin...</code></li>
+<li>12-23 15:40 migrator -&gt; verifier b09: <code>repair 1 done</code></li>
+<li>12-23 15:41 verifier -&gt; migrator b09: <code>1 check failed: still broken: src/components/IssueDetails/index.tsx:317 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call t...</code></li>
+<li>12-23 15:44 migrator -&gt; verifier b09: <code>repair 2 done</code></li>
+<li>12-23 15:45 verifier -&gt; lander b09: <code>refused after 2 repairs, 1 check failed: still broken: src/components/IssueDetails/index.tsx:317 typescript:S9383: Promises must be awaited, end with a call to ...</code></li>
+<li>12-23 15:45 lander -&gt; herald b09: <code>refused, nothing committed: still broken: src/components/IssueDetails/index.tsx:317 typescript:S9383: Promises must be awaited, end with a call to .catch, end w...</code> (open)</li>
+<li>12-23 15:49 migrator -&gt; verifier b10: <code>0 files changed</code></li>
+<li>12-23 15:50 verifier -&gt; lander b10: <code>checks passed, no related tests</code></li>
+<li>12-23 15:50 lander -&gt; gate b10: <code>commit 1102f4ed</code></li>
+<li>12-23 15:55 gate -&gt; migrator b10: <code>0 SonarQube issues, failed condition new_coverage 79.1 (limit 80)</code></li>
+<li>12-23 15:56 migrator -&gt; verifier b10: <code>repair 1 done</code></li>
+<li>12-23 15:58 verifier -&gt; lander b10: <code>checks passed, no related tests</code></li>
+<li>12-23 15:59 lander -&gt; gate b10: <code>repair commit 16fa7c95</code></li>
+<li>12-23 16:03 gate -&gt; migrator b10: <code>0 SonarQube issues, failed condition new_coverage 77.9 (limit 80)</code></li>
+<li>12-23 16:08 migrator -&gt; verifier b10: <code>repair 2 done</code></li>
+<li>12-23 16:09 verifier -&gt; lander b10: <code>checks passed, no related tests</code></li>
+<li>12-23 16:10 lander -&gt; gate b10: <code>repair commit 4d6bcac1</code></li>
+<li>12-23 16:15 gate -&gt; migrator b10: <code>0 SonarQube issues, failed condition new_coverage 79.1 (limit 80)</code></li>
+<li>12-23 16:16 migrator -&gt; verifier b10: <code>repair 3 done</code></li>
+<li>12-23 16:17 verifier -&gt; lander b10: <code>checks passed, no related tests</code></li>
+<li>12-23 16:18 lander -&gt; gate b10: <code>repair commit 2e1942e8</code></li>
+<li>12-23 16:27 gate -&gt; herald b10: <code>taken out again: quality gate failed: new_coverage 77.9 (limit 80)</code> (open)</li>
+</ul>
+</details>
+
+<h2 id="how-the-verdict-is-decided">How the verdict is decided</h2>
+<p>Fixed rules in code; no model has a say.</p>
+<ul>
+<li><strong>NOTHING LANDED</strong>: no batch was committed.</li>
+<li><strong>READY FOR REVIEW</strong>: every planned batch was committed with a passing verification and a SonarQube gate that ran and passed, the full test suite did not fail, and every recorded behaviour difference is fixed.</li>
+<li><strong>NOT READY</strong>: anything else, including a skipped gate or an unfinished, deferred or refused batch. Missing tests or behaviour checks do not block; they are listed for your decision.</li>
+<li>Time between a stop and a resume, and any silence over 35 minutes, is a gap and not counted as work. Neither is waiting for the internet or a model quota.</li>
+</ul>
+
+</article>
+<p class="after"><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/morning-reports/run-3-web-bugs.md">This page on GitHub</a></p>
+</main>
+</div>
+<script>if (matchMedia('(max-width: 900px)').matches) document.querySelector('nav details').open = false;</script>
+</body>
+</html>
