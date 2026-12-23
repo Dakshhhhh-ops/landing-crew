@@ -110,7 +110,7 @@ function timeline(d) {
 <ul class="legend"><li class="k-Tirion">Tirion edits</li><li class="k-Verifier">Verifier checks</li><li class="k-Lander">Lander commits</li><li class="k-Gate">SonarQube scans</li><li class="m-commit">commit</li><li class="m-pass">passed</li><li class="m-no">said no or failed</li><li class="m-stop">crew stopped</li></ul>
 <div id="r-lanes" class="lanes"></div>
 <h3>Events</h3>
-<ol id="r-list" class="events" tabindex="0" aria-label="Events of this night"></ol>
+<ol id="r-list" class="events" aria-label="Events of this night"></ol>
 <p id="r-left" class="quiet"></p>
 </div>
 <noscript><p>The replay needs JavaScript. The logs are here:</p></noscript>
@@ -170,7 +170,7 @@ ${table(`${d.claims.length} claims`, ['Claim', 'Result', 'Scope and limits', 'Re
     html`<strong>${c.what}</strong>`, c.result, c.scope, c.revision, c.how, links(c.sources)] })))}
 <h3>Check it yourself</h3>
 <p>No keys needed.</p>
-<pre tabindex="0"><code>${REPLAY_COMMANDS}</code></pre></section>`;
+<pre><code>${REPLAY_COMMANDS}</code></pre></section>`;
 
 export function renderPage(d, { css }) {
   const decisions = decisionList(d);
