@@ -56,6 +56,64 @@ test('a new test without any assertion in its file is refused', () => {
   assert.deepEqual(refused(diff(t, '+  discount(200);', '+  const ok = /a/.test(s);')), [], 'no new test');
 });
 
+// one hunk per list of rows, as `git diff -U0` writes them
+const hunks = (file, ...lists) => `diff --git a/${file} b/${file}\n--- a/${file}\n+++ b/${file}\n${lists.map((rows) => `@@ -1 +1 @@\n${rows.join('\n')}`).join('\n')}\n`;
+const unchecked = (d, textOf) => guardReasons(d, [], textOf).filter((r) => r.startsWith('a new test checks nothing'));
+const nothing = (file, title) => `a new test checks nothing: ${file}: test '${title}' has no assert or expect of its own, and calls no helper of this file that has one`;
+
+test('shift 8, b05: a new test without an assertion is refused, though other hunks of its file assert', () => {
+  const f = 'server/i18n/extractMessages.test.ts';
+  const d = hunks(f,
+    ['-      assert.ok(output.includes(\'"a.ns.bKey"\'));', '+      assert.ok(output.includes(\'"parent.bKey"\'));'],
+    ['+', "+  it('covers saveMessages execution', async () => {", '+    const originalWriteFile = fs.writeFile;', '+    // mock writeFile to succeed or fail so that saveMessages runs completely',
+      '+    (fs.writeFile as unknown) = async () => {};', '+    try {', '+      await saveMessages();', '+    } finally {', '+      fs.writeFile = originalWriteFile;', '+    }', '+  });']);
+  assert.deepEqual(unchecked(d), [nothing(f, 'covers saveMessages execution')]);
+});
+
+test('of a good and an empty new test in one file, only the empty one is refused', () => {
+  const t = 'src/a.test.ts';
+  const d = diff(t, "+test('discount', () => {", '+  assert.equal(discount(200), 180);', '+});', '+', "+test('no discount', () => {", '+  discount(20);', '+});');
+  assert.deepEqual(unchecked(d), [nothing(t, 'no discount')]);
+});
+
+test('a new test may assert through a helper of its file, or inside a callback', () => {
+  const t = 'src/a.test.ts';
+  const file = "import assert from 'node:assert/strict';\n\nfunction expectTotal(n) {\n  assert.equal(total(), n);\n}\nconst noop = () => {\n  total();\n};\n";
+  const viaHelper = diff(t, "+test('total', () => {", '+  expectTotal(3);', '+});');
+  assert.deepEqual(unchecked(viaHelper, () => file), []);
+  assert.deepEqual(unchecked(diff(t, "+test('total', () => {", '+  noop();', '+});'), () => file), [nothing(t, 'total')], 'a helper that checks nothing');
+  assert.deepEqual(unchecked(diff(t, "+test('total', () => {", '+  const check = (n) => {', '+    assert.equal(total(), n);', '+  };', '+  check(3);', '+});')), []);
+  const callback = diff(t, "+it('serves', async () => {", '+  await withServer(async (url) => {', '+    assert.equal(await get(url), 200);', '+  });', '+});');
+  assert.deepEqual(unchecked(callback), []);
+});
+
+test('a new test over several lines is read to its end', () => {
+  const t = 'src/a.test.ts';
+  const rows = (body) => diff(t, '+  it(', "+    'gives a discount on large orders',", '+    async () => {', `+      ${body}`, '+    },', '+  );');
+  assert.deepEqual(unchecked(rows('discount(200);')), [nothing(t, 'gives a discount on large orders')]);
+  assert.deepEqual(unchecked(rows('expect(discount(200)).toBe(180);')), []);
+});
+
+test('a test that was only moved or renamed is let through', () => {
+  const t = 'src/a.test.ts';
+  const empty = ["test('discount', () => {", '  discount(200);', '});'];
+  assert.deepEqual(unchecked(hunks(t, empty.map((l) => `-${l}`), empty.map((l) => `+  ${l}`))), [], 'moved');
+  assert.deepEqual(unchecked(diff(t, "-test('discount', () => {", "+test('a discount', () => {")), [], 'renamed');
+  assert.deepEqual(unchecked(hunks(t, empty.map((l) => `-${l}`), empty.map((l) => `+${l.replace("'discount'", "'a discount'")}`))), [], 'moved and renamed');
+});
+
+test('an assertion that is always true checks nothing', () => {
+  const t = 'src/a.test.ts';
+  const body = (line) => diff(t, "+test('discount', () => {", '+  discount(200);', `+  ${line}`, '+});');
+  for (const line of ['assert(true);', 'assert.ok(true);', 'assert.ok(1);', "assert.ok('yes');", 'assert.equal(1, 1);', "assert.strictEqual('a', 'a');", 'assert.deepEqual(x, x);',
+    'assert.equal(x, x, "same");', 'expect(true).toBe(true);', 'expect(x).toEqual(x);', 'expect(1).toBeTruthy();', 't.assert.ok(true);', '// assert.equal(discount(200), 180);']) {
+    assert.deepEqual(unchecked(body(line)), [nothing(t, 'discount')], line);
+  }
+  for (const line of ['assert.ok(x);', 'assert.equal(x, y);', 'assert.equal(x, 1);', 'expect(x).toBe(true);', 'assert.ok(0 === x);', "if (x !== 1) throw new Error('x');"]) {
+    assert.deepEqual(unchecked(body(line)), [], line);
+  }
+});
+
 test('a lower package version is found, other ranges are left alone', () => {
   const pkg = (dependencies) => JSON.stringify({ dependencies });
   assert.deepEqual(downgrades(pkg({ typeorm: '1.1.4', b: '^2.0.0' }), pkg({ typeorm: '0.3.31', b: '^2.1.0' })), ['package downgrade: typeorm 1.1.4 -> 0.3.31']);
