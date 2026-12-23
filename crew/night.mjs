@@ -82,6 +82,7 @@ import { impactFor, renderReport } from './report.mjs';
 import { discordMessage, sendToDiscord } from './discord.mjs';
 import { toSonar } from './sonar-external.mjs';
 import { nightTrace } from './trace.mjs';
+import { earlierNights, projectName, remember, safely } from './memory.mjs';
 import { MAX_COVERAGE_REPAIRS, MAX_REPAIRS, SONAR_MCP, coverageOf, mayRepairAgain, sonarGate, sonarMeasures, sonarRule, tirionFixPrompt } from './sonar-gate.mjs';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
@@ -111,6 +112,7 @@ export function parseArgs(argv) {
   const runDir = resolve(a.runs ?? join(HERE, '..', 'runs'), a.night);
   return {
     repo: resolve(a.repo),
+    project: projectName(resolve(a.repo)), // names the lesson store (crew/memory.mjs)
     night: a.night,
     repoUrl: a['repo-url'], // for commit links in the report
     tsconfig: a.tsconfig,
@@ -369,7 +371,7 @@ async function fetchRules(cfg, batch) {
   writeJsonAtomic(rulesPath(cfg), rules);
 }
 
-export function prompt(cfg, batch) {
+export function prompt(cfg, batch, lessons = '') {
   const lines = batch.hits.map((h) => `- ${h.file}:${h.line} \`${h.symbol}\`: ${h.problem ?? cfg.guide[h.symbol]}`);
   const rules = readJson(rulesPath(cfg), {});
   const known = [...new Set(batch.hits.map((h) => h.symbol))].filter((k) => rules[k]);
@@ -378,11 +380,16 @@ export function prompt(cfg, batch) {
       : `Landing Crew batch ${batch.id}. Migrate these deprecated ${cfg.pkg} uses to their replacements:`,
     ...lines,
     ...(known.length ? ['What these SonarQube rules mean:', ...known.map((k) => `- ${k} (${rules[k].name}): ${rules[k].text}`)] : []),
+    ...(lessons ? [lessons] : []),
     scope(cfg, batch),
     'Keep all other behaviour exactly the same. Never add eslint-disable, @ts-ignore, @ts-expect-error, NOSONAR or `any`, never set invalidWhereValuesBehavior to \'ignore\'; never skip, delete or weaken a test assertion.',
     'Do not run builds, tests or linters, and never run a git command that changes anything (add, commit, reset, checkout, restore, stash). The crew verifies and commits your change itself; if you did commit, it has already undone that commit and kept your edits.',
   ].join('\n');
 }
+
+// Lessons from earlier nights (crew/memory.mjs) only inform Tirion; a store that cannot be read leaves the prompt as it was.
+const sayTo = (cfg) => (event, data) => log(cfg, event, data);
+const lessonsFor = (cfg, batch) => safely(sayTo(cfg), 'recall', () => earlierNights(cfg, batch, sayTo(cfg)), '');
 
 const SHORT_WAITS = 3;
 
@@ -474,7 +481,7 @@ async function runBatch(cfg, batch, j, route, maxRequests, providers, repairText
   const [cmd, ...pre] = (process.env.TIRION_CMD ?? 'tirion').split('|');
   const args = [
     ...pre,
-    '--prompt', repairText ?? prompt(cfg, batch),
+    '--prompt', repairText ?? prompt(cfg, batch, await lessonsFor(cfg, batch)),
     '--format', 'result-json',
     '--result-file', resultFile,
     '--prompt-permission-mode', 'auto-approve-ask',
@@ -1479,6 +1486,7 @@ export function createRunner(cfg) {
   const turnIn = (where, ...names) => async ({ batchId }) => {
     await mailbox(cfg).work(batchId, Object.fromEntries(names.map((n) => [n, (work, d) => crew[n](where, batchId, work, d)])));
     await storeReceipt(cfg, batchId);
+    await safely(sayTo(cfg), 'remember', () => remember(cfg, batchOf(cfg, batchId), readJournal(cfg, batchId), sayTo(cfg)));
     releaseLease(cfg, batchId);
     const j = readJournal(cfg, batchId);
     return { landed: j.landed ?? null, sonar: j.sonar?.status ?? null, handoffs: (await mailbox(cfg).chain(batchId)).length };

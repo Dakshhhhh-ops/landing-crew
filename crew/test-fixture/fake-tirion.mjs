@@ -9,6 +9,7 @@
 // FAKE_TIRION_BAD_GATE_REPAIR=<batch>: its first repair after a SonarQube finding does not compile.
 // FAKE_TIRION_OUTSIDE_FIRST=<batch>: its first edit also writes src/away.ts, a file it was not given; the repair takes it back.
 // FAKE_TIRION_MCP=<tool>,<tool>: a repair after a SonarQube finding calls these sonarqube MCP tools, those its prompt names.
+// FAKE_TIRION_PROMPTS=<file>: every prompt it gets is added to this file.
 // `sessions export <id> --json --output <file>` writes the tool events of that session, as the real one does.
 import { spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -28,6 +29,7 @@ const model = arg('--build-base-model');
 const log = process.env.FAKE_TIRION_LOG;
 const earlier = existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];
 appendFileSync(log, `${JSON.stringify({ batch, resumed, model, configSet: argv.includes('--config-set') ? arg('--config-set') : null })}\n`);
+if (process.env.FAKE_TIRION_PROMPTS) appendFileSync(process.env.FAKE_TIRION_PROMPTS, `${JSON.stringify({ batch, resumed, prompt })}\n`);
 const session = resumed ? arg('--resume') : `sess_fake${batch}`;
 const mode = JSON.parse((batch === 'skeptic' ? process.env.FAKE_TIRION_SKEPTIC_MODES : process.env.FAKE_TIRION_MODES) ?? '{}')[model];
 
