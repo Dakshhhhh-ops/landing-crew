@@ -18,6 +18,8 @@ test('a raw refusal becomes a plain cause and its detail', () => {
     { cause: "SonarQube turned it down, because tests run too little of the pull request's new code (it wants 80%)", detail: '63.6%' });
   assert.deepEqual(causeOf('still broken: server/lib/imageproxy.ts:76 typescript:S1751: Invalid loop.'), { cause: 'the bug SonarQube reported is still there', detail: 'S1751 in `server/lib/imageproxy.ts:76`' });
   assert.equal(causeOf('still broken: server/a.ts:3 The call behaves differently after the upgrade. old 1').cause, 'the app still behaves differently after the upgrade');
+  assert.equal(causeOf('still broken: src/tools/asset.ts:40 asset-id-above-safe: The MCP tool get_asset answers differently after the upgrade. Before: x').cause, 'the app still behaves differently after the upgrade');
+  assert.deepEqual(causeOf('still broken: src/tools/asset.ts:332 TS2554: Expected 2-3 arguments, but got 1.'), { cause: 'a type error it was given is still there', detail: 'TS2554 in `src/tools/asset.ts:332`' });
   assert.deepEqual(causeOf("tsc: 2 errors: server/job/schedule.ts(252,41): error TS2339: Property 'catch'"), { cause: 'the code does not compile', detail: '2 TypeScript errors' });
   assert.equal(causeOf('diff guard: // @ts-ignore').cause, 'it used a shortcut the crew does not allow');
   assert.deepEqual(causeOf("edited a file outside the batch's lease (b02): package.json"), { cause: 'it edited a file outside its batch', detail: '`package.json`' });

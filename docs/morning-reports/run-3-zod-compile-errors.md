@@ -42,7 +42,7 @@ The impact map was not made again; see the original report.
 None.
 
 ## Not landed
-- **Refused** b01 (8 TypeScript errors): it used a shortcut the crew does not allow; the code does not compile; the linter failed; our checks refused it (6 times) (b01 11 TypeScript errors).
+- **Refused** b01 (8 TypeScript errors): it used a shortcut the crew does not allow; the code does not compile; the linter failed; a type error it was given is still there (6 times) (b01 11 TypeScript errors, TS2554 in `src/tools/asset.ts:332` and 5 more).
 
 <details><summary>Reasons as recorded, files and Tirion sessions</summary>
 
