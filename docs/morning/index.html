@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning report: three nights of Landing Crew</title>
+<meta name="description" content="What Landing Crew left after three nights: what landed, what was taken out, what was refused, and what to decide first.">
+<link rel="icon" href="data:,">
+<style>
+@font-face { font-family: Archivo; src: url(archivo.woff2) format("woff2"); font-weight: 400 800; font-stretch: 100% 112%; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url(geist-mono.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root { --ground: #E3E9E6; --night: #1F2D34; --sheet: #FCFDFC; --ink: #14191B; --quiet: #4C5855; --rule: #B4BFBB; --amber: #F2B705; --no: #C62A1E; --ok: #0E7A4A; --gut: clamp(16px, 5vw, 72px); --mono: "Geist Mono", ui-monospace, Consolas, monospace; }
+.dark { --bg: var(--night); --fg: #EEF2EF; --soft: #A9B8B6; --line: #4A5D65; --bad: #FF8A7A; --good: #6FCF97; --scan: #EEF2EF; --check: #6B7F86; --focus: var(--amber); }
+.dark.morning, .paper { --bg: var(--ground); --fg: var(--ink); --soft: var(--quiet); --line: var(--rule); --bad: var(--no); --good: var(--ok); --scan: var(--ink); --check: #8C9A96; --focus: var(--ink); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 500 1.0625rem/1.5 Archivo, "Segoe UI", Arial, sans-serif; }
+.zone { background: var(--bg); color: var(--fg); padding: 24px var(--gut) 48px; transition: background-color 1.2s, color 1.2s; }
+.zone a, dialog a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h2 { font-size: 1.75rem; line-height: 1.15; font-weight: 700; font-stretch: 105%; }
+h3 { font-size: 1.0625rem; font-weight: 750; }
+.mono { font-family: var(--mono); font-size: .875rem; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0, "tnum" 1; }
+.soft { color: var(--soft); }
+.top { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--line); padding-bottom: 16px; }
+.top > a { font-weight: 750; font-size: 1.25rem; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; border: 2px solid var(--fg); }
+nav a { padding: 8px 16px; min-height: 44px; display: flex; align-items: center; text-decoration: none; font-weight: 650; }
+nav a + a { border-left: 2px solid var(--fg); }
+nav a[aria-current] { background: var(--amber); color: var(--ink); }
+.verdict { font-size: clamp(2.5rem, 7.2vw, 7rem); line-height: .98; font-weight: 780; font-stretch: 112%; letter-spacing: -.02em; margin: 40px 0 16px; overflow-wrap: break-word; max-width: 17ch; }
+.verdict.all { max-width: none; }
+.verdict.all span { display: inline-block; margin-right: .3em; }
+.lead { max-width: 74ch; }
+.player { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin: 40px 0 20px; border-top: 2px solid var(--line); padding-top: 20px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+#play { background: var(--amber); color: var(--ink); border: 2px solid var(--ink); padding: 10px 20px; min-height: 48px; font-weight: 750; min-width: 11.5rem; }
+#clock { font-size: 2rem; line-height: 1; font-weight: 600; min-width: 7.6ch; }
+#scrub { flex: 1 1 220px; min-width: 0; height: 32px; accent-color: var(--amber); }
+.counts { display: grid; grid-template-columns: repeat(4, 1fr); border: 2px solid var(--line); margin-bottom: 20px; }
+.counts div { padding: 10px 16px; display: flex; flex-direction: column-reverse; }
+.counts div + div { border-left: 1px solid var(--line); }
+.counts dd { font: 600 2rem/1.1 var(--mono); }
+.counts dt { font-size: .9375rem; color: var(--soft); }
+.good { color: var(--good); } .bad { color: var(--bad); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: .875rem; color: var(--soft); margin-bottom: 20px; }
+.legend i { display: inline-block; width: 22px; height: 12px; margin-right: 7px; font-style: normal; }
+.legend b { color: var(--fg); margin-right: 5px; }
+.axis { position: relative; height: 24px; }
+.axis span { position: absolute; transform: translateX(-50%); font-size: .8125rem; color: var(--soft); white-space: nowrap; }
+.axis span:first-child { transform: none; }
+.axis span:last-child { transform: translateX(-100%); }
+.track { position: relative; }
+.night { border-top: 1px solid var(--line); padding: 16px 0 14px; }
+.night header { display: flex; flex-wrap: wrap; gap: 2px 20px; align-items: baseline; margin-bottom: 10px; }
+.night header a { font-weight: 750; font-size: 1.25rem; }
+.night .track { height: 58px; background: linear-gradient(var(--line), var(--line)) 0 50% / 100% 1px no-repeat; }
+.block { position: absolute; top: 0; height: 58px; padding: 0; background: var(--bg); border: 1px dashed var(--line); font: 700 1rem/1 var(--mono); overflow: hidden; min-width: 5px; color: var(--fg); transition: background-color .3s; }
+.block.now { background: var(--amber); color: var(--ink); border: 2px solid var(--fg); }
+.block.end { border: 2px solid var(--fg); }
+.block.end.landed { background: var(--good); border-color: var(--good); border-right: 2px solid var(--bg); color: var(--bg); }
+.block.end.out { border-color: var(--bad); color: var(--bad); border-bottom-width: 12px; }
+.block.end.refused { border-color: var(--bad); color: var(--bad); }
+.ticker { min-height: 1.4em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 8px; }
+.gantt { position: relative; }
+.row { display: grid; grid-template-columns: 250px minmax(0, 1fr) 118px; gap: 0 16px; align-items: center; width: 100%; background: none; border: 0; border-top: 1px solid var(--line); padding: 0; min-height: 34px; text-align: left; }
+.row:hover { background: color-mix(in srgb, var(--fg) 9%, transparent); }
+.row .file { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .bar { position: relative; height: 30px; display: block; }
+.row .bar, .head .axis { margin-right: 26px; }
+.step { border-top: 1px solid var(--line); padding: 12px 0 4px; color: var(--soft); }
+.row + .step { margin-top: 8px; }
+.row .bar i { position: absolute; top: 8px; height: 14px; min-width: 2px; }
+.work { background: var(--amber); } .check { background: var(--check); } .gate { background: var(--scan); }
+.row .bar .back, .legend .back { background: var(--bad); }
+.row .bar .back { top: 17px; height: 13px; width: 3px; }
+.row .bar .sonar-no { top: 0; height: 13px; width: 9px; border: 2px solid var(--bad); background: var(--bg); }
+.legend .back { width: 3px; height: 13px; } .legend .sonar-no { width: 9px; height: 13px; border: 2px solid var(--bad); }
+.row .bar b { position: absolute; top: 3px; margin-left: 5px; width: 18px; height: 24px; display: grid; place-items: center; font: 700 .875rem/1 var(--mono); background: var(--bg); border: 1px solid currentColor; }
+.row .res { font-size: .875rem; font-weight: 700; visibility: hidden; }
+.row.end .res { visibility: visible; }
+.head { min-height: 26px; border-top: 0; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 40px 48px; }
+.cols > section { border-top: 2px solid var(--ink); padding-top: 14px; }
+.cols li { border-top: 1px solid var(--rule); padding: 12px 0; overflow-wrap: anywhere; }
+.cols h2 + ul li:first-child, .cols h2 + ol li:first-child { border-top: 0; }
+.cols h3 { margin-top: 14px; }
+#first { grid-column: 1 / -1; }
+#first ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-top: 16px; }
+#first li { background: var(--sheet); border: 2px solid var(--ink); padding: 16px 18px; font-size: 1.1875rem; line-height: 1.35; font-weight: 650; }
+#first li span { display: block; margin-bottom: 8px; }
+#first li a { display: block; margin-top: 12px; font-weight: 500; font-size: 1rem; }
+.n { font: 650 1.375rem/1.1 var(--mono); }
+.wrong li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); }
+.wrong.wide { grid-column: 1 / -1; }
+.wrong.wide ul { columns: 2 340px; column-gap: 48px; }
+.wrong.wide li { break-inside: avoid; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { border-top: 1px solid var(--rule); padding: 10px 14px 10px 0; vertical-align: top; }
+thead th { border-top: 0; font-size: .9375rem; }
+tfoot td, tfoot th { border-top: 2px solid var(--ink); font-weight: 750; }
+#compare { margin-bottom: 44px; }
+details { margin-top: 40px; border-top: 2px solid var(--ink); padding-top: 14px; }
+summary { cursor: pointer; font-weight: 750; min-height: 32px; }
+footer { border-top: 2px solid var(--ink); margin-top: 48px; padding-top: 16px; }
+footer p + p { margin-top: 8px; }
+dialog { position: fixed; inset: 0 0 0 auto; width: min(620px, 100%); max-width: none; height: 100dvh; max-height: none; margin: 0; border: 0; border-left: 2px solid var(--ink); background: var(--sheet); color: var(--ink); padding: 24px clamp(16px, 4vw, 32px); overflow: auto; }
+dialog::backdrop { background: rgb(20 25 27 / .55); }
+dialog button { background: none; border: 2px solid var(--ink); padding: 8px 16px; min-height: 44px; font-weight: 700; float: right; }
+dialog h2 { overflow-wrap: anywhere; margin: 6px 0 14px; }
+dialog dl { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); border-top: 2px solid var(--ink); margin-bottom: 24px; }
+dialog dt, dialog dd { padding: 8px 0; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+dialog dt { color: var(--quiet); }
+dialog li { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr); gap: 0 12px; padding: 9px 0; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
+dialog li a { grid-column: 2; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 760px) {
+  nav { width: 100%; } nav a { flex: 1; justify-content: center; padding: 8px 4px; }
+  .counts { grid-template-columns: 1fr 1fr; } .counts div:nth-child(3) { border-left: 0; } .counts div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .row { grid-template-columns: minmax(0, 1fr) auto; padding: 6px 0; } .row .bar { grid-column: 1 / -1; grid-row: 2; } .head .file, .head .res { display: none; }
+  table { min-width: 660px; }
+  .ticker { white-space: normal; min-height: 4.4em; }
+  dialog dl, dialog li { grid-template-columns: 5.4rem minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="zone dark" id="stage">
+  <div class="top">
+    <a href="../">Landing Crew</a>
+    <nav aria-label="Choose a night">
+      <a href="#all">All three</a><a href="#run-1">Run 1</a><a href="#run-2">Run 2</a><a href="#run-3">Run 3</a>
+    </nav>
+  </div>
+  <h1 class="verdict" id="verdict">Reading the logs...</h1>
+  <div class="lead" id="lead"></div>
+  <div class="player">
+    <button type="button" id="play">Replay the night</button>
+    <output class="mono" id="clock" for="scrub"></output>
+    <input type="range" id="scrub" min="0" max="1000" value="1000" aria-label="Time in the night">
+  </div>
+  <dl class="counts">
+    <div><dt>landed</dt><dd class="good" data-n="landed"></dd></div>
+    <div><dt>taken out after SonarQube</dt><dd class="bad" data-n="out"></dd></div>
+    <div><dt>refused by our own checks</dt><dd class="bad" data-n="refused"></dd></div>
+    <div><dt>times our Verifier sent work back</dt><dd data-n="back"></dd></div>
+  </dl>
+  <div class="legend" id="legend"></div>
+  <div id="timeline"></div>
+</header>
+<main class="zone paper">
+  <section id="compare" aria-label="The three nights in numbers"></section>
+  <div class="cols" id="cols"></div>
+  <details><summary>The timeline as text</summary><div id="text"></div></details>
+  <footer id="foot"></footer>
+</main>
+<dialog id="story" aria-labelledby="story-title"></dialog>
+<noscript><p class="zone paper">This page draws the logs with JavaScript. The crew's own report is <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8-sonar-bugs/morning-report.md">here as plain text</a>.</p></noscript>
+<script type="module">
+const REPO = 'https://github.com/Dakshhhhh-ops/landing-crew/blob/main/';
+const COMMIT = 'https://github.com/Dakshhhhh-ops/seerr/commit/';
+const REPLAY_MS = 15000;
+const HOUR = 3600000;
+const OUTCOME = {
+  landed: { mark: '✓', word: 'Landed' },
+  out: { mark: '−', word: 'Taken out' },
+  refused: { mark: '×', word: 'Refused' },
+  open: { mark: '?', word: 'No answer yet' },
+};
+const MARKS = { back: ['', 'back'], 'sonar-no': ['', 'sonar-no'], out: ['−', 'bad'], refused: ['×', 'bad'], landed: ['✓', 'good'] };
+const PHASE = { work: 'work', done: 'check', gate: 'gate' };
+const $ = (id) => document.getElementById(id);
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const ist = (t, seconds) => new Date(t).toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: seconds ? '2-digit' : undefined });
+const day = (t) => new Date(t).toLocaleDateString('en-GB', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'long' });
+
+const el = (tag, props = {}, ...kids) => {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (key === 'class') node.className = value;
+    else if (key in node && key !== 'list') node[key] = value;
+    else node.setAttribute(key, value);
+  }
+  node.append(...kids.filter((kid) => kid !== null));
+  return node;
+};
+const link = (href, text) => el('a', { href }, text);
+const list = (tag, items) => el(tag, {}, ...items.map((item) => el('li', {}, ...[item].flat())));
+
+const data = await (await fetch('data.json')).json();
+let view = null; // { nights, span, blocks, tickers }
+let at = 1; // 0 to 1 through the longest night on screen
+let playing = 0; // time of the last frame, 0 when paused
+
+const lastEvent = (batch) => batch.events.at(-1);
+const fileOf = (batch) => batch.files[0]?.split('/').slice(-2).join('/') ?? batch.id;
+const nameOf = (night, batch) => `${night.name}, ${batch.step} ${batch.id}, ${fileOf(batch)}: ${OUTCOME[batch.outcome].word}`;
+
+function storyRows(night, batch) {
+  const more = batch.files.length > 1 ? ` and ${batch.files.length - 1} more` : '';
+  const cover = batch.coverage.map((c) => `${c.got}%`).join(', then ');
+  return [
+    ['Outcome', `${OUTCOME[batch.outcome].mark} ${OUTCOME[batch.outcome].word}`],
+    ['Why', batch.why ?? (batch.outcome === 'open' ? 'The run restarted before SonarQube answered. This page stops there' : 'It passed our Verifier and SonarQube')],
+    ['Job', batch.task],
+    ['File', (batch.files[0] ?? 'not measured') + more],
+    ['New code tested', cover ? `${cover} when SonarQube said no (limit ${batch.coverage[0].limit}%)` : 'not measured in this log'],
+    ['Tests', batch.untested ? 'landed or judged without a test run: no related test' : null],
+    ['Tirion session', el('span', { class: 'mono' }, batch.session ?? 'not measured')],
+    ['Commit', batch.commit ? link(COMMIT + batch.commit, batch.commit.slice(0, 8)) : 'none'],
+  ].filter((row) => row[1] !== null);
+}
+function openStory(night, batch) {
+  const dialog = $('story');
+  dialog.replaceChildren(
+    el('button', { type: 'button', onclick: () => dialog.close() }, 'Close'),
+    el('p', { class: 'mono' }, `${night.name} / ${batch.step} / ${batch.id}`),
+    el('h2', { id: 'story-title' }, fileOf(batch)),
+    el('dl', {}, ...storyRows(night, batch).flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, v)])),
+    el('h3', {}, 'What happened, IST'),
+    list('ol', batch.events.map((e) => [el('span', { class: 'mono' }, ist(e.t, true)), el('span', {}, e.text), link(`${REPO}${night.log}#L${e.line}`, `log line ${e.line}`)])),
+  );
+  dialog.showModal();
+  dialog.scrollTop = 0;
+}
+$('story').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+
+const share = (t, start, span) => `${((t - start) / span) * 100}%`;
+function axis(night, span) {
+  const ticks = [];
+  const step = innerWidth < 760 && span > 5 * HOUR ? 2 : 1;
+  for (let h = 0; h * HOUR < span - HOUR * 0.4 * step; h += step) ticks.push(h * HOUR);
+  ticks.push(span);
+  const label = (t) => (night ? ist(night.start + t) : `${Math.round(t / HOUR * 10) / 10} h`);
+  return el('div', { class: 'axis mono', 'aria-hidden': 'true' }, ...ticks.map((t) => { const s = el('span', {}, label(t)); s.style.left = share(t, 0, span); return s; }));
+}
+function block(night, batch, span) {
+  const button = el('button', { type: 'button', class: 'block', title: nameOf(night, batch), 'aria-label': nameOf(night, batch), onclick: () => openStory(night, batch) });
+  const end = batch.outcome === 'open' ? night.end : lastEvent(batch).t;
+  button.style.left = share(batch.events[0].t, night.start, span);
+  button.style.width = share(end, batch.events[0].t, span);
+  view.blocks.push({ button, night, batch, start: batch.events[0].t, end, mark: true });
+  return button;
+}
+function lane(night, span) {
+  const ticker = el('p', { class: 'ticker mono' });
+  view.tickers.push({ ticker, night });
+  const c = night.counts;
+  const open = night.open ? `, ${night.open} without an answer yet` : '';
+  return el('section', { class: 'night', 'aria-label': night.name },
+    el('header', {}, link(`#${night.id}`, night.name), el('span', {}, `${day(night.start)}, from ${ist(night.start)} IST`), el('span', { class: 'mono' }, `${night.length} without a restart`), el('span', { class: 'soft' }, `${c.landed} landed, ${c.out} taken out, ${c.refused} refused${open}`)),
+    el('div', { class: 'track' }, ...night.batches.map((b) => block(night, b, span))), ticker);
+}
+function segments(night, batch, span) {
+  const parts = [];
+  batch.events.forEach((e, i) => {
+    const next = batch.events[i + 1]?.t ?? night.end;
+    if (PHASE[e.kind] && next > e.t) { const s = el('i', { class: PHASE[e.kind] }); s.style.left = share(e.t, night.start, span); s.style.width = share(next, e.t, span); parts.push(s); }
+  });
+  for (const e of batch.events.filter((x) => MARKS[x.kind])) { const [text, tone] = MARKS[e.kind]; const m = el(text ? 'b' : 'i', { class: tone }, text); m.style.left = share(e.t, night.start, span); parts.push(m); }
+  return parts;
+}
+function row(night, batch, span) {
+  const o = OUTCOME[batch.outcome];
+  const tone = { landed: 'good', open: '' }[batch.outcome] ?? 'bad';
+  const bar = el('span', { class: 'bar' }, ...segments(night, batch, span));
+  const button = el('button', { type: 'button', class: 'row', 'aria-label': nameOf(night, batch), onclick: () => openStory(night, batch) },
+    el('span', { class: 'file mono' }, `${batch.id} ${fileOf(batch)}`), bar, el('span', { class: `res ${tone}` }, `${o.mark} ${o.word}`));
+  view.blocks.push({ button, bar, night, batch, start: batch.events[0].t, end: batch.outcome === 'open' ? night.end : lastEvent(batch).t });
+  return button;
+}
+function rows(night, span) {
+  return night.reports.flatMap((r) => [night.reports.length > 1 ? el('p', { class: 'step mono' }, r.step) : null, ...night.batches.filter((b) => b.step === r.step).map((b) => row(night, b, span))]).filter(Boolean);
+}
+function gantt(night, span) {
+  const ticker = el('p', { class: 'ticker mono' });
+  view.tickers.push({ ticker, night });
+  return [ticker, el('div', { class: 'row head' }, el('span', { class: 'file' }), axis(night, span), el('span', { class: 'res' })), ...rows(night, span)];
+}
+
+function paintBlock(item, elapsed) {
+  const now = item.night.start + elapsed;
+  const { button, bar, batch } = item;
+  const ended = now >= item.end;
+  button.classList.toggle('end', ended);
+  button.classList.toggle('now', !ended && now >= item.start);
+  if (!bar) { button.classList.add(batch.outcome); button.textContent = ended ? OUTCOME[batch.outcome].mark : ''; return; }
+  bar.style.clipPath = ended ? 'none' : `inset(0 ${100 - at * 100}% 0 0)`;
+}
+function paint() {
+  const elapsed = at * view.span;
+  for (const item of view.blocks) paintBlock(item, elapsed);
+  const seen = view.nights.flatMap((n) => n.batches.flatMap((b) => b.events).filter((e) => e.t <= n.start + elapsed));
+  for (const node of document.querySelectorAll('[data-n]')) node.textContent = seen.filter((e) => e.kind === node.dataset.n).length;
+  for (const { ticker, night } of view.tickers) {
+    const line = night.batches.flatMap((b) => b.events.map((e) => ({ ...e, id: b.id }))).findLast((e) => e.t <= night.start + elapsed);
+    ticker.textContent = line ? `${ist(line.t)} ${line.id} ${line.text}` : `${ist(night.start)} The crew starts`;
+  }
+  const one = view.nights.length === 1;
+  const minutes = Math.floor(elapsed / 60000);
+  const text = one ? `${ist(view.nights[0].start + elapsed)} IST` : `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, '0')}`;
+  $('clock').textContent = text;
+  $('scrub').value = Math.round(at * 1000);
+  $('scrub').setAttribute('aria-valuetext', one ? text : `${text} min after the start`);
+}
+function setPlaying(on) {
+  playing = on ? performance.now() : 0;
+  $('play').textContent = on ? 'Pause' : playLabel();
+  if (on) requestAnimationFrame(frame);
+}
+function playLabel() {
+  if (at < 1) return 'Continue';
+  return view.nights.length === 1 ? 'Replay the night' : 'Replay all three';
+}
+function frame(now) {
+  if (!playing) return;
+  at = Math.min(1, at + Math.max(0, now - playing) / REPLAY_MS);
+  playing = now;
+  paint();
+  if (at < 1) requestAnimationFrame(frame);
+  else { $('stage').classList.add('morning'); setPlaying(false); }
+}
+$('play').addEventListener('click', () => {
+  if (playing) { setPlaying(false); return; }
+  if (still.matches) { at = 1; paint(); $('stage').classList.add('morning'); return; }
+  if (at >= 1) at = 0;
+  $('stage').classList.remove('morning');
+  setPlaying(true);
+});
+$('scrub').addEventListener('input', (e) => { at = e.target.value / 1000; setPlaying(false); $('stage').classList.toggle('morning', at === 1); paint(); });
+
+const verdictOf = (night) => night.reports.at(-1).verdict ?? 'Stopped by hand, no report for the last step';
+function leadOne(night) {
+  const last = night.reports.at(-1);
+  const source = last.path ? ['Those are the first words of ', link(REPO + last.path, `the report the crew left for ${last.step}`), '.'] : ['We stopped this run between two batches, so its ', el('span', { class: 'mono' }, last.step), ' step has no report. ', link(`${REPO}runs/shift9/README.md`, 'What we wrote about it'), '.'];
+  const window = night.log.includes('shift2') ? ` This page covers log lines ${night.from} to ${night.to}, the part without a restart. The report also covers what came after.` : '';
+  const both = night.counts.out ? " The crew's reports say refused for both kinds: taken out after SonarQube, and stopped by our own checks." : '';
+  const others = night.reports.slice(0, -1).map((r) => [el('span', { class: 'mono' }, `${r.step}: `), link(REPO + r.path, r.verdict)]);
+  return [el('p', {}, `${day(night.start)}, ${ist(night.start)} to ${ist(night.end)} IST, ${night.length} without a restart. `, ...source, both, window), others.length ? el('p', { class: 'soft' }, 'The steps before it:') : null, others.length ? list('ul', others) : null].filter(Boolean);
+}
+function legend(one) {
+  const swatch = (cls, text) => el('span', {}, el('i', { class: cls }), text);
+  const mark = (m, text) => el('span', {}, el('b', { class: 'mono' }, m), text);
+  if (!one) return [mark('✓', 'landed'), mark('−', 'taken out after SonarQube'), mark('×', 'refused by our own checks'), mark('?', 'no answer yet'), el('span', {}, 'Each block is one batch. Select it for its story.')];
+  return [swatch('work', 'Tirion works'), swatch('check', 'our Verifier checks'), swatch('gate', 'SonarQube scans'), swatch('back', 'our Verifier sent it back'), swatch('sonar-no', 'SonarQube said no'), mark('×', 'refused'), mark('−', 'taken out'), mark('✓', 'landed'), el('span', {}, 'Select a row for its story.')];
+}
+
+function compare() {
+  const head = ['Night', 'Without a restart', 'Landed', 'Taken out', 'Refused', 'What it shows'];
+  const body = data.nights.map((n) => el('tr', {}, el('th', { scope: 'row' }, link(`#${n.id}`, n.name)), ...[n.length, n.counts.landed, n.counts.out, n.counts.refused, `${n.lesson[0].toUpperCase()}${n.lesson.slice(1)}.`].map((x) => el('td', {}, String(x)))));
+  const total = el('tr', {}, el('th', { scope: 'row' }, 'All three'), ...['', data.total.landed, data.total.out, data.total.refused, data.open ? `${data.open} more batch had no SonarQube answer when its run restarted.` : ''].map((x) => el('td', {}, String(x))));
+  return [el('h2', {}, 'Night by night'), el('div', { class: 'scroll', tabIndex: 0, role: 'region', 'aria-label': 'Table of the three nights' }, el('table', {}, el('thead', {}, el('tr', {}, ...head.map((h) => el('th', { scope: 'col' }, h)))), el('tbody', {}, ...body), el('tfoot', {}, total)))];
+}
+function decisions(nights) {
+  const one = nights.length === 1;
+  const items = one ? nights[0].decisions.map((d) => ({ ...d, night: nights[0] })) : nights.toReversed().map((n) => ({ ...n.decisions[0], night: n }));
+  return el('section', { id: 'first' }, el('h2', {}, 'Do this first'), el('p', { class: 'soft' }, one ? "From the reports' own lists of decisions, in their words." : "The first open decision of each night, newest first, in the report's words."),
+    list('ol', items.map((d) => [el('span', { class: 'mono' }, one ? d.step : `${d.night.name}, ${d.step}`), d.text, link(REPO + d.path, 'Open the report')])));
+}
+function wrong(nights) {
+  const items = nights.length === 1 ? nights[0].wrong : data.wrong;
+  return el('section', { class: nights.length === 1 ? 'wrong' : 'wrong wide' }, el('h2', {}, 'What went wrong'), el('p', { class: 'soft' }, 'Every batch that did not stay, by the first reason in the log.'), list('ul', items.map((w) => [el('span', { class: 'n' }, String(w.count)), el('span', {}, w.text)])));
+}
+function proof(night, key, fallback) {
+  const parts = night.reports.filter((r) => r[key].length).flatMap((r) => [el('h3', {}, r.step), list('ul', r[key])]);
+  return parts.length ? parts : [list('ul', fallback)];
+}
+function proven(nights) {
+  if (nights.length > 1) return [];
+  const [night] = nights;
+  const stayed = night.batches.filter((b) => b.outcome === 'landed');
+  const bare = stayed.filter((b) => b.untested).map((b) => `${b.step} ${b.id}`);
+  const no = [`${bare.length} landed without a test run: ${bare.join(', ')}`, `${night.open} committed with no SonarQube answer before the restart`, ['The full test suite: the check then read only the exit code. ', link(`${REPO}docs/three-runs.md#the-6-hour-run`, 'Why that is not enough')]];
+  const last = night.reports.at(-1).path ? [] : [el('h3', {}, night.reports.at(-1).step), list('ul', ['No report was written, so nothing is claimed for this step.'])];
+  return [el('section', {}, el('h2', {}, 'Proven'), ...proof(night, 'proven', [`${stayed.length} batches passed our Verifier and SonarQube`])), el('section', {}, el('h2', {}, 'Not proven'), ...proof(night, 'notProven', no), ...last)];
+}
+function asText(nights) {
+  return nights.flatMap((n) => [el('h3', {}, n.name), list('ol', n.batches.map((b) => `${ist(b.events[0].t)} to ${ist(lastEvent(b).t)} IST, ${b.step} ${b.id}, ${b.files[0] ?? 'file not measured'}: ${OUTCOME[b.outcome].word}. ${b.why ?? ''}`))]);
+}
+function foot(nights) {
+  const spaced = (links) => links.flatMap((a, i) => (i ? [', ', a] : [a]));
+  const reports = nights.flatMap((n) => n.reports.filter((r) => r.path).map((r) => link(REPO + r.path, `${n.name} ${r.step}`)));
+  return [
+    el('p', {}, "Made from the night's own logs. This page was made afterwards; the reports below are what the crew left that morning."),
+    el('p', {}, 'Original reports: ', ...spaced(reports), '.'),
+    el('p', {}, 'Logs: ', ...spaced(nights.map((n) => link(`${REPO}${n.log}#L${n.from}-L${n.to}`, `${n.name}, lines ${n.from} to ${n.to}`))), '. Make the data again with ', link(`${REPO}docs/morning/build.mjs`, 'build.mjs'), '.'),
+  ];
+}
+
+function show() {
+  const id = location.hash.slice(1);
+  const night = data.nights.find((n) => n.id === id);
+  const nights = night ? [night] : data.nights;
+  const span = Math.max(...nights.map((n) => n.end - n.start));
+  view = { nights, span, blocks: [], tickers: [] };
+  at = 1;
+  if ($('story').open) $('story').close();
+  for (const a of document.querySelectorAll('nav a')) { if (a.hash === `#${night?.id ?? 'all'}`) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+  const t = data.total;
+  $('verdict').classList.toggle('all', !night);
+  $('verdict').replaceChildren(...(night ? [verdictOf(night)] : [`${t.landed} landed.`, `${t.out} taken out.`, `${t.refused} refused.`].map((x) => el('span', {}, x))));
+  $('lead').replaceChildren(...(night ? leadOne(night) : [el('p', {}, 'Three long runs of the crew, on one clock that counts from each start. Taken out means SonarQube said no and the commit was undone. Refused means our own checks stopped it before a commit.')]));
+  $('legend').replaceChildren(...legend(night));
+  $('timeline').replaceChildren(...(night ? gantt(night, span) : [axis(null, span), ...data.nights.map((n) => lane(n, span))]));
+  $('compare').hidden = Boolean(night);
+  $('compare').replaceChildren(...(night ? [] : compare()));
+  $('cols').replaceChildren(decisions(nights), wrong(nights), ...proven(nights));
+  $('text').replaceChildren(...asText(nights));
+  $('foot').replaceChildren(...foot(nights));
+  $('stage').classList.toggle('morning', still.matches);
+  setPlaying(false);
+  paint();
+}
+addEventListener('hashchange', show);
+show();
+</script>
+</body>
+</html>
