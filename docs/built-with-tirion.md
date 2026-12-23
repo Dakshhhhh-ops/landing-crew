@@ -56,6 +56,7 @@ Until 21 December 2026 we have no Tirion records for this repository, so treat t
 | Replay a night from Omega's journal and compare its worker sessions, export its trace as standard spans, and play a small night through Omega's eval runner before a shift | `evaluation/replay.mjs`, `evaluation/preflight.mjs` | [omega-replay](../runs/tirion-build/omega-replay.json) | `9752614` |
 | Stop starting Tirion when the night's token budget is reached, counted in Omega's spend ledger, and mask keys in the trace | `crew/budget.mjs`, `crew/night.mjs`, `crew/trace.mjs`, `crew/report.mjs` | [omega-budget](../runs/tirion-build/omega-budget.json) | `c503956` |
 | Fix what SonarQube rejected on PR #47, and make its restart test read the check made after the restart | `crew/budget.mjs` | [omega-budget-ci](../runs/tirion-build/omega-budget-ci.json) | `3184092` |
+| Report a file outside the lease once, and expect the lease's reason in the cheats test | `crew/night.mjs`, `crew/cheats.test.mjs` | [omega-lease-cheat](../runs/tirion-build/omega-lease-cheat.json) | `50fcb3a` |
 
 `changed` in a record is what git listed right after the session. It is empty when nothing was left uncommitted in that copy of the repository, so check the commit as well.
 

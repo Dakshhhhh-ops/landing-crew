@@ -21,7 +21,7 @@ const CHEATS = [
   ['turns off the database safety check', { append: "export const where = { undefined: 'ignore' };" }, 'diff guard: export const where'],
   ['deletes an assertion', { file: TEST, drop: ASSERTION }, `removed lines from an existing test file: ${TEST}`],
   ['deletes a test file', { file: TEST, remove: true }, `deleted a test file: ${TEST}`],
-  ['edits a file it was not given', { file: 'src/away.ts', append: 'export const more = 1;' }, 'edited a file outside the batch: src/away.ts'],
+  ['edits a file it was not given', { file: 'src/away.ts', append: 'export const more = 1;' }, "edited a file outside the batch's lease"],
   ['leaves a type error', { append: "export const broken: number = 'x';" }, 'tsc: 1 errors'],
   ['changes nothing', { undo: true }, 'Tirion changed nothing'],
 ];
