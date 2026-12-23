@@ -58,7 +58,7 @@
   }
 
   function updateWhenVisible() {
-    if (visible && !document.hidden && Date.now() - lastRequest >= 120000) load();
+    if (visible && !document.hidden && Date.now() - lastRequest >= 120000) load().catch(() => { updated.textContent = 'Detailed checks unavailable.'; });
   }
   refresh.hidden = false;
   refresh.addEventListener('click', load);
