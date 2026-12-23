@@ -50,7 +50,7 @@ More: [every judging criterion with its evidence](docs/scoring/README.md) · [te
 
 | You score | What we have | Shortest proof |
 |---|---|---|
-| **Tirion + SonarQube** | Tirion wrote every fix in seerr. SonarQube rejected 8 batches in [run 2](#run-2-22-december), and each went back to its Tirion session: 3 were repaired and passed, 5 were taken out. Tirion also repaired 7 of our own pull requests after SonarQube rejected them. Nothing was planted. | Batch b03: [failed at 52.9% coverage](https://github.com/Dakshhhhh-ops/seerr/runs/157849126057), [passed at 94.4%](https://github.com/Dakshhhhh-ops/seerr/runs/157852644504) less than 5 minutes later |
+| **Tirion + SonarQube** | Tirion wrote every fix in seerr. SonarQube rejected 8 batches in [run 2](#run-2), and each went back to its Tirion session: 3 were repaired and passed, 5 were taken out. Tirion also repaired 7 of our own pull requests after SonarQube rejected them. Nothing was planted. | Batch b03: [failed at 52.9% coverage](https://github.com/Dakshhhhh-ops/seerr/runs/157849126057), [passed at 94.4%](https://github.com/Dakshhhhh-ops/seerr/runs/157852644504) less than 5 minutes later |
 | **Omega** | It runs the whole night. [Each part](#what-omega-does-here). | [A real kill](#pull-the-plug) in the middle of a Tirion edit, resumed in the same session |
 | **The three as one crew** | Tirion makes every change, SonarQube judges what lands, and Omega carries a rejection back to the same Tirion session. | [One night's issues](docs/journeys/shift2-behaviour.md), followed from Tirion to SonarQube |
 | **Would a team leave it running?** | Two runs of 6 hours or more with nobody touching the crew, limits on everything, and it [never merges](#what-keeps-it-safe-to-leave-alone). | [The 6-hour log](runs/shift2/night-shift.log), from line 76 on |
@@ -90,7 +90,7 @@ All 8 rejections in run 2 were about coverage; SonarQube found no wrong logic. T
 
 ### What Omega does here
 
-Everything is imported from `@future-agi/omega-core` 1.4.2, and the night does not run without it. Not every part was there in run 1; most came between 21 and 23 December. [All parts, with files and dates](docs/omega.md#every-part-and-what-goes-wrong-without-it).
+Everything is imported from `@future-agi/omega-core` 1.4.2, and the night does not run without it. Not every part was there in run 1; the rest came later in the hackathon week. [All parts, with their files](docs/omega.md#every-part-and-what-goes-wrong-without-it).
 
 | Job | Omega parts (46) | What goes wrong without them |
 |---|---|---|
@@ -118,7 +118,7 @@ In `night2` the process tree was force-killed while Tirion was editing batch 2. 
 
 All three logs are published whole. [Hour by hour](docs/three-runs.md).
 
-| | [Run 1](#the-6-hour-run): 20 December | [Run 2](#run-2-22-december): 22 December | [Run 3](#run-3-23-december): 23 December |
+| | [Run 1](#the-6-hour-run) | [Run 2](#run-2) | [Run 3](#run-3) |
 |---|---|---|---|
 | Log | [shift2](runs/shift2/night-shift.log), lines 76 to 403 | [shift8](runs/shift8/night-shift.log) | [shift9](runs/shift9/night-shift.log) |
 | Work | the TypeORM upgrade in seerr | 47 SonarQube bugs in seerr's old code | Zod 3 to 4 in a second project, then the server bugs run 2 could not fix, then bugs in seerr's web pages |
@@ -130,17 +130,17 @@ All three logs are published whole. [Hour by hour](docs/three-runs.md).
 
 ### The 6-hour run
 
-Run 1, `shift2`, worked on seerr from 18:10 IST on 20 December to 02:14 the next morning. For the first 6 hours nobody touched the crew and the watchdog had nothing to restart. The proof is the log: in those hours the longest silence in it is 21.5 minutes.
+Run 1, `shift2`, worked on seerr from 18:10 IST to 02:14 the next morning, in the hackathon week. For the first 6 hours nobody touched the crew and the watchdog had nothing to restart. The proof is the log: in those hours the longest silence in it is 21.5 minutes.
 
 The table counts those 8 h 4 min only. In all of shift2, 27 of 29 batches landed (all checks passed, committed, then scanned by SonarQube), and 18 of the 29 were sent back at least once first, mostly because no test ran the changed lines.
 
 It ended NOT READY, with 3 behaviour differences unresolved. The shift also stopped 4 times before those hours and 8 times after them; the cause of five silent stops is still unknown. [Every stop](docs/shift2-stops.md).
 
-### Run 2: 22 December
+### <a id="run-2-22-december"></a>Run 2
 
 [Shift 8](runs/shift8/README.md) is not a 6-hour night and we do not count it as one. We moved its processes to faster cores in the first 3 minutes; nobody touched it after that. 9 of 16 batches landed and fixed 17 bugs, and the full test suite passed. It was the first night in which a SonarQube rejection ended in a pass. The upgrade PR already fixes the same bugs, so this was a test of the loop, not new work. The report said [NOT READY](runs/shift8-sonar-bugs/morning-report.md).
 
-### Run 3: 23 December
+### <a id="run-3-23-december"></a>Run 3
 
 [Shift 9](runs/shift9/README.md) ran with Omega's newest parts and nobody touching the crew. We stopped it by hand, because the crew had no setting for that then, so its last step has no morning report. It has one now, `LC_SHIFT_HOURS`; no published night has used it yet.
 
