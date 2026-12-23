@@ -81,6 +81,25 @@ test('a mixed night is not ready and tool output cannot break the markdown', () 
   assert.ok(r.summary.reasons.includes('1 behaviour difference unresolved'));
 });
 
+test('batches not reached before the stop time are named once, with the stop time; other deferred batches read as before', () => {
+  const notReached = (id) => ({ id, attempts: 0, migrated: { stop: { status: 'deferred', reasons: ['stop time reached'] } }, landed: { status: 'deferred', reasons: ['stop time reached'] } });
+  const r = render([good('b01'), notReached('b02'), notReached('b03')], { plan: planOf('b01', 'b02', 'b03'), meta: { stopAt: at(45) } });
+  assert.match(r.markdown, /^Stopped on time at 2026-12-18 20:45 UTC: the crew took no new batch after that\. Not reached: b02, b03\.$/m);
+  assert.match(firstLine(r), /^# NOT READY: 2 of 3 batches not reached before the stop time$/);
+  assert.deepEqual(r.boxes.decisions, ['- [ ] b02, b03: not reached before the stop time. Run the same command again with more hours?']);
+  assert.match(r.markdown, /^- \*\*Deferred\*\* b02, b03 \(4 deprecated uses\): not reached before the stop time\.$/m);
+  assert.doesNotMatch(r.markdown, /let it retry|retry time not recorded/);
+  assert.equal(r.summary.deferred, 2);
+  assert.doesNotMatch(render([good('b01'), notReached('b02'), notReached('b03')], { plan: planOf('b01', 'b02', 'b03'), meta: {} }).markdown, /Stopped on time at/);
+
+  const ordinary = [good('b01'), { id: 'b02', attempts: 1, landed: { status: 'deferred', reasons: ['waiting for quota'], retryAt: at(600) } }];
+  const plain = render(ordinary);
+  assert.equal(render(ordinary, { meta: { repoUrl: 'https://user:secret@github.com/o/r.git', stopAt: at(45) } }).markdown, plain.markdown, 'a stop time alone changes nothing');
+  assert.match(firstLine(plain), /^# NOT READY: 1 batch deferred/);
+  assert.ok(plain.boxes.decisions.includes('- [ ] b02: let it retry at `2026-12-19T06:00:00.000Z`, or take it over?'));
+  assert.doesNotMatch(plain.markdown, /stop time|Stopped on time/);
+});
+
 test('a stopped night shows the true causes and never invents numbers', () => {
   const unchanged = { verified: { ok: false, reasons: ['Tirion changed nothing', '2 deprecated uses still in the batch files'] }, landed: { status: 'refused', reasons: ['Tirion changed nothing', '2 deprecated uses still in the batch files'] } };
   const r = render([{ id: 'b01', attempts: 1, ...unchanged }, { id: 'b02', attempts: 1, ...unchanged }, { id: 'b03', attempts: 1 }], {
