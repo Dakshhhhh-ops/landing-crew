@@ -1,0 +1,811 @@
+{
+  "workflowRunId": "workflow_run_f1e85094-0a39-482e-855b-ff8c108feb59",
+  "checkpoint": {
+    "id": "workflow_checkpoint_307ec11a-a6cf-496d-84cf-faf5074c5ab2",
+    "phase": "finished",
+    "superstep": 8,
+    "createdAt": "2026-12-23T10:05:07.581Z",
+    "completedNodeIds": [
+      "input",
+      "scout",
+      "migrate_b01",
+      "verify_b01",
+      "land_b01",
+      "gate_b01",
+      "full_tests",
+      "report",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout",
+      "migrate_b01",
+      "verify_b01",
+      "land_b01",
+      "gate_b01",
+      "full_tests",
+      "report",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-scout",
+      "scout-migrate-b01",
+      "migrate-b01-verify-b01",
+      "verify-b01-land-b01",
+      "land-b01-gate-b01",
+      "gate-b01-full-tests",
+      "full-tests-report",
+      "report-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "night": "shift9-zod-compile-errors"
+      },
+      "nodes": {
+        "input": {
+          "night": "shift9-zod-compile-errors"
+        },
+        "scout": {
+          "id": "tool_call_31d77418-9df5-4cce-9a9c-927cc8a5fe26",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "total": 8,
+            "batches": 1
+          },
+          "metadata": {
+            "durationMs": 4,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "migrate_b01": {
+          "id": "tool_call_ba9a067d-93c8-4ec8-9581-3de1137f4ce5",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 2
+          },
+          "metadata": {
+            "durationMs": 236289,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 24060000
+            }
+          }
+        },
+        "verify_b01": {
+          "id": "tool_call_283f0cb1-92e7-4432-883d-9600b0bb46cd",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 7
+          },
+          "metadata": {
+            "durationMs": 231631,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 36260000
+            }
+          }
+        },
+        "land_b01": {
+          "id": "tool_call_fcca8f9e-7b3d-4b2a-8b21-f94a39196f62",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "refused",
+              "reasons": [
+                "diff guard: const done = pipeline(Readable.fromWeb(response.body as any), createWriteStream(temp, { flags: 'wx' })).then(",
+                "tsc: 11 errors: src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(305,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(350,29): error TS2554: Expected 2-3 arguments, but got 1.\r",
+                "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\zod-target-v4\\src\\tools\\build.ts\n  252:69  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any\n\n✖ 1 problem (1 error, 0 warnings)\n\nnpm warn Unknown env config \"use-node-version\". This will stop working in the next major version of npm.",
+                "still broken: src/tools/asset.ts:332 TS2554: Expected 2-3 arguments, but got 1.",
+                "still broken: src/tools/entity.ts:320 TS2554: Expected 2-3 arguments, but got 1. Also on line 348.",
+                "still broken: src/tools/processing.ts:22 TS2554: Expected 2-3 arguments, but got 1.",
+                "still broken: src/tools/project.ts:94 TS2554: Expected 2-3 arguments, but got 1.",
+                "still broken: src/tools/schema/asset.ts:265 TS2554: Expected 2-3 arguments, but got 1. Also on line 305. Also on line 350.",
+                "still broken: src/tools/schema/entity.ts:217 TS2554: Expected 2-3 arguments, but got 1. Also on line 223. Also on line 247."
+              ]
+            },
+            "sonar": null,
+            "handoffs": 8
+          },
+          "metadata": {
+            "durationMs": 1665,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId"
+            }
+          }
+        },
+        "gate_b01": {
+          "id": "tool_call_ba4f707f-4403-4988-b0c6-7ca677b8c903",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "refused",
+              "reasons": [
+                "diff guard: const done = pipeline(Readable.fromWeb(response.body as any), createWriteStream(temp, { flags: 'wx' })).then(",
+                "tsc: 11 errors: src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(305,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(350,29): error TS2554: Expected 2-3 arguments, but got 1.\r",
+                "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\zod-target-v4\\src\\tools\\build.ts\n  252:69  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any\n\n✖ 1 problem (1 error, 0 warnings)\n\nnpm warn Unknown env config \"use-node-version\". This will stop working in the next major version of npm.",
+                "still broken: src/tools/asset.ts:332 TS2554: Expected 2-3 arguments, but got 1.",
+                "still broken: src/tools/entity.ts:320 TS2554: Expected 2-3 arguments, but got 1. Also on line 348.",
+                "still broken: src/tools/processing.ts:22 TS2554: Expected 2-3 arguments, but got 1.",
+                "still broken: src/tools/project.ts:94 TS2554: Expected 2-3 arguments, but got 1.",
+                "still broken: src/tools/schema/asset.ts:265 TS2554: Expected 2-3 arguments, but got 1. Also on line 305. Also on line 350.",
+                "still broken: src/tools/schema/entity.ts:217 TS2554: Expected 2-3 arguments, but got 1. Also on line 223. Also on line 247."
+              ]
+            },
+            "sonar": null,
+            "handoffs": 8
+          },
+          "metadata": {
+            "durationMs": 62,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 61720000
+            }
+          }
+        },
+        "full_tests": {
+          "id": "tool_call_5fc34755-0e42-41fc-9733-034e1e38d4a7",
+          "name": "full_tests",
+          "ok": true,
+          "content": {
+            "status": "not run",
+            "head": "c7a41ff5fe0b97edd8f11075c1df6423c73e4cf3",
+            "exit": null,
+            "reason": "nothing landed"
+          },
+          "metadata": {
+            "durationMs": 240,
+            "annotations": {
+              "idempotent": true,
+              "timeoutMs": 3600000
+            }
+          }
+        },
+        "report": {
+          "id": "tool_call_1f6ea589-6668-4892-8d26-a6462ca3fdcd",
+          "name": "report",
+          "ok": true,
+          "content": {
+            "verdict": "NOTHING LANDED",
+            "reasons": [
+              "1 batch refused"
+            ],
+            "resume": {
+              "resumes": 0,
+              "skippedSteps": 0,
+              "resumedCalls": 0,
+              "repeatedCalls": 0,
+              "doubleCommits": 0,
+              "handoffsTakenAgain": 0
+            },
+            "fixed": 0,
+            "committed": 0,
+            "refused": 1,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 473887
+          },
+          "metadata": {
+            "durationMs": 2451,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "final": {
+          "verdict": "NOTHING LANDED",
+          "reasons": [
+            "1 batch refused"
+          ],
+          "resume": {
+            "resumes": 0,
+            "skippedSteps": 0,
+            "resumedCalls": 0,
+            "repeatedCalls": 0,
+            "doubleCommits": 0,
+            "handoffsTakenAgain": 0
+          },
+          "fixed": 0,
+          "committed": 0,
+          "refused": 1,
+          "deferred": 0,
+          "unfinished": 0,
+          "activeMs": 473887
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-23T09:57:13.014Z",
+          "endedAt": "2026-12-23T09:57:13.050Z",
+          "input": {
+            "night": "shift9-zod-compile-errors"
+          },
+          "output": {
+            "night": "shift9-zod-compile-errors"
+          }
+        },
+        {
+          "nodeId": "scout",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-23T09:57:13.112Z",
+          "endedAt": "2026-12-23T09:57:13.485Z",
+          "input": {
+            "night": "shift9-zod-compile-errors"
+          },
+          "output": {
+            "id": "tool_call_31d77418-9df5-4cce-9a9c-927cc8a5fe26",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 8,
+              "batches": 1
+            },
+            "metadata": {
+              "durationMs": 4,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_31d77418-9df5-4cce-9a9c-927cc8a5fe26",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 8,
+              "batches": 1
+            },
+            "metadata": {
+              "durationMs": 4,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-23T09:57:13.612Z",
+          "endedAt": "2026-12-23T10:01:10.199Z",
+          "input": {
+            "id": "tool_call_31d77418-9df5-4cce-9a9c-927cc8a5fe26",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 8,
+              "batches": 1
+            },
+            "metadata": {
+              "durationMs": 4,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_ba9a067d-93c8-4ec8-9581-3de1137f4ce5",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 236289,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_ba9a067d-93c8-4ec8-9581-3de1137f4ce5",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 236289,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-23T10:01:10.301Z",
+          "endedAt": "2026-12-23T10:05:02.049Z",
+          "input": {
+            "id": "tool_call_ba9a067d-93c8-4ec8-9581-3de1137f4ce5",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 236289,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_283f0cb1-92e7-4432-883d-9600b0bb46cd",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 7
+            },
+            "metadata": {
+              "durationMs": 231631,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_283f0cb1-92e7-4432-883d-9600b0bb46cd",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 7
+            },
+            "metadata": {
+              "durationMs": 231631,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "land_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-23T10:05:02.104Z",
+          "endedAt": "2026-12-23T10:05:03.880Z",
+          "input": {
+            "id": "tool_call_283f0cb1-92e7-4432-883d-9600b0bb46cd",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 7
+            },
+            "metadata": {
+              "durationMs": 231631,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_fcca8f9e-7b3d-4b2a-8b21-f94a39196f62",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "diff guard: const done = pipeline(Readable.fromWeb(response.body as any), createWriteStream(temp, { flags: 'wx' })).then(",
+                  "tsc: 11 errors: src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(305,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(350,29): error TS2554: Expected 2-3 arguments, but got 1.\r",
+                  "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\zod-target-v4\\src\\tools\\build.ts\n  252:69  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any\n\n✖ 1 problem (1 error, 0 warnings)\n\nnpm warn Unknown env config \"use-node-version\". This will stop working in the next major version of npm.",
+                  "still broken: src/tools/asset.ts:332 TS2554: Expected 2-3 arguments, but got 1.",
+                  "still broken: src/tools/entity.ts:320 TS2554: Expected 2-3 arguments, but got 1. Also on line 348.",
+                  "still broken: src/tools/processing.ts:22 TS2554: Expected 2-3 arguments, but got 1.",
+                  "still broken: src/tools/project.ts:94 TS2554: Expected 2-3 arguments, but got 1.",
+                  "still broken: src/tools/schema/asset.ts:265 TS2554: Expected 2-3 arguments, but got 1. Also on line 305. Also on line 350.",
+                  "still broken: src/tools/schema/entity.ts:217 TS2554: Expected 2-3 arguments, but got 1. Also on line 223. Also on line 247."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 1665,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_fcca8f9e-7b3d-4b2a-8b21-f94a39196f62",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "diff guard: const done = pipeline(Readable.fromWeb(response.body as any), createWriteStream(temp, { flags: 'wx' })).then(",
+                  "tsc: 11 errors: src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(305,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(350,29): error TS2554: Expected 2-3 arguments, but got 1.\r",
+                  "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\zod-target-v4\\src\\tools\\build.ts\n  252:69  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any\n\n✖ 1 problem (1 error, 0 warnings)\n\nnpm warn Unknown env config \"use-node-version\". This will stop working in the next major version of npm.",
+                  "still broken: src/tools/asset.ts:332 TS2554: Expected 2-3 arguments, but got 1.",
+                  "still broken: src/tools/entity.ts:320 TS2554: Expected 2-3 arguments, but got 1. Also on line 348.",
+                  "still broken: src/tools/processing.ts:22 TS2554: Expected 2-3 arguments, but got 1.",
+                  "still broken: src/tools/project.ts:94 TS2554: Expected 2-3 arguments, but got 1.",
+                  "still broken: src/tools/schema/asset.ts:265 TS2554: Expected 2-3 arguments, but got 1. Also on line 305. Also on line 350.",
+                  "still broken: src/tools/schema/entity.ts:217 TS2554: Expected 2-3 arguments, but got 1. Also on line 223. Also on line 247."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 1665,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "gate_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-23T10:05:03.935Z",
+          "endedAt": "2026-12-23T10:05:04.179Z",
+          "input": {
+            "id": "tool_call_fcca8f9e-7b3d-4b2a-8b21-f94a39196f62",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "diff guard: const done = pipeline(Readable.fromWeb(response.body as any), createWriteStream(temp, { flags: 'wx' })).then(",
+                  "tsc: 11 errors: src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(305,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(350,29): error TS2554: Expected 2-3 arguments, but got 1.\r",
+                  "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\zod-target-v4\\src\\tools\\build.ts\n  252:69  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any\n\n✖ 1 problem (1 error, 0 warnings)\n\nnpm warn Unknown env config \"use-node-version\". This will stop working in the next major version of npm.",
+                  "still broken: src/tools/asset.ts:332 TS2554: Expected 2-3 arguments, but got 1.",
+                  "still broken: src/tools/entity.ts:320 TS2554: Expected 2-3 arguments, but got 1. Also on line 348.",
+                  "still broken: src/tools/processing.ts:22 TS2554: Expected 2-3 arguments, but got 1.",
+                  "still broken: src/tools/project.ts:94 TS2554: Expected 2-3 arguments, but got 1.",
+                  "still broken: src/tools/schema/asset.ts:265 TS2554: Expected 2-3 arguments, but got 1. Also on line 305. Also on line 350.",
+                  "still broken: src/tools/schema/entity.ts:217 TS2554: Expected 2-3 arguments, but got 1. Also on line 223. Also on line 247."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 1665,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_ba4f707f-4403-4988-b0c6-7ca677b8c903",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "diff guard: const done = pipeline(Readable.fromWeb(response.body as any), createWriteStream(temp, { flags: 'wx' })).then(",
+                  "tsc: 11 errors: src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(305,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(350,29): error TS2554: Expected 2-3 arguments, but got 1.\r",
+                  "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\zod-target-v4\\src\\tools\\build.ts\n  252:69  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any\n\n✖ 1 problem (1 error, 0 warnings)\n\nnpm warn Unknown env config \"use-node-version\". This will stop working in the next major version of npm.",
+                  "still broken: src/tools/asset.ts:332 TS2554: Expected 2-3 arguments, but got 1.",
+                  "still broken: src/tools/entity.ts:320 TS2554: Expected 2-3 arguments, but got 1. Also on line 348.",
+                  "still broken: src/tools/processing.ts:22 TS2554: Expected 2-3 arguments, but got 1.",
+                  "still broken: src/tools/project.ts:94 TS2554: Expected 2-3 arguments, but got 1.",
+                  "still broken: src/tools/schema/asset.ts:265 TS2554: Expected 2-3 arguments, but got 1. Also on line 305. Also on line 350.",
+                  "still broken: src/tools/schema/entity.ts:217 TS2554: Expected 2-3 arguments, but got 1. Also on line 223. Also on line 247."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 62,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 61720000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_ba4f707f-4403-4988-b0c6-7ca677b8c903",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "diff guard: const done = pipeline(Readable.fromWeb(response.body as any), createWriteStream(temp, { flags: 'wx' })).then(",
+                  "tsc: 11 errors: src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(305,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(350,29): error TS2554: Expected 2-3 arguments, but got 1.\r",
+                  "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\zod-target-v4\\src\\tools\\build.ts\n  252:69  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any\n\n✖ 1 problem (1 error, 0 warnings)\n\nnpm warn Unknown env config \"use-node-version\". This will stop working in the next major version of npm.",
+                  "still broken: src/tools/asset.ts:332 TS2554: Expected 2-3 arguments, but got 1.",
+                  "still broken: src/tools/entity.ts:320 TS2554: Expected 2-3 arguments, but got 1. Also on line 348.",
+                  "still broken: src/tools/processing.ts:22 TS2554: Expected 2-3 arguments, but got 1.",
+                  "still broken: src/tools/project.ts:94 TS2554: Expected 2-3 arguments, but got 1.",
+                  "still broken: src/tools/schema/asset.ts:265 TS2554: Expected 2-3 arguments, but got 1. Also on line 305. Also on line 350.",
+                  "still broken: src/tools/schema/entity.ts:217 TS2554: Expected 2-3 arguments, but got 1. Also on line 223. Also on line 247."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 62,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 61720000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "full_tests",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-23T10:05:04.301Z",
+          "endedAt": "2026-12-23T10:05:04.809Z",
+          "input": {
+            "id": "tool_call_ba4f707f-4403-4988-b0c6-7ca677b8c903",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "diff guard: const done = pipeline(Readable.fromWeb(response.body as any), createWriteStream(temp, { flags: 'wx' })).then(",
+                  "tsc: 11 errors: src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(305,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(350,29): error TS2554: Expected 2-3 arguments, but got 1.\r",
+                  "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\zod-target-v4\\src\\tools\\build.ts\n  252:69  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any\n\n✖ 1 problem (1 error, 0 warnings)\n\nnpm warn Unknown env config \"use-node-version\". This will stop working in the next major version of npm.",
+                  "still broken: src/tools/asset.ts:332 TS2554: Expected 2-3 arguments, but got 1.",
+                  "still broken: src/tools/entity.ts:320 TS2554: Expected 2-3 arguments, but got 1. Also on line 348.",
+                  "still broken: src/tools/processing.ts:22 TS2554: Expected 2-3 arguments, but got 1.",
+                  "still broken: src/tools/project.ts:94 TS2554: Expected 2-3 arguments, but got 1.",
+                  "still broken: src/tools/schema/asset.ts:265 TS2554: Expected 2-3 arguments, but got 1. Also on line 305. Also on line 350.",
+                  "still broken: src/tools/schema/entity.ts:217 TS2554: Expected 2-3 arguments, but got 1. Also on line 223. Also on line 247."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 62,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 61720000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_5fc34755-0e42-41fc-9733-034e1e38d4a7",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "not run",
+              "head": "c7a41ff5fe0b97edd8f11075c1df6423c73e4cf3",
+              "exit": null,
+              "reason": "nothing landed"
+            },
+            "metadata": {
+              "durationMs": 240,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_5fc34755-0e42-41fc-9733-034e1e38d4a7",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "not run",
+              "head": "c7a41ff5fe0b97edd8f11075c1df6423c73e4cf3",
+              "exit": null,
+              "reason": "nothing landed"
+            },
+            "metadata": {
+              "durationMs": 240,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "report",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-23T10:05:04.871Z",
+          "endedAt": "2026-12-23T10:05:07.439Z",
+          "input": {
+            "id": "tool_call_5fc34755-0e42-41fc-9733-034e1e38d4a7",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "not run",
+              "head": "c7a41ff5fe0b97edd8f11075c1df6423c73e4cf3",
+              "exit": null,
+              "reason": "nothing landed"
+            },
+            "metadata": {
+              "durationMs": 240,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_1f6ea589-6668-4892-8d26-a6462ca3fdcd",
+            "name": "report",
+            "ok": true,
+            "content": {
+              "verdict": "NOTHING LANDED",
+              "reasons": [
+                "1 batch refused"
+              ],
+              "resume": {
+                "resumes": 0,
+                "skippedSteps": 0,
+                "resumedCalls": 0,
+                "repeatedCalls": 0,
+                "doubleCommits": 0,
+                "handoffsTakenAgain": 0
+              },
+              "fixed": 0,
+              "committed": 0,
+              "refused": 1,
+              "deferred": 0,
+              "unfinished": 0,
+              "activeMs": 473887
+            },
+            "metadata": {
+              "durationMs": 2451,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_1f6ea589-6668-4892-8d26-a6462ca3fdcd",
+            "name": "report",
+            "ok": true,
+            "content": {
+              "verdict": "NOTHING LANDED",
+              "reasons": [
+                "1 batch refused"
+              ],
+              "resume": {
+                "resumes": 0,
+                "skippedSteps": 0,
+                "resumedCalls": 0,
+                "repeatedCalls": 0,
+                "doubleCommits": 0,
+                "handoffsTakenAgain": 0
+              },
+              "fixed": 0,
+              "committed": 0,
+              "refused": 1,
+              "deferred": 0,
+              "unfinished": 0,
+              "activeMs": 473887
+            },
+            "metadata": {
+              "durationMs": 2451,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 8,
+          "startedAt": "2026-12-23T10:05:07.497Z",
+          "endedAt": "2026-12-23T10:05:07.522Z",
+          "input": {
+            "verdict": "NOTHING LANDED",
+            "reasons": [
+              "1 batch refused"
+            ],
+            "resume": {
+              "resumes": 0,
+              "skippedSteps": 0,
+              "resumedCalls": 0,
+              "repeatedCalls": 0,
+              "doubleCommits": 0,
+              "handoffsTakenAgain": 0
+            },
+            "fixed": 0,
+            "committed": 0,
+            "refused": 1,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 473887
+          },
+          "output": {
+            "verdict": "NOTHING LANDED",
+            "reasons": [
+              "1 batch refused"
+            ],
+            "resume": {
+              "resumes": 0,
+              "skippedSteps": 0,
+              "resumedCalls": 0,
+              "repeatedCalls": 0,
+              "doubleCommits": 0,
+              "handoffsTakenAgain": 0
+            },
+            "fixed": 0,
+            "committed": 0,
+            "refused": 1,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 473887
+          }
+        }
+      ],
+      "toolJournalRunId": "workflow_lineage_4555c743-d00b-4064-8585-a1981c74aab5"
+    },
+    "graphFingerprint": "77ec4644d1f2b35ec70f5eb554af1c9137f52102cd9dfd684f346a13e4409779"
+  }
+}

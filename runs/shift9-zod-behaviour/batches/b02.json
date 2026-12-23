@@ -1,0 +1,176 @@
+{
+  "id": "b02",
+  "attempts": 3,
+  "startSha": "c7a41ff5fe0b97edd8f11075c1df6423c73e4cf3",
+  "lease": {
+    "protocol": "omega-worktree-lease/v0",
+    "createdAt": "2026-12-23T10:28:39.226Z",
+    "status": "released",
+    "owner": {
+      "id": "migrator/b02",
+      "kind": "subagent",
+      "name": "Tirion"
+    },
+    "paths": [
+      "src/tools/schema/common.ts",
+      "src/tools/schema/common.test.ts",
+      "src/"
+    ],
+    "baseRef": "c7a41ff5fe0b97edd8f11075c1df6423c73e4cf3",
+    "generatedArtifactRefs": [],
+    "conflictPolicy": "block",
+    "releasedAt": "2026-12-23T10:28:39.226Z",
+    "metadata": {
+      "night": "shift9-zod-behaviour",
+      "batch": "b02",
+      "transition": {
+        "status": "released",
+        "transitionedAt": "2026-12-23T10:28:39.226Z",
+        "actorId": "landing-crew/lander",
+        "reason": "refused",
+        "previousStatus": "active",
+        "previousCreatedAt": "2026-12-23T10:13:23.264Z",
+        "previousFingerprint": "87fe660d0b9250df25bc0adecc62ee12018869292a42bcb61662c719baa8e5ef"
+      }
+    },
+    "leaseId": "lease-shift9-zod-behaviour-b02",
+    "fingerprint": "f9720aef42665765c73739f1f19937f5180b52162f5530087bd488130d002d73"
+  },
+  "sessionId": "sess_5d86ac046846fa63",
+  "usage": {
+    "input": 607550,
+    "output": 1683,
+    "requests": 29
+  },
+  "sessionUsage": {
+    "id": "sess_5d86ac046846fa63",
+    "input": 607550,
+    "output": 1683,
+    "requests": 29
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_5d86ac046846fa63",
+    "changedFiles": [],
+    "usage": {
+      "input": 607550,
+      "output": 1683,
+      "requests": 29
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "behaviour": [
+    {
+      "id": "entity-id-not-rfc",
+      "kind": "silent",
+      "seerrSource": "src/tools/schema/common.ts:14",
+      "old": "result.refused = false; result.text = \"ok\"; result.sent.0 = [\"entities:get\",\"11111111-2222-3333-4444-555555555555\"]",
+      "new": "result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_entity: Invalid UUID at id\"; result.sent.0 = missing",
+      "patched": "result.refused = false; result.text = \"ok\"; result.sent.0 = [\"entities:get\",\"11111111-2222-3333-4444-555555555555\"]"
+    },
+    {
+      "id": "asset-id-above-safe",
+      "kind": "silent",
+      "seerrSource": "src/tools/schema/common.ts:12",
+      "old": "result.refused = false; result.text = \"ok\"; result.sent.0 = [\"assets:get\",9007199254740992]",
+      "new": "result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_asset: Too big: expected int to be <=9007199254740991 at id\"; result.sent.0 = missing",
+      "patched": "result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_asset: Invalid input at id\"; result.sent.0 = missing"
+    }
+  ],
+  "checked": {
+    "id": "shift9-zod-behaviour/b02/6",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package-lock.json",
+        "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package.json",
+        "package downgrade: zod 4.6.7 -> 3.25.76",
+        "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r",
+        "newly broken: src/tools/schema/common.ts:14 entity-id-word: The MCP tool get_entity answers differently after the upgrade. Before: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_entity: Invalid uuid at id\"; result.sent.0 = missing. Now: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"entities:get\",\"root\"]. Make it behave as before. Input: {\"id\":\"root\"}.",
+        "still broken: src/tools/schema/common.ts:12 asset-id-above-safe: The MCP tool get_asset answers differently after the upgrade. Before: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"assets:get\",9007199254740992]. Now: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_asset: Invalid input at id\"; result.sent.0 = missing. Make it behave as before. Input: {\"id\":9007199254740992}."
+      ],
+      "tscErrors": 13,
+      "deprecatedLeft": 2,
+      "tests": null,
+      "warnings": [],
+      "tree": "f309f31a5651c14f485cdcf6c166c5ef1d1aeaab",
+      "files": [
+        "package-lock.json",
+        "package.json",
+        "src/tools/schema/common.ts"
+      ]
+    }
+  },
+  "verified": {
+    "ok": false,
+    "reasons": [
+      "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package-lock.json",
+      "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package.json",
+      "package downgrade: zod 4.6.7 -> 3.25.76",
+      "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r",
+      "newly broken: src/tools/schema/common.ts:14 entity-id-word: The MCP tool get_entity answers differently after the upgrade. Before: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_entity: Invalid uuid at id\"; result.sent.0 = missing. Now: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"entities:get\",\"root\"]. Make it behave as before. Input: {\"id\":\"root\"}.",
+      "still broken: src/tools/schema/common.ts:12 asset-id-above-safe: The MCP tool get_asset answers differently after the upgrade. Before: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"assets:get\",9007199254740992]. Now: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_asset: Invalid input at id\"; result.sent.0 = missing. Make it behave as before. Input: {\"id\":9007199254740992}."
+    ],
+    "tscErrors": 13,
+    "deprecatedLeft": 2,
+    "tests": null,
+    "warnings": [],
+    "tree": "f309f31a5651c14f485cdcf6c166c5ef1d1aeaab",
+    "files": [
+      "package-lock.json",
+      "package.json",
+      "src/tools/schema/common.ts"
+    ]
+  },
+  "repairReasons": [
+    [
+      "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r",
+      "newly broken: src/tools/schema/common.ts:14 entity-id-word: The MCP tool get_entity answers differently after the upgrade. Before: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_entity: Invalid uuid at id\"; result.sent.0 = missing. Now: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"entities:get\",\"root\"]. Make it behave as before. Input: {\"id\":\"root\"}.",
+      "still broken: src/tools/schema/common.ts:12 asset-id-above-safe: The MCP tool get_asset answers differently after the upgrade. Before: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"assets:get\",9007199254740992]. Now: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_asset: Too big: expected int to be <=9007199254740991 at id\\nToo big: expected number to be <=9007199254740991 at id\"; result.sent.0 = missing. Make it behave as before. Input: {\"id\":9007199254740992}."
+    ],
+    [
+      "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package-lock.json",
+      "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package.json",
+      "package downgrade: zod 4.6.7 -> 3.25.76",
+      "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r",
+      "newly broken: src/tools/schema/common.ts:14 entity-id-word: The MCP tool get_entity answers differently after the upgrade. Before: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_entity: Invalid uuid at id\"; result.sent.0 = missing. Now: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"entities:get\",\"root\"]. Make it behave as before. Input: {\"id\":\"root\"}.",
+      "still broken: src/tools/schema/common.ts:12 asset-id-above-safe: The MCP tool get_asset answers differently after the upgrade. Before: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"assets:get\",9007199254740992]. Now: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_asset: Too big: expected int to be <=9007199254740991 at id\"; result.sent.0 = missing. Make it behave as before. Input: {\"id\":9007199254740992}."
+    ]
+  ],
+  "repaired": {
+    "id": "shift9-zod-behaviour/b02/5",
+    "ok": true
+  },
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package-lock.json",
+      "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package.json",
+      "package downgrade: zod 4.6.7 -> 3.25.76",
+      "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r",
+      "newly broken: src/tools/schema/common.ts:14 entity-id-word: The MCP tool get_entity answers differently after the upgrade. Before: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_entity: Invalid uuid at id\"; result.sent.0 = missing. Now: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"entities:get\",\"root\"]. Make it behave as before. Input: {\"id\":\"root\"}.",
+      "still broken: src/tools/schema/common.ts:12 asset-id-above-safe: The MCP tool get_asset answers differently after the upgrade. Before: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"assets:get\",9007199254740992]. Now: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_asset: Invalid input at id\"; result.sent.0 = missing. Make it behave as before. Input: {\"id\":9007199254740992}."
+    ]
+  }
+}

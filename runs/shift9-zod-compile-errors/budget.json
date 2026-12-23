@@ -1,0 +1,46 @@
+{
+  "attempts": {
+    "1": {
+      "batch": "b01",
+      "attempt": 1,
+      "estimate": {
+        "inputTokens": 0,
+        "reservedOutputTokens": 0,
+        "totalTokens": 0
+      },
+      "booked": {
+        "inputTokens": 435560,
+        "outputTokens": 2785,
+        "totalTokens": 438345
+      }
+    },
+    "2": {
+      "batch": "b01",
+      "attempt": 2,
+      "estimate": {
+        "inputTokens": 435560,
+        "reservedOutputTokens": 2785,
+        "totalTokens": 438345
+      },
+      "booked": {
+        "inputTokens": 89679,
+        "outputTokens": 372,
+        "totalTokens": 90051
+      }
+    },
+    "3": {
+      "batch": "b01",
+      "attempt": 3,
+      "estimate": {
+        "inputTokens": 435560,
+        "reservedOutputTokens": 2785,
+        "totalTokens": 438345
+      },
+      "booked": {
+        "inputTokens": 32019,
+        "outputTokens": 110,
+        "totalTokens": 32129
+      }
+    }
+  }
+}

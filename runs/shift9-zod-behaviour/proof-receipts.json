@@ -1,0 +1,401 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "id": "lc-shift9-zod-behaviour-b01",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift9-zod-behaviour",
+      "generatedAt": "2026-12-23T10:13:20.298Z",
+      "createdAt": "2026-12-23T10:13:20.308Z",
+      "fingerprint": "68ba533e6c77c1e895ab80f2913702d0d4b0156ecdcba36c7becbaf2341e83f5",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-23T10:13:20.298Z",
+        "checks": 5,
+        "failedChecks": 2,
+        "warningChecks": 0,
+        "skippedChecks": 2,
+        "summary": "omega-evidence-proof/v0 status=failed surface=landing-crew-batch subject=batch:shift9-zod-behaviour/b01 checks=5 failed=2 skipped=2",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-23T10:13:20.298Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift9-zod-behaviour/b01"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "failed",
+            "assertions": [
+              "tsc errors: 7"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "skipped",
+            "assertions": [
+              "not run"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "failed",
+            "assertions": [
+              "tsc: 7 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(217,19): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(223,16): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(247,14): error TS2554: Expected 2-3 arguments, but got 1."
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "skipped",
+            "assertions": [
+              "not scanned: refused before it landed"
+            ]
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b01.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift9-zod-behaviour",
+          "batch": "b01",
+          "session": "sess_4265d96b3b7ce9c1",
+          "status": "refused",
+          "reasons": [
+            "tsc: 7 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(217,19): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(223,16): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(247,14): error TS2554: Expected 2-3 arguments, but got 1.\r"
+          ]
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "08b91b8687de0e65f6f241efd3907e6a62c6ede28063ba612a7dbde84ca5562f"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "failed"
+      ]
+    },
+    {
+      "id": "lc-shift9-zod-behaviour-b02",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift9-zod-behaviour",
+      "generatedAt": "2026-12-23T10:28:38.784Z",
+      "createdAt": "2026-12-23T10:28:38.786Z",
+      "fingerprint": "6dcf9ae43e271b269e3b8ab85cec536eb09d7d544dad642a3345b8b8934398b1",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-23T10:28:38.784Z",
+        "checks": 5,
+        "failedChecks": 3,
+        "warningChecks": 0,
+        "skippedChecks": 2,
+        "summary": "omega-evidence-proof/v0 status=failed surface=landing-crew-batch subject=batch:shift9-zod-behaviour/b02 checks=5 failed=3 skipped=2",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-23T10:28:38.784Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift9-zod-behaviour/b02"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "failed",
+            "assertions": [
+              "tsc errors: 13"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "failed",
+            "assertions": [
+              "left in the batch: 2"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "skipped",
+            "assertions": [
+              "not run"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "failed",
+            "assertions": [
+              "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package-lock.json",
+              "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package.json",
+              "package downgrade: zod 4.6.7 -> 3.25.76",
+              "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.",
+              "newly broken: src/tools/schema/common.ts:14 entity-id-word: The MCP tool get_entity answers differently after the upgrade. Before: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_entity: Invalid uuid at id\"; result.sent.0 = missing. Now: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"entities:get\",\"root\"]. Make it behave as before. Input: {\"id\":\"root\"}.",
+              "still broken: src/tools/schema/common.ts:12 asset-id-above-safe: The MCP tool get_asset answers differently after the upgrade. Before: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"assets:get\",9007199254740992]. Now: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_asset: Invalid input at id\"; result.sent.0 = missing. Make it behave as before. Input: {\"id\":9007199254740992}."
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "skipped",
+            "assertions": [
+              "not scanned: refused before it landed"
+            ]
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b02.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift9-zod-behaviour",
+          "batch": "b02",
+          "session": "sess_5d86ac046846fa63",
+          "status": "refused",
+          "reasons": [
+            "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package-lock.json",
+            "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package.json",
+            "package downgrade: zod 4.6.7 -> 3.25.76",
+            "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r",
+            "newly broken: src/tools/schema/common.ts:14 entity-id-word: The MCP tool get_entity answers differently after the upgrade. Before: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_entity: Invalid uuid at id\"; result.sent.0 = missing. Now: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"entities:get\",\"root\"]. Make it behave as before. Input: {\"id\":\"root\"}.",
+            "still broken: src/tools/schema/common.ts:12 asset-id-above-safe: The MCP tool get_asset answers differently after the upgrade. Before: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"assets:get\",9007199254740992]. Now: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_asset: Invalid input at id\"; result.sent.0 = missing. Make it behave as before. Input: {\"id\":9007199254740992}."
+          ]
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "08bac4d841ed5167308016da933171b58102fd051f7abf851751255728740184"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "failed"
+      ]
+    },
+    {
+      "id": "lc-shift9-zod-behaviour-b03",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift9-zod-behaviour",
+      "generatedAt": "2026-12-23T10:50:27.261Z",
+      "createdAt": "2026-12-23T10:50:27.262Z",
+      "fingerprint": "1a9e797ad87ca45cea21dd56e45d31849b1d830a162a4778e909bb563d930497",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-23T10:50:27.261Z",
+        "checks": 5,
+        "failedChecks": 2,
+        "warningChecks": 0,
+        "skippedChecks": 2,
+        "summary": "omega-evidence-proof/v0 status=failed surface=landing-crew-batch subject=batch:shift9-zod-behaviour/b03 checks=5 failed=2 skipped=2",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-23T10:50:27.261Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift9-zod-behaviour/b03"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "failed",
+            "assertions": [
+              "tsc errors: 13"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "skipped",
+            "assertions": [
+              "not run"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "failed",
+            "assertions": [
+              "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1."
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "skipped",
+            "assertions": [
+              "not scanned: refused before it landed"
+            ]
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b03.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift9-zod-behaviour",
+          "batch": "b03",
+          "session": "sess_914bc8dfc70b8cdb",
+          "status": "refused",
+          "reasons": [
+            "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r"
+          ]
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "9ff4ea1451f5ff9a77defa3a79c9995300cf7a862bd9574fb46b4f336f0e589a"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "failed"
+      ]
+    },
+    {
+      "id": "lc-shift9-zod-behaviour-b04",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift9-zod-behaviour",
+      "generatedAt": "2026-12-23T11:10:44.342Z",
+      "createdAt": "2026-12-23T11:10:44.343Z",
+      "fingerprint": "17ef36245e18b01a18215980bb7c21c25cf217744729cbb63ebda780a8c0a4f5",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-23T11:10:44.342Z",
+        "checks": 5,
+        "failedChecks": 2,
+        "warningChecks": 0,
+        "skippedChecks": 2,
+        "summary": "omega-evidence-proof/v0 status=failed surface=landing-crew-batch subject=batch:shift9-zod-behaviour/b04 checks=5 failed=2 skipped=2",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-23T11:10:44.342Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift9-zod-behaviour/b04"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "failed",
+            "assertions": [
+              "tsc errors: 13"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "passed",
+            "assertions": [
+              "left in the batch: 0"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "skipped",
+            "assertions": [
+              "not run"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "failed",
+            "assertions": [
+              "edited a file outside the batch's lease lease-shift9-zod-behaviour-b04: package-lock.json",
+              "edited a file outside the batch's lease lease-shift9-zod-behaviour-b04: package.json",
+              "package downgrade: zod 4.6.7 -> 3.25.76",
+              "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1."
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "skipped",
+            "assertions": [
+              "not scanned: refused before it landed"
+            ]
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b04.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift9-zod-behaviour",
+          "batch": "b04",
+          "session": "sess_406d3368f8fda783",
+          "status": "refused",
+          "reasons": [
+            "edited a file outside the batch's lease lease-shift9-zod-behaviour-b04: package-lock.json",
+            "edited a file outside the batch's lease lease-shift9-zod-behaviour-b04: package.json",
+            "package downgrade: zod 4.6.7 -> 3.25.76",
+            "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r"
+          ]
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "dae8cf194c01117bc0021cf84cebb24b6f40057ca7d6f03f597b702ecc3d984a"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "failed"
+      ]
+    }
+  ]
+}

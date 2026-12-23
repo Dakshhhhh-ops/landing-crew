@@ -1,0 +1,224 @@
+{
+  "b01": {
+    "protocol": "omega-durable-task-compensation/v0",
+    "taskId": "shift9-web-bugs/b01",
+    "epochId": "landed",
+    "at": "2026-12-23T13:53:05.013Z",
+    "fingerprint": "8d36b0f9041b0a12be5c4da42dffdd4f4089349eaca6132facef3b1a41a987fc",
+    "compensated": 2,
+    "steps": [
+      {
+        "stepId": "commit-2",
+        "stepKind": "activity",
+        "idempotencyKey": "dtsk-593f0658102ea12d15be8183",
+        "journalRecordId": "dtjr-ca64eb50fe9191fc",
+        "rollbackRefs": {
+          "rollbackBundleId": "f5e2210deccb63d78b472097f8b40b20b9e4aaae"
+        },
+        "compensationResult": {
+          "commit": "f5e2210deccb63d78b472097f8b40b20b9e4aaae",
+          "revert": "23c5ddcbeba0646982b6182d584cf009ada6e1d3"
+        }
+      },
+      {
+        "stepId": "commit-1",
+        "stepKind": "activity",
+        "idempotencyKey": "dtsk-62455d4b3a2fdb72b3ea45f9",
+        "journalRecordId": "dtjr-bc560108b173dddd",
+        "rollbackRefs": {
+          "rollbackBundleId": "b77a3d8d657152d1851a9f76d96b82c6398d8ce7"
+        },
+        "compensationResult": {
+          "commit": "b77a3d8d657152d1851a9f76d96b82c6398d8ce7",
+          "revert": "8d1229b763169d167b059780d1b59d61fce24cd6"
+        }
+      }
+    ],
+    "summary": "Compensated 2 rollback-backed durable-task steps for shift9-web-bugs/b01/landed.",
+    "commits": [
+      {
+        "commit": "f5e2210deccb63d78b472097f8b40b20b9e4aaae",
+        "revert": "23c5ddcbeba0646982b6182d584cf009ada6e1d3"
+      },
+      {
+        "commit": "b77a3d8d657152d1851a9f76d96b82c6398d8ce7",
+        "revert": "8d1229b763169d167b059780d1b59d61fce24cd6"
+      }
+    ]
+  },
+  "b02": {
+    "protocol": "omega-durable-task-compensation/v0",
+    "taskId": "shift9-web-bugs/b02",
+    "epochId": "landed",
+    "at": "2026-12-23T14:18:03.581Z",
+    "fingerprint": "ed830c1f8b8527374010da1efe25c8f22f24c14594aa17f289c294340e21e451",
+    "compensated": 3,
+    "steps": [
+      {
+        "stepId": "commit-3",
+        "stepKind": "activity",
+        "idempotencyKey": "dtsk-dceecc260880e967ff998148",
+        "journalRecordId": "dtjr-9d174f344627325d",
+        "rollbackRefs": {
+          "rollbackBundleId": "2224734247cf95857885fc37c9825a8af4334646"
+        },
+        "compensationResult": {
+          "commit": "2224734247cf95857885fc37c9825a8af4334646",
+          "revert": "14a5aa824adada1b975e79f566a3e3f60ebeb0d2"
+        }
+      },
+      {
+        "stepId": "commit-2",
+        "stepKind": "activity",
+        "idempotencyKey": "dtsk-8e5c6848ca740805bde1f0d5",
+        "journalRecordId": "dtjr-abac64704cd0cef0",
+        "rollbackRefs": {
+          "rollbackBundleId": "4644896bfb9acd4ee2cb6f5d4ba491510242a133"
+        },
+        "compensationResult": {
+          "commit": "4644896bfb9acd4ee2cb6f5d4ba491510242a133",
+          "revert": "7c6debb2ed9ce526bb8a4aa0b794e82c5edd8308"
+        }
+      },
+      {
+        "stepId": "commit-1",
+        "stepKind": "activity",
+        "idempotencyKey": "dtsk-5cb62259d90ec96165524c55",
+        "journalRecordId": "dtjr-63377f9fcbd552ba",
+        "rollbackRefs": {
+          "rollbackBundleId": "953bc6735b7fb64e1b0e87465669402d23513ff2"
+        },
+        "compensationResult": {
+          "commit": "953bc6735b7fb64e1b0e87465669402d23513ff2",
+          "revert": "af356e5b2b97dcb1c535eb369714c61a88717be2"
+        }
+      }
+    ],
+    "summary": "Compensated 3 rollback-backed durable-task steps for shift9-web-bugs/b02/landed.",
+    "commits": [
+      {
+        "commit": "2224734247cf95857885fc37c9825a8af4334646",
+        "revert": "14a5aa824adada1b975e79f566a3e3f60ebeb0d2"
+      },
+      {
+        "commit": "4644896bfb9acd4ee2cb6f5d4ba491510242a133",
+        "revert": "7c6debb2ed9ce526bb8a4aa0b794e82c5edd8308"
+      },
+      {
+        "commit": "953bc6735b7fb64e1b0e87465669402d23513ff2",
+        "revert": "af356e5b2b97dcb1c535eb369714c61a88717be2"
+      }
+    ]
+  },
+  "b05": {
+    "protocol": "omega-durable-task-compensation/v0",
+    "taskId": "shift9-web-bugs/b05",
+    "epochId": "landed",
+    "at": "2026-12-23T15:00:21.289Z",
+    "fingerprint": "47ae82d8b353703df975d310e20cc4a07261f47f1ac488a9b9d0563661c1faaf",
+    "compensated": 1,
+    "steps": [
+      {
+        "stepId": "commit-1",
+        "stepKind": "activity",
+        "idempotencyKey": "dtsk-973bd736121f288af6ea90e5",
+        "journalRecordId": "dtjr-47f7bc236f8e2baf",
+        "rollbackRefs": {
+          "rollbackBundleId": "ce2b27e1dd5f75064abbb79ec534cea9ca279a57"
+        },
+        "compensationResult": {
+          "commit": "ce2b27e1dd5f75064abbb79ec534cea9ca279a57",
+          "revert": "51e629ed2a6b1f0a32102f3ef5d7771f7a4d7654"
+        }
+      }
+    ],
+    "summary": "Compensated 1 rollback-backed durable-task step for shift9-web-bugs/b05/landed.",
+    "commits": [
+      {
+        "commit": "ce2b27e1dd5f75064abbb79ec534cea9ca279a57",
+        "revert": "51e629ed2a6b1f0a32102f3ef5d7771f7a4d7654"
+      }
+    ]
+  },
+  "b10": {
+    "protocol": "omega-durable-task-compensation/v0",
+    "taskId": "shift9-web-bugs/b10",
+    "epochId": "landed",
+    "at": "2026-12-23T16:23:51.148Z",
+    "fingerprint": "5a1bc8b77b54e21e72a6e82a136272d90ac2e666efdbecb47a702e9b9b2b255d",
+    "compensated": 4,
+    "steps": [
+      {
+        "stepId": "commit-4",
+        "stepKind": "activity",
+        "idempotencyKey": "dtsk-ea5d6e64a88e42796fe5141d",
+        "journalRecordId": "dtjr-4cb5d348efccaa70",
+        "rollbackRefs": {
+          "rollbackBundleId": "2e1942e81c9e99ba889b3c9ef56ebf5cc155e4ae"
+        },
+        "compensationResult": {
+          "commit": "2e1942e81c9e99ba889b3c9ef56ebf5cc155e4ae",
+          "revert": "1ffaacdf3fa2e638c4fca5cb9419bf44886b6b84"
+        }
+      },
+      {
+        "stepId": "commit-3",
+        "stepKind": "activity",
+        "idempotencyKey": "dtsk-c42aa0f373c43c6b3799e73e",
+        "journalRecordId": "dtjr-50c12dd55e5ddd19",
+        "rollbackRefs": {
+          "rollbackBundleId": "4d6bcac1aa93125d30a49bfb0f2e2c3e28d48689"
+        },
+        "compensationResult": {
+          "commit": "4d6bcac1aa93125d30a49bfb0f2e2c3e28d48689",
+          "revert": "0f5eac6fdffee3d7f2f22d0287968fb17981dabb"
+        }
+      },
+      {
+        "stepId": "commit-2",
+        "stepKind": "activity",
+        "idempotencyKey": "dtsk-3dac519cfb0c187ab91f00ed",
+        "journalRecordId": "dtjr-96991c0d2bce6b64",
+        "rollbackRefs": {
+          "rollbackBundleId": "16fa7c9577b2c9b4b90f1c6020df7b9d63bef186"
+        },
+        "compensationResult": {
+          "commit": "16fa7c9577b2c9b4b90f1c6020df7b9d63bef186",
+          "revert": "80f41a62702c0de8a4263bcb54c8b030c4ee4558"
+        }
+      },
+      {
+        "stepId": "commit-1",
+        "stepKind": "activity",
+        "idempotencyKey": "dtsk-78544dd982578c79b16241b3",
+        "journalRecordId": "dtjr-c24c7fc082ff8db2",
+        "rollbackRefs": {
+          "rollbackBundleId": "1102f4ed5d5091f61253a4fecfa0c2c7a38cf804"
+        },
+        "compensationResult": {
+          "commit": "1102f4ed5d5091f61253a4fecfa0c2c7a38cf804",
+          "revert": "3e5efcc21a7dc42895345bc30cfcf501d4806dc1"
+        }
+      }
+    ],
+    "summary": "Compensated 4 rollback-backed durable-task steps for shift9-web-bugs/b10/landed.",
+    "commits": [
+      {
+        "commit": "2e1942e81c9e99ba889b3c9ef56ebf5cc155e4ae",
+        "revert": "1ffaacdf3fa2e638c4fca5cb9419bf44886b6b84"
+      },
+      {
+        "commit": "4d6bcac1aa93125d30a49bfb0f2e2c3e28d48689",
+        "revert": "0f5eac6fdffee3d7f2f22d0287968fb17981dabb"
+      },
+      {
+        "commit": "16fa7c9577b2c9b4b90f1c6020df7b9d63bef186",
+        "revert": "80f41a62702c0de8a4263bcb54c8b030c4ee4558"
+      },
+      {
+        "commit": "1102f4ed5d5091f61253a4fecfa0c2c7a38cf804",
+        "revert": "3e5efcc21a7dc42895345bc30cfcf501d4806dc1"
+      }
+    ]
+  }
+}

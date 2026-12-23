@@ -1,0 +1,131 @@
+{
+  "id": "b05",
+  "attempts": 3,
+  "startSha": "b1fbbfb1cc53cc0185c32d11b46147aa8555104b",
+  "lease": {
+    "protocol": "omega-worktree-lease/v0",
+    "createdAt": "2026-12-23T12:39:25.433Z",
+    "status": "released",
+    "owner": {
+      "id": "migrator/b05",
+      "kind": "subagent",
+      "name": "Tirion"
+    },
+    "paths": [
+      "server/lib/imageproxy.ts",
+      "server/lib/imageproxy.test.ts"
+    ],
+    "baseRef": "b1fbbfb1cc53cc0185c32d11b46147aa8555104b",
+    "generatedArtifactRefs": [],
+    "conflictPolicy": "block",
+    "releasedAt": "2026-12-23T12:39:25.433Z",
+    "metadata": {
+      "night": "shift9-sonar-bugs",
+      "batch": "b05",
+      "transition": {
+        "status": "released",
+        "transitionedAt": "2026-12-23T12:39:25.433Z",
+        "actorId": "landing-crew/lander",
+        "reason": "refused",
+        "previousStatus": "active",
+        "previousCreatedAt": "2026-12-23T12:30:30.070Z",
+        "previousFingerprint": "ea54f26bb9943eb48afe8f9582f0a1e44b88d150e8d288ef02c8b2b493c99cd7"
+      }
+    },
+    "leaseId": "lease-shift9-sonar-bugs-b05",
+    "fingerprint": "a8a1eabddcfbf4610b22415c17ce0f1821243f1b2be402dc2e72a7bd4e90a5dc"
+  },
+  "sessionId": "sess_cd23d0ef450724cb",
+  "usage": {
+    "input": 424396,
+    "output": 2189,
+    "requests": 21
+  },
+  "sessionUsage": {
+    "id": "sess_cd23d0ef450724cb",
+    "input": 424396,
+    "output": 2189,
+    "requests": 21
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_cd23d0ef450724cb",
+    "changedFiles": [],
+    "usage": {
+      "input": 424396,
+      "output": 2189,
+      "requests": 21
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "shift9-sonar-bugs/b05/6",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "still broken: server/lib/imageproxy.ts:74 typescript:S1751: Invalid loop. Its body allows only one iteration."
+      ],
+      "tscErrors": 0,
+      "deprecatedLeft": 1,
+      "tests": null,
+      "warnings": [],
+      "tree": "b8b82f1ebe608bd609c8d59d2851e0acb4657245",
+      "files": [
+        "server/lib/imageproxy.ts"
+      ]
+    }
+  },
+  "verified": {
+    "ok": false,
+    "reasons": [
+      "still broken: server/lib/imageproxy.ts:74 typescript:S1751: Invalid loop. Its body allows only one iteration."
+    ],
+    "tscErrors": 0,
+    "deprecatedLeft": 1,
+    "tests": null,
+    "warnings": [],
+    "tree": "b8b82f1ebe608bd609c8d59d2851e0acb4657245",
+    "files": [
+      "server/lib/imageproxy.ts"
+    ]
+  },
+  "repairReasons": [
+    [
+      "still broken: server/lib/imageproxy.ts:74 typescript:S1751: Invalid loop. Its body allows only one iteration."
+    ],
+    [
+      "still broken: server/lib/imageproxy.ts:74 typescript:S1751: Invalid loop. Its body allows only one iteration."
+    ]
+  ],
+  "repaired": {
+    "id": "shift9-sonar-bugs/b05/5",
+    "ok": true
+  },
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "still broken: server/lib/imageproxy.ts:74 typescript:S1751: Invalid loop. Its body allows only one iteration."
+    ]
+  }
+}

@@ -2,7 +2,7 @@
 
 `node crew/behaviour/run.mjs` runs seerr's real route code against a fresh SQLite database in four variants: production (0.3.31 with sqlite3), old (0.3.31 with better-sqlite3), new (1.1.4, code that compiles) and patched (new plus the fixes below). It compares HTTP responses, errors and final database state.
 
-Run on 19 Dec 2026: 38 scenarios, 31 the same, 7 different. These are the findings before the crew fixed them. On 21 Dec, with the crew's final code, 35 of the 38 were the same as before. The constructed case (last row) still differs, and the two marked "left for a human" now answer 400, which a person decided. See [the final check](../README.md#the-final-check).
+Run on 19 Dec 2026: 38 scenarios, 31 the same, 7 different. These are the findings before the crew fixed them. On 21 Dec, with the crew's final code, 35 of the 38 were the same as before. The constructed case (last row) still differs, and the two marked "left for a human" now answer 400, which a person decided. See [the final check](finishing-the-upgrade.md#the-final-check).
 
 | Scenario | Where | Old -> new -> patched | Visible to the compiler? |
 |---|---|---|---|

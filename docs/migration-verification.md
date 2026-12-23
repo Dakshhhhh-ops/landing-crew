@@ -59,5 +59,5 @@ The database driver changed together with TypeORM, so this does not show which o
 
 - Only SQLite. seerr also supports Postgres, and we did not run it there.
 - The scenarios were written by hand, for seerr. Behaviour no scenario touches was not compared.
-- We [planted ten bugs](../README.md#ten-planted-bugs-7-caught) in the final code and three got past every check.
+- We [planted ten bugs](finishing-the-upgrade.md#ten-planted-bugs-7-caught) in the final code and three got past every check.
 - This is one upgrade of one project.

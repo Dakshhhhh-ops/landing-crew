@@ -15,7 +15,7 @@ First on the finished seerr upgrade (`8a328633`), then on the three [planted bug
 - **Found.** With `copy-paste-operand`, an empty series quota comes back as `null` instead of falling back to the default.
 - **Missed, a security hole.** For `missing-owner-check` it sent every edit as the admin, even where its own reason names user 3. An attempt the app refused all along proves nothing, so those are counted separately.
 - **Missed, out of reach.** `wrong-field-in-message` only shows in the text of a notification. The Skeptic compares answers to requests.
-- **On the upgrade** it found that an issue without `mediaId` now answers 400. That is [a decision a person made](../../README.md#shift-3-finishing-the-upgrade), and a scenario covers it already. Nothing new was found, but 6 of 8 attempts were refused before the change too, so this says little.
+- **On the upgrade** it found that an issue without `mediaId` now answers 400. That is [a decision a person made](../../docs/finishing-the-upgrade.md#shift-3-finishing-the-upgrade), and a scenario covers it already. Nothing new was found, but 6 of 8 attempts were refused before the change too, so this says little.
 
 **This is not a fair test of how much it finds.** After the first run we changed the prompt to ask for at least 8 attempts and to explain how to give a user permissions. We already knew the three missed bugs when we wrote that. Each bug got one run, and the diff held only that bug, which is easier than finding it in a whole upgrade. The 7 of 10 for the crew's checks stays as it was.
 

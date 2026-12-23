@@ -1,0 +1,47 @@
+{
+  "unit": "TypeScript error",
+  "hits": [
+    {
+      "id": "src/tools/asset.ts TS2554 Expected 2-3 arguments, but got 1.",
+      "file": "src/tools/asset.ts",
+      "line": 332,
+      "symbol": "TS2554",
+      "problem": "Expected 2-3 arguments, but got 1."
+    },
+    {
+      "id": "src/tools/entity.ts TS2554 Expected 2-3 arguments, but got 1.",
+      "file": "src/tools/entity.ts",
+      "line": 320,
+      "symbol": "TS2554",
+      "problem": "Expected 2-3 arguments, but got 1. Also on line 348."
+    },
+    {
+      "id": "src/tools/processing.ts TS2554 Expected 2-3 arguments, but got 1.",
+      "file": "src/tools/processing.ts",
+      "line": 22,
+      "symbol": "TS2554",
+      "problem": "Expected 2-3 arguments, but got 1."
+    },
+    {
+      "id": "src/tools/project.ts TS2554 Expected 2-3 arguments, but got 1.",
+      "file": "src/tools/project.ts",
+      "line": 94,
+      "symbol": "TS2554",
+      "problem": "Expected 2-3 arguments, but got 1."
+    },
+    {
+      "id": "src/tools/schema/asset.ts TS2554 Expected 2-3 arguments, but got 1.",
+      "file": "src/tools/schema/asset.ts",
+      "line": 265,
+      "symbol": "TS2554",
+      "problem": "Expected 2-3 arguments, but got 1. Also on line 305. Also on line 350."
+    },
+    {
+      "id": "src/tools/schema/entity.ts TS2554 Expected 2-3 arguments, but got 1.",
+      "file": "src/tools/schema/entity.ts",
+      "line": 217,
+      "symbol": "TS2554",
+      "problem": "Expected 2-3 arguments, but got 1. Also on line 223. Also on line 247."
+    }
+  ]
+}

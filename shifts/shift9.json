@@ -1,0 +1,22 @@
+[
+  {
+    "name": "zod-compile-errors",
+    "run": "node crew/night.mjs --repo work/zod-target-v4 --night shift9-zod-compile-errors --pkg zod --tsconfig tsconfig.json --tsc \"npx --no-install tsc --noEmit\" --lint \"npx --no-install eslint\" --test \"node --test\" --wait-for-quota --models gemini-3.5-flash-lite,gemini-3.1-flash-lite --scout \"node crew/scout-tsc.mjs \\\"npx --no-install tsc --noEmit\\\"\" --batch-size 100 --tirion-max-requests 24",
+    "goOn": true
+  },
+  {
+    "name": "zod-behaviour",
+    "run": "node crew/night.mjs --repo work/zod-target-v4 --night shift9-zod-behaviour --pkg zod --tsconfig tsconfig.json --tsc \"npx --no-install tsc --noEmit\" --lint \"npx --no-install eslint\" --test \"node --test\" --wait-for-quota --models gemini-3.5-flash-lite,gemini-3.1-flash-lite --scout \"node crew/zod-behaviour/run.mjs\" --edit-under src/ --batch-size 1 --tirion-max-requests 16",
+    "goOn": true
+  },
+  {
+    "name": "sonar-bugs",
+    "run": "node crew/night.mjs --repo work/seerr --night shift9-sonar-bugs --push-remote origin --pkg typeorm --tsconfig server/tsconfig.json --tsc \"pnpm -s typecheck:server\" --lint \"pnpm -s exec eslint\" --test \"pnpm -s test\" --coverage \"--coverage --test-reporter spec --test-reporter-destination stdout --test-reporter lcov --test-reporter-destination {file}\" --tirion-max-requests 16 --pr-repo Dakshhhhh-ops/seerr --pr-base develop --repo-url https://github.com/Dakshhhhh-ops/seerr --test-files-at-once 4 --test-private-dir CONFIG_DIRECTORY --wait-for-quota --models gemini-3.5-flash-lite,gemini-3.1-flash-lite --scout \"node crew/scout-sonar.mjs Dakshhhhh-ops_seerr server/\" --batch-size 1 --coverage-judge sonarqube --coverage-from shift6-deprecations,shift8-sonar-bugs",
+    "goOn": true
+  },
+  {
+    "name": "web-bugs",
+    "run": "node crew/night.mjs --repo work/seerr --night shift9-web-bugs --push-remote origin --pkg typeorm --tsconfig tsconfig.json --tsc \"pnpm -s typecheck\" --lint \"pnpm -s exec eslint\" --test \"pnpm -s test\" --coverage \"--coverage --test-reporter spec --test-reporter-destination stdout --test-reporter lcov --test-reporter-destination {file}\" --tirion-max-requests 16 --pr-repo Dakshhhhh-ops/seerr --pr-base develop --repo-url https://github.com/Dakshhhhh-ops/seerr --test-files-at-once 4 --test-private-dir CONFIG_DIRECTORY --wait-for-quota --models gemini-3.5-flash-lite,gemini-3.1-flash-lite --scout \"node crew/scout-sonar.mjs Dakshhhhh-ops_seerr src/\" --batch-size 1 --coverage-judge sonarqube --coverage-from shift6-deprecations,shift8-sonar-bugs,shift9-sonar-bugs",
+    "goOn": true
+  }
+]

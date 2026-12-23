@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { certificate, JUDGED, refusedIn } from './certificate.mjs';
 import { readLog, replay } from './certificate-nights.mjs';
 import { esc, renderPage } from './certificate-page.mjs';
-import '../docs/certificate/replay.js';
+import '../docs/certificate/replay.js';
 
 const { clockAt, duration, indexAt } = globalThis.nightReplay;
 
@@ -27,7 +27,7 @@ test('a changed source changes the claim, or stops the certificate', () => {
     ['deprecated', 'runs/shift2-deprecations/plan.json', (t) => t.replace('"total": 72', '"total": 71'), '71 -> 0'],
     ['versions', 'docs/certificate/sources/packages-after.txt', (t) => t.replace('"typeorm": "1.1.4"', '"typeorm": "1.2.0"'), 'typeorm 0.3.31 -> 1.2.0; sqlite3 ^6.0.1 -> better-sqlite3 13.2.0'],
     ['resumes2', 'runs/shift2-sonar-bugs/log.jsonl', (t) => t.replaceAll('night.resumed', 'night.nothing'), '4 resumes, 51 finished steps skipped'],
-    ['refusals', 'runs/sonar-judge2/log.jsonl', (t) => `${t}{"event":"gate.done","batch":"b05","status":"OK"}\n`, '4 of 16'],
+    ['refusals', 'runs/sonar-judge2/log.jsonl', (t) => `${t}{"event":"gate.done","batch":"b05","status":"OK"}\n`, '5 of 24'],
   ];
   for (const [id, file, change, expected] of cases) {
     assert.notEqual(result(data, id), expected, `${id} already says that`);

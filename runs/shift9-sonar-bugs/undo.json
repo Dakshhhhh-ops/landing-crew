@@ -1,0 +1,92 @@
+{
+  "b02": {
+    "protocol": "omega-durable-task-compensation/v0",
+    "taskId": "shift9-sonar-bugs/b02",
+    "epochId": "landed",
+    "at": "2026-12-23T11:52:43.189Z",
+    "fingerprint": "7bdfa3dccf934aa86ab829684191c5bde12a5686cadde6e7db2eda7ef04ef693",
+    "compensated": 1,
+    "steps": [
+      {
+        "stepId": "commit-1",
+        "stepKind": "activity",
+        "idempotencyKey": "dtsk-937d6adeaf2596c5d7df4bab",
+        "journalRecordId": "dtjr-53f1cd241ecd214c",
+        "rollbackRefs": {
+          "rollbackBundleId": "b21a62faf484898817e7b8f9e097836c726c49b1"
+        },
+        "compensationResult": {
+          "commit": "b21a62faf484898817e7b8f9e097836c726c49b1",
+          "revert": "7cdb86855d8cd012d955835f687a3eaa8bc48dfd"
+        }
+      }
+    ],
+    "summary": "Compensated 1 rollback-backed durable-task step for shift9-sonar-bugs/b02/landed.",
+    "commits": [
+      {
+        "commit": "b21a62faf484898817e7b8f9e097836c726c49b1",
+        "revert": "7cdb86855d8cd012d955835f687a3eaa8bc48dfd"
+      }
+    ]
+  },
+  "b06": {
+    "protocol": "omega-durable-task-compensation/v0",
+    "taskId": "shift9-sonar-bugs/b06",
+    "epochId": "landed",
+    "at": "2026-12-23T13:02:31.155Z",
+    "fingerprint": "567427c09217eac0604d4e0af37d8cef7b7f26aedcaf89ef7525687acb76b3c8",
+    "compensated": 1,
+    "steps": [
+      {
+        "stepId": "commit-1",
+        "stepKind": "activity",
+        "idempotencyKey": "dtsk-de77c9dc5ef3979e9cce3120",
+        "journalRecordId": "dtjr-41eb8e6391afe099",
+        "rollbackRefs": {
+          "rollbackBundleId": "2dfcd41582702dc4248782c4bb947d5f3a0e5f51"
+        },
+        "compensationResult": {
+          "commit": "2dfcd41582702dc4248782c4bb947d5f3a0e5f51",
+          "revert": "90dc489655a3d05ec586b40b57cdffa377e63b43"
+        }
+      }
+    ],
+    "summary": "Compensated 1 rollback-backed durable-task step for shift9-sonar-bugs/b06/landed.",
+    "commits": [
+      {
+        "commit": "2dfcd41582702dc4248782c4bb947d5f3a0e5f51",
+        "revert": "90dc489655a3d05ec586b40b57cdffa377e63b43"
+      }
+    ]
+  },
+  "b07": {
+    "protocol": "omega-durable-task-compensation/v0",
+    "taskId": "shift9-sonar-bugs/b07",
+    "epochId": "landed",
+    "at": "2026-12-23T13:25:54.596Z",
+    "fingerprint": "77c85c85abd3dbadf95913d8eac2d001fd3afd375ca09d11868d2d0cadb5eed4",
+    "compensated": 1,
+    "steps": [
+      {
+        "stepId": "commit-1",
+        "stepKind": "activity",
+        "idempotencyKey": "dtsk-9c3bb2441ce2aa3508463ff1",
+        "journalRecordId": "dtjr-ff7773cef4c9e96a",
+        "rollbackRefs": {
+          "rollbackBundleId": "0b4b47267b960b419220d983943d1942b76414d3"
+        },
+        "compensationResult": {
+          "commit": "0b4b47267b960b419220d983943d1942b76414d3",
+          "revert": "ff6633900c5b6492febdd11381dcb2f2d3cf16c6"
+        }
+      }
+    ],
+    "summary": "Compensated 1 rollback-backed durable-task step for shift9-sonar-bugs/b07/landed.",
+    "commits": [
+      {
+        "commit": "0b4b47267b960b419220d983943d1942b76414d3",
+        "revert": "ff6633900c5b6492febdd11381dcb2f2d3cf16c6"
+      }
+    ]
+  }
+}
