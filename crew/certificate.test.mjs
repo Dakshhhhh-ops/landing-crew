@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { certificate } from './certificate.mjs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { certificate, JUDGED, refusedIn } from './certificate.mjs';
 import { readLog, replay } from './certificate-nights.mjs';
 import { esc, renderPage } from './certificate-page.mjs';
 import '../docs/certificate/replay.js';
@@ -27,7 +27,7 @@ test('a changed source changes the claim, or stops the certificate', () => {
     ['deprecated', 'runs/shift2-deprecations/plan.json', (t) => t.replace('"total": 72', '"total": 71'), '71 -> 0'],
     ['versions', 'docs/certificate/sources/packages-after.txt', (t) => t.replace('"typeorm": "1.1.4"', '"typeorm": "1.2.0"'), 'typeorm 0.3.31 -> 1.2.0; sqlite3 ^6.0.1 -> better-sqlite3 13.2.0'],
     ['resumes2', 'runs/shift2-sonar-bugs/log.jsonl', (t) => t.replaceAll('night.resumed', 'night.nothing'), '4 resumes, 51 finished steps skipped'],
-    ['refusals', 'runs/sonar-judge2/log.jsonl', (t) => `${t}{"event":"gate.done","batch":"b05","status":"OK"}\n`, '1 of 7'],
+    ['refusals', 'runs/sonar-judge2/log.jsonl', (t) => `${t}{"event":"gate.done","batch":"b05","status":"OK"}\n`, '4 of 16'],
   ];
   for (const [id, file, change, expected] of cases) {
     assert.notEqual(result(data, id), expected, `${id} already says that`);
@@ -35,6 +35,15 @@ test('a changed source changes the claim, or stops the certificate', () => {
   }
   assert.throws(() => changed('runs/final-check/commit.txt', () => 'f'.repeat(40)), /sonar\.json is about/);
   assert.throws(() => changed('runs/final-check/tests.log', () => undefined), /missing source/);
+});
+
+test('every published night of the seerr upgrade with a refusal of the quality gate is counted', () => {
+  const has = (night, f) => existsSync(new URL(`../runs/${night}/${f}`, import.meta.url));
+  const seerr = (night) => has(night, 'plan.json') && JSON.parse(read(`runs/${night}/plan.json`)).pkg === 'typeorm';
+  const refused = readdirSync(new URL('../runs/', import.meta.url))
+    .filter((night) => has(night, 'log.jsonl') && seerr(night) && refusedIn(read(`runs/${night}/log.jsonl`)).length);
+  assert.ok(refused.length, 'no refusal found in runs/');
+  assert.deepEqual(refused.filter((night) => !JUDGED.includes(night)), [], 'add these nights to JUDGED in crew/certificate.mjs');
 });
 
 test('the verdict follows the checks', () => {
