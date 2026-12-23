@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Zod attempt | Landing Crew docs</title><meta name="description" content="Landing Crew: The Zod attempt"><link rel="stylesheet" href="docs.css"></head><body><a class="skip" href="#main">Skip to the page</a><header><a class="name" href="../">Landing Crew</a><a href="./">Docs</a><a href="../morning/">Dashboard</a><a href="../certificate/">Certificate</a><a class="end" href="https://github.com/Dakshhhhh-ops/landing-crew">Repository</a></header><div class="frame"><nav aria-label="Docs"><details open><summary>All pages</summary><p>Judge tour</p><ul><li><a href="JUDGES.html">Two minutes for judges</a></li><li><a href="scoring.html">Criteria and evidence</a></li><li><a href="sponsors.html">Sponsor integrations</a></li><li><a href="tech-stack.html">Technology stack</a></li><li><a href="experiments.html">Repeat the experiments</a></li><li><a href="build-journal.html">Engineering journal</a></li></ul><p>Scorecard</p><ul><li><a href="score-tirion-and-sonarqube.html">Tirion and SonarQube</a></li><li><a href="score-omega.html">Omega recovery</a></li><li><a href="score-integration.html">One repair in detail</a></li><li><a href="score-trust.html">Trust and safeguards</a></li><li><a href="score-demo.html">Film companion</a></li><li><a href="score-morning-report.html">Morning decision</a></li></ul><p>Start here</p><ul><li><a href="three-runs.html">The three long runs</a></li><li><a href="finishing-the-upgrade.html">Finishing the upgrade</a></li><li><a href="how-it-works.html">How it works</a></li></ul><p>Evidence</p><ul><li><a href="behaviour-findings.html">Behaviour, old and new</a></li><li><a href="migration-verification.html">The same upgrade, three ways</a></li><li><a href="sonar-repair-evidence.html">SonarQube refusals and repairs</a></li><li><a href="recovery-evidence.html">Recovery after a kill</a></li><li><a href="evaluation-results.html">How well the checks work</a></li><li><a href="second-target.html" aria-current="page">The Zod attempt</a></li><li><a href="runs.html">Every raw log</a></li></ul><p>The tools</p><ul><li><a href="omega.html">Omega, part by part</a></li><li><a href="built-with-tirion.html">Built with Tirion</a></li><li><a href="sonarqube-setup.html">SonarQube setup</a></li><li><a href="run-overnight.html">Leave it on overnight</a></li></ul><p>Morning reports</p><ul><li><a href="morning-reports.html">The newer form</a></li><li><a href="run-1-deprecations.html">Run 1, deprecations</a></li><li><a href="run-2-sonar-bugs.html">Run 2, SonarQube bugs</a></li><li><a href="run-3-zod-compile-errors.html">Run 3, compile errors</a></li><li><a href="run-3-zod-behaviour.html">Run 3, behaviour</a></li><li><a href="run-3-sonar-bugs.html">Run 3, SonarQube bugs</a></li><li><a href="run-3-web-bugs.html">Run 3, web pages</a></li></ul></details></nav><main id="main">
+<article>
+<h1 id="a-second-target-zod-3-to-4-in-playcanvas-editor-mcp-server">A second target: Zod 3 to 4 in PlayCanvas editor-mcp-server</h1>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#numbers">Numbers</a></li><li><a href="#what-changed">What changed</a></li><li><a href="#how-it-was-checked">How it was checked</a></li><li><a href="#repeat-it">Repeat it</a></li><li><a href="#the-first-night-nothing-landed">The first night: nothing landed</a></li><li><a href="#the-nights-to-run">The nights to run</a></li><li><a href="#not-done">Not done</a></li></ul></details>
+<p><strong>The crew has not finished this upgrade.</strong> A first night ran and <a href="#the-first-night-nothing-landed">nothing landed</a>, and neither did the 5 batches of <a href="three-runs.html#run-3-23-december">23 December</a>. This page shows a real project, its state before and after the version bump, and a frozen list of answers to hold the upgrade against. Nothing was sent to PlayCanvas.</p>
+<div class="table"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>Project</td><td><a href="https://github.com/playcanvas/editor-mcp-server">playcanvas/editor-mcp-server</a>, which lets AI agents control the PlayCanvas game editor</td></tr>
+<tr><td>Commit</td><td><code>4da39f086d4904dd937cd76ac2beb0459c040e3b</code> (version 0.8.0, 15 Dec 2026)</td></tr>
+<tr><td>Licence</td><td>MIT</td></tr>
+<tr><td>Size</td><td>6,940 lines of TypeScript, 5,277 of them in <code>src/</code></td></tr>
+<tr><td>Upgrade</td><td>Zod 3.25.76 to 4.6.7</td></tr></tbody></table></div>
+<p>Why this one: it is small and active, its tests need no outside service, and Zod decides what each of its tools accepts. We read the code of 8 public projects. One was already on Zod 4 and one listed Zod without using it. Of the other six, this one uses Zod in the most files (19).</p>
+<h2 id="numbers">Numbers</h2>
+<p>Measured on 21 and 22 Dec 2026, on Windows with Node 24.14.</p>
+<div class="table"><table><thead><tr><th></th><th>Zod 3.25.76</th><th>Zod 4.6.7, only the version changed</th><th>Zod 4.6.7 after the public codemod</th></tr></thead><tbody><tr><td>Type errors</td><td>2</td><td>13</td><td>4</td></tr>
+<tr><td>The project&#39;s tests</td><td>39 of 39 pass</td><td>39 of 39 pass</td><td>39 of 39 pass</td></tr>
+<tr><td>The server can list its tools</td><td>yes, 130</td><td><strong>no</strong></td><td><strong>no</strong></td></tr>
+<tr><td>Our 54 fixed tool calls: same answer</td><td>baseline</td><td>29</td><td>29</td></tr>
+<tr><td>Same refusal, other wording</td><td></td><td>20</td><td>20</td></tr>
+<tr><td>Different behaviour</td><td></td><td>5</td><td>5</td></tr></tbody></table></div>
+<ul>
+<li>The 2 type errors on Zod 3 are the project&#39;s own and have nothing to do with Zod. The 11 new ones all come from <code>z.record()</code> with one argument.</li>
+<li>The codemod is <a href="https://github.com/nicoespeon/zod-v3-to-v4">zod-v3-to-v4</a> 1.22.5. It reported that it failed on <code>src/tools/asset.ts</code> and then that all files were migrated. Two <code>z.record()</code> errors are left in that file.</li>
+</ul>
+<h2 id="what-changed">What changed</h2>
+<p>The compiler and the project&#39;s tests report none of these.</p>
+<div class="table"><table><thead><tr><th>What a client does</th><th>On Zod 3</th><th>On Zod 4</th><th>Where</th></tr></thead><tbody><tr><td>Asks the server for its tools</td><td>130 tools</td><td>Error: &quot;Custom types cannot be represented in JSON Schema&quot;</td><td><code>z.custom()</code> in <code>src/tools/entity.ts:15</code> and <code>src/tools/project.ts:66</code></td></tr>
+<tr><td>Uses an entity id that has the shape of a UUID but breaks the standard</td><td>accepted</td><td>refused</td><td><code>src/tools/schema/common.ts:14</code></td></tr>
+<tr><td>Sets an asset property without a value</td><td>sent to the editor</td><td>refused</td><td><code>src/tools/asset.ts:60</code></td></tr>
+<tr><td>Inserts into an asset list without a value</td><td>sent to the editor</td><td>refused</td><td><code>src/tools/asset.ts:66</code></td></tr>
+<tr><td>Uses asset id 9007199254740992, above the safe integer limit</td><td>sent to the editor</td><td>refused</td><td><code>src/tools/schema/common.ts:12</code></td></tr>
+<tr><td>Gives an author link with spaces around it</td><td>sent as typed</td><td>spaces removed</td><td><code>src/tools/store.ts:84</code></td></tr></tbody></table></div>
+<p>The first one matters most. An AI client starts by asking for the tool list, so after the bump it cannot use the server, while all 39 tests are green. We also saw it by starting the real server on both versions, outside the test script.</p>
+<p>The other five are edge cases, and the new answer may be the better one for some of them. That is a decision for a person. We do not know if real PlayCanvas projects contain such ids.</p>
+<p>An example of new wording: a missing id was &quot;Required at id&quot; and is now &quot;Invalid input: expected string, received undefined at id&quot;.</p>
+<h2 id="how-it-was-checked">How it was checked</h2>
+<p><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/zod-behaviour/run.mjs">crew/zod-behaviour/run.mjs</a> connects a real MCP client to the project&#39;s own tools and sends the <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/zod-behaviour/cases.mjs">54 calls</a>. It records the answer and what would have gone to the editor, which is replaced by a stand-in. The calls and the Zod 3 answers were committed (<code>c7acc3e</code>) before the first run on Zod 4. The answers have a SHA-256, <code>b6f8376934d38e11023fe232562d5b48972989308647adf1cc5ec98a6c8d6caf</code>, and the script stops if they do not match it.</p>
+<p>The calls were written with Zod&#39;s migration guide in mind, so they show that changes exist, not how common they are. After the first Zod 4 run the script was changed once: it used to crash when the tool list failed, and now reports it. The calls and the frozen answers were not changed.</p>
+<h2 id="repeat-it">Repeat it</h2>
+<p>In the Landing Crew folder, after <code>npm ci</code>:</p>
+<pre><code class="language-bash">git init -q work/zod-target-v4 &amp;&amp; cd work/zod-target-v4
+git fetch -q --depth 1 https://github.com/playcanvas/editor-mcp-server 4da39f086d4904dd937cd76ac2beb0459c040e3b
+git checkout -q -b landing-crew/zod4 FETCH_HEAD
+npm install --ignore-scripts --save-dev --save-exact zod@4.6.7
+git commit -qam &quot;Bump zod to 4.6.7&quot;
+npx --no-install tsc --noEmit      # 13 errors
+node --test                        # 39 pass, about 70 seconds
+cd ../..
+node crew/zod-behaviour/run.mjs work/zod-target-v4 work/zod4.json
+</code></pre>
+<p>The last line counts 6 to fix: the 5 calls and the tool list.</p>
+<h2 id="the-first-night-nothing-landed">The first night: nothing landed</h2>
+<p>The compile-errors night ran on 22 December 2026, 00:31 to 00:42 IST, on the free <code>gemini-3.1-flash-lite</code> (<a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/zod-compile-errors/morning-report.md">report</a>, <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/zod-compile-errors/log.jsonl">log</a>). All of it was one Tirion session, <code>sess_81784cba27f82c33</code>.</p>
+<div class="table"><table><thead><tr><th>Try</th><th>What Tirion did</th><th>What the Verifier found</th></tr></thead><tbody><tr><td>1</td><td>Used all 12 model requests. Our record says no file changed, but the error in <code>build.ts</code> reads differently afterwards, so it did edit something</td><td>the same 13 errors</td></tr>
+<tr><td>Repair 1</td><td>Changed files</td><td>still 13 errors, one of them new</td></tr>
+<tr><td>Repair 2</td><td>Changed more files</td><td>a syntax error in <code>src/tools/asset.ts:337</code></td></tr></tbody></table></div>
+<p>The Verifier refused it and the crew took the work out again. The single error at the end does not mean that 12 were fixed: TypeScript reports a syntax error before it checks any types. The behaviour night has not run, because it needs this one to land first.</p>
+<h2 id="the-nights-to-run">The nights to run</h2>
+<p>Compile errors first. They go in one batch, because the Verifier wants zero type errors after each batch. That batch therefore includes the project&#39;s 2 old errors.</p>
+<pre><code class="language-bash">node --env-file=.env crew/night.mjs --repo work/zod-target-v4 --night zod-compile-errors --pkg zod \
+  --tsconfig tsconfig.json --tsc &quot;npx --no-install tsc --noEmit&quot; --lint &quot;npx --no-install eslint&quot; --test &quot;node --test&quot; \
+  --scout &quot;node crew/scout-tsc.mjs \&quot;npx --no-install tsc --noEmit\&quot;&quot; --batch-size 100
+</code></pre>
+<p>When that has landed, the behaviour:</p>
+<pre><code class="language-bash">node --env-file=.env crew/night.mjs --repo work/zod-target-v4 --night zod-behaviour --pkg zod \
+  --tsconfig tsconfig.json --tsc &quot;npx --no-install tsc --noEmit&quot; --lint &quot;npx --no-install eslint&quot; --test &quot;node --test&quot; \
+  --scout &quot;node crew/zod-behaviour/run.mjs&quot; --edit-under src/ --batch-size 1
+</code></pre>
+<p>Both use the free default model, push nothing and open no PR. Everything before the first model call was tried with these options: the Scout, the plan (8 entries in 1 batch, then 6 in 4 batches), the prompts and the choice of tests. The type check, the linter and the tests also run by themselves. The <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/migrations/zod.json">Zod guide</a> is loaded by both nights, but its texts only reach Tirion in a night without <code>--scout</code>, which would find 37 deprecated uses.</p>
+<h2 id="not-done">Not done</h2>
+<ul>
+<li>The one night so far failed, on the smallest free model. We cannot say if the crew can finish this upgrade.</li>
+<li>The behaviour night was planned on the bumped code, not on code with the compile errors fixed.</li>
+<li>The coverage check and the SonarQube gate are not set up for this project.</li>
+<li>How the 130 published tool descriptions differ on Zod 4 is unknown while the list fails. The script counts them once it works, but does not send them back as work.</li>
+<li>Tools that need a live editor, a file or a download were not called.</li>
+</ul>
+
+</article>
+<p class="after"><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/second-target.md">This page on GitHub</a><a class="next" href="runs.html">Next: Every raw log</a></p>
+</main></div><script>if (matchMedia('(max-width: 900px)').matches) document.querySelector('nav details').open = false;</script></body></html>

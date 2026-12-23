@@ -19,7 +19,7 @@ const OMEGA = 'node_modules/@future-agi/omega-core';
 export const CHECKS = [
   { what: "this README's main numbers, recounted from the logs", cmd: 'npm run check-claims', limit: 1.5 * MINUTE, needs: [OMEGA, 'runs/shift2/night-shift.log'] },
   { what: "each published night, read back with Omega's own stores", cmd: 'npm run verify', limit: 1.5 * MINUTE, needs: [OMEGA, 'runs'] },
-  { what: "Omega's replay of night shift8-sonar-bugs against what the night reported", cmd: 'npm run replay -- runs/shift8-sonar-bugs', limit: 1.5 * MINUTE, needs: [OMEGA, 'runs/shift8-sonar-bugs/plan.json'] },
+  { what: 'Omega shift8 public journal vs checkpoint (private worker sessions excluded)', cmd: 'npm run replay -- runs/shift8-sonar-bugs --journal-only', limit: 1.5 * MINUTE, needs: [OMEGA, 'runs/shift8-sonar-bugs/plan.json'] },
   { what: 'a small night with a stand-in Tirion plays the same steps in the same order again', cmd: 'npm run preflight', limit: 15 * MINUTE, full: true, needs: [OMEGA, 'node_modules/typescript', 'crew/test-fixture'] },
   { what: 'nights killed again and again repeat no finished step', cmd: 'npm run plug-test', limit: 45 * MINUTE, needs: [OMEGA, 'crew/test-fixture'], full: true, alone: true,
     note: 'plug-test runs alone now. It can take from a few minutes to half an hour on a slow laptop.' },

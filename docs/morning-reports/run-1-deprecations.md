@@ -11,7 +11,7 @@ Omega resumed this night 4 times and skipped 51 finished steps. Repeated work: 0
 
 ## Do this first
 
-1. Review the 9 landed batches in [pull request #4](<https://github.com/Dakshhhhh-ops/seerr/pull/4>). Risk: nothing recorded beyond normal review.
+1. Review the 9 landed batches in [pull request #4](<https://github.com/Dakshhhhh-ops/seerr/pull/4>). Risk: none recorded for tests; what was not checked is under Not proven.
 
 ![Morning comic](../../runs/shift2-deprecations/morning-comic.svg)
 

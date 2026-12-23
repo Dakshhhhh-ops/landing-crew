@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Run 3, compile errors | Landing Crew docs</title><meta name="description" content="Landing Crew: Run 3, compile errors"><link rel="stylesheet" href="docs.css"></head><body><a class="skip" href="#main">Skip to the page</a><header><a class="name" href="../">Landing Crew</a><a href="./">Docs</a><a href="../morning/">Dashboard</a><a href="../certificate/">Certificate</a><a class="end" href="https://github.com/Dakshhhhh-ops/landing-crew">Repository</a></header><div class="frame"><nav aria-label="Docs"><details open><summary>All pages</summary><p>Judge tour</p><ul><li><a href="JUDGES.html">Two minutes for judges</a></li><li><a href="scoring.html">Criteria and evidence</a></li><li><a href="sponsors.html">Sponsor integrations</a></li><li><a href="tech-stack.html">Technology stack</a></li><li><a href="experiments.html">Repeat the experiments</a></li><li><a href="build-journal.html">Engineering journal</a></li></ul><p>Scorecard</p><ul><li><a href="score-tirion-and-sonarqube.html">Tirion and SonarQube</a></li><li><a href="score-omega.html">Omega recovery</a></li><li><a href="score-integration.html">One repair in detail</a></li><li><a href="score-trust.html">Trust and safeguards</a></li><li><a href="score-demo.html">Film companion</a></li><li><a href="score-morning-report.html">Morning decision</a></li></ul><p>Start here</p><ul><li><a href="three-runs.html">The three long runs</a></li><li><a href="finishing-the-upgrade.html">Finishing the upgrade</a></li><li><a href="how-it-works.html">How it works</a></li></ul><p>Evidence</p><ul><li><a href="behaviour-findings.html">Behaviour, old and new</a></li><li><a href="migration-verification.html">The same upgrade, three ways</a></li><li><a href="sonar-repair-evidence.html">SonarQube refusals and repairs</a></li><li><a href="recovery-evidence.html">Recovery after a kill</a></li><li><a href="evaluation-results.html">How well the checks work</a></li><li><a href="second-target.html">The Zod attempt</a></li><li><a href="runs.html">Every raw log</a></li></ul><p>The tools</p><ul><li><a href="omega.html">Omega, part by part</a></li><li><a href="built-with-tirion.html">Built with Tirion</a></li><li><a href="sonarqube-setup.html">SonarQube setup</a></li><li><a href="run-overnight.html">Leave it on overnight</a></li></ul><p>Morning reports</p><ul><li><a href="morning-reports.html">The newer form</a></li><li><a href="run-1-deprecations.html">Run 1, deprecations</a></li><li><a href="run-2-sonar-bugs.html">Run 2, SonarQube bugs</a></li><li><a href="run-3-zod-compile-errors.html" aria-current="page">Run 3, compile errors</a></li><li><a href="run-3-zod-behaviour.html">Run 3, behaviour</a></li><li><a href="run-3-sonar-bugs.html">Run 3, SonarQube bugs</a></li><li><a href="run-3-web-bugs.html">Run 3, web pages</a></li></ul></details></nav><main id="main">
+<article>
+<blockquote>
+<p>Made again on 23 December 2026 from this night&#39;s records in <a href="https://github.com/Dakshhhhh-ops/landing-crew/tree/main/runs/shift9-zod-compile-errors">runs/shift9-zod-compile-errors</a>, with newer report code. The original: <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9-zod-compile-errors/morning-report.md">morning-report.md</a>.</p>
+</blockquote>
+<h1 id="nothing-landed-1-batch-refused">NOTHING LANDED: 1 batch refused</h1>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#do-this-first">Do this first</a></li><li><a href="#the-night-hour-by-hour-utc">The night, hour by hour (UTC)</a></li><li><a href="#proven">Proven</a></li><li><a href="#not-proven">Not proven</a></li><li><a href="#your-decision">Your decision</a></li><li><a href="#not-checked">Not checked</a></li><li><a href="#landed">Landed</a></li><li><a href="#not-landed">Not landed</a></li><li><a href="#behaviour-differences">Behaviour differences</a></li><li><a href="#quality-gate-sonarqube">Quality gate (SonarQube)</a></li><li><a href="#before-and-after">Before and after</a></li><li><a href="#the-night">The night</a></li><li><a href="#handoffs">Handoffs</a></li><li><a href="#how-the-verdict-is-decided">How the verdict is decided</a></li></ul></details>
+<p>The crew tried 1 of 1 batch in 7 min 57 s of work. None landed. Why: once it used a shortcut the crew does not allow. The full test suite was not run. The cost was not measured.</p>
+<p>Landing Crew morning report for <code>shift9-zod-compile-errors</code>, package <code>zod</code>. 0 of 1 batch landed. Base <code>c7a41ff</code>, head <code>c7a41ff5</code>.
+Time worked: <strong>7 min 57 s</strong>
+Night budget: <strong>560525</strong> of 12000000 tokens used; 0 batches did not start because of it.</p>
+<p>The crew was not restarted during this night.</p>
+<h2 id="do-this-first">Do this first</h2>
+<ol>
+<li>Run b01 again, or do it by hand: <a href="#not-landed">Not landed</a>. Spent so far: 3 Tirion calls.</li>
+</ol>
+<p><img src="https://raw.githubusercontent.com/Dakshhhhh-ops/landing-crew/main/runs/shift9-zod-compile-errors/morning-comic.svg" alt="Morning comic" loading="lazy"></p>
+<h2 id="the-night-hour-by-hour-utc">The night, hour by hour (UTC)</h2>
+<div class="table"><table><thead><tr><th>Hour</th><th>Landed</th><th>Taken out again</th><th>Refused</th><th>What else happened</th></tr></thead><tbody><tr><td>09:00</td><td></td><td></td><td></td><td>night started at 09:57</td></tr>
+<tr><td>10:00</td><td></td><td></td><td>b01</td><td>full tests not run at 10:05, night finished at 10:05 (<code>succeeded</code>)</td></tr></tbody></table></div>
+<h2 id="proven">Proven</h2>
+<p>Nothing.</p>
+<h2 id="not-proven">Not proven</h2>
+<ul>
+<li>1 batch refused</li>
+</ul>
+<h2 id="your-decision">Your decision</h2>
+<ul>
+<li>☐  b01: try again, or migrate by hand?</li>
+</ul>
+<h2 id="not-checked">Not checked</h2>
+<p>The impact map was not made again; see the original report.</p>
+<h2 id="landed">Landed</h2>
+<p>None.</p>
+<h2 id="not-landed">Not landed</h2>
+<ul>
+<li><strong>Refused</strong> b01 (8 TypeScript errors): it used a shortcut the crew does not allow; the code does not compile; the linter failed; a type error it was given is still there (6 times) (b01 11 TypeScript errors, TS2554 in <code>src/tools/asset.ts:332</code> and 5 more).</li>
+</ul>
+<details><summary>Reasons as recorded, files and Tirion sessions</summary>
+
+<ul>
+<li>b01: <code>src/tools/asset.ts</code>, <code>src/tools/build.ts</code>, <code>src/tools/entity.ts</code>, <code>src/tools/processing.ts</code>, <code>src/tools/project.ts</code>, <code>src/tools/schema/asset.ts</code>, <code>src/tools/schema/entity.ts</code>; Tirion session <code>sess_9fcbab0630041777</code><br><code>diff guard: const done = pipeline(Readable.fromWeb(response.body as any), createWriteStream(temp, { flags: &#39;wx&#39; })).then(</code><br><code>tsc: 11 errors: src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1. | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1. | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1. | src/tools/processing.ts(22,15): error TS2554:...</code><br><code>lint failed (exit 1): C:\Users\daksh\OneDrive\Desktop\nightshift\lcw-night\work\zod-target-v4\src\tools\build.ts 252:69 error Unexpected any. Specify a different type @typescript-eslint/no-explicit-any ✖ 1 problem (1 error, 0 warnings) npm warn Unknown env config &quot;use-node-version&quot;. This will stop w...</code><br><code>still broken: src/tools/asset.ts:332 TS2554: Expected 2-3 arguments, but got 1.</code><br><code>still broken: src/tools/entity.ts:320 TS2554: Expected 2-3 arguments, but got 1. Also on line 348.</code><br><code>still broken: src/tools/processing.ts:22 TS2554: Expected 2-3 arguments, but got 1.</code><br><code>still broken: src/tools/project.ts:94 TS2554: Expected 2-3 arguments, but got 1.</code><br><code>still broken: src/tools/schema/asset.ts:265 TS2554: Expected 2-3 arguments, but got 1. Also on line 305. Also on line 350.</code><br><code>still broken: src/tools/schema/entity.ts:217 TS2554: Expected 2-3 arguments, but got 1. Also on line 223. Also on line 247.</code></li>
+</ul>
+</details>
+
+<h2 id="behaviour-differences">Behaviour differences</h2>
+<p>Not measured.</p>
+<h2 id="quality-gate-sonarqube">Quality gate (SonarQube)</h2>
+<p>Not measured.</p>
+<h2 id="before-and-after">Before and after</h2>
+<div class="table"><table><thead><tr><th></th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Planned TypeScript errors</td><td>8</td><td>8</td></tr>
+<tr><td>TypeScript errors</td><td>not measured</td><td>not measured</td></tr>
+<tr><td>Full test suite</td><td>not measured</td><td>not run (<code>nothing landed</code>)</td></tr>
+<tr><td>SonarQube open issues</td><td>main: 430</td><td>main: 430</td></tr>
+<tr><td>SonarQube bugs</td><td>main: 392</td><td>main: 392</td></tr>
+<tr><td>SonarQube vulnerabilities</td><td>main: 2</td><td>main: 2</td></tr>
+<tr><td>SonarQube code smells</td><td>main: 36</td><td>main: 36</td></tr>
+<tr><td>Coverage % (SonarQube)</td><td>main: 0.0</td><td>main: 0.0</td></tr>
+<tr><td>Duplicated lines % (SonarQube)</td><td>main: 11.6</td><td>main: 11.6</td></tr></tbody></table></div>
+<h2 id="the-night">The night</h2>
+<ul>
+<li>Start: 2026-12-23 09:57 UTC. Last event: 2026-12-23 10:05 UTC (finished, <code>succeeded</code>).</li>
+<li>Unattended work: <strong>7 min 57 s</strong> active. Not counted: no gaps found.</li>
+<li>Resumes: 0. Failed Tirion calls retried: 0.</li>
+<li>Batches tried: 1. Extra attempts: 2. Model switches: 0.</li>
+<li>Lessons from earlier nights: 0 used, 1 new.</li>
+<li>Tirion tokens: 560,525, all attempts.</li>
+<li>b01: <code>gemini-3.5-flash-lite</code> (<code>incomplete</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>), then <code>gemini-3.5-flash-lite</code> (<code>ok</code>)</li>
+</ul>
+<h2 id="handoffs">Handoffs</h2>
+<p>9 handoffs in the Omega mailbox, 1 open. Migrator is Tirion; the other roles are code.</p>
+<ul>
+<li>12-23 09:57 scout -&gt; migrator b01: <code>8 TypeScript errors in 7 files</code></li>
+<li>12-23 10:01 migrator -&gt; verifier b01: <code>0 files changed</code></li>
+<li>12-23 10:02 verifier -&gt; migrator b01: <code>9 checks failed: diff guard: const done = pipeline(Readable.fromWeb(response.body as any), createWriteStream(temp, { flags: &#39;wx&#39; })).then(; tsc: 11 errors: src/...</code></li>
+<li>12-23 10:02 migrator -&gt; verifier b01: <code>repair 1 done</code></li>
+<li>12-23 10:03 verifier -&gt; migrator b01: <code>9 checks failed: diff guard: const done = pipeline(Readable.fromWeb(response.body as any), createWriteStream(temp, { flags: &#39;wx&#39; })).then(; tsc: 11 errors: src/...</code></li>
+<li>12-23 10:04 migrator -&gt; verifier b01: <code>repair 2 done</code></li>
+<li>12-23 10:05 verifier -&gt; lander b01: <code>refused after 2 repairs, 9 checks failed: diff guard: const done = pipeline(Readable.fromWeb(response.body as any), createWriteStream(temp, { flags: &#39;wx&#39; })).th...</code></li>
+<li>12-23 10:05 lander -&gt; herald b01: <code>refused, nothing committed: diff guard: const done = pipeline(Readable.fromWeb(response.body as any), createWriteStream(temp, { flags: &#39;wx&#39; })).then(; tsc: 11 e...</code></li>
+<li>12-23 10:05 herald -&gt; human: <code>NOTHING LANDED: 0 of 1 batches landed, 1 refused, 0 deferred; read morning-report.md</code> (open)</li>
+</ul>
+<h2 id="how-the-verdict-is-decided">How the verdict is decided</h2>
+<p>Fixed rules in code; no model has a say.</p>
+<ul>
+<li><strong>NOTHING LANDED</strong>: no batch was committed.</li>
+<li><strong>READY FOR REVIEW</strong>: every planned batch was committed with a passing verification and a SonarQube gate that ran and passed, the full test suite did not fail, and every recorded behaviour difference is fixed.</li>
+<li><strong>NOT READY</strong>: anything else, including a skipped gate or an unfinished, deferred or refused batch. Missing tests or behaviour checks do not block; they are listed for your decision.</li>
+<li>Time between a stop and a resume, and any silence over 35 minutes, is a gap and not counted as work. Neither is waiting for the internet or a model quota.</li>
+</ul>
+
+</article>
+<p class="after"><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/morning-reports/run-3-zod-compile-errors.md">This page on GitHub</a><a class="next" href="run-3-zod-behaviour.html">Next: Run 3, behaviour</a></p>
+</main></div><script>if (matchMedia('(max-width: 900px)').matches) document.querySelector('nav details').open = false;</script></body></html>

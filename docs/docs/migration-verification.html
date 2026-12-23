@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The same upgrade, three ways | Landing Crew docs</title><meta name="description" content="Landing Crew: The same upgrade, three ways"><link rel="stylesheet" href="docs.css"></head><body><a class="skip" href="#main">Skip to the page</a><header><a class="name" href="../">Landing Crew</a><a href="./">Docs</a><a href="../morning/">Dashboard</a><a href="../certificate/">Certificate</a><a class="end" href="https://github.com/Dakshhhhh-ops/landing-crew">Repository</a></header><div class="frame"><nav aria-label="Docs"><details open><summary>All pages</summary><p>Judge tour</p><ul><li><a href="JUDGES.html">Two minutes for judges</a></li><li><a href="scoring.html">Criteria and evidence</a></li><li><a href="sponsors.html">Sponsor integrations</a></li><li><a href="tech-stack.html">Technology stack</a></li><li><a href="experiments.html">Repeat the experiments</a></li><li><a href="build-journal.html">Engineering journal</a></li></ul><p>Scorecard</p><ul><li><a href="score-tirion-and-sonarqube.html">Tirion and SonarQube</a></li><li><a href="score-omega.html">Omega recovery</a></li><li><a href="score-integration.html">One repair in detail</a></li><li><a href="score-trust.html">Trust and safeguards</a></li><li><a href="score-demo.html">Film companion</a></li><li><a href="score-morning-report.html">Morning decision</a></li></ul><p>Start here</p><ul><li><a href="three-runs.html">The three long runs</a></li><li><a href="finishing-the-upgrade.html">Finishing the upgrade</a></li><li><a href="how-it-works.html">How it works</a></li></ul><p>Evidence</p><ul><li><a href="behaviour-findings.html">Behaviour, old and new</a></li><li><a href="migration-verification.html" aria-current="page">The same upgrade, three ways</a></li><li><a href="sonar-repair-evidence.html">SonarQube refusals and repairs</a></li><li><a href="recovery-evidence.html">Recovery after a kill</a></li><li><a href="evaluation-results.html">How well the checks work</a></li><li><a href="second-target.html">The Zod attempt</a></li><li><a href="runs.html">Every raw log</a></li></ul><p>The tools</p><ul><li><a href="omega.html">Omega, part by part</a></li><li><a href="built-with-tirion.html">Built with Tirion</a></li><li><a href="sonarqube-setup.html">SonarQube setup</a></li><li><a href="run-overnight.html">Leave it on overnight</a></li></ul><p>Morning reports</p><ul><li><a href="morning-reports.html">The newer form</a></li><li><a href="run-1-deprecations.html">Run 1, deprecations</a></li><li><a href="run-2-sonar-bugs.html">Run 2, SonarQube bugs</a></li><li><a href="run-3-zod-compile-errors.html">Run 3, compile errors</a></li><li><a href="run-3-zod-behaviour.html">Run 3, behaviour</a></li><li><a href="run-3-sonar-bugs.html">Run 3, SonarQube bugs</a></li><li><a href="run-3-web-bugs.html">Run 3, web pages</a></li></ul></details></nav><main id="main">
+<article>
+<h1 id="the-same-upgrade-three-ways">The same upgrade, three ways</h1>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#compiling-is-not-the-end">Compiling is not the end</a></li><li><a href="#how-the-final-code-was-checked">How the final code was checked</a></li><li><a href="#did-it-get-slower">Did it get slower?</a></li><li><a href="#what-this-does-not-prove">What this does not prove</a></li></ul></details>
+<p>seerr from TypeORM 0.3.31 to 1.1.4, starting from the same bot PR (<a href="https://github.com/seerr-team/seerr/pull/3660">seerr#3660</a>, commit <code>6143fc28</code>).</p>
+<div class="table"><table><thead><tr><th></th><th>Only raise the version</th><th>Plus TypeORM&#39;s own codemod</th><th>Landing Crew</th></tr></thead><tbody><tr><td>TypeScript errors</td><td>76 in 18 files</td><td>8</td><td>0</td></tr>
+<tr><td>seerr&#39;s tests</td><td>not run: the code does not compile</td><td>12 test files stop on a compile error</td><td>378 of 378 pass</td></tr>
+<tr><td>Behaviour before and after</td><td>cannot run</td><td>cannot run</td><td>35 of 38 scenarios the same, 2 changed by decision, 1 constructed case still differs</td></tr>
+<tr><td>Deprecated TypeORM uses in seerr</td><td>72</td><td>not measured</td><td>0</td></tr>
+<tr><td>Existing 0.3 database opened with 1.1</td><td>not measured</td><td>not measured</td><td>14 of 14 tables and 8 of 8 queries the same</td></tr></tbody></table></div>
+<p>Codemod: <code>npx @typeorm/codemod v1 server/</code>, version 1.0.5, run on 17 December 2026. It is good at what it does: 68 of 76 errors gone in one command, and it fixed every error in the test files. The crew starts where it stops.</p>
+<p><strong>What the codemod left:</strong> <code>@RelationCount</code> still used after its import was removed (2), <code>.exist()</code> (2), <code>select</code> with a list of strings (3) and a comparison with the old <code>&#39;sqlite&#39;</code> driver name (1).</p>
+<h2 id="compiling-is-not-the-end">Compiling is not the end</h2>
+<p>To see what is left once the errors are gone, we made a version that compiles and ran 38 scenarios of seerr&#39;s real routes on it. Seven answered differently from the old version and the compiler saw none of them. The clearest one: adding a title that is already blocklisted answered 409 instead of 412, so the user reads &quot;Something wrong&quot; instead of &quot;Item already blocklisted&quot;.</p>
+<p>That version is not the codemod&#39;s output, which does not compile. So this shows what a finished compile can still hide, not a fault in the codemod.</p>
+<p>One of the seven was built for the test and is not something seerr does. The others, with their files and lines: <a href="behaviour-findings.html">behaviour-findings.md</a>.</p>
+<h2 id="how-the-final-code-was-checked">How the final code was checked</h2>
+<p>All on commit <code>8a328633</code> in a fresh clone. Raw output: <a href="https://github.com/Dakshhhhh-ops/landing-crew/tree/main/runs/final-check/">runs/final-check/</a>.</p>
+<div class="table"><table><thead><tr><th>Question</th><th>Check</th></tr></thead><tbody><tr><td>Does it compile?</td><td>TypeScript: 0 errors</td></tr>
+<tr><td>Do the old tests pass?</td><td>378 of 378</td></tr>
+<tr><td>Does it answer as before?</td><td>35 of 38 scenarios the same; 2 answer 400 because a person decided it; 1 still differs, a constructed case that no seerr code does</td></tr>
+<tr><td>Does an existing database survive?</td><td>14 of 14 tables and 8 of 8 queries the same, no migration needed</td></tr>
+<tr><td>Is the new code clean?</td><td>SonarQube: passed, 0 issues, 96.7% coverage on new code</td></tr></tbody></table></div>
+<h2 id="did-it-get-slower">Did it get slower?</h2>
+<p>No. <code>node crew/behaviour/speed.mjs &lt;repo on 0.3&gt; &lt;repo on 1.1&gt; &lt;out.json&gt;</code> compares both versions. Raw output: <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/final-check/speed.json">speed.json</a>.</p>
+<p><strong>Database queries.</strong> The 38 scenarios send 442 queries before the upgrade and 337 after it, and none sends more. 93 of the 105 saved queries are counts: TypeORM 0.3 sent a separate query for the number of requests of a user or seasons of a request, and the new code counts inside the main query. Most of the others come from a request with a missing <code>mediaId</code>, which is now refused before it reaches the database.</p>
+<p><strong>Time in milliseconds</strong>, 300 runs of each read, on a database with about 200 media items and 200 requests:</p>
+<div class="table"><table><thead><tr><th>Read</th><th>Half are under, before</th><th>after</th><th>95% are under, before</th><th>after</th></tr></thead><tbody><tr><td>users with their settings</td><td>2.26</td><td>0.72</td><td>5.28</td><td>1.2</td></tr>
+<tr><td>media with requests and seasons</td><td>9.1</td><td>3.77</td><td>12.8</td><td>5.47</td></tr>
+<tr><td>a page of requests</td><td>6.23</td><td>2.89</td><td>9.31</td><td>4.02</td></tr>
+<tr><td>issues with comments</td><td>3.8</td><td>1.37</td><td>6.74</td><td>1.93</td></tr>
+<tr><td>blocklist rows without a user</td><td>1.81</td><td>0.41</td><td>4.12</td><td>0.85</td></tr>
+<tr><td>media counted by status</td><td>0.45</td><td>0.1</td><td>1.16</td><td>0.15</td></tr>
+<tr><td>requests counted by status</td><td>0.6</td><td>0.09</td><td>8.7</td><td>0.18</td></tr>
+<tr><td>the watchlist</td><td>4.03</td><td>1.47</td><td>9.1</td><td>2.27</td></tr></tbody></table></div>
+<p>The database driver changed together with TypeORM, so this does not show which of the two made it faster. It ran on a laptop that was also doing other work; the two versions took turns, three rounds each. It is not a test of a large database or of many users at once.</p>
+<h2 id="what-this-does-not-prove">What this does not prove</h2>
+<ul>
+<li>Only SQLite. seerr also supports Postgres, and we did not run it there.</li>
+<li>The scenarios were written by hand, for seerr. Behaviour no scenario touches was not compared.</li>
+<li>We <a href="finishing-the-upgrade.html#ten-planted-bugs-7-caught">planted ten bugs</a> in the final code and three got past every check.</li>
+<li>This is one upgrade of one project.</li>
+</ul>
+
+</article>
+<p class="after"><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/migration-verification.md">This page on GitHub</a><a class="next" href="sonar-repair-evidence.html">Next: SonarQube refusals and repairs</a></p>
+</main></div><script>if (matchMedia('(max-width: 900px)').matches) document.querySelector('nav details').open = false;</script></body></html>
