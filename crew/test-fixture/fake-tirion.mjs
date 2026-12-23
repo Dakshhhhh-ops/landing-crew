@@ -8,6 +8,7 @@
 // FAKE_TIRION_BAD_FIRST=<batch>: its first edit does not compile; the repair is right.
 // FAKE_TIRION_BAD_GATE_REPAIR=<batch>: its first repair after a SonarQube finding does not compile.
 // FAKE_TIRION_OUTSIDE_FIRST=<batch>: its first edit also writes src/away.ts, a file it was not given; the repair takes it back.
+// FAKE_TIRION_PRINTS=<text>: prints this text on stderr, as a tool's output would be.
 // FAKE_TIRION_MCP=<tool>,<tool>: a repair after a SonarQube finding calls these sonarqube MCP tools, those its prompt names.
 // FAKE_TIRION_PROMPTS=<file>: every prompt it gets is added to this file.
 // `sessions export <id> --json --output <file>` writes the tool events of that session, as the real one does.
@@ -46,6 +47,7 @@ const finish = (code, more = {}) => {
 const quota = `provider request failed: Google rejected request (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: ${process.env.FAKE_TIRION_QUOTA_MODEL ?? model}, description: Generate content requests per day limit exceeded on Free Tier. Please retry in ${process.env.FAKE_TIRION_RETRY ?? '6h3m23.17s'}.`;
 
 process.stderr.write(`tirion: session ${session}\n`);
+if (process.env.FAKE_TIRION_PRINTS) process.stderr.write(`${process.env.FAKE_TIRION_PRINTS}\n`); // what a tool printed
 const killMark = process.env.FAKE_TIRION_KILLS_CREW;
 // a hanging one ends when the crew that started it is gone, so tests leave nothing running
 // the pid is kept: on Linux process.ppid turns into the new (living) parent once the crew dies

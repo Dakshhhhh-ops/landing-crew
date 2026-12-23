@@ -77,11 +77,12 @@ import { alive, takeLock } from './lock.mjs';
 import { act, openAudit } from './permissions.mjs';
 import { waitForNetwork } from './network.mjs';
 import { classify, ledgerEntries, providerState, reserve, routesOf, settle } from './providers.mjs';
+import { BUDGET_REACHED, nightTokens, openBudget } from './budget.mjs';
 import { nightCost } from './costs.mjs';
 import { impactFor, renderReport } from './report.mjs';
 import { discordMessage, sendToDiscord } from './discord.mjs';
 import { toSonar } from './sonar-external.mjs';
-import { nightTrace } from './trace.mjs';
+import { nightTrace, withRedactedTrace } from './trace.mjs';
 import { earlierNights, projectName, remember, safely } from './memory.mjs';
 import { MAX_COVERAGE_REPAIRS, MAX_REPAIRS, SONAR_MCP, coverageOf, mayRepairAgain, sonarGate, sonarMeasures, sonarRule, tirionFixPrompt } from './sonar-gate.mjs';
 
@@ -151,6 +152,7 @@ export function parseArgs(argv) {
     waitForQuota: a['wait-for-quota'] ?? false,
     routes: routesOf({ configSet: a['config-set'], models: (a.models ?? (a['config-set'] ? '' : 'gemini-3.5-flash')).split(',').filter(Boolean) }),
     runDir,
+    nightTokens: nightTokens(), // LC_NIGHT_TOKENS: the most tokens this night may use, over every model
     guide: JSON.parse(readFileSync(a.guide ?? join(HERE, 'migrations', `${a.pkg}.json`), 'utf8')).replacements,
   };
 }
@@ -249,6 +251,9 @@ const journalPath = (cfg, id) => join(cfg.runDir, 'batches', `${id}.json`);
 const readJournal = (cfg, id) => readJson(journalPath(cfg, id), { id, attempts: 0 });
 const saveJournal = (cfg, j) => writeJsonAtomic(journalPath(cfg, j.id), j);
 const mailbox = (cfg) => (cfg.mailbox ??= new Mailbox(cfg.runDir, cfg.night, (event, data) => log(cfg, event, data)));
+const nightBudget = (cfg) => (cfg.nightTokens ? (cfg.budget ??= openBudget(cfg.runDir, cfg.nightTokens, (event, data) => log(cfg, event, data))) : null);
+// asked before every Tirion worker; runBatch counts the attempt it starts as the next one
+const budgetAdmits = (cfg, batchId, j) => nightBudget(cfg)?.admits(batchId, j.attempts + 1) ?? true;
 
 // ---------- Scout: plan the night once, reuse the plan on resume ----------
 const runScout = (cfg, out) => (cfg.scoutCmd
@@ -426,6 +431,7 @@ export async function migrate(cfg, batchId) {
       continue;
     }
     const maxRequests = Math.min(cfg.tirionMaxRequests, night.left);
+    if (!budgetAdmits(cfg, batchId, j)) return finish({ ...j.lastExit, stop: { status: 'refused', reasons: [BUDGET_REACHED] } });
     const { r, res, outcome, waitMs, quotaModel } = await runBatch(cfg, batch, j, route, maxRequests, providers);
     const failure = { batch: batchId, model: route.model, outcome, exit: r.status, session: j.sessionId ?? null, stderr: `${r.error ?? ''}${r.stderr}`.slice(-600) };
 
@@ -503,6 +509,7 @@ async function runBatch(cfg, batch, j, route, maxRequests, providers, repairText
   j.sessionId = res.session_id ?? j.sessionId;
   const verdict = classify(r, res);
   providers.addRequests(addUsage(j, res));
+  nightBudget(cfg)?.settle(res.usage?.turn);
   j.lastExit = { exit: r.status, classification: res.exit_classification ?? null };
   (j.modelsTried ??= []).push({ model: route.model, outcome: verdict.outcome });
   if (j.migrated) j.migrated.usage = j.usage ?? null; // a repair adds to the batch's bill
@@ -525,6 +532,7 @@ async function repair(cfg, batch, j, text) {
     const routes = cfg.routes.filter((route) => !asked.has(route.model));
     const { route, reasons } = left > 0 ? providers.pick(routes, cfg.tirionMaxRequests) : { reasons: ['night request cap'] };
     if (!route) { log(cfg, 'repair.unavailable', { batch: batch.id, reasons: [...[...asked].map((m) => `${m}: already asked for this repair`), ...reasons] }); return false; }
+    if (!budgetAdmits(cfg, batch.id, j)) { log(cfg, 'repair.unavailable', { batch: batch.id, reasons: [BUDGET_REACHED] }); return false; }
     const { outcome, down } = await repairWith(cfg, batch, j, text, providers, route, left);
     if (outcome === 'ok' || outcome === 'incomplete') return true;
     if (['crash', 'setup'].includes(outcome)) return false;
@@ -1351,10 +1359,12 @@ export async function report(cfg) {
     .flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } }); // a kill can leave a half-written line
   const entries = ledgerEntries();
   const nightEntries = entries.filter((e) => e.night === cfg.night);
+  const budget = nightBudget(cfg);
   const meta = {
     repoUrl: cfg.repoUrl, headSha: headSha(cfg), sonar: await measureAfter(cfg, events),
     ...(cfg.skeptic && { skeptic: readJson(skepticPath(cfg), undefined) }),
     ...(nightEntries.length ? nightCost(entries, cfg.night) : {}),
+    ...(budget && { budget: { used: budget.used(), limit: budget.limit, notStarted: journals.filter((j) => j.landed?.reasons?.includes(BUDGET_REACHED)).length } }),
   };
   const impact = await impactFor(cfg.repo, cfg.pkg);
   const render = async () => renderReport({ night: cfg.night, plan, journals, events, meta, impact, handoffs: await box.timeline() });
@@ -1526,6 +1536,9 @@ export function createRunner(cfg) {
   return new AgentWorkflowRunner({ runtime, journal, agents: [], onEvent, maxSupersteps: 10_000 });
 }
 
+// What the night writes to trace.json goes through Omega's secret masking, with the night's own keys as well.
+const redacted = (run) => withRedactedTrace(Object.entries(process.env).filter(([k]) => SECRET_ENV.test(k)).map(([, v]) => v), run);
+
 const deferredBatches = (cfg) => scout(cfg).batches.map((b) => readJournal(cfg, b.id)).filter((j) => j.landed?.status === 'deferred');
 
 export async function runNight(cfg) {
@@ -1547,7 +1560,7 @@ export async function runNight(cfg) {
     log(cfg, 'night.resumed', { skipping: saved.checkpoint.completedNodeIds, next: saved.checkpoint.nextNodeIds });
     await waitForOldTirion(cfg);
     await handOut(cfg);
-    return runner.resume(workflow, { input: saved.checkpoint.state.input }, { checkpoint: saved.checkpoint });
+    return redacted(() => runner.resume(workflow, { input: saved.checkpoint.state.input }, { checkpoint: saved.checkpoint }));
   }
   // A fresh Omega run, not a resume: resuming a finished run would replay the deferred steps' results.
   // Landed batches skip themselves through their own journals.
@@ -1557,7 +1570,7 @@ export async function runNight(cfg) {
   log(cfg, 'night.started', { repo: cfg.repo, head: git(cfg, 'rev-parse --short HEAD').out.trim() });
   await waitForOldTirion(cfg);
   await handOut(cfg);
-  return runner.run(workflow, { input: { night: cfg.night } });
+  return redacted(() => runner.run(workflow, { input: { night: cfg.night } }));
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

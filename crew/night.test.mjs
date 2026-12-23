@@ -971,3 +971,74 @@ test('--skeptic with --parallel: with no quota on any model it is not run, with 
   assert.deepEqual(skepticCalls(none), []);
   assert.match(reportOf(none), /## Skeptic\nSkipped: nothing landed\./);
 });
+
+// ---------- LC_NIGHT_TOKENS: the night budget over every model (the fake Tirion reports 100 + 10 tokens a run) ----------
+const budgetFile = (n) => JSON.parse(readFileSync(join(n.runs, 'night0', 'budget.json'), 'utf8'));
+const booked = (n) => Object.values(budgetFile(n).attempts).map((a) => [a.batch, a.booked?.totalTokens]);
+
+test('budget: the second batch does not start when the first used the night budget', () => {
+  const n = setup();
+  const r = n.run({ more: free, env: { LC_NIGHT_TOKENS: '150' } });
+  assert.equal(r.status, 0, r.all);
+  assert.deepEqual(n.calls().map((c) => c.batch), ['b01'], 'no worker for b02');
+  assert.equal(n.journal('b01').landed.status, 'committed');
+  assert.deepEqual(n.journal('b02').landed, { status: 'refused', reasons: ['night budget reached'] });
+  const checked = n.log().filter((l) => l.event === 'budget.checked');
+  assert.deepEqual(checked.map((l) => [l.batch, l.used, l.estimate, l.fits]), [['b01', 0, 0, true], ['b02', 110, 110, false]], 'the estimate is the largest attempt so far');
+  assert.deepEqual(n.log().filter((l) => l.event === 'budget.settled').map((l) => [l.batch, l.tokens, l.used, l.estimated]), [['b01', 110, 110, undefined]]);
+  const report = readFileSync(join(n.runs, 'night0', 'morning-report.md'), 'utf8');
+  assert.match(report, /^Night budget: \*\*110\*\* of 150 tokens used; 1 batch did not start because of it\.$/m);
+  assert.match(report, /night budget reached/, 'reported like any refused batch');
+});
+
+test('budget: a night killed mid-batch keeps what is booked, books the cut-off attempt once, and adds nothing twice', async (t) => {
+  const n = setup();
+  const env = { ...n.env, LC_NIGHT_TOKENS: '1000' };
+  const nightLog = join(n.runs, 'night0', 'log.jsonl');
+  const inFlight = () => existsSync(nightLog) && /"event":"migrate\.session","batch":"b02"/.test(readFileSync(nightLog, 'utf8'));
+  const child = spawn(process.execPath, [...n.args, ...free], { env: { ...env, FAKE_TIRION_HANG: 'b02' }, stdio: 'ignore' });
+  t.after(() => child.kill('SIGKILL'));
+  for (const t0 = Date.now(); !inFlight(); ) {
+    assert.ok(Date.now() - t0 < 300_000, 'night never reached batch 2');
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  child.kill('SIGKILL');
+  await new Promise((r) => child.once('exit', r));
+  assert.deepEqual(booked(n), [['b01', 110], ['b02', undefined]], 'b02 was written down before its worker started');
+
+  const r = n.run({ more: free, env: { LC_NIGHT_TOKENS: '1000' } });
+  assert.equal(r.status, 0, r.all);
+  assert.deepEqual(booked(n), [['b01', 110], ['b02', 110], ['b02', 110]], 'the cut-off attempt is booked at the estimate, once');
+  const settled = n.log().filter((l) => l.event === 'budget.settled');
+  assert.deepEqual(settled.map((l) => [l.batch, l.used, l.estimated ?? false]), [['b01', 110, false], ['b02', 220, true], ['b02', 330, false]]);
+  assert.match(settled[1].reason, /stopped during this attempt/);
+  const afterRestart = n.log().slice(n.log().findIndex((l) => l.event === 'night.resumed'));
+  assert.equal(afterRestart.find((l) => l.event === 'budget.checked').used, 220, 'the restart starts from what was booked');
+  assert.match(readFileSync(join(n.runs, 'night0', 'morning-report.md'), 'utf8'), /^Night budget: \*\*330\*\* of 1000 tokens used; 0 batches did not start because of it\.$/m);
+});
+
+test('budget: without LC_NIGHT_TOKENS the night logs and reports as before', () => {
+  const n = setup();
+  const r = n.run({ more: free, env: { LC_NIGHT_TOKENS: '' } });
+  assert.equal(r.status, 0, r.all);
+  assert.equal(n.commits().length, 2);
+  assert.deepEqual(n.log().filter((l) => l.event.startsWith('budget.')), []);
+  assert.equal(existsSync(join(n.runs, 'night0', 'budget.json')), false);
+  assert.doesNotMatch(readFileSync(join(n.runs, 'night0', 'morning-report.md'), 'utf8'), /Night budget/);
+  const bad = n.run({ more: free, env: { LC_NIGHT_TOKENS: '1.5' } });
+  assert.notEqual(bad.status, 0, 'not a whole number: the night does not start');
+  assert.match(bad.all, /LC_NIGHT_TOKENS must be a whole number/);
+});
+
+test('a key that a tool printed does not reach trace.json, and the trace keeps its shape', () => {
+  const n = setup();
+  const key = ['sk', 'lcfake0123456789abcdefghij'].join('-'); // built here, so no key sits in the source
+  const r = n.run({ more: free, env: { FAKE_TIRION_PRINTS: `tool output: ${key}` } });
+  assert.equal(r.status, 0, r.all);
+  const text = readFileSync(join(n.runs, 'night0', 'trace.json'), 'utf8');
+  assert.ok(!text.includes(key));
+  const finished = JSON.parse(text).filter((e) => e.kind === 'subagent.finished');
+  assert.equal(finished.length, 2);
+  assert.match(finished[0].data.evidence.stderrPreview, /^tirion: session sess_fakeb01\ntool output: \S*redacted\S*\n$/);
+  assert.equal(finished[0].data.exitCode, 0);
+});

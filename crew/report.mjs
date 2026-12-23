@@ -377,11 +377,13 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   const foldedDecisions = fold(decisionsBox, 6, 'decisions');
   const costLine = meta.usd === undefined ? '' : `Cost: **$${meta.usd.toFixed(2)}**${meta.usdOpen > 0 ? ` (up to $${meta.usdOpen.toFixed(2)} more for runs that were cut off)` : ''}`;
   const timeCostLine = [time.start === undefined ? '' : `Time worked: **${duration(time.activeMs)}**`, costLine].filter(Boolean).join('. ');
+  const budgetLine = meta.budget && `Night budget: **${meta.budget.used}** of ${meta.budget.limit} tokens used; ${count(meta.budget.notStarted, 'batch')} did not start because of it.`;
   const markdown = [
     `# ${verdict}: ${reasons.slice(0, 2).join('; ')}`,
     '',
     `Landing Crew morning report for ${code(night)}${plan?.pkg ? `, package ${code(plan.pkg)}` : ''}. ${landed.length} of ${count(batches.length, 'batch')} landed. Base ${base ? commit(base) : 'not recorded'}, head ${meta.headSha ? commit(meta.headSha) : 'not recorded'}.`,
     ...(timeCostLine ? [timeCostLine] : []),
+    ...(budgetLine ? [budgetLine] : []),
     '',
     resumeLine,
     '',
