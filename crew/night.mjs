@@ -260,7 +260,8 @@ const budgetAdmits = (cfg, batchId, j) => nightBudget(cfg)?.admits(batchId, j.at
 // The order in which models are tried, by how their calls went this night (crew/model-health.mjs).
 const modelHealth = (cfg) => (cfg.health ??= openModelHealth(cfg.runDir, cfg.routes, (event, data) => log(cfg, event, data)));
 // What Tirion has changed so far, so one call can be told to have changed something or not.
-const workState = (cfg) => [git(cfg, 'diff HEAD').out, ...newFiles(cfg).map((f) => `${f}\n${readFileSync(join(cfg.repo, f), 'utf8')}`)].join('\n');
+// The commit id is in it because a Tirion that commits its own work leaves no diff.
+export const workState = (cfg) => [git(cfg, 'rev-parse HEAD').out, git(cfg, 'diff HEAD').out, ...newFiles(cfg).map((f) => `${f}\n${readFileSync(join(cfg.repo, f), 'utf8')}`)].join('\n');
 
 // ---------- Scout: plan the night once, reuse the plan on resume ----------
 const runScout = (cfg, out) => (cfg.scoutCmd

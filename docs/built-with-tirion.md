@@ -65,6 +65,7 @@ Until 21 December 2026 we have no Tirion records for this repository, so treat t
 | The kill tests run about four times as fast on a slow laptop | `crew/limit.mjs` | [fast-kill-tests](../runs/tirion-build/fast-kill-tests.json) | `6c6b182` |
 | Scan a repo with `npx landing-crew scan` and see its type errors, deprecated uses and batches, without a key or a model | `packages/scan/src/scan.mjs`, `packages/scan/src/deprecations.mjs`, `crew/night.mjs` | [npm-scan](../runs/tirion-build/npm-scan.json) | `564348a` |
 | Fix what SonarQube rejected on PR #61: the scan reads only inside the folder it was started in | `packages/scan/src/scan.mjs`, `packages/scan/src/inside-project.cjs`, `crew/paths.cjs` | [npm-scan](../runs/tirion-build/npm-scan.json) | `a139c8d` |
+| A run in which Tirion committed its own work counted as no change in the model health; three SonarQube issues | `crew/night.mjs`, `crew/sonar-gate.mjs`, `crew/certificate-page.mjs` | [last-polish](../runs/tirion-build/last-polish.json) | `48912c4` |
 
 `changed` in a record is what git listed right after the session. It is empty when nothing was left uncommitted in that copy of the repository, so check the commit as well.
 
