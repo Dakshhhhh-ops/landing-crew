@@ -414,7 +414,7 @@
       "id": "refusals",
       "what": "SonarQube refusals that ended in a pass, inside a night",
       "result": "3 of 16",
-      "scope": "Batches the quality gate refused in 14 published nights. A scan that broke off is not counted. Tirion also repaired 6 of our own pull requests that SonarQube refused, but outside a night: a person started each of those repairs.",
+      "scope": "Batches the quality gate refused in 14 published nights. A scan that broke off is not counted. Tirion also repaired 7 of our own pull requests that SonarQube refused, but outside a night: a person started each of those repairs.",
       "revision": "all published nights",
       "how": "gate lines in the logs",
       "sources": [
@@ -707,8 +707,8 @@
       "detail": "Node counts the functions of a class as covered even when no test creates that class. Here that concerns 5 of 343 changed lines.",
       "sources": [
         {
-          "label": "README.md, line 318",
-          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/README.md?plain=1#L318"
+          "label": "README.md, line 322",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/README.md?plain=1#L322"
         }
       ]
     },
