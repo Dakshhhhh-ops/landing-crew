@@ -13,6 +13,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { refutedPrompt } from './repair-prompt.mjs';
 
 const PAGE = 500;
 const POLL_MS = 3000;
@@ -130,19 +131,21 @@ function mcpLines(issues, { projectKey, pullRequest } = {}) {
 // sonar: { projectKey, pullRequest } of the scan that found the issues
 export function tirionFixPrompt(issues, files, conditions = [], testFiles = [], uncovered = [], sonar = {}) {
   const coverage = conditions.some((c) => c.metricKey === 'new_coverage') && testFiles.length;
-  return [
+  const refusal = [
     ...(issues.length ? ['SonarQube found these issues in the change you just made. Fix exactly these and nothing else:',
       ...issues.map((i) => `- ${i.file}${i.line ? `:${i.line}` : ''} [${i.rule}, ${i.severity}] ${i.message}`)] : []),
-    ...mcpLines(issues, sonar),
     ...(conditions.length ? ['SonarQube\'s quality gate failed on the change you just made:',
       ...conditions.map((c) => `- ${c.metricKey} is ${c.actualValue}, the limit is ${c.errorThreshold}`)] : []),
+  ];
+  return refutedPrompt({ role: 'SonarQube quality gate', refusal, rules: [
+    ...mcpLines(issues, sonar),
     ...(coverage ? [`new_coverage is the share of your new lines that tests run. Add tests that run every line you added or changed and check its result, in ${testFiles.join(', ')} (create it if it does not exist, follow the style of the tests near it, remove nothing).`] : []),
     ...(coverage && uncovered.length ? [`No test runs these lines of your change yet: ${uncovered.join(', ')}. Cover all of them now, with as many tests as that takes, not just the first one.`] : []),
     `Edit only these files: ${[...new Set([...files, ...(coverage ? testFiles : [])])].join(', ')}.`,
     'Fix the cause and keep behaviour exactly the same. Never hide a finding: no NOSONAR, eslint-disable, @ts-ignore, @ts-expect-error or `any`, and never skip, delete or weaken a test.',
     'If a finding cannot be fixed without changing behaviour, leave that code alone and say why.',
     'Do not run builds, tests or linters, and never run a git command that changes anything (add, commit, reset, checkout, restore, stash). The crew verifies and commits your change itself; if you did commit, it has already undone that commit and kept your edits.',
-  ].join('\n');
+  ] });
 }
 
 const METRICS = 'bugs,vulnerabilities,code_smells,coverage,duplicated_lines_density,violations';

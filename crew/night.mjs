@@ -84,6 +84,8 @@ import { discordMessage, sendToDiscord } from './discord.mjs';
 import { toSonar } from './sonar-external.mjs';
 import { nightTrace, withRedactedTrace } from './trace.mjs';
 import { earlierNights, projectName, remember, safely } from './memory.mjs';
+import { openModelHealth } from './model-health.mjs';
+import { refutedPrompt } from './repair-prompt.mjs';
 import { MAX_COVERAGE_REPAIRS, MAX_REPAIRS, SONAR_MCP, coverageOf, mayRepairAgain, sonarGate, sonarMeasures, sonarRule, tirionFixPrompt } from './sonar-gate.mjs';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
@@ -254,6 +256,10 @@ const mailbox = (cfg) => (cfg.mailbox ??= new Mailbox(cfg.runDir, cfg.night, (ev
 const nightBudget = (cfg) => (cfg.nightTokens ? (cfg.budget ??= openBudget(cfg.runDir, cfg.nightTokens, (event, data) => log(cfg, event, data))) : null);
 // asked before every Tirion worker; runBatch counts the attempt it starts as the next one
 const budgetAdmits = (cfg, batchId, j) => nightBudget(cfg)?.admits(batchId, j.attempts + 1) ?? true;
+// The order in which models are tried, by how their calls went this night (crew/model-health.mjs).
+const modelHealth = (cfg) => (cfg.health ??= openModelHealth(cfg.runDir, cfg.routes, (event, data) => log(cfg, event, data)));
+// What Tirion has changed so far, so one call can be told to have changed something or not.
+const workState = (cfg) => [git(cfg, 'diff HEAD').out, ...newFiles(cfg).map((f) => `${f}\n${readFileSync(join(cfg.repo, f), 'utf8')}`)].join('\n');
 
 // ---------- Scout: plan the night once, reuse the plan on resume ----------
 const runScout = (cfg, out) => (cfg.scoutCmd
@@ -422,7 +428,7 @@ export async function migrate(cfg, batchId) {
   for (let waits = 0; ;) {
     const night = providers.requestsLeft(cfg.maxNightRequests);
     if (night.left <= 0) return defer(['night request cap'], night.retryAt);
-    const { route, reasons, retryAt, short } = providers.pick(cfg.routes, cfg.tirionMaxRequests);
+    const { route, reasons, retryAt, short } = providers.pick(modelHealth(cfg).order(), cfg.tirionMaxRequests);
     if (!route) {
       if (!short || waits >= SHORT_WAITS) return defer(reasons, retryAt);
       waits += 1;
@@ -475,6 +481,7 @@ async function runBatch(cfg, batch, j, route, maxRequests, providers, repairText
   // mid-call resumes that session (--resume) instead of paying for the batch again.
   const resumed = Boolean(j.sessionId);
   if (!resumed && !repairText) rollback(cfg);
+  const before = workState(cfg);
   j.startSha ??= git(cfg, 'rev-parse HEAD').out.trim();
   holdLease(cfg, j, batch);
   j.attempts += 1;
@@ -508,6 +515,7 @@ async function runBatch(cfg, batch, j, route, maxRequests, providers, repairText
   try { res = readJson(resultFile, {}); } catch { /* cut off while writing: same as no result */ }
   j.sessionId = res.session_id ?? j.sessionId;
   const verdict = classify(r, res);
+  modelHealth(cfg).record(route.model, verdict.outcome, () => workState(cfg) !== before);
   providers.addRequests(addUsage(j, res));
   nightBudget(cfg)?.settle(res.usage?.turn);
   j.lastExit = { exit: r.status, classification: res.exit_classification ?? null };
@@ -530,7 +538,7 @@ async function repair(cfg, batch, j, text) {
   for (;;) {
     const { left } = providers.requestsLeft(cfg.maxNightRequests);
     const routes = cfg.routes.filter((route) => !asked.has(route.model));
-    const { route, reasons } = left > 0 ? providers.pick(routes, cfg.tirionMaxRequests) : { reasons: ['night request cap'] };
+    const { route, reasons } = left > 0 ? providers.pick(modelHealth(cfg).order(routes), cfg.tirionMaxRequests) : { reasons: ['night request cap'] };
     if (!route) { log(cfg, 'repair.unavailable', { batch: batch.id, reasons: [...[...asked].map((m) => `${m}: already asked for this repair`), ...reasons] }); return false; }
     if (!budgetAdmits(cfg, batch.id, j)) { log(cfg, 'repair.unavailable', { batch: batch.id, reasons: [BUDGET_REACHED] }); return false; }
     const { outcome, down } = await repairWith(cfg, batch, j, text, providers, route, left);
@@ -734,13 +742,15 @@ export async function verifier(cfg, batchId, work, d) {
   return { to: 'migrator', text: what, job: 'repair', round: rounds + 1, reasons, session };
 }
 
-const repairPrompt = (cfg, reasons, batch) => [
-  'The crew checked your change and rejected it:',
-  ...reasons.map((x) => `- ${x}`),
-  scope(cfg, batch),
-  'Undo any change you made outside that scope. Fix the cause and keep behaviour exactly the same. Never add eslint-disable, @ts-ignore, @ts-expect-error, NOSONAR or `any`, never set invalidWhereValuesBehavior to \'ignore\'; never skip, delete or weaken a test assertion.',
-  'Do not run builds or linters, and never run a git command that changes anything (add, commit, reset, checkout, restore, stash). The crew verifies and commits your change itself; if you did commit, it has already undone that commit and kept your edits.',
-].join('\n');
+const repairPrompt = (cfg, reasons, batch) => refutedPrompt({
+  role: 'Verifier',
+  refusal: ['The crew checked your change and rejected it:', ...reasons.map((x) => `- ${x}`)],
+  context: scope(cfg, batch),
+  rules: [
+    'Undo any change you made outside that scope. Fix the cause and keep behaviour exactly the same. Never add eslint-disable, @ts-ignore, @ts-expect-error, NOSONAR or `any`, never set invalidWhereValuesBehavior to \'ignore\'; never skip, delete or weaken a test assertion.',
+    'Do not run builds or linters, and never run a git command that changes anything (add, commit, reset, checkout, restore, stash). The crew verifies and commits your change itself; if you did commit, it has already undone that commit and kept your edits.',
+  ],
+});
 
 // A test that fails now and then must not send good work back: a failure is run once more on the same tree.
 // If that passes the batch goes on, with the tests on record as unstable; coverage is then from the run that passed.
@@ -1365,6 +1375,7 @@ export async function report(cfg) {
     ...(cfg.skeptic && { skeptic: readJson(skepticPath(cfg), undefined) }),
     ...(nightEntries.length ? nightCost(entries, cfg.night) : {}),
     ...(budget && { budget: { used: budget.used(), limit: budget.limit, notStarted: journals.filter((j) => j.landed?.reasons?.includes(BUDGET_REACHED)).length } }),
+    modelHealth: modelHealth(cfg).summary(),
   };
   const impact = await impactFor(cfg.repo, cfg.pkg);
   const render = async () => renderReport({ night: cfg.night, plan, journals, events, meta, impact, handoffs: await box.timeline() });

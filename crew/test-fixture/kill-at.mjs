@@ -1,8 +1,9 @@
 // Loaded with --import by the plug tests: kills the whole crew at chosen moments of Omega's mailbox and receipt store, each once.
 // KILL_AT: JSON list of "<before|after>-<claim|answer> <role> <batch>", "<before|after>-receipt <receipt id>", "<before|after>-anchor <audit entries>"
-// or "<before|after>-journal <status> <task> <step>" (a durable-task journal save), "<before|after>-lesson <night>/<batch>" (crew/memory.mjs). KILL_LOG: file with the kills that happened.
+// or "<before|after>-journal <status> <task> <step>" (a durable-task journal save), "<before|after>-lesson <night>/<batch>" (crew/memory.mjs),
+// "after-health <calls>" (crew/model-health.mjs, the calls of every model together). KILL_LOG: file with the kills that happened.
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
-import { FileMemoryStore, FileOmegaAuditLogStore, FileOmegaDurableTaskJournalStore, FileOmegaProofReceiptStore } from '@future-agi/omega-core';
+import { FileMemoryStore, FileOmegaAuditLogStore, FileOmegaDurableTaskJournalStore, FileOmegaProofReceiptStore, FileToolHealthStore } from '@future-agi/omega-core';
 import { FileAgentMailboxStore } from '@future-agi/omega-core/agent-mailbox';
 
 const plan = JSON.parse(process.env.KILL_AT);
@@ -32,3 +33,9 @@ for (const [store, method, name, who] of [
     return result;
   };
 }
+// The health store saves synchronously: the kill comes right after the file is written.
+const saveHealth = FileToolHealthStore.prototype.save;
+FileToolHealthStore.prototype.save = function killable(records) {
+  saveHealth.call(this, records);
+  void dieAt(`after-health ${records.reduce((n, r) => n + r.calls, 0)}`);
+};
