@@ -9,41 +9,17 @@ import { nightCost } from './costs.mjs';
 import { ledgerEntries } from './providers.mjs';
 import { Mailbox } from './handoffs.mjs';
 import { impactOfRepo } from './impact.mjs';
-import { isDeepStrictEqual, stripVTControlCharacters } from 'node:util';
-
-const NM = 'not measured';
-// A silence longer than one Tirion call may take (30 min limit + 5 min grace) is not counted as work.
-// shortcut: fixed limit, pass it in if nights run with a longer --tirion-timeout
-const GAP_MS = 35 * 60_000;
+import { isDeepStrictEqual } from 'node:util';
+import { NM, GAP_MS, plain, code, link, count, ids, fold, utc, duration } from './report-text.mjs';
+import { timeline } from './report-timeline.mjs';
+import { notLandedParts, opening, doFirst, singleBatchLines } from './report-first.mjs';
 
 // ---------- text ----------
-const plain = (v) => stripVTControlCharacters(typeof v === 'string' ? v : JSON.stringify(v) ?? NM).replace(/[\p{Cc}\s]+/gu, ' ').trim();
-// Anything a tool or a repo wrote goes in a code span: no markdown, HTML or mentions can act there.
-const code = (v, max = 160) => {
-  const s = plain(v).replaceAll('`', "'");
-  return `\`${(s.length > max ? `${s.slice(0, max)}...` : s) || '(empty)'}\``;
-};
-const link = (label, url) => {
-  if (!URL.canParse(url ?? '')) return label;
-  const u = new URL(url);
-  if (!/^https?:$/.test(u.protocol)) return label;
-  u.username = u.password = '';
-  return `[${label}](<${u.href}>)`;
-};
-const count = (n, word) => `${n.toLocaleString('en-US')} ${word}${n === 1 ? '' : word.endsWith('ch') ? 'es' : 's'}`;
-const ids = (list) => list.slice(0, 8).map((b) => b.id).join(', ') + (list.length > 8 ? ` and ${list.length - 8} more` : '');
-const fold = (lines, max, what) => lines.length <= max ? lines
-  : [...lines.slice(0, max), '', `<details><summary>${lines.length - max} more ${what}</summary>`, '', ...lines.slice(max), '', '</details>'];
 // Whether the Tirion session of each SonarQube repair read the rules and issues itself, through SonarQube's MCP server.
 const mcpWords = ({ calls = [], reason } = {}) => (calls.length
   ? `Tirion read the rule and issue through SonarQube's MCP server: ${calls.map((c) => `${plain(c.tool)} x${c.count}`).join(', ')}`
   : `did not use SonarQube's MCP server${reason ? ` (${code(reason)})` : ''}`);
 const repairWords = (repairs = []) => repairs.map((r) => `; repair ${r.round ?? NM}: ${mcpWords(r.sonarMcp)}`).join('');
-const utc = (ms) => `${new Date(ms).toISOString().slice(0, 16).replace('T', ' ')} UTC`;
-const duration = (ms) => {
-  const s = Math.round(ms / 1000);
-  return s < 3600 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min`;
-};
 
 // ---------- facts ----------
 // Why Tirion itself failed, from its last exit. The journal only knows that nothing changed.
@@ -152,7 +128,9 @@ const routeName = (r) => `${r.method.toUpperCase()} ${r.path}`;
 const firstOfEach = (list, key) => [...Map.groupBy(list, key).values()].map((group) => ({ ...group[0], others: group.length - 1 }));
 
 // impact: the checkRoutes result for this night's repo, or { error } when it could not be made; no section without it
-function notChecked(impact, landed) {
+// note: said instead when the map was not made again for this report
+function notChecked(impact, landed, note) {
+  if (note) return { lines: [note], decisions: [] };
   if (!impact) return { lines: [], decisions: [] };
   if (impact.error) return { lines: [`The impact map could not be made for this repository: ${code(impact.error)}.`], decisions: [] };
   const pairs = uncheckedReach(impact.reached, landed);
@@ -162,9 +140,11 @@ function notChecked(impact, landed) {
   if (routes.length > 10) lines.push(`- and ${routes.length - 10} more`);
   const intro = routes.length ? 'Routes the changed files reach through imports that no behaviour scenario sends a request to, closest first.' : 'Every route the changed files reach is checked by a behaviour scenario.';
   const others = (u) => (u.others ? ` or ${count(u.others, 'other route')} it reaches` : '');
+  const perFile = firstOfEach(pairs, (u) => `${u.batch} ${u.file}`);
+  const fileLines = perFile.map((u) => `- ${code(u.file)} (${u.batch}): ${count(u.others + 1, 'route')}`);
   return {
-    lines: [intro, ...lines],
-    decisions: firstOfEach(pairs, (u) => `${u.batch} ${u.file}`).map((u) =>
+    lines: routes.length ? [intro, '', ...fileLines, '', '<details><summary>The routes, closest first</summary>', '', ...lines, '', '</details>'] : [intro],
+    decisions: perFile.map((u) =>
       `${u.batch} changed ${code(u.file)}; nobody checked ${code(routeName(u.route))}${others(u)} after the upgrade. Try it once before merging.`),
   };
 }
@@ -200,7 +180,8 @@ export function resumeStats(events, handoffs = []) {
 }
 
 // reproductions: scenario id -> path of its crew/reproduce.mjs file, relative to the report
-export function renderReport({ night, plan, journals = [], events = [], meta = {}, handoffs = [], reproductions = {}, impact }) {
+// comic: path of the comic, relative to the report, or null for none; notCheckedNote: said under "Not checked" instead of the impact map
+export function renderReport({ night, plan, journals = [], events = [], meta = {}, handoffs = [], reproductions = {}, impact, comic = 'morning-comic.svg', notCheckedNote }) {
   const byId = new Map(journals.map((j) => [j.id, j]));
   const planned = plan?.batches ?? [];
   const extra = journals.filter((j) => !planned.some((b) => b.id === j.id)).map((j) => ({ id: j.id }));
@@ -253,7 +234,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   const stopped = [...unfinished, ...notStarted].filter((b) => !b.failure?.quota);
   const untested = landed.filter((b) => !tested(b));
   const uncompared = landed.filter((b) => !b.j.behaviour?.length);
-  const unchecked = notChecked(impact, landed);
+  const unchecked = notChecked(impact, landed, notCheckedNote);
   // passed only when run again, in the check or in a SonarQube repair: listed for a person, never counted as proof
   const unstableFiles = ({ j }) => [...new Set([...(j.verified?.tests?.unstable ? j.verified.tests.files : []), ...(j.unstableRepairs ?? []).flatMap((r) => r.files)])];
   const unstable = landed.filter((b) => unstableFiles(b).length);
@@ -304,11 +285,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
     return why(b) + (b.state === 'deferred' ? `; retry ${b.j.landed.retryAt ? `at ${code(b.j.landed.retryAt)}` : 'time not recorded'}` : '');
   };
   const groups = [...Map.groupBy(notLanded, (b) => `**${b.state[0].toUpperCase()}${b.state.slice(1)}**|${explain(b)}`)];
-  const notLandedLines = groups.map(([key, list]) => {
-    const cut = key.indexOf('|');
-    return `- ${key.slice(0, cut)} ${list.map((b) => b.id).join(', ')} (${uses(list)}): ${key.slice(cut + 1)}.`;
-  });
-  const notLandedFiles = notLanded.map((b) => `- ${b.id}: ${b.files.map((f) => code(f)).join(', ') || 'files not recorded'}${b.j.sessionId ? `; Tirion session ${code(b.j.sessionId)}` : ''}`);
+  const { lines: notLandedLines, files: notLandedFiles } = notLandedParts(groups, uses);
 
   // 5. behaviour
   const behaviourLines = differences.map((s) => `- ${s.batch.id} ${code(s.id)}${s.kind ? ` (${code(s.kind)})` : ''}${s.seerrSource ? `, used in ${code(s.seerrSource)}` : ''}: ${
@@ -360,26 +337,42 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
     fixedDifferences.length && `- ${count(fixedDifferences.length, 'behaviour difference')} fixed`,
   ].filter(Boolean);
   if (!proven.length) proven.push('Nothing.');
+  const singles = singleBatchLines(landed);
   const notProven = [
     ...blockers.map((b) => `- ${b[0].toUpperCase()}${b.slice(1)}`),
     untested.length && `- ${count(untested.length, 'batch')} landed without a test run: ${ids(untested)}`,
     unfinishedTests.length && `- ${count(unfinishedTests.length, 'batch')} refused because the related tests did not finish in time, which says nothing about the change: ${ids(unfinishedTests)}`,
     unstable.length && `- ${count(unstable.length, 'batch')} landed with related tests that failed once and passed when run again: ${ids(unstable)}`,
     uncompared.length && `- ${count(uncompared.length, 'batch')} landed without a behaviour comparison: ${ids(uncompared)}`,
-    ...landed.flatMap((b) => (b.j.verified?.warnings ?? []).map((w) => `- ${b.id}: ${plain(w)}`)),
-    ...landed.filter((b) => b.j.verified?.proof?.startsWith('passes without')).map((b) => `- ${b.id}: its new or changed tests also pass without the fix (weak test)`),
-    ...landed.filter((b) => b.j.landed.differs).map((b) => `- ${b.id}: the commit is not exactly what was checked (a commit hook reformats files); differs in ${b.j.landed.differs.map((f) => code(f)).join(', ')}`),
+    ...singles.lines,
     landed.length && !['passed', 'failed'].includes(suite.status) && '- The full test suite was not run',
     ...sk.notProven,
   ].filter(Boolean);
   if (!notProven.length) notProven.push('Nothing on record.');
   const decisionsBox = decisions.length ? decisions : ['Nothing beyond normal code review.'];
-  const foldedDecisions = fold(decisionsBox, 6, 'decisions');
+  const foldedDecisions = fold(decisionsBox, 3, 'decisions');
+  const notProvenShown = singles.lines.length
+    ? [...notProven.filter((line) => !singles.lines.includes(line)), '', `<details><summary>${singles.summary}</summary>`, '', ...singles.lines, '', '</details>']
+    : notProven;
+  const top = doFirst({
+    events, landed, untested, notLanded, unchecked: unchecked.decisions[0],
+    problems: [
+      landed.length && suite.status === 'failed' && `the full test suite failed (exit ${suite.exit ?? 'not recorded'})`,
+      unproven.length && `no passing verification on record for ${ids(unproven)}`,
+      gateFailed.length && `the SonarQube gate failed for ${ids(gateFailed)}`,
+      gateNotRun.length && `the SonarQube gate did not run for ${ids(gateNotRun)}`,
+    ].filter(Boolean),
+    differences: openDifferences.length + sk.decisions.length, openDifferences: openDifferences.length,
+    firstDifference: decisions[0]?.slice(6),
+    pullRequest: events.findLast((e) => e.event === 'gate.pull-request'),
+  });
   const costLine = meta.usd === undefined ? '' : `Cost: **$${meta.usd.toFixed(2)}**${meta.usdOpen > 0 ? ` (up to $${meta.usdOpen.toFixed(2)} more for runs that were cut off)` : ''}`;
   const timeCostLine = [time.start === undefined ? '' : `Time worked: **${duration(time.activeMs)}**`, costLine].filter(Boolean).join('. ');
   const budgetLine = meta.budget && `Night budget: **${meta.budget.used}** of ${meta.budget.limit} tokens used; ${count(meta.budget.notStarted, 'batch')} did not start because of it.`;
   const markdown = [
     `# ${verdict}: ${reasons.slice(0, 2).join('; ')}`,
+    '',
+    opening({ total: batches.length, tried: tried.length, landed: landed.length, fixed, unit, notLanded, explain, suite, activeMs: time.start === undefined ? null : time.activeMs, tokens: counted.length ? tokens : null, tokenCoverage: coverage(counted), usd: meta.usd, budget: Boolean(meta.budget) }),
     '',
     `Landing Crew morning report for ${code(night)}${plan?.pkg ? `, package ${code(plan.pkg)}` : ''}. ${landed.length} of ${count(batches.length, 'batch')} landed. Base ${base ? commit(base) : 'not recorded'}, head ${meta.headSha ? commit(meta.headSha) : 'not recorded'}.`,
     ...(timeCostLine ? [timeCostLine] : []),
@@ -387,15 +380,19 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
     '',
     resumeLine,
     '',
-    '![Morning comic](morning-comic.svg)',
-    '',
+    ...top,
+    ...(comic ? [`![Morning comic](${comic})`, ''] : []),
+    ...(events.length ? [...timeline(events), ''] : []),
     '## Proven',
+    '',
     ...proven,
     '',
     '## Not proven',
-    ...notProven,
+    '',
+    ...notProvenShown,
     '',
     '## Your decision',
+    '',
     ...foldedDecisions,
     '',
     ...(unchecked.lines.length ? ['## Not checked', ...unchecked.lines, ''] : []),
@@ -403,7 +400,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
     ...(landedLines.length ? fold(landedLines, 10, 'landed batches') : ['None.']),
     '',
     '## Not landed',
-    ...(notLandedLines.length ? [...fold(notLandedLines, 8, 'reasons'), '', '<details><summary>Files and Tirion sessions</summary>', '', ...notLandedFiles, '', '</details>'] : ['None.']),
+    ...(notLandedLines.length ? [...fold(notLandedLines, 8, 'reasons'), '', '<details><summary>Reasons as recorded, files and Tirion sessions</summary>', '', ...notLandedFiles, '', '</details>'] : ['None.']),
     '',
     '## Behaviour differences',
     scenarios.length ? `${count(scenarios.length, 'check')} recorded, ${differences.length} different or incomplete, ${openDifferences.length} unresolved.` : 'Not measured.',
@@ -459,10 +456,8 @@ export async function impactFor(repo, pkg) {
   }
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  if (!process.argv[2]) { console.error('usage: node crew/report.mjs <runDir> [folder written by crew/reproduce.mjs]'); process.exit(2); }
-  const dir = paths.insideProject(process.argv[2]);
-  const reproduced = paths.insideProject(process.argv[3] ?? join(dir, 'reproduce'));
+// One night's records as renderReport takes them, read only, without the impact map; reproduced: the crew/reproduce.mjs folder
+export async function readRun(dir, reproduced) {
   const json = (path) => JSON.parse(readFileSync(path, 'utf8'));
   const optional = (path, read, fallback) => (existsSync(path) ? read(path) : fallback);
   const events = optional(join(dir, 'log.jsonl'), (p) => readFileSync(p, 'utf8').split('\n').filter(Boolean).flatMap((line) => {
@@ -480,8 +475,16 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const reproductions = Object.fromEntries(optional(reproduced, readdirSync, []).filter((f) => /^[\w-]{1,100}\.md$/.test(f))
     .map((f) => [f.slice(0, -3), relative(dir, join(reproduced, f)).replaceAll('\\', '/')]));
   const plan = optional(join(dir, 'plan.json'), json, null);
-  const impact = await impactFor(events.find((e) => e.event === 'night.started')?.repo, plan?.pkg);
-  const run = { night, plan, journals, events, meta, reproductions, impact, handoffs: existsSync(join(dir, 'mailbox.json')) ? await new Mailbox(dir, night).timeline() : [] };
+  return { night, plan, journals, events, meta, reproductions, handoffs: existsSync(join(dir, 'mailbox.json')) ? await new Mailbox(dir, night).timeline() : [] };
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  if (!process.argv[2]) { console.error('usage: node crew/report.mjs <runDir> [folder written by crew/reproduce.mjs]'); process.exit(2); }
+  const dir = paths.insideProject(process.argv[2]);
+  const reproduced = paths.insideProject(process.argv[3] ?? join(dir, 'reproduce'));
+  const records = await readRun(dir, reproduced);
+  const impact = await impactFor(records.events.find((e) => e.event === 'night.started')?.repo, records.plan?.pkg);
+  const run = { ...records, impact };
   writeFileSync(join(dir, 'morning-report.md'), renderReport(run).markdown);
   // imported here so comic.mjs, which reads this module, is not part of an import cycle
   const { renderComic } = await import('./comic.mjs');
