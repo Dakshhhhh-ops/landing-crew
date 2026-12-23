@@ -1,0 +1,20 @@
+[
+  {
+    "started": "2026-12-23T01:00:07.001Z",
+    "minutes": 20.6,
+    "session": "sess_b1d281d04edbc057",
+    "resumed": true,
+    "model": "claude-opus-5-5",
+    "provider": "Claude plan, through Tirion",
+    "exit": 1,
+    "outcome": "incomplete",
+    "tokens": {
+      "input": 1193687,
+      "output": 4881
+    },
+    "changed": [
+      "M crew/night.mjs"
+    ],
+    "prompt": "GitHub ran every test on your last change: 37 of 38 pass in this group, one fails. \"a change outside the Omega lease goes back to the same Tirion session, the next try inside it lands, and the lease is released\" (crew/night.test.mjs) now gets two reasons for the same file:\n\n  \"edited a file outside the batch's lease lease-night0-b01: src/away.ts\"\n  \"edited a file outside the batch: src/away.ts\"\n\nThe test is right: one file, one reason. In `check` in crew/night.mjs, do not add the second reason for a file the lease check already named. Both checks must stay: a file that only `mayEdit` refuses must still be refused. Do not change the test. Expected size: one line.\n\nRun only that one test and crew/cheats.test.mjs here, each with a time limit.\n\n\nRules for this repository:\n- Read the code you touch first and follow its style: small functions, few comments that say why, plain words in messages. No new dependency.\n- The smallest complete change. Do not refactor or reformat other code.\n- Add tests with node:test. A test must fail without your change: check that once, and never print an expected result from a stand-in instead of measuring it. New test files must be added to the \"test\" script in package.json.\n- Everything must also work on Linux in a fresh clone: no work/ folder exists there, git hooks need the executable bit, paths use '/'.\n- SonarQube must pass: no nested ternaries, no unused code, no regular expressions that can backtrack badly, low complexity per function, reduce with a first value, and no test without an assertion.\n- Do not commit, push, use the network, or change anything outside this folder. Do not touch runs/, docs/ or README.md. Other tasks are running on this machine, so run single test files, not the whole suite, and leave no command running when you finish.\n- At the end say what you changed, which tests you ran with their real result, and what you did not check.\n"
+  }
+]
