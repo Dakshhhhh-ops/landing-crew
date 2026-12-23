@@ -32,7 +32,7 @@ test('a good night is ready, with links, evidence and numbers', () => {
   assert.match(r.markdown, /Planned deprecated uses \| 4 \| 0 \|/);
   assert.match(r.markdown, /Tirion tokens: 2,100,/);
   assert.match(r.markdown, /2 different or incomplete, 0 unresolved/);
-  const order = ['Proven', 'Not proven', 'Your decision', 'Landed', 'Not landed', 'Behaviour differences', 'Quality gate (SonarQube)', 'Before and after', 'The night', 'Handoffs', 'How the verdict is decided'];
+  const order = ['Do this first', 'The night, hour by hour (UTC)', 'Proven', 'Not proven', 'Your decision', 'Landed', 'Not landed', 'Behaviour differences', 'Quality gate (SonarQube)', 'Before and after', 'The night', 'Handoffs', 'How the verdict is decided'];
   assert.deepEqual(r.markdown.match(/^## .*/gm).map((h) => h.slice(3)), order);
 });
 
@@ -74,7 +74,8 @@ test('a mixed night is not ready and tool output cannot break the markdown', () 
     { id: 'b03', attempts: 1, landed: { status: 'deferred', reasons: ['waiting for quota'], retryAt: at(600) } },
   ], { plan: planOf('b01', 'b02', 'b03') });
   assert.match(firstLine(r), /^# NOT READY: 1 batch deferred; 1 batch refused$/);
-  assert.ok(r.markdown.includes("it added a banned shortcut: `// @ts-ignore 'x' </details> # READY`; the code had 3 TypeScript errors."));
+  assert.ok(r.markdown.includes('**Refused** b02 (2 deprecated uses): it used a shortcut the crew does not allow; the code does not compile (b02 3 TypeScript errors).'));
+  assert.ok(r.markdown.includes("`diff guard: // @ts-ignore 'x' </details> # READY`<br>`tsc: 3 errors`"));
   assert.match(r.markdown, /\*\*Deferred\*\* b03 .*`waiting for quota`; retry at `2026-12-19T06:00/);
   assert.match(r.markdown, /is the new behaviour of `join` acceptable/);
   assert.match(r.markdown, /Extra attempts: 2\. Model switches: 1 \(recorded for 1 of 3 batches tried\)/);
@@ -255,7 +256,9 @@ test('routes the changed files reach that no scenario checks are listed closest 
   const impact = checkRoutes(map, [{ id: 'get-user', requests: [{ method: 'GET', url: '/user/1' }] }]);
   const plan = { pkg: 'fakeorm', batches: [{ id: 'b01', files: ['server/lib/db.ts'] }, { id: 'b02', files: ['server/routes/user.ts'] }] };
   const r = render([good('b01'), good('b02')], { plan, impact });
-  const lines = r.markdown.split('## Not checked\n')[1].split('\n\n')[0].split('\n').filter((line) => line.startsWith('- '));
+  const section = r.markdown.split('## Not checked\n')[1].split('\n## ')[0];
+  assert.deepEqual(section.split('\n\n')[1].split('\n'), ['- `server/routes/user.ts` (b02): 11 routes', '- `server/lib/db.ts` (b01): 12 routes']);
+  const lines = section.split('<details>')[1].split('\n').filter((line) => line.startsWith('- '));
   assert.equal(lines.length, 11);
   assert.equal(lines[0], '- `DELETE /api/v1/user/:id` `server/routes/user.ts:5`, in `server/routes/user.ts` (b02)');
   assert.equal(lines[10], '- and 2 more');

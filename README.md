@@ -2,7 +2,7 @@
 
 **Landing Crew finishes the breaking upgrades that survive the codemod, the compiler and the tests.** Dependency bots open upgrade PRs and leave them red. This crew migrates the code overnight, checks every change, and leaves one PR and a report to read in the morning.
 
-[Website](https://dakshhhhh-ops.github.io/landing-crew/)
+[Website](https://dakshhhhh-ops.github.io/landing-crew/) · [Morning dashboard for the three long runs](https://dakshhhhh-ops.github.io/landing-crew/morning/) · [npm](https://www.npmjs.com/package/landing-crew)
 
 Evidence: [built with Tirion](docs/built-with-tirion.md) · [SonarQube rejections and repairs](docs/sonar-repair-evidence.md) · [recovery after a kill](docs/recovery-evidence.md) · [the same upgrade, three ways](docs/migration-verification.md) · [migration certificate with a replay of the nights](https://dakshhhhh-ops.github.io/landing-crew/certificate/) · [every raw log](runs/README.md)
 
@@ -62,7 +62,7 @@ Tirion is the only model in the crew. The other roles are plain code. [What each
 npx landing-crew scan --pkg typeorm    # any package you want to upgrade
 ```
 
-It counts the type errors and the deprecated uses, and shows the batches a night would make of them. It needs no key and changes nothing in your repo. [More](packages/scan/README.md).
+Run it inside the repo; add `--tsconfig server/tsconfig.json` if the code has its own. It counts the type errors and the deprecated uses, and shows the batches a night would make of them. It needs no key and changes nothing in your repo. [More](packages/scan/README.md).
 
 ### Check it yourself
 
@@ -167,7 +167,9 @@ We put ten bugs into the final code, one at a time. The behaviour comparison cau
 
 ## The morning report
 
-The first line is `READY FOR REVIEW`, `NOT READY` or `NOTHING LANDED`, with the reason. Then come time, cost and three boxes: **Proven**, **Not proven** and **Your decision**. Anything not measured says "not measured".
+The first line is `READY FOR REVIEW`, `NOT READY` or `NOTHING LANDED`, with the reason. Then come at most three things to do first, the night hour by hour, and three boxes: **Proven**, **Not proven** and **Your decision**. Anything not measured says "not measured".
+
+See [run 2's report in this form](docs/morning-reports/run-2-sonar-bugs.md), made again later from its records, and [the one written that night](runs/shift8-sonar-bugs/morning-report.md). The [dashboard](https://dakshhhhh-ops.github.io/landing-crew/morning/) puts all three long runs on one page.
 
 ![The morning comic of the deprecations night: one panel for each of its nine batches](runs/shift2-deprecations/morning-comic.svg)
 
