@@ -2,7 +2,7 @@
 
 A dependency bot opened [seerr #3660](https://github.com/seerr-team/seerr/pull/3660). The version bump left 76 TypeScript errors. Even after a build compiled, the app gave users the wrong answer. Landing Crew compares old and new behavior, repairs changes in a fork and leaves the merge to a person.
 
-**[Replay the night](https://dakshhhhh-ops.github.io/landing-crew/)** · **[Open the morning report](https://dakshhhhh-ops.github.io/landing-crew/certificate/)** · [Fork PR #5](https://github.com/Dakshhhhh-ops/seerr/pull/5) · [SonarQube on main](https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_landing-crew)
+**[Replay the night](https://dakshhhhh-ops.github.io/landing-crew/)** · **[Watch the film · 2:55](https://youtu.be/6ndPotyeu_Y)** · **[Open the morning report](https://dakshhhhh-ops.github.io/landing-crew/certificate/)** · [Fork PR #5](https://github.com/Dakshhhhh-ops/seerr/pull/5) · [SonarQube on main](https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_landing-crew)
 
 | Time | Inspect | What to look for |
 |---|---|---|

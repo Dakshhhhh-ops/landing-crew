@@ -24,7 +24,7 @@
     <nav aria-label="Main">
       <a href="#results">Results</a>
       <a href="#crew">The crew</a>
-      <a href="#stack">Tech stack</a>
+      <a href="docs/">Docs</a>
       <a href="#monitor">Monitor</a>
       <a class="guide" href="#judges">For judges <span aria-hidden="true">↓</span></a>
       <a class="git" href="https://github.com/Dakshhhhh-ops/landing-crew" aria-label="Landing Crew on GitHub">
@@ -44,7 +44,7 @@
           <button class="primary" id="play" type="button" hidden><span class="play-icon" aria-hidden="true"></span><span id="play-label">Replay the night</span></button>
           <a class="text-link" href="certificate/">Morning report <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="hero-proof"><a href="#results">76 → 0 type errors</a><span aria-hidden="true">/</span><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/final-check/tests.log">378 tests passed</a></p>
+        <p class="hero-proof"><a href="walkthrough.html#film">Watch film · 2:55</a><span aria-hidden="true">/</span><a href="#results">76 → 0 type errors</a><span aria-hidden="true">/</span><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/final-check/tests.log">378 tests passed</a></p>
       </div>
       <div class="route" hidden>
         <svg viewBox="0 0 600 270" aria-hidden="true">
@@ -56,7 +56,7 @@
         </svg>
         <div id="stops" role="group" aria-label="Jump to an event in Shift 2"></div>
       </div>
-      <noscript><p><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/three-runs.md">Read the hour-by-hour log ↗</a></p></noscript>
+      <noscript><p><a href="docs/three-runs.html">Read the hour-by-hour log ↗</a></p></noscript>
     </section>
 </div>
     <section class="log" id="replay" aria-label="Recorded flight log">
@@ -81,7 +81,7 @@
           <p class="tag">The migration</p>
           <h2 id="results-title">76 errors to zero.<br>Then what?</h2>
           <p>On <a href="https://github.com/seerr-team/seerr/pull/3660">seerr’s TypeORM upgrade</a>, the official codemod cleared 68 errors. The harder question was whether the app still gave users the same answers.</p>
-          <a class="text-link" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/migration-verification.md">Compare all three builds <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="docs/migration-verification.html">Compare all three builds <span aria-hidden="true">↗</span></a>
         </div>
         <div class="benchmark">
           <h3>TypeScript errors</h3>
@@ -108,10 +108,10 @@
       </article>
       <div class="outcome">
         <a href="https://github.com/Dakshhhhh-ops/landing-crew/tree/main/runs/final-check/"><strong>378/378</strong>seerr tests passed ↗</a>
-        <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/behaviour-findings.md"><strong>35/38</strong>scenario results unchanged ↗</a>
+        <a href="docs/behaviour-findings.html"><strong>35/38</strong>scenario results unchanged ↗</a>
         <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/final-check/database.json"><strong>14/14</strong>SQLite tables matched ↗</a>
       </div>
-      <p class="fine">Two scenarios changed by human decision. One synthetic case still differs. The team corrected an unsafe database setting by hand before the final run. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/finishing-the-upgrade.md">Read what got through ↗</a></p>
+      <p class="fine">Two scenarios changed by human decision. One synthetic case still differs. The team corrected an unsafe database setting by hand before the final run. <a href="docs/finishing-the-upgrade.html">Read what got through ↗</a></p>
     </section>
     <section class="accent-section" id="crew" aria-labelledby="crew-title">
       <div class="wrap section split">
@@ -137,12 +137,12 @@
         <p class="tag">Tech stack</p>
         <h2 id="stack-title">Who checks<br>the code writer?</h2>
         <p>Tirion edits the target. The other five roles run code with rules a reviewer can read. Omega keeps the handoffs and the evidence together.</p>
-        <a class="text-link" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/tech-stack.md">Explore the stack and source <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="docs/tech-stack.html">Explore the stack and source <span aria-hidden="true">↗</span></a>
       </div>
       <div class="questions">
         <details name="layers" open>
           <summary>Orchestration<span>Omega · Node.js</span></summary>
-          <p>Scout, Migrator, Verifier, Lander, Gate and Herald share Omega’s mailbox. Omega saves their checkpoints and supervises Tirion. After a forced stop it resumed the same edit, skipping the finished batch. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/recovery-evidence.md">See the restart ↗</a></p>
+          <p>Scout, Migrator, Verifier, Lander, Gate and Herald share Omega’s mailbox. Omega saves their checkpoints and supervises Tirion. After a forced stop it resumed the same edit, skipping the finished batch. <a href="docs/recovery-evidence.html">See the restart ↗</a></p>
         </details>
         <details name="layers">
           <summary>Code changes<span>Tirion · Git · GitHub CLI</span></summary>
@@ -150,11 +150,11 @@
         </details>
         <details name="layers">
           <summary>Quality checks<span>TypeScript · ESLint · SonarQube</span></summary>
-          <p>Local checks run before a commit. SonarQube Cloud scans the PR after the push. Repeated failures trigger a revert. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/sonar-repair-evidence.md">Trace a rejection ↗</a></p>
+          <p>Local checks run before a commit. SonarQube Cloud scans the PR after the push. Repeated failures trigger a revert. <a href="docs/sonar-repair-evidence.html">Trace a rejection ↗</a></p>
         </details>
         <details name="layers">
           <summary>Behavior tests<span>TypeORM · SQLite · node:test</span></summary>
-          <p>The seerr harness compares HTTP responses and database state across versions. A second experiment checks Zod schemas through 54 MCP calls. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/second-target.md">See where it failed ↗</a></p>
+          <p>The seerr harness compares HTTP responses and database state across versions. A second experiment checks Zod schemas through 54 MCP calls. <a href="docs/second-target.html">See where it failed ↗</a></p>
         </details>
         <details name="layers">
           <summary>Observability<span>JSONL · OpenTelemetry · GitHub Actions</span></summary>
@@ -163,7 +163,7 @@
         <details name="layers">
           <summary>Inside Omega<span>46 imports across the crew and its checks</span></summary>
           <p>See which calls manage leases, reversions, permissions, memory and spend during a night, and which verify the evidence later.</p>
-          <a class="text-link" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/tech-stack.md#omega-imports">View the full API inventory ↗</a>
+          <a class="text-link" href="docs/tech-stack.html#omega-imports">View the full API inventory ↗</a>
         </details>
       </div>
     </section>
@@ -192,7 +192,7 @@
             <tr><th scope="row">09 · 23 Dec</th><td>6h 30m</td><td>3</td><td>7</td><td>12</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log">Zod and seerr ↗</a></td></tr>
           </tbody>
         </table>
-        <p class="fine">December 2026. Counts cover each continuous window. “Kept” counts batches that stayed in the fork after a passing scan. Across all of Shift 2, 27 of 29 batches landed. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/three-runs.md">Hour-by-hour breakdown ↗</a></p>
+        <p class="fine">December 2026. Counts cover each continuous window. “Kept” counts batches that stayed in the fork after a passing scan. Across all of Shift 2, 27 of 29 batches landed. <a href="docs/three-runs.html">Hour-by-hour breakdown ↗</a></p>
         <div id="explorer" hidden>
           <div class="filters">
             <label>Shift <select id="which-shift"><option value="">All three</option><option value="2">02 · TypeORM</option><option value="8">08 · Server</option><option value="9">09 · Zod and seerr</option></select></label>
@@ -238,11 +238,11 @@
         <div class="actions"><a class="primary" href="certificate/">Read the report <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/Dakshhhhh-ops/seerr/pull/5">Review PR #5 <span aria-hidden="true">↗</span></a></div>
       </div>
       <div class="questions">
-        <details><summary>What happens after a crash?</summary><p>In a force-kill test during a real edit, the team restarted the process. Omega resumed the same Tirion session 12 seconds after the stop. Some restarts still require a person. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/recovery-evidence.md">Read the recovery log ↗</a></p></details>
-        <details><summary>Which mistakes got through?</summary><p>The first ten deliberately planted bugs exposed three misses, including a missing ownership check. These are hand-picked examples. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/evaluation-results.md">Inspect the experiments ↗</a></p></details>
-        <details><summary>Can it upgrade my project?</summary><p>So far the crew has finished one TypeScript migration on SQLite. The scenarios are specific to seerr. Postgres remains untested and the Zod upgrade landed no changes. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/second-target.md">See the second attempt ↗</a></p></details>
-        <details><summary>How do I verify the evidence?</summary><p>In the cloned repo with Node 24, run <code>npm ci --ignore-scripts</code> and <code>npm run judge-verify</code>. The public replay excludes encrypted sessions. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/JUDGES.md">Two-minute guide ↗</a></p></details>
-        <details><summary>What did each night leave for review?</summary><p>Compare <a href="morning/">three recorded runs</a> or read the <a href="https://github.com/Dakshhhhh-ops/landing-crew/tree/main/docs/morning-reports/">six reports rebuilt from the logs</a>. Each report starts with the verdict and the first decisions for a reviewer.</p></details>
+        <details><summary>What happens after a crash?</summary><p>In a force-kill test during a real edit, the team restarted the process. Omega resumed the same Tirion session 12 seconds after the stop. Some restarts still require a person. <a href="docs/recovery-evidence.html">Read the recovery log ↗</a></p></details>
+        <details><summary>Which mistakes got through?</summary><p>The first ten deliberately planted bugs exposed three misses, including a missing ownership check. These are hand-picked examples. <a href="docs/evaluation-results.html">Inspect the experiments ↗</a></p></details>
+        <details><summary>Can it upgrade my project?</summary><p>So far the crew has finished one TypeScript migration on SQLite. The scenarios are specific to seerr. Postgres remains untested and the Zod upgrade landed no changes. <a href="docs/second-target.html">See the second attempt ↗</a></p></details>
+        <details><summary>How do I verify the evidence?</summary><p>In the cloned repo with Node 24, run <code>npm ci --ignore-scripts</code> and <code>npm run judge-verify</code>. The public replay excludes encrypted sessions. <a href="docs/JUDGES.html">Two-minute guide ↗</a></p></details>
+        <details><summary>What did each night leave for review?</summary><p>Compare <a href="morning/">three recorded runs</a> or read the <a href="docs/morning-reports.html">six reports rebuilt from the logs</a>. Each report starts with the verdict and the first decisions for a reviewer.</p></details>
       </div>
     </section>
     <section class="accent-section" id="judges" aria-labelledby="judges-title">
@@ -251,7 +251,7 @@
           <p class="tag">For judges</p>
           <h2 id="judges-title">Two minutes<br>with the crew</h2>
           <p>Check a real rejection, see what survived a crash and inspect the human correction before you decide.</p>
-          <a class="text-link" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/JUDGES.md">Open the judge guide <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="docs/JUDGES.html">Open the judge guide <span aria-hidden="true">↗</span></a>
         </div>
         <div class="judge-links">
           <a href="#crew">See a fix go from red to green <span>30s</span></a>
@@ -262,14 +262,14 @@
             <p>From a fresh checkout with Node 24 and Git, install the dependencies and verify the public record without a model key.</p>
             <pre><code>npm ci --ignore-scripts
 npm run judge-verify</code></pre>
-            <p>Run <code>npm run plug-test</code> separately to interrupt the crew using local stand-ins. Allow several minutes. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/experiments.md">See the experiments ↗</a></p>
+            <p>Run <code>npm run plug-test</code> separately to interrupt the crew using local stand-ins. Allow several minutes. <a href="docs/experiments.html">See the experiments ↗</a></p>
           </details>
         </div>
       </div>
     </section>
   </main>
   <footer class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="32" height="30">Landing Crew</a>
-    <a href="walkthrough.html">Walkthrough</a><a href="morning/">Morning dashboard</a><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/tech-stack.md">Stack</a><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/build-journal.md">Build journal</a><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/scoring/README.md">Judging guide</a><a href="https://github.com/Dakshhhhh-ops/landing-crew">GitHub ↗</a>
+    <a href="walkthrough.html">Walkthrough</a><a href="morning/">Morning dashboard</a><a href="docs/tech-stack.html">Stack</a><a href="docs/build-journal.html">Build journal</a><a href="docs/scoring.html">Judging guide</a><a href="https://github.com/Dakshhhhh-ops/landing-crew">GitHub ↗</a>
   </footer>
 </body>
 </html>

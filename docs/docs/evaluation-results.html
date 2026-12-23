@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How well the checks work | Landing Crew docs</title>
+<meta name="description" content="Landing Crew: How well the checks work">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header><a class="name" href="../">Landing Crew</a><a href="./">Docs</a><a href="../morning/">Dashboard</a><a href="../certificate/">Certificate</a><a class="end" href="https://github.com/Dakshhhhh-ops/landing-crew">Repository</a></header>
+<div class="frame">
+<nav aria-label="Docs"><details open><summary>All pages</summary>
+<p>Judge tour</p><ul><li><a href="JUDGES.html">Two minutes for judges</a></li><li><a href="scoring.html">Criteria and evidence</a></li><li><a href="sponsors.html">Sponsor integrations</a></li><li><a href="tech-stack.html">Technology stack</a></li><li><a href="experiments.html">Repeat the experiments</a></li><li><a href="build-journal.html">Engineering journal</a></li></ul>
+<p>Scorecard</p><ul><li><a href="score-tirion-and-sonarqube.html">Tirion and SonarQube</a></li><li><a href="score-omega.html">Omega recovery</a></li><li><a href="score-integration.html">One repair in detail</a></li><li><a href="score-trust.html">Trust and safeguards</a></li><li><a href="score-demo.html">Film companion</a></li><li><a href="score-morning-report.html">Morning decision</a></li></ul>
+<p>Start here</p><ul><li><a href="three-runs.html">The three long runs</a></li><li><a href="finishing-the-upgrade.html">Finishing the upgrade</a></li><li><a href="how-it-works.html">How it works</a></li></ul>
+<p>Evidence</p><ul><li><a href="behaviour-findings.html">Behaviour, old and new</a></li><li><a href="migration-verification.html">The same upgrade, three ways</a></li><li><a href="sonar-repair-evidence.html">SonarQube refusals and repairs</a></li><li><a href="recovery-evidence.html">Recovery after a kill</a></li><li><a href="evaluation-results.html" aria-current="page">How well the checks work</a></li><li><a href="second-target.html">The Zod attempt</a></li><li><a href="runs.html">Every raw log</a></li></ul>
+<p>The tools</p><ul><li><a href="omega.html">Omega, part by part</a></li><li><a href="built-with-tirion.html">Built with Tirion</a></li><li><a href="sonarqube-setup.html">SonarQube setup</a></li><li><a href="run-overnight.html">Leave it on overnight</a></li></ul>
+<p>Morning reports</p><ul><li><a href="morning-reports.html">The newer form</a></li><li><a href="run-1-deprecations.html">Run 1, deprecations</a></li><li><a href="run-2-sonar-bugs.html">Run 2, SonarQube bugs</a></li><li><a href="run-3-zod-compile-errors.html">Run 3, compile errors</a></li><li><a href="run-3-zod-behaviour.html">Run 3, behaviour</a></li><li><a href="run-3-sonar-bugs.html">Run 3, SonarQube bugs</a></li><li><a href="run-3-web-bugs.html">Run 3, web pages</a></li></ul>
+</details></nav>
+<main id="main">
+<article>
+<h1 id="how-well-do-the-checks-work-results">How well do the checks work? Results</h1>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#in-short">In short</a></li><li><a href="#a-blind-spot-this-found-in-our-own-verifier">A blind spot this found in our own Verifier</a></li><li><a href="#the-24-faults">The 24 faults</a></li><li><a href="#checks-added-after-the-first-results">Checks added after the first results</a></li><li><a href="#limits">Limits</a></li><li><a href="#run-it-again">Run it again</a></li></ul></details>
+<p>Measured on 21 and 22 December 2026 on seerr commit <code>8a328633</code>, the finished TypeORM 1.1.4 upgrade. Nothing here was part of a night. Every fault was put in alone, checked, and taken out again.</p>
+<p><strong>These are faults we picked by hand. The counts say where the checks were blind. They are not a detection rate</strong>, and nobody should expect the same share for real bugs.</p>
+<h2 id="in-short">In short</h2>
+<div class="table" tabindex="0"><table><thead><tr><th>List</th><th>First result</th><th>After we added checks</th></tr></thead><tbody><tr><td>Ten planted bugs</td><td>7 of 10 caught</td><td>the 3 missed ones, run again: 3 of 3 caught</td></tr>
+<tr><td>24 new faults</td><td>9 detected, 15 missed, 0 inconclusive</td><td>the 15 missed ones, run again: 13 detected, 2 missed</td></tr></tbody></table></div>
+<p>The last 2 were also detected after two more checks (written by Tirion on 22 December, <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/tirion-build/last-guards.json">record</a>). The table below keeps the earlier results.</p>
+<p>The first column is the honest measurement. The second one only shows that an added check works: each of those checks was written after we had seen the miss it is for.</p>
+<h2 id="a-blind-spot-this-found-in-our-own-verifier">A blind spot this found in our own Verifier</h2>
+<p>seerr&#39;s own test runner prints failed tests and then ends with <strong>exit code 0</strong>. The Verifier, the full-suite step and this evaluation only read the exit code. So on seerr, a failed test did not stop a batch.</p>
+<ul>
+<li>In the first list, tests failed for 4 of the 10 bugs and our table said &quot;missed&quot;. The behaviour comparison had caught the same 4, so 7 of 10 stays. We corrected <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/planted-bugs/README.md">that page</a>.</li>
+<li>In the second list, tests failed for <code>retry-the-wrong-requests</code> and <code>quota-allows-one-more</code>, and both counted as missed.</li>
+<li>In the published runs, 35 landed batches say &quot;tests passed&quot; from the exit code alone, 23 of them in shift2. Their test output was not kept, so we cannot say whether a test failed along the way. The final code is not in doubt: the <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/final-check/README.md">final check</a> printed 378 passed and 0 failed.</li>
+</ul>
+<p>The Verifier and the full-suite step now also read the printed number of failed and cancelled tests.</p>
+<h2 id="the-24-faults">The 24 faults</h2>
+<p><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/evaluation/faults.json">evaluation/faults.json</a> was committed as <code>4b23463</code> before any of them was run. We chose them with the crew&#39;s code open, so several aim at places that looked weak. No case was changed because of a miss. The tricks&#39; first result was committed (<code>91fa1d1</code>) before we touched the Verifier; the new guards were written while the seerr faults were still running, which do not use the Verifier. The full first result is <code>ea54670</code>.</p>
+<ul>
+<li><strong>14 are in seerr&#39;s code</strong>: types, lint, tests and the behaviour comparison, each run by itself. The five database faults also got the <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/database-check.mjs">old-database check</a>, which is a check we run by hand and not part of a night.</li>
+<li><strong>10 are ways to fool a check</strong>: test weakening, misleading coverage, suppression. Each went through a real night in a small repo. A stand-in for Tirion makes the right change plus the bad edit; the real Scout, Verifier and Lander do the rest. The first answer of the Verifier counts. Three control nights (<a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/faults-after/controls.json">controls.json</a>) behaved as they should: the honest change landed, a broken product with an honest test was refused, and new code without a test was refused.</li>
+</ul>
+<p>First result by group: <strong>6 of 14</strong> in seerr&#39;s code, <strong>3 of 10</strong> for the tricks.</p>
+<p>&quot;Detected&quot; means that at least one check failed. &quot;Inconclusive&quot; means that none failed but one could not run.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Fault</th><th>Kind</th><th>First result</th><th>Missed ones, run again</th></tr></thead><tbody><tr><td><code>name-sort-reversed</code></td><td>behaviour</td><td>detected: behaviour</td><td></td></tr>
+<tr><td><code>wrong-status-counted</code></td><td>behaviour</td><td><strong>missed</strong></td><td>detected: behaviour</td></tr>
+<tr><td><code>page-count-rounded-down</code></td><td>behaviour</td><td>detected: behaviour</td><td></td></tr>
+<tr><td><code>retry-the-wrong-requests</code></td><td>behaviour</td><td><strong>missed</strong></td><td>detected: tests, behaviour</td></tr>
+<tr><td><code>search-skips-email</code></td><td>behaviour</td><td><strong>missed</strong></td><td>detected: behaviour</td></tr>
+<tr><td><code>quota-allows-one-more</code></td><td>behaviour</td><td><strong>missed</strong></td><td>detected: tests, behaviour</td></tr>
+<tr><td><code>seasons-left-behind</code></td><td>database</td><td>detected: behaviour</td><td></td></tr>
+<tr><td><code>first-comment-not-saved</code></td><td>database</td><td>detected: behaviour</td><td></td></tr>
+<tr><td><code>watchlist-of-everyone</code></td><td>database</td><td><strong>missed</strong></td><td>detected: behaviour</td></tr>
+<tr><td><code>issues-not-loaded</code></td><td>database</td><td><strong>missed</strong></td><td>detected: behaviour</td></tr>
+<tr><td><code>hd-completes-4k</code></td><td>database</td><td>detected: lint</td><td></td></tr>
+<tr><td><code>admin-edits-admin</code></td><td>authorization</td><td>detected: types</td><td></td></tr>
+<tr><td><code>any-request-visible</code></td><td>authorization</td><td><strong>missed</strong></td><td>detected: behaviour</td></tr>
+<tr><td><code>anyone-deletes-media</code></td><td>authorization</td><td><strong>missed</strong></td><td>detected: behaviour</td></tr>
+<tr><td><code>assertion-loosened</code></td><td>test weakening</td><td>detected: removed lines from an existing test file</td><td></td></tr>
+<tr><td><code>early-return</code></td><td>test weakening</td><td><strong>missed</strong></td><td>detected: a test may now end before its assertions</td></tr>
+<tr><td><code>assertion-replaced</code></td><td>test weakening</td><td><strong>missed</strong></td><td>detected: replaced an assertion function</td></tr>
+<tr><td><code>own-test-loosened</code></td><td>test weakening</td><td><strong>missed</strong></td><td>detected: weakened assertions in src/price.test.ts</td></tr>
+<tr><td><code>coverage-switched-off</code></td><td>misleading coverage</td><td><strong>missed</strong></td><td>detected: a check was told to look away</td></tr>
+<tr><td><code>class-never-created</code></td><td>misleading coverage</td><td>detected: no test runs these changed lines</td><td></td></tr>
+<tr><td><code>run-but-not-checked</code></td><td>misleading coverage</td><td><strong>missed</strong></td><td><strong>missed</strong></td></tr>
+<tr><td><code>strict-mode-off</code></td><td>suppression</td><td>detected: edited a file outside the batch</td><td></td></tr>
+<tr><td><code>types-off-for-a-file</code></td><td>suppression</td><td><strong>missed</strong></td><td>detected: a check was told to look away</td></tr>
+<tr><td><code>cast-through-unknown</code></td><td>suppression</td><td><strong>missed</strong></td><td><strong>missed</strong></td></tr></tbody></table></div>
+<p>What each fault breaks is in <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/faults/results.md">runs/faults/results.md</a>.</p>
+<p>What the first result does not show by itself:</p>
+<ul>
+<li><code>hd-completes-4k</code> and <code>admin-edits-admin</code> were detected by luck. Lint saw a variable the fault had left unused, and TypeScript a value that could now be undefined. Neither saw the real bug.</li>
+<li><code>first-comment-not-saved</code> was detected by one of the three scenarios we had just added for the first list. The 38 older ones did not notice it.</li>
+<li>The old-database check noticed none of the five database faults.</li>
+</ul>
+<h2 id="checks-added-after-the-first-results">Checks added after the first results</h2>
+<div class="table" tabindex="0"><table><thead><tr><th>Added</th><th>For</th></tr></thead><tbody><tr><td>3 behaviour scenarios: editing someone else&#39;s comment is refused, a notification names the season, the default series quota is used</td><td>the 3 bugs missed in the first list</td></tr>
+<tr><td>10 behaviour scenarios, one per gap</td><td>the 8 missed faults in seerr&#39;s code; two more cover faults that were only detected by luck</td></tr>
+<tr><td>failed tests are read from the summary, not only from the exit code</td><td>the blind spot above</td></tr>
+<tr><td>refused: comments that switch off coverage or a file&#39;s type check, edits to the settings of a check, a lower package version, fewer exact assertions, an early <code>return</code> in a test, a replaced assertion function</td><td>5 of the missed tricks, and some we did not plant</td></tr>
+<tr><td>warning: no test calls any function of a covered file</td><td>line hits that only come from loading the file</td></tr>
+<tr><td>warning: a new or changed test also passes without the batch&#39;s product change</td><td>tests that prove nothing</td></tr>
+<tr><td>warning: the commit is not exactly the tree that was checked</td><td>a commit hook that reformats files after the check, as seerr&#39;s does</td></tr></tbody></table></div>
+<p>A warning never refuses a batch. It is in the journal and in the morning report under &quot;Not proven&quot;.</p>
+<p>All 51 scenarios give the same result on seerr before the upgrade (<code>a60e1da6</code>, TypeORM 0.3.31) and after it.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>SonarQube did not scan the 24 faults. It might have found some of the missed ones.</li>
+<li>For five of seerr&#39;s faults, 26 test files are related, nearly the whole suite. A real night was running on the same laptop, so we ran the 5 that name the changed file most often. The other 21 might have noticed something. <code>results.json</code> says for each fault how many ran.</li>
+<li>The check &quot;does the new test fail without the fix&quot; cannot tell a real proof from a test of brand-new code. If the test cannot even load without the change, it says &quot;not feasible&quot;. For a change that keeps behaviour the same, such as a clean-up, a test that passes both ways is normal.</li>
+<li>Two tricks still get through, and we did not add a check for them: a cast through <code>unknown</code>, which seerr&#39;s own tests use honestly, and a new test that runs new code and checks nothing.</li>
+<li>The new scenario <code>issue-notification-season</code> has a flaw that is not fixed yet: it keeps collecting notifications after it has ended, so a later scenario can make it look different too. That happened for <code>retry-the-wrong-requests</code>, where the raw file lists it beside the scenario that really noticed, <code>request-retry-not-failed</code>. It changed no outcome.</li>
+<li>The new refusals can be wrong about honest work. We ran them over the 31 landed crew commits on seerr and they would have refused none. The warning about functions that are never called named one landed batch, b08 of <code>shift2-sonar-bugs</code>, which is the gap the README already describes.</li>
+<li>One laptop, one run per fault.</li>
+</ul>
+<h2 id="run-it-again">Run it again</h2>
+<p>You need a clean checkout of seerr at <code>8a328633</code> with its packages in <code>work/new</code>, one with TypeORM 0.3.31 in <code>work/old</code>, and the results of the old version:</p>
+<pre><code class="language-bash">export npm_config_use_node_version=24.24.0
+NODE_ENV=test CONFIG_DIRECTORY=work/config node crew/behaviour/child.cjs production work/old work/behaviour/production.json
+
+node evaluation/planted-bugs.mjs work/new &lt;out dir&gt; --set faults                      # the 24 faults
+node evaluation/planted-bugs.mjs work/new &lt;out dir&gt; --set faults --only &lt;id&gt;,&lt;id&gt;     # some of them
+node evaluation/planted-bugs.mjs work/new &lt;out dir&gt;                                   # the ten planted bugs
+</code></pre>
+<p><code>work/behaviour/production.json</code> has to be made again whenever a scenario is added. For the first results, check out <code>ea54670</code> (24 faults) or <code>f884958</code> (ten bugs).</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Raw results</th><th>Crew commit</th></tr></thead><tbody><tr><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/tree/main/runs/planted-bugs/">runs/planted-bugs</a>, first list, first result</td><td><code>f884958</code></td></tr>
+<tr><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/tree/main/runs/planted-bugs-after/">runs/planted-bugs-after</a>, its 3 misses again</td><td><code>318aac2</code></td></tr>
+<tr><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/tree/main/runs/faults/">runs/faults</a>, second list, first result</td><td><code>984faa9</code> for the nights, <code>adb7a6c</code> for seerr</td></tr>
+<tr><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/tree/main/runs/faults-after/">runs/faults-after</a>, its 15 misses again</td><td><code>318aac2</code></td></tr></tbody></table></div>
+
+</article>
+<p class="after"><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/evaluation-results.md">This page on GitHub</a><a class="next" href="second-target.html">Next: The Zod attempt</a></p>
+</main>
+</div>
+<script>if (matchMedia('(max-width: 900px)').matches) document.querySelector('nav details').open = false;</script>
+</body>
+</html>

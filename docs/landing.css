@@ -297,3 +297,9 @@ footer .brand { margin-right: auto }
   .strip { grid-template-columns: 2rem auto }
   .axis { margin-left: 2rem }
 }
+
+.hero-proof { flex-wrap: wrap; row-gap: .4rem }
+@media (max-width: 620px), (min-width: 881px) and (max-width: 1110px) {
+  .hero-proof { font-size: .78rem }
+  .hero-proof a:last-child, .hero-proof span:last-of-type { display: none }
+}

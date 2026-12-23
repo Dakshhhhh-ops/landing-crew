@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omega, part by part | Landing Crew docs</title>
+<meta name="description" content="Landing Crew: Omega, part by part">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header><a class="name" href="../">Landing Crew</a><a href="./">Docs</a><a href="../morning/">Dashboard</a><a href="../certificate/">Certificate</a><a class="end" href="https://github.com/Dakshhhhh-ops/landing-crew">Repository</a></header>
+<div class="frame">
+<nav aria-label="Docs"><details open><summary>All pages</summary>
+<p>Judge tour</p><ul><li><a href="JUDGES.html">Two minutes for judges</a></li><li><a href="scoring.html">Criteria and evidence</a></li><li><a href="sponsors.html">Sponsor integrations</a></li><li><a href="tech-stack.html">Technology stack</a></li><li><a href="experiments.html">Repeat the experiments</a></li><li><a href="build-journal.html">Engineering journal</a></li></ul>
+<p>Scorecard</p><ul><li><a href="score-tirion-and-sonarqube.html">Tirion and SonarQube</a></li><li><a href="score-omega.html">Omega recovery</a></li><li><a href="score-integration.html">One repair in detail</a></li><li><a href="score-trust.html">Trust and safeguards</a></li><li><a href="score-demo.html">Film companion</a></li><li><a href="score-morning-report.html">Morning decision</a></li></ul>
+<p>Start here</p><ul><li><a href="three-runs.html">The three long runs</a></li><li><a href="finishing-the-upgrade.html">Finishing the upgrade</a></li><li><a href="how-it-works.html">How it works</a></li></ul>
+<p>Evidence</p><ul><li><a href="behaviour-findings.html">Behaviour, old and new</a></li><li><a href="migration-verification.html">The same upgrade, three ways</a></li><li><a href="sonar-repair-evidence.html">SonarQube refusals and repairs</a></li><li><a href="recovery-evidence.html">Recovery after a kill</a></li><li><a href="evaluation-results.html">How well the checks work</a></li><li><a href="second-target.html">The Zod attempt</a></li><li><a href="runs.html">Every raw log</a></li></ul>
+<p>The tools</p><ul><li><a href="omega.html" aria-current="page">Omega, part by part</a></li><li><a href="built-with-tirion.html">Built with Tirion</a></li><li><a href="sonarqube-setup.html">SonarQube setup</a></li><li><a href="run-overnight.html">Leave it on overnight</a></li></ul>
+<p>Morning reports</p><ul><li><a href="morning-reports.html">The newer form</a></li><li><a href="run-1-deprecations.html">Run 1, deprecations</a></li><li><a href="run-2-sonar-bugs.html">Run 2, SonarQube bugs</a></li><li><a href="run-3-zod-compile-errors.html">Run 3, compile errors</a></li><li><a href="run-3-zod-behaviour.html">Run 3, behaviour</a></li><li><a href="run-3-sonar-bugs.html">Run 3, SonarQube bugs</a></li><li><a href="run-3-web-bugs.html">Run 3, web pages</a></li></ul>
+</details></nav>
+<main id="main">
+<article>
+<h1 id="how-landing-crew-uses-omega">How Landing Crew uses Omega</h1>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#every-part-and-what-goes-wrong-without-it">Every part, and what goes wrong without it</a></li><li><a href="#what-we-use-and-what-it-gives-us">What we use, and what it gives us</a></li><li><a href="#what-npm-run-plug-test-proves">What npm run plug-test proves</a></li><li><a href="#how-tirion-is-started">How Tirion is started</a></li><li><a href="#tracing">Tracing</a></li><li><a href="#limits-we-have-seen">Limits we have seen</a></li></ul></details>
+<p>Landing Crew uses <code>@future-agi/omega-core</code> 1.4.2, pinned in <code>package.json</code>. Omega makes a night durable. A night can be killed at any moment, and the same command picks it up again. Nothing that already finished runs twice, and no handoff between roles is lost or repeated.</p>
+<p>Line numbers in our code are those of commit <code>ccc61ec</code>, except where a function is named instead. Omega&#39;s are in <code>node_modules/@future-agi/omega-core/dist/</code>.</p>
+<h2 id="every-part-and-what-goes-wrong-without-it">Every part, and what goes wrong without it</h2>
+<p>Everything below is imported from <code>@future-agi/omega-core</code> 1.4.2 and runs in the crew or its checks. The last column says since when, because the 6-hour run on 20 December did not have all of it.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Omega part</th><th>Where</th><th>What goes wrong without it</th><th>Since</th></tr></thead><tbody><tr><td><code>defineWorkflow</code>, <code>inputStep</code>, <code>toolStep</code>, <code>workflowEdge</code>, <code>outputStep</code></td><td><code>crew/night.mjs</code></td><td>The night is a script, and a kill means starting over</td><td>the 6-hour run</td></tr>
+<tr><td><code>AgentWorkflowRunner</code> with checkpoints and <code>resume</code>, on <code>OmegaRuntime</code>, <code>ToolRegistry</code>, <code>ProviderRegistry</code></td><td><code>crew/night.mjs</code></td><td>A restart does not know which steps are finished</td><td>the 6-hour run</td></tr>
+<tr><td><code>FileOmegaDurableTaskJournalStore</code></td><td><code>crew/night.mjs</code></td><td>A finished step runs, commits or gets paid for twice</td><td>the 6-hour run</td></tr>
+<tr><td><code>FileAgentMailboxStore</code></td><td><code>crew/handoffs.mjs</code></td><td>A handoff between roles is lost or handled twice</td><td>the 6-hour run</td></tr>
+<tr><td><code>SubagentSupervisor</code>, <code>FileSubagentSessionStore</code></td><td><code>crew/night.mjs</code></td><td>Nobody knows which Tirion call the kill cut off</td><td>the 6-hour run</td></tr>
+<tr><td><code>LocalSandbox</code></td><td><code>crew/night.mjs</code></td><td>A hanging Tirion holds up the night, and it could see our SonarQube token</td><td>21 December</td></tr>
+<tr><td><code>createOmegaEvidenceProofReceipt</code>, <code>FileOmegaProofReceiptStore</code></td><td><code>crew/night.mjs</code></td><td>&quot;Landed&quot; is only a word in our own log</td><td>22 December</td></tr>
+<tr><td><code>FileTraceSink</code></td><td><code>crew/trace.mjs</code></td><td>A slow or failed step cannot be traced afterwards</td><td>21 December</td></tr>
+<tr><td><code>authorizeOmegaOperation</code></td><td><code>crew/permissions.mjs</code></td><td>Any role could push, revert or open a PR. Now only the named role can, and a merge is denied</td><td>23 December</td></tr>
+<tr><td><code>FileOmegaAuditLogStore</code></td><td><code>crew/permissions.mjs</code></td><td>An edited record of who did what looks like the real one</td><td>23 December</td></tr>
+<tr><td><code>redactSecretsInText</code>, <code>withTracePayloadRedaction</code></td><td><code>crew/night.mjs</code>, <code>crew/trace.mjs</code></td><td>A key printed by a tool ends up in a published log or trace</td><td>23 December</td></tr>
+<tr><td><code>runOmegaDurableTaskEpoch</code>, <code>compensateOmegaDurableTaskEpoch</code>, <code>omegaDurableTaskCompensationReceiptToJson</code></td><td><code>crew/night.mjs</code></td><td>Nobody can prove that a batch taken out of the PR was really undone, once</td><td>23 December</td></tr>
+<tr><td><code>createOmegaWorktreeLease</code>, <code>evaluateOmegaWorktreeScopeHandoff</code>, <code>transitionOmegaWorktreeLease</code></td><td><code>crew/night.mjs</code></td><td>Tirion can edit files that were not given to it. Each batch now holds a lease on its files, and an edit outside it is refused</td><td>23 December</td></tr>
+<tr><td><code>FileMemoryStore</code>, <code>fenceUntrustedMemoryData</code></td><td><code>crew/memory.mjs</code></td><td>Every night makes the last night&#39;s mistakes again. A refused batch leaves a lesson, and Tirion reads it before it gets the same file</td><td>23 December</td></tr>
+<tr><td><code>createSpendBudgetLedger</code>, <code>evaluateSpendBudget</code>, <code>settleSpendBudgetCall</code></td><td><code>crew/budget.mjs</code></td><td>A night can use any number of tokens. <code>LC_NIGHT_TOKENS</code> sets a limit that a restart does not reset</td><td>23 December</td></tr>
+<tr><td><code>ToolHealthLedger</code>, <code>FileToolHealthStore</code>, <code>isUnhealthy</code></td><td><code>crew/model-health.mjs</code></td><td>A model that keeps failing is asked first every time. After 3 calls, one that mostly failed or changed nothing goes behind the other free models</td><td>23 December</td></tr>
+<tr><td><code>makeVerifiedHandoff</code>, <code>buildReconciliationPrompt</code></td><td><code>crew/repair-prompt.mjs</code></td><td>A refusal is one more message in the chat. Now Tirion gets it as proof against its own work, to be fixed or answered</td><td>23 December</td></tr>
+<tr><td><code>verifyOmegaAuditLogChain</code>, <code>readAuditChainAnchor</code></td><td><code>evaluation/verify.mjs</code></td><td>You have to trust our records instead of checking them</td><td>23 December</td></tr>
+<tr><td><code>replayOmegaDurableTaskEpoch</code>, <code>createSubagentSessionReplay</code>, <code>compareSubagentSessionReplays</code></td><td><code>evaluation/replay.mjs</code></td><td>The report could say something the journal does not</td><td>23 December</td></tr>
+<tr><td><code>toOtelSpans</code></td><td><code>evaluation/replay.mjs</code></td><td>The trace opens only in our own tools</td><td>23 December</td></tr>
+<tr><td><code>WorkflowEvalRunner</code>, <code>createWorkflowRegressionSuiteFromTraceEvents</code></td><td><code>evaluation/preflight.mjs</code></td><td>A change that breaks the night shows up during the night instead of before it (<code>npm run preflight</code>)</td><td>23 December</td></tr></tbody></table></div>
+<h3 id="where-to-see-them-in-run-3">Where to see them in run 3</h3>
+<p><a href="three-runs.html#run-3-23-december">Run 3</a> ran with the parts from 23 December. Where to see each one:</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Part</th><th>In run 3</th></tr></thead><tbody><tr><td>File lease</td><td>held 22 times; <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L93">refused an edit outside its files</a> 4 times</td></tr>
+<tr><td>Memory</td><td>19 lessons saved, <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L53">read again</a> 2 times</td></tr>
+<tr><td>Token budget</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L12">settled after every Tirion call</a>, 66 times</td></tr>
+<tr><td>Undo with a receipt</td><td>7 batches <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L227">taken out</a>; receipts in <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9-sonar-bugs/undo.json">undo.json</a></td></tr>
+<tr><td>Permissions and audit log</td><td>54 pushes, commits and undos allowed and recorded in <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9-sonar-bugs/audit.json">audit.json</a> and <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9-web-bugs/audit.json">the web one</a>; nothing had to be denied</td></tr>
+<tr><td>Model health</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9-sonar-bugs/model-health.json">kept for each model</a>; no model was bad enough to go last</td></tr></tbody></table></div>
+<p>Replay, trace export, the eval runner and the audit check run in our checks after a night, not during one. On run 3 the replay agrees with the report for every batch in all four steps, and the audit chain is whole: 54 decisions. Run <code>npm run verify</code> and <code>npm run replay -- runs/shift9-sonar-bugs --journal-only</code> to see it.</p>
+<p>The roles&#39; rules, the stall rule for Tirion&#39;s provider retries, the spend cap and the locks are our own code.</p>
+<h3 id="what-resuming-saved">What resuming saved</h3>
+<p>The morning report counts what resuming saved. Counted afterwards from the shift2 logs, Omega resumed the nights 11 times and skipped 360 finished steps; 2 Tirion calls cut off by a kill were resumed in their own sessions, and 0 calls or commits were repeated. The logs of every resume are linked in <a href="recovery-evidence.html">recovery-evidence.md</a>.</p>
+<h2 id="what-we-use-and-what-it-gives-us">What we use, and what it gives us</h2>
+<h3 id="the-night-is-one-workflow">The night is one workflow</h3>
+<div class="table" tabindex="0"><table><thead><tr><th>Omega API</th><th>Where we use it</th><th>What it gives us</th></tr></thead><tbody><tr><td><code>defineWorkflow</code>, <code>inputStep</code>, <code>toolStep</code>, <code>outputStep</code></td><td><code>crew/night.mjs:819-831</code></td><td>The night is a graph of steps: <code>scout</code>, then <code>migrate_bNN -&gt; verify_bNN -&gt; land_bNN -&gt; gate_bNN</code> for each batch, then <code>full_tests</code>, <code>report</code> and <code>final</code>. Each step is a node Omega can checkpoint and skip.</td></tr>
+<tr><td><code>toolStep(..., { retry: { maxAttempts, backoffMs } })</code></td><td><code>crew/night.mjs:824</code></td><td><strong>Supervision.</strong> When Tirion crashes, the migrate step throws (<code>night.mjs:293</code>). Omega runs the step again after a backoff, and the retry resumes the same Tirion session. Retry options are in <code>framework.d.ts:1089</code>.</td></tr>
+<tr><td><code>ToolRegistry</code>, <code>tool</code></td><td><code>crew/night.mjs:835-854</code></td><td>Each role&#39;s turn is an Omega tool.</td></tr>
+<tr><td><code>AgentWorkflowRunner</code> with <code>onEvent</code></td><td><code>crew/night.mjs:857-866</code></td><td><strong>Resume.</strong> Each <code>workflow.checkpointed</code> event is written to <code>checkpoint.json</code> (tmp file, then rename).</td></tr>
+<tr><td><code>AgentWorkflowRunner.resume</code></td><td><code>crew/night.mjs:887</code></td><td>Continues from that checkpoint: &quot;Completed nodes are not re-run&quot; (<code>workflow.d.ts:687-688</code>).</td></tr>
+<tr><td><code>OmegaRuntime</code>, <code>ProviderRegistry</code></td><td><code>crew/night.mjs:865</code></td><td>Runs the tools. The registry is empty, because Landing Crew makes no model calls of its own.</td></tr></tbody></table></div>
+<p>Our tools are registered with these annotations:</p>
+<ul>
+<li><code>annotations.idempotent: true</code>, at <code>crew/night.mjs:839</code>.</li>
+<li><code>annotations.idempotencyKeyArgument: &#39;batchId&#39;</code>, at <code>crew/night.mjs:849-852</code>.</li>
+</ul>
+<p>They mean &quot;running this again for the same batch is safe&quot; (<code>types.d.ts:1786</code>, <code>:1836</code>). Every tool also keeps its own per-batch journal under <code>runs/&lt;night&gt;/batches/</code>, so a repeated call skips what that journal says is done.</p>
+<h3 id="omegas-own-journal-of-tool-calls">Omega&#39;s own journal of tool calls</h3>
+<div class="table" tabindex="0"><table><thead><tr><th>Omega API</th><th>Where we use it</th><th>What it gives us</th></tr></thead><tbody><tr><td><code>FileOmegaDurableTaskJournalStore</code> with <code>runId: landing-crew-&lt;night&gt;</code></td><td><code>crew/night.mjs:864-866</code></td><td><strong>Exactly-once steps.</strong> Omega writes a <code>started</code> record before a tool step and a <code>succeeded</code> record after it, in <code>tool-journal.json</code>.</td></tr></tbody></table></div>
+<p>The <code>runId</code> stays the same across restarts, and that same id resumes the run (<code>types.d.ts:1334-1338</code>). For a recorded step, Omega&#39;s rule is: &quot;A succeeded record replays its result; a started or failed one is refused unless the tool may repeat&quot; (<code>workflow-tool-node-journal.d.ts:32-34</code>). Each save is keyed by an idempotency key and refuses an illegal status change (<code>durable-task-journal-store.d.ts:95-99</code>).</p>
+<h3 id="tirion-runs-as-a-supervised-worker">Tirion runs as a supervised worker</h3>
+<div class="table" tabindex="0"><table><thead><tr><th>Omega API</th><th>Where we use it</th><th>What it gives us</th></tr></thead><tbody><tr><td><code>SubagentSupervisor</code> with <code>FileSubagentSessionStore</code></td><td><code>crew/night.mjs:407-424</code></td><td><strong>Supervision.</strong> Every Tirion call is an Omega worker session, recorded in <code>tirion-workers.json</code>. That file is encrypted at rest, AES-256-GCM, with the key in <code>~/.omega/store.key</code> or <code>OMEGA_STORE_KEY</code>. It is written to a tmp file, then renamed (<code>subagents.js:298-302</code>).</td></tr>
+<tr><td><code>SubagentSupervisor.start</code> and <code>wait</code></td><td><code>crew/night.mjs:414-422</code></td><td>Starts one Tirion call with its metadata (batch, resumed session) and a total time limit, then waits for it.</td></tr>
+<tr><td><code>SubagentSupervisor.sweepStaleSessions</code></td><td><code>crew/night.mjs:411</code></td><td>When a night restarts, any worker that was still running when the last night died is marked <code>failed</code> (<code>subagents.js:529</code>, <code>canSweepRecord</code> at <code>:573-584</code>). We log that as <code>tirion.interrupted</code>.</td></tr>
+<tr><td><code>LocalSandbox</code>, run by Omega&#39;s <code>CommandSubagentRunner</code></td><td><code>TirionSandbox</code> and <code>superviseTirion</code> in <code>crew/night.mjs</code></td><td><strong>Omega starts Tirion.</strong> Omega spawns the process, streams its stderr to us, enforces the total time limit and kills it when we abort. See &quot;How Tirion is started&quot; below.</td></tr></tbody></table></div>
+<h3 id="roles-hand-work-over-through-a-mailbox">Roles hand work over through a mailbox</h3>
+<div class="table" tabindex="0"><table><thead><tr><th>Omega API (<code>@future-agi/omega-core/agent-mailbox</code>)</th><th>Where we use it</th><th>What it gives us</th></tr></thead><tbody><tr><td><code>FileAgentMailboxStore</code></td><td><code>crew/handoffs.mjs:41</code></td><td><strong>Exactly-once handoffs.</strong> One durable mailbox per night, in <code>mailbox.json</code>. Every write holds a file lock and reloads the file first (<code>agent-mailbox.js:108</code>), then writes a tmp file and renames it (<code>agent-mailbox.js:238-247</code>).</td></tr>
+<tr><td><code>saveSession</code>, <code>getSession</code></td><td><code>crew/handoffs.mjs:48-50</code></td><td>The crew is the session&#39;s participant list. <code>requireAcknowledgement: true</code> means a delivery only counts as done once it is acknowledged.</td></tr>
+<tr><td><code>appendDelivery</code>, <code>getDelivery</code></td><td><code>crew/handoffs.mjs:60-73</code></td><td>A handoff is a delivery with a fixed id, <code>&lt;night&gt;/&lt;batch&gt;/&lt;step&gt;</code>. Sending it again returns the one that is already there, so a resend never makes a duplicate. Commit shas, Tirion sessions and SonarQube issue keys go in as <code>evidenceRefs</code>.</td></tr>
+<tr><td><code>claimNextDelivery</code></td><td><code>crew/handoffs.mjs:80</code></td><td>A role works only on a delivery it has claimed. A claim is a lease, 5 minutes by default (<code>agent-mailbox.js:512-524</code>, <code>agent-mailbox-policy.js:22</code>). A lease that has run out can be claimed again (<code>agent-mailbox.js:510</code>).</td></tr>
+<tr><td><code>acknowledgeDelivery</code> (<code>received</code>, then <code>handled</code>)</td><td><code>crew/handoffs.mjs:82</code>, <code>:87</code></td><td>Together with &quot;the answer&#39;s id is the question&#39;s id plus one&quot;, these two marks tell a restarted night exactly which step was cut off (<code>crew/handoffs.mjs:3-8</code>).</td></tr>
+<tr><td><code>listDeliveries</code>, <code>listSessions</code></td><td><code>crew/handoffs.mjs:53</code>, <code>:112</code></td><td>Used by the morning report, by <code>crew/journey.mjs</code>, and by <code>node crew/handoffs.mjs accept</code>, where a person takes over the night.</td></tr></tbody></table></div>
+<p><strong>Proof receipts.</strong> Every batch that lands and passes the gate, or is refused, gets one Omega evidence proof receipt (<code>createOmegaEvidenceProofReceipt</code>), saved with <code>FileOmegaProofReceiptStore</code> in <code>runs/&lt;night&gt;/proof-receipts.json</code> under the id <code>lc-&lt;night&gt;-&lt;batch&gt;</code>. It names the batch and its commit, lists the Verifier&#39;s checks (tsc, deprecated uses, related tests, verdict) and the SonarQube gate result, and keeps the Tirion session id and the final status in its metadata. A restarted night finds an existing receipt and leaves it. <code>node evaluation/check-claims.mjs receipts runs/&lt;night&gt; &lt;repo&gt;</code> checks every receipt against the batch journals and git. Nights run before 22 December have no receipts.</p>
+<h2 id="what-npm-run-plug-test-proves">What <code>npm run plug-test</code> proves</h2>
+<p>The test uses a stand-in for Tirion and needs no keys.</p>
+<p><strong>1. A kill in the middle of a batch</strong> (<code>crew/night.test.mjs:53</code>)</p>
+<ul>
+<li>The crew is killed with <code>SIGKILL</code> while Tirion holds batch 2.</li>
+<li>The same command then finishes the night:<ul>
+<li>The checkpoint says batch 1 was landed.</li>
+<li>Batch 1 is not sent to Tirion again.</li>
+<li>Batch 2&#39;s Tirion session is resumed, not started again.</li>
+<li>Each batch has exactly one commit.</li>
+<li>The working tree ends clean.</li>
+</ul>
+</li>
+<li>It also checks that Omega really had a durable tool journal: there is no <code>OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT</code>.</li>
+</ul>
+<p><strong>2. A kill at each of 14 moments</strong> (<code>crew/night.test.mjs:95</code>)</p>
+<ul>
+<li>The kill points are before or after a claim, before or after an answer, for every role, inside a Gate repair and around the handoff to a person.</li>
+<li>Every kill happens, and the night still ends with:<ul>
+<li>one Tirion call per batch, plus one repair that is resumed in the same session;</li>
+<li>two commits;</li>
+<li>unique delivery ids;</li>
+<li>every delivery <code>handled</code> by its own addressee, with <code>attempts: 1</code>;</li>
+<li>one open delivery, the one addressed to a person;</li>
+<li>Omega&#39;s worker store marking exactly the cut-off call as <code>failed</code>.</li>
+</ul>
+</li>
+</ul>
+<p><strong>3. The watchdog</strong> (<code>crew/shift.test.mjs:34</code>)</p>
+<ul>
+<li>A killed shift is restarted, with the reason in the log.</li>
+<li>A second copy refuses to start.</li>
+<li>After 5 failed restarts in a row, the watchdog gives up.</li>
+</ul>
+<h2 id="how-tirion-is-started">How Tirion is started</h2>
+<p>In the 6-hour shifts, our own <code>TirionHost</code> (a <code>NoopSandbox</code> with its own <code>spawn</code>) started Tirion, and Omega only recorded each call. The comment over it said Omega&#39;s runner could not do three things. Reading the Omega source showed that was wrong, so Tirion now runs in Omega&#39;s <code>LocalSandbox</code>, started by <code>CommandSubagentRunner</code> through <code>SubagentSupervisor.start</code>:</p>
+<div class="table" tabindex="0"><table><thead><tr><th>What we need</th><th>How Omega does it</th></tr></thead><tbody><tr><td>Save Tirion&#39;s session id the moment it is printed</td><td><code>onStderrChunk</code> is &quot;called with each chunk of standard error as it arrives, before the command finishes&quot; (<code>types.d.ts:2020-2021</code>). We match <code>tirion: session sess_...</code> in it.</td></tr>
+<tr><td>Stop a call that only repeats provider retries</td><td>Our <code>onStderrChunk</code> starts a timer after a <code>provider retry N</code> line. If nothing else comes within <code>--retry-stall</code> seconds, it aborts the run&#39;s <code>signal</code>. Omega kills the child (<code>sandbox.js:5013-5020</code>) and records the worker as <code>cancelled</code> (<code>subagents.js:687-688</code>). The rule itself is ours: Omega has no idle timer for commands.</td></tr>
+<tr><td>Stop a Tirion that hangs</td><td><code>timeoutMs</code> on the policy and on the call: SIGTERM, then SIGKILL 1.5 s later (<code>sandbox.js:5004-5012</code>). Without it the local sandbox stops every command after 30 s (<code>types.d.ts:2002-2005</code>).</td></tr>
+<tr><td>Keep the SonarQube token away from Tirion</td><td><code>LocalSandbox</code> does not inherit the host environment. It starts from <code>PATH</code>, <code>HOME</code>, <code>TMPDIR</code>, <code>TMP</code>, <code>TEMP</code>, <code>SystemRoot</code> and <code>WINDIR</code> (<code>sandbox.js:534-537</code>) and adds only the <code>env</code> we pass: Tirion&#39;s model keys, never <code>SONAR_TOKEN</code>.</td></tr></tbody></table></div>
+<p>Two small things stay ours:</p>
+<ul>
+<li><code>tempDirectory: &#39;shared&#39;</code>, so Tirion keeps the host&#39;s temp folder.</li>
+<li>Omega&#39;s spawn observer (<code>sandbox.js:6227-6239</code>) gives us the pid, which we save in <code>runs/&lt;night&gt;/tirion-process.json</code>. A restarted night reads that file and waits for a Tirion left over from the killed one before it resumes the same session.</li>
+</ul>
+<p><code>npm run test:all</code> runs these paths with the stand-in Tirion: a kill in the middle of a batch, the stall rule, the hang timeout and a Tirion that cannot start.</p>
+<h2 id="tracing">Tracing</h2>
+<p>Omega 1.4.2 has tracing built in:</p>
+<ul>
+<li><strong>A sink interface</strong>, <code>TraceSink</code> (<code>types.d.ts:2339</code>).</li>
+<li><strong>A JSON file sink</strong>, <code>FileTraceSink(filePath)</code> (<code>file-trace-sink.d.ts:29</code>).</li>
+<li><strong>OTLP export.</strong> <code>OtelEgressSink</code> and <code>resolveOtelEgressFromEnv</code> (<code>otel-egress.d.ts:396</code>, <code>:541</code>) read <code>OTEL_EXPORTER_OTLP_ENDPOINT</code>.</li>
+<li><strong>A <code>trace</code> option</strong> on <code>OmegaRuntime</code> (<code>runtime.d.ts:641-645</code>) and on <code>SubagentSupervisor.start</code> (<code>subagents.d.ts:40</code>).</li>
+<li><strong>Workflow event kinds</strong> in its trace type: <code>workflow.step.started</code>, <code>workflow.step.retrying</code>, <code>workflow.step.finished</code>, <code>workflow.step.failed</code> and <code>workflow.checkpointed</code> (<code>types.d.ts:2263</code>).</li>
+</ul>
+<p><code>crew/trace.mjs</code> makes one <code>FileTraceSink</code> in <code>runs/&lt;night&gt;/trace.json</code> and hands it to both:</p>
+<ul>
+<li><code>OmegaRuntime</code>, which records the tool events and the workflow runner&#39;s step events;</li>
+<li><code>SubagentSupervisor.start</code>, which records each Tirion worker. <code>traceValueFree: true</code> keeps the prompt out of the trace; only the program name is recorded.</li>
+</ul>
+<h2 id="limits-we-have-seen">Limits we have seen</h2>
+<ul>
+<li>Omega&#39;s own documentation says of its journal stores: &quot;Neither name is a crash-safety guarantee&quot; (<code>types.d.ts:1328</code>).</li>
+<li>In <code>runs/shift2-deprecations/tool-journal.json</code>, a step that was running at a kill keeps only its <code>started</code> record. For example, <code>migrate_b04</code> has the record <code>dtjr-9f000d16f28050ee</code>. The resumed night finished that step from the checkpoint, and our per-batch journal made sure nothing was repeated. But the Omega journal never shows that step as finished. <code>crew/journey.mjs</code> points this out for each such step.</li>
+<li>The mailbox keeps only the last acknowledgement of a delivery. Once a delivery is <code>handled</code>, the time it was <code>received</code> is gone. Its claim time is still there.</li>
+</ul>
+
+</article>
+<p class="after"><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/omega.md">This page on GitHub</a><a class="next" href="built-with-tirion.html">Next: Built with Tirion</a></p>
+</main>
+</div>
+<script>if (matchMedia('(max-width: 900px)').matches) document.querySelector('nav details').open = false;</script>
+</body>
+</html>

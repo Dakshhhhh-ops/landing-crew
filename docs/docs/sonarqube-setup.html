@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SonarQube setup | Landing Crew docs</title>
+<meta name="description" content="Landing Crew: SonarQube setup">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header><a class="name" href="../">Landing Crew</a><a href="./">Docs</a><a href="../morning/">Dashboard</a><a href="../certificate/">Certificate</a><a class="end" href="https://github.com/Dakshhhhh-ops/landing-crew">Repository</a></header>
+<div class="frame">
+<nav aria-label="Docs"><details open><summary>All pages</summary>
+<p>Judge tour</p><ul><li><a href="JUDGES.html">Two minutes for judges</a></li><li><a href="scoring.html">Criteria and evidence</a></li><li><a href="sponsors.html">Sponsor integrations</a></li><li><a href="tech-stack.html">Technology stack</a></li><li><a href="experiments.html">Repeat the experiments</a></li><li><a href="build-journal.html">Engineering journal</a></li></ul>
+<p>Scorecard</p><ul><li><a href="score-tirion-and-sonarqube.html">Tirion and SonarQube</a></li><li><a href="score-omega.html">Omega recovery</a></li><li><a href="score-integration.html">One repair in detail</a></li><li><a href="score-trust.html">Trust and safeguards</a></li><li><a href="score-demo.html">Film companion</a></li><li><a href="score-morning-report.html">Morning decision</a></li></ul>
+<p>Start here</p><ul><li><a href="three-runs.html">The three long runs</a></li><li><a href="finishing-the-upgrade.html">Finishing the upgrade</a></li><li><a href="how-it-works.html">How it works</a></li></ul>
+<p>Evidence</p><ul><li><a href="behaviour-findings.html">Behaviour, old and new</a></li><li><a href="migration-verification.html">The same upgrade, three ways</a></li><li><a href="sonar-repair-evidence.html">SonarQube refusals and repairs</a></li><li><a href="recovery-evidence.html">Recovery after a kill</a></li><li><a href="evaluation-results.html">How well the checks work</a></li><li><a href="second-target.html">The Zod attempt</a></li><li><a href="runs.html">Every raw log</a></li></ul>
+<p>The tools</p><ul><li><a href="omega.html">Omega, part by part</a></li><li><a href="built-with-tirion.html">Built with Tirion</a></li><li><a href="sonarqube-setup.html" aria-current="page">SonarQube setup</a></li><li><a href="run-overnight.html">Leave it on overnight</a></li></ul>
+<p>Morning reports</p><ul><li><a href="morning-reports.html">The newer form</a></li><li><a href="run-1-deprecations.html">Run 1, deprecations</a></li><li><a href="run-2-sonar-bugs.html">Run 2, SonarQube bugs</a></li><li><a href="run-3-zod-compile-errors.html">Run 3, compile errors</a></li><li><a href="run-3-zod-behaviour.html">Run 3, behaviour</a></li><li><a href="run-3-sonar-bugs.html">Run 3, SonarQube bugs</a></li><li><a href="run-3-web-bugs.html">Run 3, web pages</a></li></ul>
+</details></nav>
+<main id="main">
+<article>
+<h1 id="sonarqube-cloud-setup">SonarQube Cloud setup</h1>
+
+<p>One-time setup for the project owner. It costs nothing: the scanned fork is public.</p>
+<ol>
+<li><p><strong>Sign in.</strong> Open <a href="https://sonarcloud.io">https://sonarcloud.io</a> and sign in with the GitHub account that owns the <code>seerr</code> fork.</p>
+</li>
+<li><p><strong>Import the account.</strong> Select <strong>+ &gt; Create new organization</strong>, then <strong>GitHub</strong>. Give the SonarQubeCloud app access to <code>seerr</code> only. Choose the <strong>Free</strong> plan. The <strong>SonarQube for OSS</strong> plan also works and costs nothing. Don&#39;t start a Team trial.</p>
+</li>
+<li><p><strong>Import the project.</strong> Select <strong>+ &gt; Analyze new project</strong> and pick <code>seerr</code>. Check that its main branch is <code>develop</code>.</p>
+</li>
+<li><p><strong>Turn off automatic analysis.</strong> In the project, go to <strong>Administration &gt; Analysis Method</strong> and switch <strong>Automatic Analysis</strong> off. While it is on, the crew&#39;s scans fail.</p>
+</li>
+<li><p><strong>Check the quality gate.</strong> Use the gate the event asks for and leave its conditions alone.</p>
+</li>
+<li><p><strong>Create a token.</strong> Go to <strong>My account &gt; Access Tokens</strong>, name it <code>landing-crew</code>, choose 7 or 30 days, and copy it. It is shown only once.</p>
+</li>
+<li><p><strong>Save it.</strong> Open <code>C:/Users/daksh/.landing-crew.env</code> in a text editor and add these lines. Both keys are on the project&#39;s <strong>Information</strong> page.</p>
+<pre><code>SONAR_TOKEN=&lt;the token&gt;
+SONAR_PROJECT_KEY=&lt;project key&gt;
+SONAR_ORGANIZATION=&lt;organization key&gt;
+</code></pre>
+</li>
+</ol>
+<p>Keep the token out of chat, commits and screenshots. If it leaks, revoke it on the same page and make a new one.</p>
+<h2 id="before-the-first-night">Before the first night</h2>
+<ul>
+<li><p><strong>Free about 500 MB of disk.</strong> The first scan downloads about 96 MB (the scanner engine and a Java runtime) into <code>~/.sonar</code>, then unpacks it. Java does not need to be installed.</p>
+</li>
+<li><p><strong>Scan <code>develop</code> once.</strong> Pull requests are compared with the last scan of the main branch. The first main-branch scan says &quot;not computed&quot;, which is expected.</p>
+</li>
+<li><p><strong>Say which files are tests.</strong> Set this in the shell that starts the crew. Without it, SonarQube counts test files as product code, and repeated test setup fails the duplication rule:</p>
+<pre><code class="language-bash">export SONAR_SCANNER_JSON_PARAMS=&#39;{&quot;sonar.sources&quot;:&quot;server,src&quot;,&quot;sonar.tests&quot;:&quot;server,src&quot;,&quot;sonar.test.inclusions&quot;:&quot;**/*.test.ts,**/*.test.tsx,server/test/**&quot;,&quot;sonar.exclusions&quot;:&quot;**/*.test.ts,**/*.test.tsx,server/test/**&quot;}&#39;
+</code></pre>
+</li>
+<li><p><strong>Make the check required.</strong> In the fork, protect <code>develop</code> and require &quot;SonarCloud Code Analysis&quot;. A failed scan then blocks the merge.</p>
+</li>
+<li><p><strong>Open the night&#39;s pull request inside the fork</strong>, from the night branch into <code>develop</code>. Don&#39;t open it against the upstream project. The free plan scans only the main branch and pull requests into it.</p>
+</li>
+</ul>
+<p>Sources: <a href="https://docs.sonarsource.com/sonarqube-cloud/administering-sonarcloud/managing-subscription/subscription-plans">plans</a>, <a href="https://docs.sonarsource.com/sonarqube-cloud/administering-sonarcloud/managing-organization/creating-organization/importing-github-organization">importing from GitHub</a>, <a href="https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/automatic-analysis">automatic analysis</a>, <a href="https://docs.sonarsource.com/sonarqube-cloud/managing-your-account/managing-tokens">tokens</a>, <a href="https://docs.sonarsource.com/sonarqube-cloud/improving/pull-request-analysis">pull requests</a>, <a href="https://docs.sonarsource.com/sonarqube-cloud/standards/managing-quality-gates/introduction-to-quality-gates">quality gates</a>.</p>
+
+</article>
+<p class="after"><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/sonarqube-setup.md">This page on GitHub</a><a class="next" href="run-overnight.html">Next: Leave it on overnight</a></p>
+</main>
+</div>
+<script>if (matchMedia('(max-width: 900px)').matches) document.querySelector('nav details').open = false;</script>
+</body>
+</html>

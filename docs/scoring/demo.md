@@ -1,6 +1,6 @@
 # Demo companion
 
-[All criteria](README.md) · [Interactive replay](https://dakshhhhh-ops.github.io/landing-crew/) · [Morning report](https://dakshhhhh-ops.github.io/landing-crew/certificate/)
+[Watch the film · 2:55](https://youtu.be/6ndPotyeu_Y) · [All criteria](README.md) · [Interactive replay](https://dakshhhhh-ops.github.io/landing-crew/) · [Morning report](https://dakshhhhh-ops.github.io/landing-crew/certificate/)
 
 Use these links to inspect the evidence behind the submission video. The website plays recorded events. The local crash test uses a fixture. Neither performs a new migration.
 

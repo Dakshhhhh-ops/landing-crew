@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Criteria and evidence | Landing Crew docs</title>
+<meta name="description" content="Landing Crew: Criteria and evidence">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header><a class="name" href="../">Landing Crew</a><a href="./">Docs</a><a href="../morning/">Dashboard</a><a href="../certificate/">Certificate</a><a class="end" href="https://github.com/Dakshhhhh-ops/landing-crew">Repository</a></header>
+<div class="frame">
+<nav aria-label="Docs"><details open><summary>All pages</summary>
+<p>Judge tour</p><ul><li><a href="JUDGES.html">Two minutes for judges</a></li><li><a href="scoring.html" aria-current="page">Criteria and evidence</a></li><li><a href="sponsors.html">Sponsor integrations</a></li><li><a href="tech-stack.html">Technology stack</a></li><li><a href="experiments.html">Repeat the experiments</a></li><li><a href="build-journal.html">Engineering journal</a></li></ul>
+<p>Scorecard</p><ul><li><a href="score-tirion-and-sonarqube.html">Tirion and SonarQube</a></li><li><a href="score-omega.html">Omega recovery</a></li><li><a href="score-integration.html">One repair in detail</a></li><li><a href="score-trust.html">Trust and safeguards</a></li><li><a href="score-demo.html">Film companion</a></li><li><a href="score-morning-report.html">Morning decision</a></li></ul>
+<p>Start here</p><ul><li><a href="three-runs.html">The three long runs</a></li><li><a href="finishing-the-upgrade.html">Finishing the upgrade</a></li><li><a href="how-it-works.html">How it works</a></li></ul>
+<p>Evidence</p><ul><li><a href="behaviour-findings.html">Behaviour, old and new</a></li><li><a href="migration-verification.html">The same upgrade, three ways</a></li><li><a href="sonar-repair-evidence.html">SonarQube refusals and repairs</a></li><li><a href="recovery-evidence.html">Recovery after a kill</a></li><li><a href="evaluation-results.html">How well the checks work</a></li><li><a href="second-target.html">The Zod attempt</a></li><li><a href="runs.html">Every raw log</a></li></ul>
+<p>The tools</p><ul><li><a href="omega.html">Omega, part by part</a></li><li><a href="built-with-tirion.html">Built with Tirion</a></li><li><a href="sonarqube-setup.html">SonarQube setup</a></li><li><a href="run-overnight.html">Leave it on overnight</a></li></ul>
+<p>Morning reports</p><ul><li><a href="morning-reports.html">The newer form</a></li><li><a href="run-1-deprecations.html">Run 1, deprecations</a></li><li><a href="run-2-sonar-bugs.html">Run 2, SonarQube bugs</a></li><li><a href="run-3-zod-compile-errors.html">Run 3, compile errors</a></li><li><a href="run-3-zod-behaviour.html">Run 3, behaviour</a></li><li><a href="run-3-sonar-bugs.html">Run 3, SonarQube bugs</a></li><li><a href="run-3-web-bugs.html">Run 3, web pages</a></li></ul>
+</details></nav>
+<main id="main">
+<article>
+<h1 id="night-shift-judging-guide">Night Shift judging guide</h1>
+
+<p><a href="JUDGES.html">Start with the two-minute tour</a> or choose a question from the <a href="https://www.wemakedevs.org/hackathons/nightshift">official Night Shift scorecard</a>. The point values below are the event weights.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Question</th><th>Weight</th><th>First piece of evidence</th></tr></thead><tbody><tr><td><a href="score-tirion-and-sonarqube.html">How did Tirion and SonarQube shape this project?</a></td><td>25</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/pull/1">Our first rejected PR</a> and <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/tirion-build/own-gate.json">the repair session</a></td></tr>
+<tr><td><a href="score-omega.html">Can Omega recover unfinished work?</a></td><td>25</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/night2/log.jsonl#L18-L21">Same Tirion session across a real kill</a></td></tr>
+<tr><td><a href="score-integration.html">How do the tools work together?</a></td><td>20</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8-sonar-bugs/log.jsonl#L76-L97">A real rejection, repair and second scan</a></td></tr>
+<tr><td><a href="score-trust.html">Would a team leave it running?</a></td><td>20</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L76-L346">The six-hour window</a> and <a href="finishing-the-upgrade.html">what still needed a person</a></td></tr>
+<tr><td><a href="score-demo.html">What can I verify from the demo?</a></td><td>10</td><td><a href="experiments.html">The original run and the recovery experiment</a></td></tr>
+<tr><td><a href="score-morning-report.html">How does the morning report help a reviewer?</a></td><td>Bonus</td><td><a href="../certificate/">Interactive review dashboard</a></td></tr></tbody></table></div>
+<p>The organizers use the tools-working-together criterion to break a tie. The <a href="score-integration.html">Shift 8 repair</a> is the shortest path through all three tools.</p>
+<p><a href="build-journal.html">Engineering journal</a> · <a href="tech-stack.html">Technology and implementation</a> · <a href="runs.html">All recorded runs</a></p>
+
+</article>
+<p class="after"><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/scoring/README.md">This page on GitHub</a><a class="next" href="sponsors.html">Next: Sponsor integrations</a></p>
+</main>
+</div>
+<script>if (matchMedia('(max-width: 900px)').matches) document.querySelector('nav details').open = false;</script>
+</body>
+</html>

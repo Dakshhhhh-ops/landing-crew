@@ -4,7 +4,7 @@
 
 **Landing Crew repairs breaking dependency upgrades overnight and checks whether the app still behaves the same way.** In the morning you get one pull request in your fork, a report of what passed and a list of decisions. You control the merge.
 
-**[Replay the night](https://dakshhhhh-ops.github.io/landing-crew/)** · **[Two minutes for judges](JUDGES.md)** · **[Migration certificate](https://dakshhhhh-ops.github.io/landing-crew/certificate/)** · [Morning dashboard](https://dakshhhhh-ops.github.io/landing-crew/morning/) · [Tech stack](docs/tech-stack.md) · [SonarQube](https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_landing-crew)
+**[Replay the night](https://dakshhhhh-ops.github.io/landing-crew/)** · **[Two minutes for judges](JUDGES.md)** · **[Watch the film · 2:55](https://youtu.be/6ndPotyeu_Y)** · [Morning dashboard](https://dakshhhhh-ops.github.io/landing-crew/morning/) · [Docs](https://dakshhhhh-ops.github.io/landing-crew/docs/)
 
 ## One upgrade, three builds
 
@@ -27,7 +27,7 @@ Of 38 scenarios, 35 matched the original, two now return 400 by human decision a
 | What a person still had to catch | [The unsafe setting that got through](docs/finishing-the-upgrade.md), the manual fix and the new checks. |
 | How we built it | [Tirion’s contribution](docs/built-with-tirion.md) · [Omega in code](docs/omega.md) · [SonarQube repairs](docs/sonar-repair-evidence.md) · [Build journal](docs/build-journal.md) |
 
-[All judging criteria and demo evidence](docs/scoring/README.md) · [CI](https://github.com/Dakshhhhh-ops/landing-crew/actions/workflows/test.yml) · [Run monitor](https://dakshhhhh-ops.github.io/landing-crew/#monitor)
+[Migration certificate](https://dakshhhhh-ops.github.io/landing-crew/certificate/) · [Tech stack](docs/tech-stack.md) · [SonarQube](https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_landing-crew) · [All judging criteria and demo evidence](docs/scoring/README.md) · [CI](https://github.com/Dakshhhhh-ops/landing-crew/actions/workflows/test.yml) · [Run monitor](https://dakshhhhh-ops.github.io/landing-crew/#monitor)
 
 ## Try the scanner
 

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finishing the upgrade | Landing Crew docs</title>
+<meta name="description" content="Landing Crew: Finishing the upgrade">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header><a class="name" href="../">Landing Crew</a><a href="./">Docs</a><a href="../morning/">Dashboard</a><a href="../certificate/">Certificate</a><a class="end" href="https://github.com/Dakshhhhh-ops/landing-crew">Repository</a></header>
+<div class="frame">
+<nav aria-label="Docs"><details open><summary>All pages</summary>
+<p>Judge tour</p><ul><li><a href="JUDGES.html">Two minutes for judges</a></li><li><a href="scoring.html">Criteria and evidence</a></li><li><a href="sponsors.html">Sponsor integrations</a></li><li><a href="tech-stack.html">Technology stack</a></li><li><a href="experiments.html">Repeat the experiments</a></li><li><a href="build-journal.html">Engineering journal</a></li></ul>
+<p>Scorecard</p><ul><li><a href="score-tirion-and-sonarqube.html">Tirion and SonarQube</a></li><li><a href="score-omega.html">Omega recovery</a></li><li><a href="score-integration.html">One repair in detail</a></li><li><a href="score-trust.html">Trust and safeguards</a></li><li><a href="score-demo.html">Film companion</a></li><li><a href="score-morning-report.html">Morning decision</a></li></ul>
+<p>Start here</p><ul><li><a href="three-runs.html">The three long runs</a></li><li><a href="finishing-the-upgrade.html" aria-current="page">Finishing the upgrade</a></li><li><a href="how-it-works.html">How it works</a></li></ul>
+<p>Evidence</p><ul><li><a href="behaviour-findings.html">Behaviour, old and new</a></li><li><a href="migration-verification.html">The same upgrade, three ways</a></li><li><a href="sonar-repair-evidence.html">SonarQube refusals and repairs</a></li><li><a href="recovery-evidence.html">Recovery after a kill</a></li><li><a href="evaluation-results.html">How well the checks work</a></li><li><a href="second-target.html">The Zod attempt</a></li><li><a href="runs.html">Every raw log</a></li></ul>
+<p>The tools</p><ul><li><a href="omega.html">Omega, part by part</a></li><li><a href="built-with-tirion.html">Built with Tirion</a></li><li><a href="sonarqube-setup.html">SonarQube setup</a></li><li><a href="run-overnight.html">Leave it on overnight</a></li></ul>
+<p>Morning reports</p><ul><li><a href="morning-reports.html">The newer form</a></li><li><a href="run-1-deprecations.html">Run 1, deprecations</a></li><li><a href="run-2-sonar-bugs.html">Run 2, SonarQube bugs</a></li><li><a href="run-3-zod-compile-errors.html">Run 3, compile errors</a></li><li><a href="run-3-zod-behaviour.html">Run 3, behaviour</a></li><li><a href="run-3-sonar-bugs.html">Run 3, SonarQube bugs</a></li><li><a href="run-3-web-bugs.html">Run 3, web pages</a></li></ul>
+</details></nav>
+<main id="main">
+<article>
+<h1 id="finishing-the-upgrade-and-testing-the-checks">Finishing the upgrade, and testing the checks</h1>
+
+<p>What happened after the 6-hour run: the shift that fixed what it had left open, the final check, and ten bugs planted on purpose.</p>
+<h2 id="shift-3-finishing-the-upgrade">Shift 3: finishing the upgrade</h2>
+<p><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/shifts/shift3.json">Shift 3</a> ran on 21 December 2026, 16:20 to 18:40 IST, to finish what shift2 had left open. It was not an unattended night: it was watched, stopped twice and started again by hand.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Piece</th><th>Result</th></tr></thead><tbody><tr><td>An issue without <code>mediaId</code></td><td>Landed. Answers 400 with a clear message</td></tr>
+<tr><td>Linking Jellyfin without a username</td><td>Landed after two repairs. Answers 400</td></tr>
+<tr><td>Deleted requests lost their season ids (2 scenarios)</td><td>Landed. TypeORM 1.1 reads <code>cascade: true</code> as &quot;also remove&quot;, so it now says <code>[&#39;insert&#39;, &#39;update&#39;]</code></td></tr>
+<tr><td>3 SonarQube bugs in <code>IssueSubscriber.ts</code></td><td>Landed after two repairs. All 47 bugs of that phase are now fixed</td></tr></tbody></table></div>
+<p>The first two were bugs before the upgrade too. We decided that both must answer 400, and <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/behaviour/scenarios.cjs">the scenarios</a> name that decision. Reports: <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift3-behaviour/morning-report.md">behaviour</a>, <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift3-sonar-bugs/morning-report.md">SonarQube bugs</a>.</p>
+<p><strong>The crew&#39;s own &quot;READY FOR REVIEW&quot; was wrong here.</strong> In the Jellyfin batch, Tirion also set <code>invalidWhereValuesBehavior</code> to <code>ignore</code> for the whole database, which lets a missing value match any row again.</p>
+<ol>
+<li>No rule covered that. A review outside the crew noticed it and stopped the crew before it landed, and the Verifier got <a href="https://github.com/Dakshhhhh-ops/landing-crew/pull/2">a rule for it</a>.</li>
+<li>With the rule, the Verifier refused the setting and Tirion took it out of the file. But Tirion had already staged it. The Verifier looked at the files and the Lander committed what was staged, so the setting landed in <code>3ac11dd3</code>.</li>
+<li>The review of the final diff found it, and it was removed by hand (<code>8a328633</code>). The Verifier now clears the staged copy first, so it checks <a href="https://github.com/Dakshhhhh-ops/landing-crew/pull/3">exactly what gets committed</a>. The new test fails without that line.</li>
+</ol>
+<p>No other forbidden line is in the upgrade&#39;s 53 changed files. The logs and reports of the shift are unchanged.</p>
+<p>SonarQube passed all four batches at the first scan, so in this shift it never sent work back. <code>--coverage-judge sonarqube</code> was on.</p>
+<h3 id="the-final-check">The final check</h3>
+<p>Because the shift had checked some work with that setting on, everything ran again on the final commit <code>8a328633</code>, in a fresh clone:</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody><tr><td>TypeScript</td><td>0 errors</td></tr>
+<tr><td>ESLint on the changed files</td><td>0 errors, 2 warnings</td></tr>
+<tr><td>seerr&#39;s whole test suite</td><td>378 of 378 passed</td></tr>
+<tr><td>Behaviour, before and after the upgrade</td><td>35 of 38 scenarios the same; 2 answer 400 because a person decided it; 1 still differs, a constructed case that no seerr code does</td></tr>
+<tr><td>A filled 0.3 database opened with 1.1</td><td>14 of 14 tables the same, 8 of 8 queries the same, no migration needed</td></tr>
+<tr><td>SonarQube, the whole PR</td><td>passed: 0 issues, 96.7% coverage on new code</td></tr></tbody></table></div>
+<p>The raw output is in <a href="https://github.com/Dakshhhhh-ops/landing-crew/tree/main/runs/final-check/">runs/final-check/</a>. Run the database check yourself with <code>node crew/behaviour/database-check.mjs &lt;repo on 0.3&gt; &lt;repo on 1.1&gt; &lt;out.json&gt;</code>.</p>
+<h3 id="ten-planted-bugs-7-caught">Ten planted bugs: 7 caught</h3>
+<p>To see where the checks are blind, we put ten bugs we chose beforehand into the final code, one at a time. The behaviour comparison caught 6, and SonarQube 1 that nothing else saw. seerr&#39;s own tests failed for 4 of those 6, but its test runner ends with exit code 0 even when tests fail, and our check only read that code. It reads the printed count now. A second list of 24 faults, with its misses, is in <a href="evaluation-results.html">docs/evaluation-results.md</a>.</p>
+<p>Three got past everything: a missing owner check (a security hole: anyone who may create issues can edit other people&#39;s comments), a wrong field in a notification, and a copy-paste mistake in a default. The full table is in <a href="https://github.com/Dakshhhhh-ops/landing-crew/tree/main/runs/planted-bugs/">runs/planted-bugs/</a>. Ten hand-made bugs are not a detection rate.</p>
+<p>Afterwards we tried <a href="https://github.com/Dakshhhhh-ops/landing-crew/tree/main/runs/skeptic/">a Skeptic</a> on those three: a second, read-only Tirion session proposes requests, and plain code compares the answers before and after. It found the copy-paste mistake and missed the other two, the security hole included. We knew the bugs when we wrote its prompt, so this does not change the 7 of 10. Since 22 December <code>--skeptic &lt;the project before the upgrade&gt;</code> runs it at the end of a night. No real night has used that option yet.</p>
+
+</article>
+<p class="after"><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/finishing-the-upgrade.md">This page on GitHub</a><a class="next" href="how-it-works.html">Next: How it works</a></p>
+</main>
+</div>
+<script>if (matchMedia('(max-width: 900px)').matches) document.querySelector('nav details').open = false;</script>
+</body>
+</html>

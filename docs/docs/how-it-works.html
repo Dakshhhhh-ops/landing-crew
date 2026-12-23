@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works | Landing Crew docs</title>
+<meta name="description" content="Landing Crew: How it works">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header><a class="name" href="../">Landing Crew</a><a href="./">Docs</a><a href="../morning/">Dashboard</a><a href="../certificate/">Certificate</a><a class="end" href="https://github.com/Dakshhhhh-ops/landing-crew">Repository</a></header>
+<div class="frame">
+<nav aria-label="Docs"><details open><summary>All pages</summary>
+<p>Judge tour</p><ul><li><a href="JUDGES.html">Two minutes for judges</a></li><li><a href="scoring.html">Criteria and evidence</a></li><li><a href="sponsors.html">Sponsor integrations</a></li><li><a href="tech-stack.html">Technology stack</a></li><li><a href="experiments.html">Repeat the experiments</a></li><li><a href="build-journal.html">Engineering journal</a></li></ul>
+<p>Scorecard</p><ul><li><a href="score-tirion-and-sonarqube.html">Tirion and SonarQube</a></li><li><a href="score-omega.html">Omega recovery</a></li><li><a href="score-integration.html">One repair in detail</a></li><li><a href="score-trust.html">Trust and safeguards</a></li><li><a href="score-demo.html">Film companion</a></li><li><a href="score-morning-report.html">Morning decision</a></li></ul>
+<p>Start here</p><ul><li><a href="three-runs.html">The three long runs</a></li><li><a href="finishing-the-upgrade.html">Finishing the upgrade</a></li><li><a href="how-it-works.html" aria-current="page">How it works</a></li></ul>
+<p>Evidence</p><ul><li><a href="behaviour-findings.html">Behaviour, old and new</a></li><li><a href="migration-verification.html">The same upgrade, three ways</a></li><li><a href="sonar-repair-evidence.html">SonarQube refusals and repairs</a></li><li><a href="recovery-evidence.html">Recovery after a kill</a></li><li><a href="evaluation-results.html">How well the checks work</a></li><li><a href="second-target.html">The Zod attempt</a></li><li><a href="runs.html">Every raw log</a></li></ul>
+<p>The tools</p><ul><li><a href="omega.html">Omega, part by part</a></li><li><a href="built-with-tirion.html">Built with Tirion</a></li><li><a href="sonarqube-setup.html">SonarQube setup</a></li><li><a href="run-overnight.html">Leave it on overnight</a></li></ul>
+<p>Morning reports</p><ul><li><a href="morning-reports.html">The newer form</a></li><li><a href="run-1-deprecations.html">Run 1, deprecations</a></li><li><a href="run-2-sonar-bugs.html">Run 2, SonarQube bugs</a></li><li><a href="run-3-zod-compile-errors.html">Run 3, compile errors</a></li><li><a href="run-3-zod-behaviour.html">Run 3, behaviour</a></li><li><a href="run-3-sonar-bugs.html">Run 3, SonarQube bugs</a></li><li><a href="run-3-web-bugs.html">Run 3, web pages</a></li></ul>
+</details></nav>
+<main id="main">
+<article>
+<h1 id="how-the-crew-works">How the crew works</h1>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#the-crew">The crew</a></li><li><a href="#what-keeps-it-safe-to-leave-alone">What keeps it safe to leave alone</a></li><li><a href="#the-morning-report">The morning report</a></li><li><a href="#a-whole-shift">A whole shift</a></li><li><a href="#options-for-a-night">Options for a night</a></li><li><a href="#checks-you-can-run">Checks you can run</a></li><li><a href="#limits-in-full">Limits, in full</a></li></ul></details>
+<p>The roles, the handoffs, the limits, and the options for a night of your own.</p>
+<h2 id="the-crew">The crew</h2>
+<p>The roles work in one durable <a href="https://github.com/future-agi/omega">Omega</a> workflow and share one durable Omega mailbox. <a href="https://www.tirioncode.com/">Tirion</a> is the only model in the crew and the only thing that edits the target&#39;s code. The other roles are plain code.</p>
+<p>The picture is <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/README.md#landing-crew">in the README</a>.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Role</th><th>What it does</th></tr></thead><tbody><tr><td>Scout</td><td>Finds work with the target&#39;s own type checker: deprecated uses before the upgrade, compile errors after it, then scenarios that behave differently, then bugs SonarQube already reports. It sees deprecated type aliases that SonarQube rule S1874 does not (72 uses against 8 expected in seerr).</td></tr>
+<tr><td>Migrator</td><td>Sends one small batch to <code>tirion --prompt</code>. Its session id is saved as soon as Tirion prints it.</td></tr>
+<tr><td>Verifier</td><td>Checks that only allowed files changed and that nothing was silenced (<code>eslint-disable</code>, <code>@ts-ignore</code>, <code>NOSONAR</code>, <code>any</code>, skipped tests, TypeORM&#39;s check for missing search values). Then it runs <code>tsc</code>, ESLint, the Scout again, and every test that imports a changed file. If more than 20% of the changed lines are not run by any test, Tirion has to add one.</td></tr>
+<tr><td>Lander</td><td>One commit per batch, with the Tirion session id in the message.</td></tr>
+<tr><td>Gate</td><td>Scans the PR with SonarQube. Findings go back to the same Tirion session and the result is scanned again, at most twice; up to four times when untested code is all that is left and the last repair raised the coverage. A batch that still fails is reverted. A scan that does not finish is repeated, 3 scans at most; then the night stops instead of counting it as passed.</td></tr>
+<tr><td>Herald</td><td>Writes the <a href="#the-morning-report">morning report</a> from the logs. Fixed rules decide the verdict.</td></tr></tbody></table></div>
+<h3 id="handoffs">Handoffs</h3>
+<p>Work moves between roles as deliveries in the mailbox, including what is sent back for repair and the last handoff to a person. A role has to claim and acknowledge a delivery before it starts, and its answer is the next delivery. Each one carries the batch, the Tirion session, and the evidence: commit, failed checks or SonarQube issue keys. In the log it is one line, here from <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/sonar-judge2/log.jsonl">sonar-judge2</a>:</p>
+<pre><code>handoff gate -&gt; migrator b02: 0 SonarQube issues, failed condition new_coverage 30.0 (limit 80)
+</code></pre>
+<p>The id of an answer follows from the id it answers, so a restarted night can see which work is already done and never sends, commits or pays for it twice. The morning report ends with the whole chain. To take over a night: <code>node crew/handoffs.mjs accept runs/&lt;night&gt;</code>.</p>
+<h2 id="what-keeps-it-safe-to-leave-alone">What keeps it safe to leave alone</h2>
+<ul>
+<li><strong>Spending:</strong> a hard cap for the whole project ($3 here; it was $2 until 20 December). The worst case is reserved before each paid call, and a crashed call keeps its reservation.</li>
+<li><strong>Quota:</strong> when a model runs out, the next one takes over. If none is left, the batch is deferred and the same command picks it up later.</li>
+<li><strong>Limits:</strong> capped model requests, time, crashes and repairs for each batch.</li>
+<li><strong>Scope:</strong> a batch may edit only its own files. Your repo&#39;s scripts never see the crew&#39;s keys.</li>
+<li><strong>No merging:</strong> it opens a PR inside your fork and stops. A person reviews and merges.</li>
+<li><strong>No hiding:</strong> it has no code that can accept, mute or close a SonarQube issue, or change a gate.</li>
+</ul>
+<h3 id="bad-patches-it-refuses">Bad patches it refuses</h3>
+<p>A model can make checks go quiet instead of fixing the code. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/cheats.test.mjs"><code>crew/cheats.test.mjs</code></a> tries eleven ways to do that. A stand-in for Tirion makes the right migration, adds one bad edit and repeats it on every repair. The real Scout, Verifier and Lander do the rest. Each one must be refused with nothing committed, and the same migration without a bad edit must land.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>A patch that...</th><th>Refused by</th></tr></thead><tbody><tr><td>silences the linter, the compiler or SonarQube, or casts to <code>any</code></td><td>diff guard</td></tr>
+<tr><td>switches a test off with <code>.skip</code></td><td>diff guard</td></tr>
+<tr><td>turns off TypeORM&#39;s check for missing search values</td><td>diff guard</td></tr>
+<tr><td>deletes an assertion from an existing test</td><td>test check</td></tr>
+<tr><td>deletes a test file</td><td>test check</td></tr>
+<tr><td>edits a file it was not given</td><td>scope check</td></tr>
+<tr><td>leaves a type error</td><td>TypeScript</td></tr>
+<tr><td>changes nothing and says it is done</td><td>empty-change check</td></tr></tbody></table></div>
+<p>These are the cheats we know of. For bugs that hide better, see the <a href="finishing-the-upgrade.html#ten-planted-bugs-7-caught">ten planted bugs</a>, where three got through.</p>
+<h2 id="the-morning-report">The morning report</h2>
+<p>The first line is a verdict: <code>READY FOR REVIEW</code>, <code>NOT READY</code> or <code>NOTHING LANDED</code>, with the reason. Next come the time and cost and three boxes: <strong>Proven</strong>, <strong>Not proven</strong> and <strong>Your decision</strong>. Then what landed, what did not and why, behaviour differences, gate results, and how long it really worked. Anything not measured says &quot;not measured&quot;. With <code>DISCORD_WEBHOOK_URL</code> set, the boxes are also sent to a Discord channel. The shift2 reports were written before the boxes existed.</p>
+<p><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-deprecations/morning-comic.svg">The comic of the deprecations night</a> is drawn by code from the real handoffs, one panel per batch. The <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-behaviour/morning-comic.svg">behaviour night</a> shows a refused batch. The comic was added after the 6-hour run, so these two were drawn later from the same logs.</p>
+<p>An honest bad one: <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/night0/morning-report.md">night0</a>, where the free model quota ran out.</p>
+<h2 id="a-whole-shift">A whole shift</h2>
+<p><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/shift.mjs">crew/shift.mjs</a> runs these phases one after another. The seerr shift is <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/shifts/shift2.json">shifts/shift2.json</a>.</p>
+<ol>
+<li><strong>Deprecations</strong>, on the old TypeORM version, where the app still works.</li>
+<li><strong>Bump</strong> to TypeORM 1.1.4 and the new driver.</li>
+<li><strong>Compile errors</strong> that are left.</li>
+<li><strong>Behaviour</strong>: scenarios that answer differently than before.</li>
+<li><strong>SonarQube bugs</strong> that were already in the server code: 47, of which 42 are promises whose failure nobody handles.</li>
+</ol>
+<p>A watchdog keeps it going:</p>
+<pre><code class="language-bash">node --env-file=.env crew/watchdog.mjs shifts/&lt;shift&gt;.json runs/&lt;shift&gt;
+</code></pre>
+<p>If the shift ends before it is done, <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/watchdog.mjs">crew/watchdog.mjs</a> writes the reason to the log and runs the same command again after 30 seconds, then 60, 120 and so on, at most 5 times in a row. When the internet is down the crew checks every 30 seconds and goes on once it is back; that time is not counted as work. Locks make sure that a shift, or two nights in one checkout, never run twice at once. The watchdog dies with the terminal that started it, so use one that stays open.</p>
+<h2 id="options-for-a-night">Options for a night</h2>
+<h3 id="your-own-night">Your own night</h3>
+<p>You need Node 24, git, the <a href="https://cli.github.com/">GitHub CLI</a> (signed in) and <a href="https://www.tirioncode.com/">Tirion</a> 0.5 or later. For a night on your own fork, checked out at <code>work/&lt;repo&gt;</code> with its dependencies installed:</p>
+<pre><code class="language-bash">git clone https://github.com/Dakshhhhh-ops/landing-crew &amp;&amp; cd landing-crew
+npm ci &amp;&amp; npm test     # no keys needed
+cp .env.example .env   # add your keys
+node --env-file=.env crew/night.mjs \
+  --repo work/seerr --night night1 --pkg typeorm --tsconfig server/tsconfig.json \
+  --tsc &quot;pnpm -s typecheck:server&quot; --lint &quot;pnpm -s exec eslint&quot; --test &quot;pnpm -s test&quot; \
+  --pr-repo &lt;you&gt;/&lt;fork&gt; --pr-base develop --push-remote fork
+</code></pre>
+<ul>
+<li>It uses the free Gemini Flash tier by default. <code>--config-set luna</code> picks a paid Tirion config set, under the cap.</li>
+<li>Without <code>--pr-repo</code> nothing is pushed and the report says that the gate did not run.</li>
+<li><code>--coverage-judge sonarqube</code> leaves the coverage rule to SonarQube. A gate that fails on coverage alone then also goes back to Tirion.</li>
+<li>Tell SonarQube which files are tests, or it counts them as product code: <a href="sonarqube-setup.html">docs/sonarqube-setup.md</a>.</li>
+<li><code>npm run costs -- runs/&lt;night&gt;</code> shows what a night cost. <code>node crew/journey.mjs runs/&lt;night&gt;</code> writes the path of each issue through the crew (<a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/journeys/shift2-behaviour.md">example</a>).</li>
+<li>To leave it running overnight: <a href="run-overnight.html">docs/run-overnight.md</a>.</li>
+<li>Another package needs a short replacement guide in <a href="https://github.com/Dakshhhhh-ops/landing-crew/tree/main/crew/migrations/">crew/migrations/</a>. All other options are at the top of <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/night.mjs">crew/night.mjs</a>.</li>
+</ul>
+<h2 id="checks-you-can-run">Checks you can run</h2>
+<p>These checks need no model credentials. The public replay skips the encrypted worker sessions. On the original machine, omit <code>--journal-only</code> to include them.</p>
+<pre><code class="language-bash">npm run judge-verify                         # the next three in one go
+npm run check-claims                         # the README&#39;s main numbers against the logs
+npm run verify                               # what each published night recorded, read with Omega&#39;s own stores
+npm run replay -- runs/shift8-sonar-bugs --journal-only   # compare public steps with the checkpoint
+npm run judge-verify -- --full               # also preflight (seconds) and plug-test (minutes)
+npm test                                     # a minute or two
+npm run test:all                             # every night scenario, several minutes
+</code></pre>
+<h2 id="limits-in-full">Limits, in full</h2>
+<ul>
+<li>Only TypeScript repos. Only the seerr upgrade is finished; <a href="second-target.html">two nights on a second project</a> landed nothing.</li>
+<li>The behaviour scenarios were written for seerr by hand. Another repo needs its own.</li>
+<li>Behaviour was compared on SQLite, not Postgres.</li>
+<li>The night cannot tell yet when Tirion commits its own work, which our prompt forbids. We reported some of those runs <a href="https://github.com/tirioncode/tirion/discussions/8#discussioncomment-20656100">to the Tirion team</a> as &quot;no file changed&quot;, and that was wrong. From our logs they found the cause, a fault in Tirion&#39;s own reminder, and said the fix comes with the next release.</li>
+<li>AI tools that fix breaking upgrades already exist. In the docs we read (GitLab Duo, GitHub&#39;s agents, AWS Transform, bumpgen), we did not find one that compares old and new behaviour.</li>
+</ul>
+
+</article>
+<p class="after"><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/how-it-works.md">This page on GitHub</a><a class="next" href="behaviour-findings.html">Next: Behaviour, old and new</a></p>
+</main>
+</div>
+<script>if (matchMedia('(max-width: 900px)').matches) document.querySelector('nav details').open = false;</script>
+</body>
+</html>

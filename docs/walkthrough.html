@@ -214,7 +214,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 40px; } footer p:last-c
 <a class="skip" href="#main">Skip to the page</a>
 <header><div class="wrap">
 <a class="name" href="./">Landing Crew</a>
-<nav aria-label="Sections"><a href="./">Runway</a><a href="#upgrade">Upgrade</a><a href="#refusal">Refusal</a><a href="#omega">Omega</a><a href="#runs">Runs</a><a href="#report">Report</a><a href="#run-it">Run it</a><a href="#evidence">Evidence</a></nav>
+<nav aria-label="Sections"><a href="./">Runway</a><a href="#upgrade">Upgrade</a><a href="#refusal">Refusal</a><a href="#omega">Omega</a><a href="#runs">Runs</a><a href="#report">Report</a><a href="#checks">Checks</a><a href="#run-it">Run it</a><a href="docs/">Docs</a></nav>
 </div></header>
 <main id="main">
 <div class="scene night">
@@ -233,15 +233,16 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 40px; } footer p:last-c
 <li class="panel" style="--i:2"><p>After Tirion’s fix</p><p class="code">412</p><p><q>Item already blocklisted</q></p></li>
 </ol>
 <div class="caught"><p><strong>The compiler saw nothing. The crew asked both versions the same question and compared the answers.</strong></p>
-<p class="proof"><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-behaviour/batches/b02.json#L51">The recorded answers</a> · <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/behaviour-findings.md">Why it broke</a></p></div>
+<p class="proof"><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-behaviour/batches/b02.json#L51">The recorded answers</a> · <a href="docs/behaviour-findings.html">Why it broke</a></p></div>
 <div class="bench" id="bench" hidden>
 <h2>Try to catch it yourself</h2>
 <p>This is seerr right after the upgrade. The answers are recorded from the night of 20 December, not live. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-behaviour/batches/b02.json#L51">Recording</a></p>
 <div class="keys"><button type="button">Compile</button><button type="button" disabled>Ask the app</button><button type="button" disabled>Send it back to Tirion</button></div>
 <ol id="said" aria-live="polite"></ol>
 </div>
-<!-- VIDEO -->
-<!-- Put the film here in one edit: <iframe class="film" src="https://www.youtube-nocookie.com/embed/ID" title="The Landing Crew film" allowfullscreen loading="lazy"></iframe> -->
+<h2 id="film">The film, in 2 min 55 s</h2>
+<p class="proof"><a href="https://youtu.be/6ndPotyeu_Y">Watch on YouTube ↗</a> · <a href="docs/JUDGES.html">Two minutes for judges</a></p>
+<iframe class="film" src="https://www.youtube-nocookie.com/embed/6ndPotyeu_Y" title="The Landing Crew film" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 <dl class="facts">
 <div><dt><a href="https://github.com/Dakshhhhh-ops/landing-crew/tree/main/runs/final-check">type errors</a></dt><dd>76 → 0</dd></div>
 <div><dt><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/final-check/tests.log">of seerr’s tests passed</a></dt><dd>378 of 378</dd></div>
@@ -258,7 +259,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 40px; } footer p:last-c
 <li><time datetime="2026-12-20T18:10+05:30">20 Dec, 18:10</time><p>The first long run starts on the upgrade. Times on this page are IST. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L76">Log</a></p></li>
 <li><time datetime="2026-12-20T20:41+05:30">20 Dec, 20:41</time><p>The blocklist fix passes SonarQube and lands. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L206">Log</a></p></li>
 <li><time datetime="2026-12-21T02:14+05:30">21 Dec, 02:14</time><p>8 h 4 min without a restart. The crew’s verdict is <strong>NOT READY</strong>: 3 behaviour differences are still open. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-behaviour/morning-report.md">Report</a></p></li>
-<li><time datetime="2026-12-21T16:20+05:30">21 Dec, 16:20</time><p>A shorter, watched shift fixes what was left. A review then takes out one unsafe setting by hand. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/finishing-the-upgrade.md">The whole story</a></p></li>
+<li><time datetime="2026-12-21T16:20+05:30">21 Dec, 16:20</time><p>A shorter, watched shift fixes what was left. A review then takes out one unsafe setting by hand. <a href="docs/finishing-the-upgrade.html">The whole story</a></p></li>
 <li><time datetime="2026-12-21T18:42+05:30">21 Dec, 18:42</time><p>Every check runs again on the final commit, in a fresh clone. <a href="https://github.com/Dakshhhhh-ops/landing-crew/tree/main/runs/final-check">Raw output</a></p></li>
 </ol>
 </div></section>
@@ -276,7 +277,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 40px; } footer p:last-c
 <li><time datetime="2026-12-22T22:26:53+05:30">22:26:53</time><p>Omega hands the finding back to the session that wrote the code, <code>sess_b11c6f2f3a4c08af</code>. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L70">Log</a></p></li>
 <li><time datetime="2026-12-22T22:27:53+05:30">22:27:53</time><p><span class="no">Tirion’s first test has a type error.</span> Our Verifier sends it back. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L73">Log</a></p></li>
 <li><time datetime="2026-12-22T22:29:19+05:30">22:29:19</time><p>The second test compiles, passes and is committed. <a href="https://github.com/Dakshhhhh-ops/seerr/commit/a5779c9b58bbe6c487580ee60c98070bda88d591">Commit</a></p></li>
-<li><time datetime="2026-12-22T22:31:13+05:30">22:31:13</time><p><span class="ok">SonarQube passes it.</span> <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/sonar-repair-evidence.md">Every refusal, and how it ended</a></p></li>
+<li><time datetime="2026-12-22T22:31:13+05:30">22:31:13</time><p><span class="ok">SonarQube passes it.</span> <a href="docs/sonar-repair-evidence.html">Every refusal, and how it ended</a></p></li>
 </ol>
 </div></section>
 
@@ -295,7 +296,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 40px; } footer p:last-c
 <div class="follow" id="follow" hidden><button type="button" id="again">Follow batch b03</button><p id="step">Its real path on 22 December, handoff by handoff.</p></div>
 
 <div class="panel parts"><h3>46 parts of Omega, in the crew and in its checks</h3>
-<p class="proof"><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/omega.md">Where each one is used, and what goes wrong without it</a></p>
+<p class="proof"><a href="docs/omega.html">Where each one is used, and what goes wrong without it</a></p>
 <dl>
 <div><dt>The night, step by step</dt><dd>defineWorkflow</dd><dd>inputStep</dd><dd>toolStep</dd><dd>workflowEdge</dd><dd>outputStep</dd></div>
 <div><dt>Run it, resume it</dt><dd>AgentWorkflowRunner</dd><dd>OmegaRuntime</dd><dd>ToolRegistry</dd><dd>ProviderRegistry</dd><dd>tool</dd></div>
@@ -321,7 +322,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 40px; } footer p:last-c
 <li><time datetime="2026-12-19T20:19:59+05:30">20:19:59</time><p>Tirion starts batch 2, <code>sess_71d18673a1674207</code></p></li>
 <li><time datetime="2026-12-19T20:20:22+05:30">20:20:22</time><p><span class="no">Killed.</span></p></li>
 <li><time datetime="2026-12-19T20:20:34+05:30">20:20:34</time><p>The night resumes and reopens the same session.</p></li>
-<li><time datetime="2026-12-19T20:24:46+05:30">20:24:46</time><p><span class="ok">SonarQube passes the batch.</span> <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/recovery-evidence.md">Evidence</a> · <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/night2/log.jsonl">Log</a></p></li>
+<li><time datetime="2026-12-19T20:24:46+05:30">20:24:46</time><p><span class="ok">SonarQube passes the batch.</span> <a href="docs/recovery-evidence.html">Evidence</a> · <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/night2/log.jsonl">Log</a></p></li>
 </ol>
 </div>
 </div></section>
@@ -444,11 +445,24 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 40px; } footer p:last-c
 <section class="day" id="tirion"><div class="wrap two">
 <div><h2>Built with Tirion</h2>
 <p class="lead">Tirion writes the fixes inside the night, and we used it to build the crew too.</p>
-<p class="lead"><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/built-with-tirion.md">Built with Tirion: each change and its session</a></p></div>
+<p class="lead"><a href="docs/built-with-tirion.html">Built with Tirion: each change and its session</a></p></div>
 <dl class="rows" style="margin-top:0">
 <div><dt>One batch, one session</dt><dd>The session stays open through repairs and restarts.</dd></div>
 <div><dt>Every call on record</dt><dd>The prompt, the model, the session id and the result. <a href="https://github.com/Dakshhhhh-ops/landing-crew/tree/main/runs/tirion-build">Records</a></dd></div>
 <div><dt>Traceable to the commit</dt><dd>The commit message names the session. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/journeys/shift2-behaviour.md">Follow one issue</a></dd></div>
+</dl>
+</div></section>
+
+<section class="day" id="checks"><div class="wrap">
+<h2>What every fix has to pass</h2>
+<p class="lead">In this order. One no is enough to send it back. <a href="docs/how-it-works.html#bad-patches-it-refuses">The bad patches we test it with</a></p>
+<dl class="rows">
+<div><dt>1. Only its own files</dt><dd>An edit to a file outside the batch is refused.</dd></div>
+<div><dt>2. No shortcuts</dt><dd>No <code>@ts-ignore</code>, no <code>any</code>, no switched-off lint rule, no skipped test.</dd></div>
+<div><dt>3. It compiles</dt><dd>TypeScript and ESLint must pass.</dd></div>
+<div><dt>4. The problem is gone</dt><dd>The Scout searches again. “Done” does not count if the bug is still there.</dd></div>
+<div><dt>5. The tests pass</dt><dd>Every test that imports a changed file runs. If more than 20% of the changed lines are not tested, Tirion has to add a test.</dd></div>
+<div><dt>6. SonarQube agrees</dt><dd>It scans the pull request with the batch in it. A no goes back to the same Tirion session. If it is still no, the batch is taken out again.</dd></div>
 </dl>
 </div></section>
 
@@ -486,23 +500,24 @@ node --env-file=.env crew/night.mjs \
   --test "pnpm -s test" \
   --pr-repo &lt;you&gt;/&lt;fork&gt; \
   --pr-base develop --push-remote fork</pre>
-<p class="proof" style="margin-top:12px"><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/how-it-works.md">All options</a> · <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/sonarqube-setup.md">SonarQube setup</a> · <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/run-overnight.md">Leaving it on overnight</a></p></div>
+<p class="proof" style="margin-top:12px"><a href="docs/how-it-works.html">All options</a> · <a href="docs/sonarqube-setup.html">SonarQube setup</a> · <a href="docs/run-overnight.html">Leaving it on overnight</a></p></div>
 </div></section>
 
 <section class="day" id="evidence"><div class="wrap">
 <h2>All the evidence</h2>
 <ul class="evidence">
+<li><a href="docs/">All evidence and guides</a></li>
 <li><a href="morning/">All three nights, the dashboard</a></li>
 <li><a href="certificate/">Migration certificate and replay</a></li>
 <li><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/README.md">README and the evidence behind the numbers</a></li>
-<li><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/README.md">Every raw log</a></li>
-<li><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/three-runs.md">The three runs, hour by hour</a></li>
-<li><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/built-with-tirion.md">Built with Tirion</a></li>
-<li><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/sonar-repair-evidence.md">SonarQube refusals and repairs</a></li>
-<li><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/omega.md">Omega, part by part</a></li>
-<li><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/recovery-evidence.md">Recovery after a kill</a></li>
-<li><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/migration-verification.md">The same upgrade, three ways</a></li>
-<li><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/behaviour-findings.md">Behaviour, old and new</a></li>
+<li><a href="docs/runs.html">Every raw log</a></li>
+<li><a href="docs/three-runs.html">The three runs, hour by hour</a></li>
+<li><a href="docs/built-with-tirion.html">Built with Tirion</a></li>
+<li><a href="docs/sonar-repair-evidence.html">SonarQube refusals and repairs</a></li>
+<li><a href="docs/omega.html">Omega, part by part</a></li>
+<li><a href="docs/recovery-evidence.html">Recovery after a kill</a></li>
+<li><a href="docs/migration-verification.html">The same upgrade, three ways</a></li>
+<li><a href="docs/behaviour-findings.html">Behaviour, old and new</a></li>
 <li><a href="https://github.com/Dakshhhhh-ops/landing-crew/tree/main/runs/planted-bugs">Ten planted bugs</a></li>
 <li><a href="https://github.com/Dakshhhhh-ops/seerr/pull/5">The upgrade pull request</a></li>
 </ul>
