@@ -34,45 +34,27 @@ function render(file) {
   marked.use({ renderer: {
     heading({ tokens, depth }) {
       const text = this.parser.parseInline(tokens);
-      const plain = text.replaceAll(/<[^>]*>/g, '').replaceAll('&amp;', '&').replaceAll('&#39;', "'").replaceAll('&quot;', '"');
+      const plain = this.parser.parseInline(tokens, this.parser.textRenderer);
       const id = slugger.slug(plain);
       if (depth === 2) heads.push([id, plain]);
       return `<h${depth} id="${id}">${text}</h${depth}>\n`;
     },
     link({ href, tokens }) { return `<a href="${esc(target(href, file))}">${this.parser.parseInline(tokens)}</a>`; },
+    checkbox({ checked }) { return checked ? '☑ ' : '☐ '; },
     image({ href, text }) { return `<img src="${esc(target(href, file, true))}" alt="${esc(text)}" loading="lazy">`; },
     table(token) {
       const row = (cells, tag) => `<tr>${cells.map((c) => `<${tag}>${this.parser.parseInline(c.tokens)}</${tag}>`).join('')}</tr>`;
-      return `<div class="table" tabindex="0"><table><thead>${row(token.header, 'th')}</thead><tbody>${token.rows.map((r) => row(r, 'td')).join('\n')}</tbody></table></div>\n`;
+      return `<div class="table"><table><thead>${row(token.header, 'th')}</thead><tbody>${token.rows.map((r) => row(r, 'td')).join('\n')}</tbody></table></div>\n`;
     },
   } });
   return { body: marked.parse(readFileSync(file, 'utf8')), heads };
 }
 
-const menu = (current) => GROUPS.map(([name, docs]) => `<p>${name}</p><ul>${docs.map(([file, title]) => `<li><a href="${pages.get(file)}"${file === current ? ' aria-current="page"' : ''}>${title}</a></li>`).join('')}</ul>`).join('\n');
+const menu = (current) => GROUPS.map(([name, docs]) => `<p>${name}</p><ul>${docs.map(([file, title]) => `<li><a href="${pages.get(file)}"${file === current ? ' aria-current="page"' : ''}>${title}</a></li>`).join('')}</ul>`).join('');
 const shell = (title, current, main) => `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} | Landing Crew docs</title>
-<meta name="description" content="Landing Crew: ${esc(title)}">
-<link rel="stylesheet" href="docs.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to the page</a>
-<header><a class="name" href="../">Landing Crew</a><a href="./"${current ? '' : ' aria-current="page"'}>Docs</a><a href="../morning/">Dashboard</a><a href="../certificate/">Certificate</a><a class="end" href="${REPO}">Repository</a></header>
-<div class="frame">
-<nav aria-label="Docs"><details open><summary>All pages</summary>
-${menu(current)}
-</details></nav>
-<main id="main">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} | Landing Crew docs</title><meta name="description" content="Landing Crew: ${esc(title)}"><link rel="stylesheet" href="docs.css"></head><body><a class="skip" href="#main">Skip to the page</a><header><a class="name" href="../">Landing Crew</a><a href="./"${current ? '' : ' aria-current="page"'}>Docs</a><a href="../morning/">Dashboard</a><a href="../certificate/">Certificate</a><a class="end" href="${REPO}">Repository</a></header><div class="frame"><nav aria-label="Docs"><details open><summary>All pages</summary>${menu(current)}</details></nav><main id="main">
 ${main}
-</main>
-</div>
-<script>if (matchMedia('(max-width: 900px)').matches) document.querySelector('nav details').open = false;</script>
-</body>
-</html>
+</main></div><script>if (matchMedia('(max-width: 900px)').matches) document.querySelector('nav details').open = false;</script></body></html>
 `;
 
 all.forEach(([file, title], i) => {

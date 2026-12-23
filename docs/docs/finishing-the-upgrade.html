@@ -1,30 +1,12 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Finishing the upgrade | Landing Crew docs</title>
-<meta name="description" content="Landing Crew: Finishing the upgrade">
-<link rel="stylesheet" href="docs.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to the page</a>
-<header><a class="name" href="../">Landing Crew</a><a href="./">Docs</a><a href="../morning/">Dashboard</a><a href="../certificate/">Certificate</a><a class="end" href="https://github.com/Dakshhhhh-ops/landing-crew">Repository</a></header>
-<div class="frame">
-<nav aria-label="Docs"><details open><summary>All pages</summary>
-<p>Start here</p><ul><li><a href="three-runs.html">The three long runs</a></li><li><a href="finishing-the-upgrade.html" aria-current="page">Finishing the upgrade</a></li><li><a href="how-it-works.html">How it works</a></li></ul>
-<p>Evidence</p><ul><li><a href="behaviour-findings.html">Behaviour, old and new</a></li><li><a href="migration-verification.html">The same upgrade, three ways</a></li><li><a href="sonar-repair-evidence.html">SonarQube refusals and repairs</a></li><li><a href="recovery-evidence.html">Recovery after a kill</a></li><li><a href="evaluation-results.html">How well the checks work</a></li><li><a href="runs.html">Every raw log</a></li></ul>
-<p>The tools</p><ul><li><a href="omega.html">Omega, part by part</a></li><li><a href="built-with-tirion.html">Built with Tirion</a></li><li><a href="sonarqube-setup.html">SonarQube setup</a></li><li><a href="run-overnight.html">Leave it on overnight</a></li></ul>
-<p>Morning reports</p><ul><li><a href="morning-reports.html">The newer form</a></li><li><a href="run-1-deprecations.html">Run 1, deprecations</a></li><li><a href="run-2-sonar-bugs.html">Run 2, SonarQube bugs</a></li><li><a href="run-3-zod-compile-errors.html">Run 3, compile errors</a></li><li><a href="run-3-zod-behaviour.html">Run 3, behaviour</a></li><li><a href="run-3-sonar-bugs.html">Run 3, SonarQube bugs</a></li><li><a href="run-3-web-bugs.html">Run 3, web pages</a></li></ul>
-</details></nav>
-<main id="main">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Finishing the upgrade | Landing Crew docs</title><meta name="description" content="Landing Crew: Finishing the upgrade"><link rel="stylesheet" href="docs.css"></head><body><a class="skip" href="#main">Skip to the page</a><header><a class="name" href="../">Landing Crew</a><a href="./">Docs</a><a href="../morning/">Dashboard</a><a href="../certificate/">Certificate</a><a class="end" href="https://github.com/Dakshhhhh-ops/landing-crew">Repository</a></header><div class="frame"><nav aria-label="Docs"><details open><summary>All pages</summary><p>Start here</p><ul><li><a href="three-runs.html">The three long runs</a></li><li><a href="finishing-the-upgrade.html" aria-current="page">Finishing the upgrade</a></li><li><a href="how-it-works.html">How it works</a></li></ul><p>Evidence</p><ul><li><a href="behaviour-findings.html">Behaviour, old and new</a></li><li><a href="migration-verification.html">The same upgrade, three ways</a></li><li><a href="sonar-repair-evidence.html">SonarQube refusals and repairs</a></li><li><a href="recovery-evidence.html">Recovery after a kill</a></li><li><a href="evaluation-results.html">How well the checks work</a></li><li><a href="runs.html">Every raw log</a></li></ul><p>The tools</p><ul><li><a href="omega.html">Omega, part by part</a></li><li><a href="built-with-tirion.html">Built with Tirion</a></li><li><a href="sonarqube-setup.html">SonarQube setup</a></li><li><a href="run-overnight.html">Leave it on overnight</a></li></ul><p>Morning reports</p><ul><li><a href="morning-reports.html">The newer form</a></li><li><a href="run-1-deprecations.html">Run 1, deprecations</a></li><li><a href="run-2-sonar-bugs.html">Run 2, SonarQube bugs</a></li><li><a href="run-3-zod-compile-errors.html">Run 3, compile errors</a></li><li><a href="run-3-zod-behaviour.html">Run 3, behaviour</a></li><li><a href="run-3-sonar-bugs.html">Run 3, SonarQube bugs</a></li><li><a href="run-3-web-bugs.html">Run 3, web pages</a></li></ul></details></nav><main id="main">
 <article>
 <h1 id="finishing-the-upgrade-and-testing-the-checks">Finishing the upgrade, and testing the checks</h1>
 
 <p>What happened after the 6-hour run: the shift that fixed what it had left open, the final check, and ten bugs planted on purpose.</p>
 <h2 id="shift-3-finishing-the-upgrade">Shift 3: finishing the upgrade</h2>
 <p><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/shifts/shift3.json">Shift 3</a> ran on 21 December 2026, 16:20 to 18:40 IST, to finish what shift2 had left open. It was not an unattended night: it was watched, stopped twice and started again by hand.</p>
-<div class="table" tabindex="0"><table><thead><tr><th>Piece</th><th>Result</th></tr></thead><tbody><tr><td>An issue without <code>mediaId</code></td><td>Landed. Answers 400 with a clear message</td></tr>
+<div class="table"><table><thead><tr><th>Piece</th><th>Result</th></tr></thead><tbody><tr><td>An issue without <code>mediaId</code></td><td>Landed. Answers 400 with a clear message</td></tr>
 <tr><td>Linking Jellyfin without a username</td><td>Landed after two repairs. Answers 400</td></tr>
 <tr><td>Deleted requests lost their season ids (2 scenarios)</td><td>Landed. TypeORM 1.1 reads <code>cascade: true</code> as &quot;also remove&quot;, so it now says <code>[&#39;insert&#39;, &#39;update&#39;]</code></td></tr>
 <tr><td>3 SonarQube bugs in <code>IssueSubscriber.ts</code></td><td>Landed after two repairs. All 47 bugs of that phase are now fixed</td></tr></tbody></table></div>
@@ -39,7 +21,7 @@
 <p>SonarQube passed all four batches at the first scan, so in this shift it never sent work back. <code>--coverage-judge sonarqube</code> was on.</p>
 <h3 id="the-final-check">The final check</h3>
 <p>Because the shift had checked some work with that setting on, everything ran again on the final commit <code>8a328633</code>, in a fresh clone:</p>
-<div class="table" tabindex="0"><table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody><tr><td>TypeScript</td><td>0 errors</td></tr>
+<div class="table"><table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody><tr><td>TypeScript</td><td>0 errors</td></tr>
 <tr><td>ESLint on the changed files</td><td>0 errors, 2 warnings</td></tr>
 <tr><td>seerr&#39;s whole test suite</td><td>378 of 378 passed</td></tr>
 <tr><td>Behaviour, before and after the upgrade</td><td>35 of 38 scenarios the same; 2 answer 400 because a person decided it; 1 still differs, a constructed case that no seerr code does</td></tr>
@@ -53,8 +35,4 @@
 
 </article>
 <p class="after"><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/finishing-the-upgrade.md">This page on GitHub</a><a class="next" href="how-it-works.html">Next: How it works</a></p>
-</main>
-</div>
-<script>if (matchMedia('(max-width: 900px)').matches) document.querySelector('nav details').open = false;</script>
-</body>
-</html>
+</main></div><script>if (matchMedia('(max-width: 900px)').matches) document.querySelector('nav details').open = false;</script></body></html>

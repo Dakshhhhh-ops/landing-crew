@@ -1,30 +1,12 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The three long runs | Landing Crew docs</title>
-<meta name="description" content="Landing Crew: The three long runs">
-<link rel="stylesheet" href="docs.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to the page</a>
-<header><a class="name" href="../">Landing Crew</a><a href="./">Docs</a><a href="../morning/">Dashboard</a><a href="../certificate/">Certificate</a><a class="end" href="https://github.com/Dakshhhhh-ops/landing-crew">Repository</a></header>
-<div class="frame">
-<nav aria-label="Docs"><details open><summary>All pages</summary>
-<p>Start here</p><ul><li><a href="three-runs.html" aria-current="page">The three long runs</a></li><li><a href="finishing-the-upgrade.html">Finishing the upgrade</a></li><li><a href="how-it-works.html">How it works</a></li></ul>
-<p>Evidence</p><ul><li><a href="behaviour-findings.html">Behaviour, old and new</a></li><li><a href="migration-verification.html">The same upgrade, three ways</a></li><li><a href="sonar-repair-evidence.html">SonarQube refusals and repairs</a></li><li><a href="recovery-evidence.html">Recovery after a kill</a></li><li><a href="evaluation-results.html">How well the checks work</a></li><li><a href="runs.html">Every raw log</a></li></ul>
-<p>The tools</p><ul><li><a href="omega.html">Omega, part by part</a></li><li><a href="built-with-tirion.html">Built with Tirion</a></li><li><a href="sonarqube-setup.html">SonarQube setup</a></li><li><a href="run-overnight.html">Leave it on overnight</a></li></ul>
-<p>Morning reports</p><ul><li><a href="morning-reports.html">The newer form</a></li><li><a href="run-1-deprecations.html">Run 1, deprecations</a></li><li><a href="run-2-sonar-bugs.html">Run 2, SonarQube bugs</a></li><li><a href="run-3-zod-compile-errors.html">Run 3, compile errors</a></li><li><a href="run-3-zod-behaviour.html">Run 3, behaviour</a></li><li><a href="run-3-sonar-bugs.html">Run 3, SonarQube bugs</a></li><li><a href="run-3-web-bugs.html">Run 3, web pages</a></li></ul>
-</details></nav>
-<main id="main">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The three long runs | Landing Crew docs</title><meta name="description" content="Landing Crew: The three long runs"><link rel="stylesheet" href="docs.css"></head><body><a class="skip" href="#main">Skip to the page</a><header><a class="name" href="../">Landing Crew</a><a href="./">Docs</a><a href="../morning/">Dashboard</a><a href="../certificate/">Certificate</a><a class="end" href="https://github.com/Dakshhhhh-ops/landing-crew">Repository</a></header><div class="frame"><nav aria-label="Docs"><details open><summary>All pages</summary><p>Start here</p><ul><li><a href="three-runs.html" aria-current="page">The three long runs</a></li><li><a href="finishing-the-upgrade.html">Finishing the upgrade</a></li><li><a href="how-it-works.html">How it works</a></li></ul><p>Evidence</p><ul><li><a href="behaviour-findings.html">Behaviour, old and new</a></li><li><a href="migration-verification.html">The same upgrade, three ways</a></li><li><a href="sonar-repair-evidence.html">SonarQube refusals and repairs</a></li><li><a href="recovery-evidence.html">Recovery after a kill</a></li><li><a href="evaluation-results.html">How well the checks work</a></li><li><a href="runs.html">Every raw log</a></li></ul><p>The tools</p><ul><li><a href="omega.html">Omega, part by part</a></li><li><a href="built-with-tirion.html">Built with Tirion</a></li><li><a href="sonarqube-setup.html">SonarQube setup</a></li><li><a href="run-overnight.html">Leave it on overnight</a></li></ul><p>Morning reports</p><ul><li><a href="morning-reports.html">The newer form</a></li><li><a href="run-1-deprecations.html">Run 1, deprecations</a></li><li><a href="run-2-sonar-bugs.html">Run 2, SonarQube bugs</a></li><li><a href="run-3-zod-compile-errors.html">Run 3, compile errors</a></li><li><a href="run-3-zod-behaviour.html">Run 3, behaviour</a></li><li><a href="run-3-sonar-bugs.html">Run 3, SonarQube bugs</a></li><li><a href="run-3-web-bugs.html">Run 3, web pages</a></li></ul></details></nav><main id="main">
 <article>
 <h1 id="the-three-long-runs-in-detail">The three long runs in detail</h1>
 <details class="toc"><summary>On this page</summary><ul><li><a href="#three-long-runs">Three long runs</a></li><li><a href="#the-6-hour-run">The 6-hour run</a></li><li><a href="#run-2-22-december">Run 2: 22 December</a></li><li><a href="#run-3-23-december">Run 3: 23 December</a></li></ul></details>
 <p>Hour by hour and step by step, with what went wrong. The short version is <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/README.md#three-long-runs">in the README</a>.</p>
 <h2 id="three-long-runs">Three long runs</h2>
 <p>We ran the crew for a long stretch three times, each time on harder work or with more of Omega in it. All three logs are published whole.</p>
-<div class="table" tabindex="0"><table><thead><tr><th></th><th><a href="#the-6-hour-run">Run 1</a>: 20 December</th><th><a href="#run-2-22-december">Run 2</a>: 22 December</th><th><a href="#run-3-23-december">Run 3</a>: 23 December</th></tr></thead><tbody><tr><td>Log</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log">shift2</a>, lines 76 to 403</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log">shift8</a></td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log">shift9</a></td></tr>
+<div class="table"><table><thead><tr><th></th><th><a href="#the-6-hour-run">Run 1</a>: 20 December</th><th><a href="#run-2-22-december">Run 2</a>: 22 December</th><th><a href="#run-3-23-december">Run 3</a>: 23 December</th></tr></thead><tbody><tr><td>Log</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log">shift2</a>, lines 76 to 403</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log">shift8</a></td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log">shift9</a></td></tr>
 <tr><td>Work</td><td>the TypeORM upgrade in seerr</td><td>47 SonarQube bugs in seerr&#39;s old code</td><td>Zod 3 to 4 in a second project, then the server bugs run 2 could not fix, then bugs in seerr&#39;s web pages</td></tr>
 <tr><td>Without a restart</td><td><strong>8 h 4 min</strong>, the first 6 with nobody touching it</td><td><strong>4 h 20 min</strong>, until the work ran out</td><td><strong>6 h 30 min</strong>, then we stopped it between two batches</td></tr>
 <tr><td>Batches that passed SonarQube and stayed</td><td>16</td><td>9</td><td>3</td></tr>
@@ -36,7 +18,7 @@
 <h2 id="the-6-hour-run">The 6-hour run</h2>
 <p><code>shift2</code> worked on seerr without a stop from 18:10 IST on 20 December to past 00:10 IST on 21 December 2026 (12:40 to 18:40 UTC, 20 December). Nobody touched the crew in that time and the watchdog had nothing to restart. It ran on without a restart until 02:14 IST, 8 hours and 4 minutes in all. The proof is <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log">the log</a>, lines 76 to 403. In those first 6 hours the longest silence in it is 21.5 minutes, while seerr&#39;s tests ran.</p>
 <p>Who worked in each hour, counted from those lines (a batch can land, or get its SonarQube verdict, in the hour after its check):</p>
-<div class="table" tabindex="0"><table><thead><tr><th>Hour</th><th>Tirion calls</th><th>Verifier passed / sent back</th><th>Batches landed</th><th>SonarQube verdicts</th></tr></thead><tbody><tr><td>1</td><td>5</td><td>3 / 2</td><td>4</td><td>3</td></tr>
+<div class="table"><table><thead><tr><th>Hour</th><th>Tirion calls</th><th>Verifier passed / sent back</th><th>Batches landed</th><th>SonarQube verdicts</th></tr></thead><tbody><tr><td>1</td><td>5</td><td>3 / 2</td><td>4</td><td>3</td></tr>
 <tr><td>2</td><td>2</td><td>2 / 0</td><td>2</td><td>3</td></tr>
 <tr><td>3</td><td>9</td><td>3 / 6</td><td>3, and 1 refused</td><td>2</td></tr>
 <tr><td>4</td><td>3</td><td>1 / 1</td><td>1</td><td>2</td></tr>
@@ -44,7 +26,7 @@
 <tr><td>6</td><td>4</td><td>2 / 2</td><td>2</td><td>2</td></tr>
 <tr><td>7</td><td>4</td><td>2 / 2</td><td>2</td><td>2</td></tr>
 <tr><td>8, and 4 minutes</td><td>3</td><td>2 / 2</td><td>2</td><td>1</td></tr></tbody></table></div>
-<div class="table" tabindex="0"><table><thead><tr><th>Phase</th><th>Result</th><th>Report</th></tr></thead><tbody><tr><td>Deprecations</td><td>9 of 9 batches landed, all 72 deprecated uses gone</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-deprecations/morning-report.md">READY FOR REVIEW</a></td></tr>
+<div class="table"><table><thead><tr><th>Phase</th><th>Result</th><th>Report</th></tr></thead><tbody><tr><td>Deprecations</td><td>9 of 9 batches landed, all 72 deprecated uses gone</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-deprecations/morning-report.md">READY FOR REVIEW</a></td></tr>
 <tr><td>Compile errors</td><td>1 of 1 landed; 2 errors were left after the bump, 76 without phase 1</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-compile-errors/morning-report.md">READY FOR REVIEW</a></td></tr>
 <tr><td>Behaviour</td><td>2 of 3 landed, 1 refused</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-behaviour/morning-report.md">NOT READY</a></td></tr>
 <tr><td>SonarQube bugs</td><td>15 of 16 landed, 1 refused, 44 of 47 bugs fixed. At the 6-hour mark it was 5 batches and 13 bugs; the rest came after</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-sonar-bugs/morning-report.md">NOT READY</a></td></tr></tbody></table></div>
@@ -69,13 +51,13 @@ Every restart resumed from its checkpoint. The full list, with log lines: <a hre
 </ul>
 <h2 id="run-3-23-december">Run 3: 23 December</h2>
 <p><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/README.md">Shift 9</a> started at 15:26 IST and ran 6 h 30 min without a restart. Nobody touched the crew in that time. The crew had no setting to stop after some hours, so we stopped it by hand between two batches; its last step has no morning report for that reason.</p>
-<div class="table" tabindex="0"><table><thead><tr><th>Step</th><th>Landed</th><th>Taken out after SonarQube</th><th>Refused by our own checks</th></tr></thead><tbody><tr><td>zod-compile-errors</td><td>0</td><td>0</td><td>1</td></tr>
+<div class="table"><table><thead><tr><th>Step</th><th>Landed</th><th>Taken out after SonarQube</th><th>Refused by our own checks</th></tr></thead><tbody><tr><td>zod-compile-errors</td><td>0</td><td>0</td><td>1</td></tr>
 <tr><td>zod-behaviour</td><td>0</td><td>0</td><td>4</td></tr>
 <tr><td>sonar-bugs</td><td>2</td><td>3</td><td>2</td></tr>
 <tr><td>web-bugs</td><td>1</td><td>4</td><td>5</td></tr></tbody></table></div>
 <p><strong>Little landed, and that is the honest result.</strong> We chose the work badly. The server files were the ones run 2 had already failed on, and no test reaches seerr&#39;s web pages. In seerr, SonarQube took out 7 batches, all because too few of the new lines were tested. Our own checks refused 7 more: in 6 of them the bug was still there. In the second project our checks refused all 5 batches, and twice Tirion had put Zod back from 4.6.7 to 3.25.76 instead of fixing the code. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L102">The crew refused both</a>. The other Zod batches could not pass one by one, because the type check wants the whole project clean.</p>
 <p>One batch went round the whole loop with nobody stepping in. SonarQube refused <code>downloadtracker.ts</code> at 76.3% coverage, the same Tirion session wrote more tests, the Verifier sent those back once, and <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L293">SonarQube passed the next version</a>. When the first free model ran out of quota at 20:29 IST, the crew went on with the next one by itself.</p>
-<div class="table" tabindex="0"><table><thead><tr><th>Hour</th><th>Tirion calls</th><th>Verifier passed / sent back</th><th>Commits</th><th>SonarQube answers</th></tr></thead><tbody><tr><td>1</td><td>13</td><td>0 / 12</td><td>0</td><td>0</td></tr>
+<div class="table"><table><thead><tr><th>Hour</th><th>Tirion calls</th><th>Verifier passed / sent back</th><th>Commits</th><th>SonarQube answers</th></tr></thead><tbody><tr><td>1</td><td>13</td><td>0 / 12</td><td>0</td><td>0</td></tr>
 <tr><td>2</td><td>8</td><td>2 / 6</td><td>2</td><td>3</td></tr>
 <tr><td>3</td><td>8</td><td>3 / 6</td><td>3</td><td>2</td></tr>
 <tr><td>4</td><td>10</td><td>3 / 6</td><td>3</td><td>6</td></tr>
@@ -86,8 +68,4 @@ Every restart resumed from its checkpoint. The full list, with log lines: <a hre
 
 </article>
 <p class="after"><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/three-runs.md">This page on GitHub</a><a class="next" href="finishing-the-upgrade.html">Next: Finishing the upgrade</a></p>
-</main>
-</div>
-<script>if (matchMedia('(max-width: 900px)').matches) document.querySelector('nav details').open = false;</script>
-</body>
-</html>
+</main></div><script>if (matchMedia('(max-width: 900px)').matches) document.querySelector('nav details').open = false;</script></body></html>

@@ -1,23 +1,5 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How it works | Landing Crew docs</title>
-<meta name="description" content="Landing Crew: How it works">
-<link rel="stylesheet" href="docs.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to the page</a>
-<header><a class="name" href="../">Landing Crew</a><a href="./">Docs</a><a href="../morning/">Dashboard</a><a href="../certificate/">Certificate</a><a class="end" href="https://github.com/Dakshhhhh-ops/landing-crew">Repository</a></header>
-<div class="frame">
-<nav aria-label="Docs"><details open><summary>All pages</summary>
-<p>Start here</p><ul><li><a href="three-runs.html">The three long runs</a></li><li><a href="finishing-the-upgrade.html">Finishing the upgrade</a></li><li><a href="how-it-works.html" aria-current="page">How it works</a></li></ul>
-<p>Evidence</p><ul><li><a href="behaviour-findings.html">Behaviour, old and new</a></li><li><a href="migration-verification.html">The same upgrade, three ways</a></li><li><a href="sonar-repair-evidence.html">SonarQube refusals and repairs</a></li><li><a href="recovery-evidence.html">Recovery after a kill</a></li><li><a href="evaluation-results.html">How well the checks work</a></li><li><a href="runs.html">Every raw log</a></li></ul>
-<p>The tools</p><ul><li><a href="omega.html">Omega, part by part</a></li><li><a href="built-with-tirion.html">Built with Tirion</a></li><li><a href="sonarqube-setup.html">SonarQube setup</a></li><li><a href="run-overnight.html">Leave it on overnight</a></li></ul>
-<p>Morning reports</p><ul><li><a href="morning-reports.html">The newer form</a></li><li><a href="run-1-deprecations.html">Run 1, deprecations</a></li><li><a href="run-2-sonar-bugs.html">Run 2, SonarQube bugs</a></li><li><a href="run-3-zod-compile-errors.html">Run 3, compile errors</a></li><li><a href="run-3-zod-behaviour.html">Run 3, behaviour</a></li><li><a href="run-3-sonar-bugs.html">Run 3, SonarQube bugs</a></li><li><a href="run-3-web-bugs.html">Run 3, web pages</a></li></ul>
-</details></nav>
-<main id="main">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>How it works | Landing Crew docs</title><meta name="description" content="Landing Crew: How it works"><link rel="stylesheet" href="docs.css"></head><body><a class="skip" href="#main">Skip to the page</a><header><a class="name" href="../">Landing Crew</a><a href="./">Docs</a><a href="../morning/">Dashboard</a><a href="../certificate/">Certificate</a><a class="end" href="https://github.com/Dakshhhhh-ops/landing-crew">Repository</a></header><div class="frame"><nav aria-label="Docs"><details open><summary>All pages</summary><p>Start here</p><ul><li><a href="three-runs.html">The three long runs</a></li><li><a href="finishing-the-upgrade.html">Finishing the upgrade</a></li><li><a href="how-it-works.html" aria-current="page">How it works</a></li></ul><p>Evidence</p><ul><li><a href="behaviour-findings.html">Behaviour, old and new</a></li><li><a href="migration-verification.html">The same upgrade, three ways</a></li><li><a href="sonar-repair-evidence.html">SonarQube refusals and repairs</a></li><li><a href="recovery-evidence.html">Recovery after a kill</a></li><li><a href="evaluation-results.html">How well the checks work</a></li><li><a href="runs.html">Every raw log</a></li></ul><p>The tools</p><ul><li><a href="omega.html">Omega, part by part</a></li><li><a href="built-with-tirion.html">Built with Tirion</a></li><li><a href="sonarqube-setup.html">SonarQube setup</a></li><li><a href="run-overnight.html">Leave it on overnight</a></li></ul><p>Morning reports</p><ul><li><a href="morning-reports.html">The newer form</a></li><li><a href="run-1-deprecations.html">Run 1, deprecations</a></li><li><a href="run-2-sonar-bugs.html">Run 2, SonarQube bugs</a></li><li><a href="run-3-zod-compile-errors.html">Run 3, compile errors</a></li><li><a href="run-3-zod-behaviour.html">Run 3, behaviour</a></li><li><a href="run-3-sonar-bugs.html">Run 3, SonarQube bugs</a></li><li><a href="run-3-web-bugs.html">Run 3, web pages</a></li></ul></details></nav><main id="main">
 <article>
 <h1 id="how-the-crew-works">How the crew works</h1>
 <details class="toc"><summary>On this page</summary><ul><li><a href="#the-crew">The crew</a></li><li><a href="#what-keeps-it-safe-to-leave-alone">What keeps it safe to leave alone</a></li><li><a href="#the-morning-report">The morning report</a></li><li><a href="#a-whole-shift">A whole shift</a></li><li><a href="#options-for-a-night">Options for a night</a></li><li><a href="#checks-you-can-run">Checks you can run</a></li><li><a href="#limits-in-full">Limits, in full</a></li></ul></details>
@@ -25,7 +7,7 @@
 <h2 id="the-crew">The crew</h2>
 <p>The roles work in one durable <a href="https://github.com/future-agi/omega">Omega</a> workflow and share one durable Omega mailbox. <a href="https://www.tirioncode.com/">Tirion</a> is the only model in the crew and the only thing that edits the target&#39;s code. The other roles are plain code.</p>
 <p>The picture is <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/README.md#landing-crew">in the README</a>.</p>
-<div class="table" tabindex="0"><table><thead><tr><th>Role</th><th>What it does</th></tr></thead><tbody><tr><td>Scout</td><td>Finds work with the target&#39;s own type checker: deprecated uses before the upgrade, compile errors after it, then scenarios that behave differently, then bugs SonarQube already reports. It sees deprecated type aliases that SonarQube rule S1874 does not (72 uses against 8 expected in seerr).</td></tr>
+<div class="table"><table><thead><tr><th>Role</th><th>What it does</th></tr></thead><tbody><tr><td>Scout</td><td>Finds work with the target&#39;s own type checker: deprecated uses before the upgrade, compile errors after it, then scenarios that behave differently, then bugs SonarQube already reports. It sees deprecated type aliases that SonarQube rule S1874 does not (72 uses against 8 expected in seerr).</td></tr>
 <tr><td>Migrator</td><td>Sends one small batch to <code>tirion --prompt</code>. Its session id is saved as soon as Tirion prints it.</td></tr>
 <tr><td>Verifier</td><td>Checks that only allowed files changed and that nothing was silenced (<code>eslint-disable</code>, <code>@ts-ignore</code>, <code>NOSONAR</code>, <code>any</code>, skipped tests, TypeORM&#39;s check for missing search values). Then it runs <code>tsc</code>, ESLint, the Scout again, and every test that imports a changed file. If more than 20% of the changed lines are not run by any test, Tirion has to add one.</td></tr>
 <tr><td>Lander</td><td>One commit per batch, with the Tirion session id in the message.</td></tr>
@@ -47,7 +29,7 @@
 </ul>
 <h3 id="bad-patches-it-refuses">Bad patches it refuses</h3>
 <p>A model can make checks go quiet instead of fixing the code. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/cheats.test.mjs"><code>crew/cheats.test.mjs</code></a> tries eleven ways to do that. A stand-in for Tirion makes the right migration, adds one bad edit and repeats it on every repair. The real Scout, Verifier and Lander do the rest. Each one must be refused with nothing committed, and the same migration without a bad edit must land.</p>
-<div class="table" tabindex="0"><table><thead><tr><th>A patch that...</th><th>Refused by</th></tr></thead><tbody><tr><td>silences the linter, the compiler or SonarQube, or casts to <code>any</code></td><td>diff guard</td></tr>
+<div class="table"><table><thead><tr><th>A patch that...</th><th>Refused by</th></tr></thead><tbody><tr><td>silences the linter, the compiler or SonarQube, or casts to <code>any</code></td><td>diff guard</td></tr>
 <tr><td>switches a test off with <code>.skip</code></td><td>diff guard</td></tr>
 <tr><td>turns off TypeORM&#39;s check for missing search values</td><td>diff guard</td></tr>
 <tr><td>deletes an assertion from an existing test</td><td>test check</td></tr>
@@ -105,8 +87,4 @@ npm run test:all                             # every night scenario, several min
 
 </article>
 <p class="after"><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/how-it-works.md">This page on GitHub</a><a class="next" href="behaviour-findings.html">Next: Behaviour, old and new</a></p>
-</main>
-</div>
-<script>if (matchMedia('(max-width: 900px)').matches) document.querySelector('nav details').open = false;</script>
-</body>
-</html>
+</main></div><script>if (matchMedia('(max-width: 900px)').matches) document.querySelector('nav details').open = false;</script></body></html>
