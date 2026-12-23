@@ -1,0 +1,26 @@
+[
+  {
+    "started": "2026-12-23T00:10:12.613Z",
+    "minutes": 28.3,
+    "session": "sess_572851b4e94bf220",
+    "resumed": false,
+    "model": "claude-opus-5-5",
+    "provider": "Claude plan, through Tirion",
+    "exit": 0,
+    "outcome": "completed",
+    "tokens": {
+      "input": 4786371,
+      "output": 40648
+    },
+    "changed": [
+      "M crew/night.mjs",
+      " M crew/night.test.mjs",
+      " M crew/report.mjs",
+      " M crew/test-fixture/fake-tirion.mjs",
+      " M crew/trace.mjs",
+      " M crew/trace.test.mjs",
+      "?? crew/budget.mjs"
+    ],
+    "prompt": "Landing Crew runs its night on Omega (@future-agi/omega-core 1.4.2, already installed; types in node_modules/@future-agi/omega-core/dist, read spend-budget.d.ts and trace-payload-redaction.d.ts first). A night that nobody watches needs a limit it cannot pass. Read crew/limit.mjs, crew/limit-worker.mjs and crew/providers.mjs first: the crew already has its own limit for one paid model. Keep that limit exactly as it is.\n\nAdd a night budget for all models with Omega's spend budget:\n- createSpendBudgetLedger holds what this night has used. LC_NIGHT_TOKENS (whole number, optional) is the most tokens a night may use. Without it nothing changes.\n- Before a worker is started, evaluateSpendBudget decides whether one more attempt fits, with an estimate taken from the attempts this night has already recorded (the largest one), not from a guess in the code. When it does not fit, no worker starts: the batch ends with the reason \"night budget reached\", it is reported for the human like any refused batch, and the night finishes normally.\n- After the worker ends, settleSpendBudgetCall books what Tirion really reported. When Tirion reported nothing, book the estimate and say so in the log; never book 0.\n- The ledger survives a kill: a restarted night starts from what is already booked, and an attempt is never booked twice.\n- The log gets budget.checked and budget.settled, and the morning report gets one line: used, limit, and how many batches did not start because of it.\n\nAlso wrap the place where the night writes its trace in withTracePayloadRedaction, with Omega's redactSecretsInText on every text value, so that a key printed by a tool never reaches trace.json. The trace's structure must stay the same.\n\nTests with the fake Tirion: the second batch does not start when the first used the budget; a restart keeps the booked amount and does not add it twice; no LC_NIGHT_TOKENS means the same log as before; a fake key in a tool's text is not in the trace file.\n\n\nRules for this repository:\n- Read the code you touch first and follow its style: small functions, few comments that say why, plain words in messages. No new dependency.\n- The smallest complete change. Do not refactor or reformat other code.\n- Add tests with node:test. A test must fail without your change: check that once, and never print an expected result from a stand-in instead of measuring it. New test files must be added to the \"test\" script in package.json.\n- Everything must also work on Linux in a fresh clone: no work/ folder exists there, git hooks need the executable bit, paths use '/'.\n- SonarQube must pass: no nested ternaries, no unused code, no regular expressions that can backtrack badly, low complexity per function, reduce with a first value, and no test without an assertion.\n- Do not commit, push, use the network, or change anything outside this folder. Do not touch runs/, docs/ or README.md. Other tasks are running on this machine, so run single test files, not the whole suite, and leave no command running when you finish.\n- At the end say what you changed, which tests you ran with their real result, and what you did not check.\n"
+  }
+]
