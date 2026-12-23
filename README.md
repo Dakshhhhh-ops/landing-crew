@@ -362,7 +362,7 @@ Everything in [runs/](runs/) is raw output, failures included.
 
 ## Team
 
-[Daksh](https://github.com/Dakshhhhh-ops) and [Ayush Agarwal](https://github.com/ayushagarwalhere).
+[Daksh](https://github.com/Dakshhhhh-ops), [Ayush Agarwal](https://github.com/ayushagarwalhere) and [Harsh Bhushan Pathak](https://github.com/harshbpathak).
 
 ## License
 
