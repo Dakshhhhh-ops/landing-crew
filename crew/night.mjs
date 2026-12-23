@@ -86,6 +86,7 @@ import { nightTrace, withRedactedTrace } from './trace.mjs';
 import { earlierNights, projectName, remember, safely } from './memory.mjs';
 import { openModelHealth } from './model-health.mjs';
 import { refutedPrompt } from './repair-prompt.mjs';
+import { BATCH_SIZE, planBatches } from '../packages/scan/src/batches.mjs';
 import { MAX_COVERAGE_REPAIRS, MAX_REPAIRS, SONAR_MCP, coverageOf, mayRepairAgain, sonarGate, sonarMeasures, sonarRule, tirionFixPrompt } from './sonar-gate.mjs';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
@@ -143,7 +144,7 @@ export function parseArgs(argv) {
     sonar: process.env.SONAR_TOKEN && process.env.SONAR_PROJECT_KEY ? {
       token: process.env.SONAR_TOKEN, projectKey: process.env.SONAR_PROJECT_KEY, organization: process.env.SONAR_ORGANIZATION, hostUrl: process.env.SONAR_HOST_URL,
     } : null,
-    batchSize: num('batch-size', 5),
+    batchSize: num('batch-size', BATCH_SIZE),
     tirionTimeout: num('tirion-timeout', 1800),
     tirionMaxRequests: num('tirion-max-requests', 12),
     maxNightRequests: num('max-night-requests', Infinity),
@@ -275,17 +276,6 @@ export function scout(cfg) {
   // a custom scout may say what its work is called: unit, intro (for the prompt), subject (for the commit)
   const { hits: all, needsHuman, unit, intro, subject } = readJson(out);
   const hits = all.filter((h) => h.problem || cfg.guide[h.symbol]);
-  // Batches never split a file, so line numbers stay valid for every batch.
-  const byFile = new Map();
-  // Scenarios with one shared symptom stay together too, because one fix usually settles them all.
-  for (const h of hits) byFile.set(h.group ?? h.file, [...(byFile.get(h.group ?? h.file) ?? []), h]);
-  const batches = [];
-  let cur = [];
-  for (const fileHits of byFile.values()) {
-    if (cur.length && cur.length + fileHits.length > cfg.batchSize) { batches.push(cur); cur = []; }
-    cur.push(...fileHits);
-  }
-  if (cur.length) batches.push(cur);
   const plan = {
     createdAt: new Date().toISOString(),
     pkg: cfg.pkg,
@@ -296,7 +286,7 @@ export function scout(cfg) {
     unit,
     intro,
     subject,
-    batches: batches.map((b, i) => ({ id: `b${String(i + 1).padStart(2, '0')}`, files: [...new Set(b.map((h) => h.file))], hits: b })),
+    batches: planBatches(hits, cfg.batchSize),
   };
   writeJsonAtomic(planPath, plan);
   log(cfg, 'scout.planned', { deprecatedUses: plan.total, batches: plan.batches.length });

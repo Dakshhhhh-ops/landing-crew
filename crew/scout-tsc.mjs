@@ -4,19 +4,9 @@ import { spawnSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import paths from './paths.cjs';
+import { parseErrors } from '../packages/scan/src/tsc-errors.mjs';
 
-export function parseErrors(text) {
-  const hits = new Map();
-  for (const [, file, line, code, message] of text.matchAll(/^(.+?)\((\d+),\d+\): error (TS\d+): (.*)$/gm)) {
-    const path = file.trim().replaceAll('\\', '/');
-    // without the line number, which moves when the file is edited
-    const id = `${path} ${code} ${message.trim()}`;
-    const same = hits.get(id);
-    if (same) same.problem += ` Also on line ${line}.`;
-    else hits.set(id, { id, file: path, line: Number(line), symbol: code, problem: message.trim() });
-  }
-  return [...hits.values()];
-}
+export { parseErrors } from '../packages/scan/src/tsc-errors.mjs';
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [cmd, ...dirs] = process.argv.slice(2);
