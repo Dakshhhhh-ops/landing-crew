@@ -7,10 +7,16 @@ Evidence: [built with Tirion](docs/built-with-tirion.md) · [SonarQube rejection
 **In five lines**
 
 1. **The job:** seerr's stuck upgrade from TypeORM 0.3 to 1.1, a major version with 76 compile errors.
-2. **The crew:** Tirion writes every fix. Omega runs the night and the handoffs. SonarQube scans the PR after every landed batch.
-3. **The run:** [6 hours without a stop](#the-6-hour-run), then more with restarts. 27 of 29 batches landed (committed after every check passed, then scanned by SonarQube; a person still merges) and 18 of the 29 were sent back at least once first.
-4. **The catch:** it compares the app's answers before and after the upgrade, and found a bug that compiles fine: a 412 that turned into a 409.
+2. **The crew:** Tirion writes every fix. Omega runs the night and the handoffs. SonarQube scans the PR after every landed batch. Tirion also wrote [46% of Landing Crew's own code](docs/built-with-tirion.md#how-much-of-it-counted), and all but one line added since 01:00 IST on 22 December.
+3. **The run:** [8 hours 4 minutes without a restart](#the-6-hour-run), the first 6 with nobody touching it, then more with restarts. 27 of 29 batches landed (committed after every check passed, then scanned by SonarQube; a person still merges) and 18 of the 29 were sent back at least once first.
+4. **The catch:** it compares the app's answers before and after the upgrade, and found a bug that compiles fine (the table below).
 5. **The finish:** that run ended NOT READY. [Shift 3](#shift-3-finishing-the-upgrade) fixed what was left. The final code passes [every check in a clean copy](#the-final-check), and a person still has to review and merge it.
+
+| Adding a title that is already blocklisted | seerr answers |
+|---|---|
+| Before the upgrade | 412, "Item already blocklisted" |
+| After the upgrade, with a clean compile | **409, "Something wrong"** |
+| After Tirion's fix | 412, "Item already blocklisted" |
 
 A bot such as Renovate can open that PR and run a codemod, but it does not fix what the codemod misses. The PR goes red and waits. That is where this crew starts.
 
@@ -26,7 +32,7 @@ One row for each thing you score. Every claim links to its proof.
 |---|---|---|---|
 | **Tirion + SonarQube** | Tirion wrote every fix in seerr. SonarQube rejected 8 batches in [shift 8](runs/shift8/README.md) with nobody at the keyboard, and each one went back to the Tirion session that wrote it. 3 were repaired and passed, 5 were taken out again. Landing Crew itself is built with Tirion, too: it repaired 7 of our own pull requests after SonarQube rejected them. Nothing was planted. | Batch b03: [failed at 52.9% coverage](https://github.com/Dakshhhhh-ops/seerr/runs/157849126057), [passed at 94.4%](https://github.com/Dakshhhhh-ops/seerr/runs/157852644504) less than 5 minutes later. [Every rejection](docs/sonar-repair-evidence.md) · [every Tirion session on our code](docs/built-with-tirion.md) | Without Tirion nothing writes a fix; without SonarQube a batch lands marked "NOT scanned by SonarQube" and no finding sends it back. |
 | **Omega** | It runs the whole night: steps, checkpoints, the handoffs between roles, the Tirion processes, undo, permissions and the records. [Each part, its file, and what goes wrong without it](#what-omega-does-here). | [A real kill](#pull-the-plug) in the middle of a Tirion edit, resumed in the same session. `npm run plug-test` repeats it with a stand-in for Tirion, no keys needed | The night does not run: its workflow, checkpoints, mailbox and records are all Omega's. |
-| **The three as one crew** | Omega's agents send every code change through Tirion, and no batch stays in the PR unless SonarQube passes it. A rejection travels back the same way: SonarQube, Omega's mailbox, the same Tirion session. | [One night's issues](docs/journeys/shift2-behaviour.md), followed from Tirion to the commit and SonarQube | A SonarQube rejection stays a red check: nothing takes it back to the Tirion session that wrote the batch. |
+| **The three as one crew** | Omega's workflow sends every code change through Tirion, and no batch stays in the PR unless SonarQube passes it. A rejection travels back the same way: SonarQube, Omega's mailbox, the same Tirion session. | [One night's issues](docs/journeys/shift2-behaviour.md), followed from Tirion to the commit and SonarQube | A SonarQube rejection stays a red check: nothing takes it back to the Tirion session that wrote the batch. |
 | **Would a team leave it running?** | [6 hours unattended](#the-6-hour-run), a spending cap, limits on everything, and it [never merges](#what-keeps-it-safe-to-leave-alone). We [planted ten bugs](#ten-planted-bugs-7-caught) to test the checks and publish the three they missed. | [The 6-hour log](runs/shift2/night-shift.log), from line 76 on. `npm run check-claims` recounts this page's main numbers from the logs, offline | A killed shift stays down until someone starts it again, and without `LC_NIGHT_TOKENS` a night can use any number of tokens. |
 | **Morning report** | One page: proven, not proven, your decision. The first line is a verdict, and it says NOT READY when it is not. | [A bad night](runs/shift8-sonar-bugs/morning-report.md) and [a good one](runs/shift3-behaviour/morning-report.md), whose verdict was wrong, and [we say how](#shift-3-finishing-the-upgrade) | Someone has to read the logs to know whether the PR is ready for review. |
 
@@ -77,7 +83,7 @@ One limit we found: a step that was running at a kill keeps only its `started` r
 
 ## What it found
 
-Adding a title that is already blocklisted used to answer "Item already blocklisted" (412). After the upgrade it answers "Something wrong" (409). The code compiles in both cases. The new database driver that TypeORM 1.x requires reports errors in a different shape, so seerr's check for duplicates stops matching.
+The 412 that became a 409 [at the top of this page](#landing-crew) compiles in both cases. The new database driver that TypeORM 1.x requires reports errors in a different shape, so seerr's check for duplicates stops matching.
 
 Landing Crew runs seerr's own routes on both versions and compares the answers: 38 scenarios, 7 differences. The comparison uses fixes we wrote by hand, to prove the cause. Having Tirion fix them is phase 4 of the [shift](#a-whole-shift). In the [6-hour run](#the-6-hour-run) its own fix brought the blocklist answer back to 412 and landed. [Shift 3](#shift-3-finishing-the-upgrade) fixed the rest. Details and limits: [docs/behaviour-findings.md](docs/behaviour-findings.md).
 
@@ -225,7 +231,20 @@ If the shift ends before it is done, [crew/watchdog.mjs](crew/watchdog.mjs) writ
 
 ## The 6-hour run
 
-`shift2` worked on seerr without a stop from 18:10 IST on 20 December to past 00:10 IST on 21 December 2026 (12:40 to 18:40 UTC, 20 December). Nobody touched the crew in that time and the watchdog had nothing to restart. The proof is [the log](runs/shift2/night-shift.log), from line 76 on. The longest silence in it is 21.5 minutes, while seerr's tests ran.
+`shift2` worked on seerr without a stop from 18:10 IST on 20 December to past 00:10 IST on 21 December 2026 (12:40 to 18:40 UTC, 20 December). Nobody touched the crew in that time and the watchdog had nothing to restart. It ran on without a restart until 02:14 IST, 8 hours and 4 minutes in all. The proof is [the log](runs/shift2/night-shift.log), lines 76 to 403. In those first 6 hours the longest silence in it is 21.5 minutes, while seerr's tests ran.
+
+Who worked in each hour, counted from those lines (a batch can land, or get its SonarQube verdict, in the hour after its check):
+
+| Hour | Tirion calls | Verifier passed / sent back | Batches landed | SonarQube verdicts |
+|---|---|---|---|---|
+| 1 | 5 | 3 / 2 | 4 | 3 |
+| 2 | 2 | 2 / 0 | 2 | 3 |
+| 3 | 9 | 3 / 6 | 3, and 1 refused | 2 |
+| 4 | 3 | 1 / 1 | 1 | 2 |
+| 5 | 4 | 1 / 3 | 1 | 1 |
+| 6 | 4 | 2 / 2 | 2 | 2 |
+| 7 | 4 | 2 / 2 | 2 | 2 |
+| 8, and 4 minutes | 3 | 2 / 2 | 2 | 1 |
 
 | Phase | Result | Report |
 |---|---|---|
@@ -321,9 +340,13 @@ In the upgrade itself, the Verifier caught problems before SonarQube saw them. T
 
 In these five nights no rejection ended in a pass. Shift 8 was the first night where that happened.
 
-Both times that a batch got its two repairs, coverage rose but stayed under the limit of 80%: b05 of sonar-judge2 went from 4.5% to 37.5%, and sonar-judge5 from 26% to 38.8%. In sonar-judge5 Tirion was told exactly which lines had no test. It wrote one test, for one of six error handlers, and its second repair added none. Both nights ran with at most two repairs; [since then](https://github.com/Dakshhhhh-ops/landing-crew/pull/21) the crew allows up to four while coverage keeps rising. The 80% limit did not change. Sonar-judge2 also showed three gaps in our own code, [fixed since](https://github.com/Dakshhhhh-ops/landing-crew/pull/7): a repair the Verifier refused was the last one, the repair request did not name the untested lines, and the report counts b05's repairs as "committed twice". We stopped the night by hand twice to load [another fix](https://github.com/Dakshhhhh-ops/landing-crew/pull/6): the first restart still ran the old code, so b02 was judged without it. We also restarted sonar-judge3 by hand once, on other free models, when the daily quota ran out; its report does not count that as a stop. Sonar-judge5 was stopped and resumed by hand once too: free OpenRouter models had made no edit in 81 minutes, and Gemini took over in the same session.
+What those nights taught us, and which faults in our own code they showed: [docs/small-nights.md](docs/small-nights.md).
 
 **The pass of sonar-judge4 is weaker than it looks.** SonarQube shows 100% coverage on the new code, but no test runs it. Node counts the functions inside a class as covered even when no test ever creates that class. The crew does not catch this yet. In the upgrade PR it concerns 5 of 343 changed lines, all in the same class.
+
+### On our own pull requests
+
+SonarQube checks this repository too. Once we did not wait for it: [PR #15](https://github.com/Dakshhhhh-ops/landing-crew/pull/15) was merged on 21 December, 32 seconds before its SonarQube check failed. [PR #16](https://github.com/Dakshhhhh-ops/landing-crew/pull/16) fixed the findings 6 minutes later.
 
 ## Logs
 
@@ -352,6 +375,7 @@ Everything in [runs/](runs/) is raw output, failures included.
 - Only TypeScript repos. Only the seerr upgrade is finished; [one night on a second project](docs/second-target.md) landed nothing.
 - The behaviour scenarios were written for seerr by hand. Another repo needs its own.
 - Behaviour was compared on SQLite, not Postgres.
+- The night cannot tell yet when Tirion commits its own work, which our prompt forbids. We reported some of those runs [to the Tirion team](https://github.com/tirioncode/tirion/discussions/8#discussioncomment-20656100) as "no file changed", and that was wrong. From our logs they found the cause, a fault in Tirion's own reminder, and said the fix comes with the next release.
 - AI tools that fix breaking upgrades already exist. In the docs we read (GitLab Duo, GitHub's agents, AWS Transform, bumpgen), we did not find one that compares old and new behaviour.
 
 ## Tools used

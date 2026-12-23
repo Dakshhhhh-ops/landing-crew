@@ -77,7 +77,7 @@ The compile-errors night ran on 22 December 2026, 00:31 to 00:42 IST, on the fre
 
 | Try | What Tirion did | What the Verifier found |
 |---|---|---|
-| 1 | Used all 12 model requests reading. No file changed | the same 13 errors |
+| 1 | Used all 12 model requests. Our record says no file changed, but the error in `build.ts` reads differently afterwards, so it did edit something | the same 13 errors |
 | Repair 1 | Changed files | still 13 errors, one of them new |
 | Repair 2 | Changed more files | a syntax error in `src/tools/asset.ts:337` |
 
