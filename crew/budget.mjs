@@ -31,7 +31,7 @@ export function openBudget(runDir, limit, log) {
     writeFileSync(`${path}.tmp`, JSON.stringify(state, null, 2));
     renameSync(`${path}.tmp`, path);
   };
-  const fromBooked = () => createSpendBudgetLedger({ policy, initialSpend: bookedOf(state).reduce(add, ZERO) });
+  const fromBooked = () => createSpendBudgetLedger({ policy, initialSpend: bookedOf(state).reduce((sum, b) => add(sum, b), ZERO) });
   let ledger = fromBooked();
 
   let open = null; // the attempt now running: one Tirion at a time

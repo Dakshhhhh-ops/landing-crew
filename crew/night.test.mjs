@@ -1012,7 +1012,8 @@ test('budget: a night killed mid-batch keeps what is booked, books the cut-off a
   const settled = n.log().filter((l) => l.event === 'budget.settled');
   assert.deepEqual(settled.map((l) => [l.batch, l.used, l.estimated ?? false]), [['b01', 110, false], ['b02', 220, true], ['b02', 330, false]]);
   assert.match(settled[1].reason, /stopped during this attempt/);
-  assert.equal(n.log().find((l) => l.event === 'budget.checked' && l.batch === 'b02' && l.used > 0).used, 220, 'the restart starts from what was booked');
+  const afterRestart = n.log().slice(n.log().findIndex((l) => l.event === 'night.resumed'));
+  assert.equal(afterRestart.find((l) => l.event === 'budget.checked').used, 220, 'the restart starts from what was booked');
   assert.match(readFileSync(join(n.runs, 'night0', 'morning-report.md'), 'utf8'), /^Night budget: \*\*330\*\* of 1000 tokens used; 0 batches did not start because of it\.$/m);
 });
 
