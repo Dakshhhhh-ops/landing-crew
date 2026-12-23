@@ -10,6 +10,7 @@ import { ledgerEntries } from './providers.mjs';
 import { Mailbox } from './handoffs.mjs';
 import { impactOfRepo } from './impact.mjs';
 import { isDeepStrictEqual, stripVTControlCharacters } from 'node:util';
+import { TIME_UP } from './stop-time.mjs';
 
 const NM = 'not measured';
 // A silence longer than one Tirion call may take (30 min limit + 5 min grace) is not counted as work.
@@ -211,6 +212,8 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   const is = (s) => batches.filter((b) => b.state === s);
   const [landed, refused, deferred, unfinished, notStarted] = ['committed', 'refused', 'deferred', 'unfinished', 'not started'].map(is);
   const notLanded = batches.filter((b) => b.state !== 'committed');
+  const notReached = deferred.filter((b) => b.j.landed.reasons?.includes(TIME_UP));
+  const otherDeferred = deferred.filter((b) => !notReached.includes(b));
   const unit = plan?.unit ?? 'deprecated use';
   const uses = (list) => (list.every((b) => b.uses !== undefined) ? count(list.reduce((n, b) => n + b.uses, 0), unit) : `uses ${NM}`);
   const scenarios = batches.flatMap((b) => (b.j.behaviour ?? []).map((s) => ({ ...s, batch: b, state: behaviourState(s) })));
@@ -233,7 +236,8 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   const blockers = [
     !batches.length && 'no batches were planned',
     unfinished.length + notStarted.length && `${unfinished.length + notStarted.length} of ${count(batches.length, 'batch')} did not finish`,
-    deferred.length && `${count(deferred.length, 'batch')} deferred`,
+    notReached.length && `${notReached.length} of ${count(batches.length, 'batch')} not reached before the stop time`,
+    otherDeferred.length && `${count(otherDeferred.length, 'batch')} deferred`,
     refused.length && `${count(refused.length, 'batch')} refused`,
     unproven.length && `no passing verification on record for ${ids(unproven)}`,
     landed.length && suite.status === 'failed' && 'the full test suite failed',
@@ -269,7 +273,8 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
     gateNotRun.length && `${ids(gateNotRun)}: run the SonarQube gate before review.`,
     quota.length && `${ids(quota)}: wait for the model quota to reset, or use another model?`,
     byHand.length && `${ids(byHand)}: try again, or migrate by hand?`,
-    ...deferred.map((b) => `${b.id}: let it retry${b.j.landed.retryAt ? ` at ${code(b.j.landed.retryAt)}` : ' (no retry time recorded)'}, or take it over?`),
+    notReached.length && `${ids(notReached)}: not reached before the stop time. Run the same command again with more hours?`,
+    ...otherDeferred.map((b) => `${b.id}: let it retry${b.j.landed.retryAt ? ` at ${code(b.j.landed.retryAt)}` : ' (no retry time recorded)'}, or take it over?`),
     stopped.length && `${ids(stopped)}: resume the night to finish?`,
     landed.length && suite.status === 'failed' && `the full test suite failed (exit ${suite.exit ?? 'not recorded'}) on the final commit. Find the batch that broke it before merging.`,
     landed.length && !['passed', 'failed'].includes(suite.status) && `the full test suite was not run (${code(suite.reason ?? 'no reason recorded')}). Run it before merging.`,
@@ -301,6 +306,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   const explain = (b) => {
     if (b.state === 'not started') return 'the night stopped before reaching it';
     if (b.state === 'unfinished') return `the night stopped ${stage(b)}${b.failure || b.j.verified?.reasons?.length ? `; ${why(b)}` : ''}`;
+    if (notReached.includes(b)) return 'not reached before the stop time';
     return why(b) + (b.state === 'deferred' ? `; retry ${b.j.landed.retryAt ? `at ${code(b.j.landed.retryAt)}` : 'time not recorded'}` : '');
   };
   const groups = [...Map.groupBy(notLanded, (b) => `**${b.state[0].toUpperCase()}${b.state.slice(1)}**|${explain(b)}`)];
@@ -378,12 +384,14 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
   const costLine = meta.usd === undefined ? '' : `Cost: **$${meta.usd.toFixed(2)}**${meta.usdOpen > 0 ? ` (up to $${meta.usdOpen.toFixed(2)} more for runs that were cut off)` : ''}`;
   const timeCostLine = [time.start === undefined ? '' : `Time worked: **${duration(time.activeMs)}**`, costLine].filter(Boolean).join('. ');
   const budgetLine = meta.budget && `Night budget: **${meta.budget.used}** of ${meta.budget.limit} tokens used; ${count(meta.budget.notStarted, 'batch')} did not start because of it.`;
+  const stopLine = notReached.length > 0 && `Stopped on time${meta.stopAt ? ` at ${utc(Date.parse(meta.stopAt))}` : ''}: the crew took no new batch after that. Not reached: ${ids(notReached)}.`;
   const markdown = [
     `# ${verdict}: ${reasons.slice(0, 2).join('; ')}`,
     '',
     `Landing Crew morning report for ${code(night)}${plan?.pkg ? `, package ${code(plan.pkg)}` : ''}. ${landed.length} of ${count(batches.length, 'batch')} landed. Base ${base ? commit(base) : 'not recorded'}, head ${meta.headSha ? commit(meta.headSha) : 'not recorded'}.`,
     ...(timeCostLine ? [timeCostLine] : []),
     ...(budgetLine ? [budgetLine] : []),
+    ...(stopLine ? [stopLine] : []),
     '',
     resumeLine,
     '',

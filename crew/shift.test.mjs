@@ -32,6 +32,43 @@ test('a stopped shift starts again at the step that failed, and never repeats a 
   assert.doesNotMatch(log, /noise/);
 });
 
+test('stop time: after LC_SHIFT_HOURS only the step a crash cut off runs again, and the shift ends on time without a restart', () => {
+  const run = join(dir, 'timed');
+  const file = join(dir, 'timed.json');
+  const mark = join(dir, 'timed-mark').replaceAll('\\', '/');
+  const step = (name) => ({ name, run: `node -e "require('fs').appendFileSync('${mark}','${name}='+process.env.LC_STOP_AT+'\\n')"` });
+  writeFileSync(file, JSON.stringify([step('one'), step('two')]));
+  const start = new Date(Date.now() - 3 * 3_600_000).toISOString();
+  mkdirSync(run, { recursive: true });
+  writeFileSync(join(run, 'night-shift.log'), `${start} shift started: one, two\n${start} one: started\n`);
+  const watch = (hours) => spawnSync(process.execPath, ['crew/watchdog.mjs', file, run], { cwd: root, encoding: 'utf8', env: { ...process.env, WATCHDOG_WAIT: '0.2', LANDING_CREW_PING: 'data:,online', LC_SHIFT_HOURS: hours } });
+  const marks = () => readFileSync(mark, 'utf8').trim().split('\n');
+  const stopAt = new Date(Date.parse(start) + 3_600_000).toISOString();
+
+  const r = watch('1');
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.deepEqual(marks(), [`one=${stopAt}`], 'the cut-off step ran once with the stop time, the next did not start');
+  let log = readFileSync(join(run, 'night-shift.log'), 'utf8');
+  assert.doesNotMatch(log, /restart/);
+  assert.match(log, /shift stopped on time, 1 h after its start; still open: one, two\. To go on, run the same command with a higher LC_SHIFT_HOURS\n$/);
+
+  const again = watch('1');
+  assert.equal(again.status, 0, again.stdout + again.stderr);
+  assert.equal(marks().length, 1, 'nothing ran');
+  assert.match(readFileSync(join(run, 'night-shift.log'), 'utf8'), /still open: one, two\. To go on, run the same command with a higher LC_SHIFT_HOURS\n$/);
+
+  const more = watch('100');
+  assert.equal(more.status, 0, more.stdout + more.stderr);
+  assert.deepEqual(marks().slice(1), [`one=${new Date(Date.parse(start) + 100 * 3_600_000).toISOString()}`, `two=${new Date(Date.parse(start) + 100 * 3_600_000).toISOString()}`]);
+  log = readFileSync(join(run, 'night-shift.log'), 'utf8');
+  assert.match(log, /shift finished\n$/);
+
+  const bad = spawnSync(process.execPath, ['crew/shift.mjs', file, join(dir, 'bad')], { cwd: root, encoding: 'utf8', env: { ...process.env, LC_SHIFT_HOURS: '6,5' } });
+  assert.notEqual(bad.status, 0);
+  assert.match(bad.stderr, /LC_SHIFT_HOURS must be a number of hours above 0, not "6,5"/);
+  assert.equal(marks().length, 3, 'nothing started');
+});
+
 test('plug: the watchdog restarts a killed shift with the reason in the log, never runs two, and gives up in the end', () => {
   const run = join(dir, 'watched');
   const file = join(dir, 'watched.json');

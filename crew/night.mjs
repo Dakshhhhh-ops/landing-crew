@@ -37,7 +37,8 @@
 // repo, opened by the crew (or given with --pr <number>). Needs SONAR_TOKEN, SONAR_PROJECT_KEY and SONAR_ORGANIZATION.
 // Env: TIRION_CMD (default "tirion"; "|" separates a program from its leading args),
 //      LANDING_CREW_SPEND_FILE (default ~/.landing-crew-spend.json), SKEPTIC_CMD (default node crew/behaviour/skeptic.mjs),
-//      GH_EXE (default "gh"; "|" as in TIRION_CMD)
+//      GH_EXE (default "gh"; "|" as in TIRION_CMD),
+//      LC_STOP_AT (set by crew/shift.mjs from LC_SHIFT_HOURS: after it the night takes no new batch)
 import { spawnSync } from 'node:child_process';
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -79,6 +80,7 @@ import { waitForNetwork } from './network.mjs';
 import { classify, ledgerEntries, providerState, reserve, routesOf, settle } from './providers.mjs';
 import { BUDGET_REACHED, nightTokens, openBudget } from './budget.mjs';
 import { nightCost } from './costs.mjs';
+import { TIME_UP, stopTime } from './stop-time.mjs';
 import { impactFor, renderReport } from './report.mjs';
 import { discordMessage, sendToDiscord } from './discord.mjs';
 import { toSonar } from './sonar-external.mjs';
@@ -155,6 +157,7 @@ export function parseArgs(argv) {
     routes: routesOf({ configSet: a['config-set'], models: (a.models ?? (a['config-set'] ? '' : 'gemini-3.5-flash')).split(',').filter(Boolean) }),
     runDir,
     nightTokens: nightTokens(), // LC_NIGHT_TOKENS: the most tokens this night may use, over every model
+    stopAt: stopTime(), // LC_STOP_AT: after it no new batch is started; the one in flight finishes
     guide: JSON.parse(readFileSync(a.guide ?? join(HERE, 'migrations', `${a.pkg}.json`), 'utf8')).replacements,
   };
 }
@@ -403,6 +406,7 @@ const sayTo = (cfg) => (event, data) => log(cfg, event, data);
 const lessonsFor = (cfg, batch) => safely(sayTo(cfg), 'recall', () => earlierNights(cfg, batch, sayTo(cfg)), '');
 
 const SHORT_WAITS = 3;
+const pastStop = (cfg) => cfg.stopAt !== null && Date.now() >= cfg.stopAt;
 
 export async function migrate(cfg, batchId) {
   const j = readJournal(cfg, batchId);
@@ -412,9 +416,6 @@ export async function migrate(cfg, batchId) {
     saveJournal(cfg, j);
   }
   if (j.migrated) { log(cfg, 'migrate.skip', { batch: batchId, reason: 'already migrated' }); return j.migrated; }
-  const batch = batchOf(cfg, batchId);
-  await fetchRules(cfg, batch);
-  const providers = providerState(cfg.runDir);
   const finish = (migrated) => {
     j.migrated = { sessionId: j.sessionId ?? null, changedFiles: changedFiles(cfg), usage: j.usage ?? null, ...migrated };
     saveJournal(cfg, j);
@@ -424,6 +425,11 @@ export async function migrate(cfg, batchId) {
     log(cfg, 'migrate.deferred', { batch: batchId, reasons, retryAt });
     return finish({ ...j.lastExit, stop: { status: 'deferred', reasons, retryAt } });
   };
+  // a batch with a session is the one in flight: it goes on to its end
+  if (pastStop(cfg) && !j.sessionId) return defer([TIME_UP]);
+  const batch = batchOf(cfg, batchId);
+  await fetchRules(cfg, batch);
+  const providers = providerState(cfg.runDir);
 
   for (let waits = 0; ;) {
     const night = providers.requestsLeft(cfg.maxNightRequests);
@@ -1377,6 +1383,7 @@ export async function report(cfg) {
     ...(nightEntries.length ? nightCost(entries, cfg.night) : {}),
     ...(budget && { budget: { used: budget.used(), limit: budget.limit, notStarted: journals.filter((j) => j.landed?.reasons?.includes(BUDGET_REACHED)).length } }),
     modelHealth: modelHealth(cfg).summary(),
+    ...(cfg.stopAt && { stopAt: new Date(cfg.stopAt).toISOString() }),
   };
   const impact = await impactFor(cfg.repo, cfg.pkg);
   const render = async () => renderReport({ night: cfg.night, plan, journals, events, meta, impact, handoffs: await box.timeline() });
@@ -1595,7 +1602,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const [retryAt] = deferredBatches(cfg).map((j) => j.landed.retryAt).filter(Boolean).sort();
     if (!retryAt) break;
     log(cfg, 'night.waiting', { until: retryAt });
-    await sleep(Math.max(1000, Date.parse(retryAt) - Date.now()));
+    await sleep(Math.max(1000, Math.min(Date.parse(retryAt), cfg.stopAt ?? Infinity) - Date.now())); // never past the stop time
     run = await runNight(cfg);
   }
   const status = run.status === 'succeeded' && readJson(fullTestsPath(cfg), {}).status === 'failed' ? 'full test suite failed' : run.status;
