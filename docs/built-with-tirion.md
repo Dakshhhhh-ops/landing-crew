@@ -57,7 +57,7 @@ Until 21 December 2026 we have no Tirion records for this repository, so treat t
 | Stop starting Tirion when the night's token budget is reached, counted in Omega's spend ledger, and mask keys in the trace | `crew/budget.mjs`, `crew/night.mjs`, `crew/trace.mjs`, `crew/report.mjs` | [omega-budget](../runs/tirion-build/omega-budget.json) | `c503956` |
 | Fix what SonarQube rejected on PR #47, and make its restart test read the check made after the restart | `crew/budget.mjs` | [omega-budget-ci](../runs/tirion-build/omega-budget-ci.json) | `3184092` |
 | Report a file outside the lease once, and expect the lease's reason in the cheats test | `crew/night.mjs`, `crew/cheats.test.mjs` | [omega-lease-cheat](../runs/tirion-build/omega-lease-cheat.json) | `50fcb3a` |
-| Count the SonarQube refusals of three more published nights, link each pass next to its refusal, and fail a test when a night is left out | \`crew/certificate.mjs\` | [cert-judged](../runs/tirion-build/cert-judged.json) | `2992ad0` |
+| Count the SonarQube refusals of three more published nights, link each pass next to its refusal, and fail a test when a night is left out | `crew/certificate.mjs` | [cert-judged](../runs/tirion-build/cert-judged.json) | `2992ad0` |
 | A model that keeps failing is tried last; a refusal reaches Tirion as Omega's unverified handoff | `crew/model-health.mjs`, `crew/repair-prompt.mjs`, `crew/night.mjs` | [omega-health](../runs/tirion-build/omega-health.json) | `840cd57` |
 | One command runs the checks a judge needs, with a PASS or FAIL line for each | `evaluation/judge-verify.mjs` | [judge-verify](../runs/tirion-build/judge-verify.json) | `3501036` |
 | Every new test must check something itself; always-true checks do not count | `crew/guards.mjs`, `crew/night.mjs` | [weak-tests](../runs/tirion-build/weak-tests.json) | `05f219d` |
@@ -79,12 +79,12 @@ It also wrote the benchmark of 22 December and what the benchmark showed was mis
 
 ## How much of it, counted
 
-Counted from git on 22 December 2026, 04:38 IST, on `main` after PR #31. A commit counts as Tirion's if it is in the first table above, small edits by others included. Lines on `main` are counted with `git blame` over every `.js`, `.mjs` and `.cjs` file outside `docs/`; the same count gave 1,122 of 7,063 (16%) at `c06fb0d`, the `main` of the earlier count.
+Counted from git on 23 December 2026, 17:55 IST, on `main` after PR #55. A commit counts as Tirion's if it is in the first table above, small edits by others included. Lines on `main` are counted with `git blame` over every `.js`, `.mjs` and `.cjs` file outside `docs/`; the same count gave 1,122 of 7,063 (16%) at `c06fb0d` and 2,687 of 9,044 (30%) after PR #31.
 
 | Code | Tirion | Everyone else |
 |---|---|---|
 | seerr's upgrade, `.ts` lines added on the branch | 2,080 | 0, and 15 lines removed by hand |
-| Landing Crew, `.js` lines on `main` today, tests included | 2,687 of 9,044 (30%) | 6,357 (70%) |
-| Landing Crew, `.js` lines added since 21 December | 2,809 in 34 commits | 3,475 in 34 commits, none of them after 01:00 IST on 22 December except a 1-line fixture fix and a merge |
+| Landing Crew, `.js` lines on `main` today, tests included | 5,408 of 11,654 (46%) | 6,246 (54%) |
+| Landing Crew, `.js` lines added since 21 December | 5,606 in 55 commits | 3,475 in 34 commits, none of them after 01:00 IST on 22 December except a 1-line fixture fix and a merge |
 
 Until 22 December the README said that Tirion wrote most of the changes to Landing Crew since 21 December. That was wrong.
