@@ -4,7 +4,7 @@
 
 **Landing Crew finishes the breaking upgrades that survive the codemod, the compiler and the tests.** Dependency bots open upgrade PRs and leave them red. This crew migrates the code overnight, checks every change, and leaves one PR and a report to read in the morning.
 
-**[Watch the film (2:55)](https://youtu.be/6ndPotyeu_Y)** · [Two minutes for judges](JUDGES.md) · [Website](https://dakshhhhh-ops.github.io/landing-crew/) · [Docs](https://dakshhhhh-ops.github.io/landing-crew/docs/) · [Morning dashboard for the three long runs](https://dakshhhhh-ops.github.io/landing-crew/morning/) · [npm](https://www.npmjs.com/package/landing-crew)
+**[Watch the film (2:55)](https://youtu.be/6ndPotyeu_Y)** · [Two minutes for judges](JUDGES.md) · [Website](https://dakshhhhh-ops.github.io/landing-crew/) · [Docs](https://dakshhhhh-ops.github.io/landing-crew/docs/) · [Morning dashboard for the three long runs](https://dakshhhhh-ops.github.io/landing-crew/morning/) · [npm](https://www.npmjs.com/package/landing-crew) · [**All links**](#all-links)
 
 Evidence: [built with Tirion](docs/built-with-tirion.md) · [SonarQube rejections and repairs](docs/sonar-repair-evidence.md) · [recovery after a kill](docs/recovery-evidence.md) · [the same upgrade, three ways](docs/migration-verification.md) · [migration certificate with a replay of the nights](https://dakshhhhh-ops.github.io/landing-crew/certificate/) · [every raw log](runs/README.md)
 
@@ -17,13 +17,9 @@ Evidence: [built with Tirion](docs/built-with-tirion.md) · [SonarQube rejection
 - **Three long runs, every log published whole:** [8 h 4 min, 4 h 20 min and 6 h 30 min](#three-long-runs), each without a restart.
 - **A report that admits it.** Its first line says [NOT READY](runs/shift8-sonar-bugs/morning-report.md) when the night is not ready.
 
-**In five lines**
+**The job:** [seerr's stuck upgrade](https://github.com/seerr-team/seerr/pull/3660) from TypeORM 0.3 to 1.1, with 76 compile errors in 18 files. We work in a fork. The first long run ended NOT READY, [shift 3](#shift-3-finishing-the-upgrade) fixed what was left, and the final code passes [every check in a clean copy](#the-final-check). A person still has to review and merge it.
 
-1. **The job:** [seerr's stuck upgrade](https://github.com/seerr-team/seerr/pull/3660) from TypeORM 0.3 to 1.1, with 76 compile errors in 18 files. We work in a fork.
-2. **The crew:** Tirion writes every fix. Omega runs the night and the handoffs. SonarQube scans the PR after every landed batch. Landing Crew itself is [built with Tirion](docs/built-with-tirion.md) too.
-3. **The runs:** [three long ones](#three-long-runs): 8 h 4 min, 4 h 20 min and 6 h 30 min, each without a restart.
-4. **The catch:** a bug that compiles fine (the table below).
-5. **The finish:** the first long run ended NOT READY and [shift 3](#shift-3-finishing-the-upgrade) fixed what was left. The final code passes [every check in a clean copy](#the-final-check). A person still has to review and merge it.
+This is the bug that compiled fine:
 
 | Adding a title that is already blocklisted | seerr answers |
 |---|---|
@@ -94,18 +90,23 @@ All 8 rejections in run 2 were about coverage; SonarQube found no wrong logic. T
 
 ### What Omega does here
 
-Everything is imported from `@future-agi/omega-core` 1.4.2, and the night does not run without it. The first three rows ran in run 1, except the sandbox. The rest came between 21 and 23 December. [All parts, with files and dates](docs/omega.md#every-part-and-what-goes-wrong-without-it).
+Everything is imported from `@future-agi/omega-core` 1.4.2, and the night does not run without it. Not every part was there in run 1; most came between 21 and 23 December. [All parts, with files and dates](docs/omega.md#every-part-and-what-goes-wrong-without-it).
 
-| Job | Main Omega parts | What goes wrong without it |
+| Job | Omega parts (46) | What goes wrong without them |
 |---|---|---|
-| Run the night | `defineWorkflow`, `AgentWorkflowRunner`, `FileOmegaDurableTaskJournalStore` | A kill means starting over, or a finished step gets paid for twice |
-| Hand work over | `FileAgentMailboxStore` | A handoff between roles is lost or handled twice |
-| Start Tirion | `SubagentSupervisor`, `LocalSandbox` | Nobody knows which call a kill cut off, and Tirion could see our SonarQube token |
-| Keep edits in bounds | `createOmegaWorktreeLease` | Tirion can edit files that were not given to it |
-| Undo a batch, once | `compensateOmegaDurableTaskEpoch` | Nobody can prove that it was really taken out |
-| Permissions, audit | `authorizeOmegaOperation`, `FileOmegaAuditLogStore` | Any role could push or open a PR. A merge is now denied |
-| Learn, stay in budget | `FileMemoryStore`, `createSpendBudgetLedger` | Every night repeats the last one's mistakes and can use any number of tokens |
-| Prove it afterwards | `createOmegaEvidenceProofReceipt`, `replayOmegaDurableTaskEpoch` | The report could say something the journal does not |
+| Run the night | `defineWorkflow`, `inputStep`, `toolStep`, `workflowEdge`, `outputStep`, `AgentWorkflowRunner`, `OmegaRuntime`, `ToolRegistry`, `ProviderRegistry`, `tool` | A kill means starting over |
+| Never repeat a finished step | `FileOmegaDurableTaskJournalStore` | A finished step gets paid for twice |
+| Hand work over | `FileAgentMailboxStore`, `makeVerifiedHandoff`, `buildReconciliationPrompt` | A handoff between roles is lost or handled twice |
+| Start Tirion | `SubagentSupervisor`, `FileSubagentSessionStore`, `LocalSandbox` | Nobody knows which call a kill cut off, and Tirion could see our SonarQube token |
+| Keep edits in bounds | `createOmegaWorktreeLease`, `evaluateOmegaWorktreeScopeHandoff`, `transitionOmegaWorktreeLease` | Tirion can edit files that were not given to it |
+| Undo a batch, once | `runOmegaDurableTaskEpoch`, `compensateOmegaDurableTaskEpoch`, `omegaDurableTaskCompensationReceiptToJson` | Nobody can prove that it was really taken out |
+| Permissions, audit | `authorizeOmegaOperation`, `FileOmegaAuditLogStore`, `verifyOmegaAuditLogChain`, `readAuditChainAnchor` | Any role could push or open a PR. A merge is now denied |
+| Learn from past nights | `FileMemoryStore`, `fenceUntrustedMemoryData` | Every night repeats the last one's mistakes |
+| Stay in budget | `createSpendBudgetLedger`, `evaluateSpendBudget`, `settleSpendBudgetCall` | A night can use any number of tokens |
+| Watch the model | `ToolHealthLedger`, `FileToolHealthStore`, `isUnhealthy` | The night keeps calling a model that is failing |
+| Record the night | `FileTraceSink`, `withTracePayloadRedaction`, `redactSecretsInText`, `toOtelSpans` | No trace to read, or one with secrets in it |
+| Prove each batch | `createOmegaEvidenceProofReceipt`, `FileOmegaProofReceiptStore` | The report could say something the journal does not |
+| Replay and rehearse | `replayOmegaDurableTaskEpoch`, `createSubagentSessionReplay`, `compareSubagentSessionReplays`, `WorkflowEvalRunner`, `createWorkflowRegressionSuiteFromTraceEvents` | A change to the crew is first tried on a real night |
 
 In [run 3](docs/omega.md#where-to-see-them-in-run-3) the lease refused an edit outside its files 4 times, 7 batches were taken out, and 54 pushes, commits and undos were allowed and recorded.
 
@@ -211,6 +212,21 @@ node --env-file=.env crew/night.mjs \
 ```
 
 It uses the free Gemini Flash tier by default. Without `--pr-repo` nothing is pushed and the gate does not run. Another package needs a short guide in [crew/migrations/](crew/migrations/). More: [options and whole shifts](docs/how-it-works.md#a-whole-shift) · [SonarQube setup](docs/sonarqube-setup.md) · [leaving it on overnight](docs/run-overnight.md).
+
+## All links
+
+| | |
+|---|---|
+| **See it** | [Film](https://youtu.be/6ndPotyeu_Y) · [Website](https://dakshhhhh-ops.github.io/landing-crew/) · [Docs site](https://dakshhhhh-ops.github.io/landing-crew/docs/) · [Judge page](https://dakshhhhh-ops.github.io/landing-crew/docs/JUDGES.html) · [Walkthrough](https://dakshhhhh-ops.github.io/landing-crew/walkthrough.html) · [Morning dashboard](https://dakshhhhh-ops.github.io/landing-crew/morning/) · [Certificate](https://dakshhhhh-ops.github.io/landing-crew/certificate/) |
+| **Use it** | [npm package](https://www.npmjs.com/package/landing-crew) · [Scanner guide](packages/scan/README.md) · [Run it overnight](docs/run-overnight.md) · [Set up SonarQube](docs/sonarqube-setup.md) |
+| **Live checks** | [SonarQube project](https://sonarcloud.io/project/overview?id=Dakshhhhh-ops_landing-crew) · [Test runs](https://github.com/Dakshhhhh-ops/landing-crew/actions/workflows/test.yml) |
+| **Run logs** | [Run 1](runs/shift2/night-shift.log#L76-L403) · [Run 2](runs/shift8/night-shift.log) · [Run 3](runs/shift9/night-shift.log) · [Hour by hour](docs/three-runs.md) · [Every stop in run 1](docs/shift2-stops.md) · [All runs](runs/README.md) |
+| **Morning reports** | [All reports](docs/morning-reports/README.md) · [Shift 3](runs/shift3-behaviour/morning-report.md) · [Run 2](runs/shift8-sonar-bugs/morning-report.md) |
+| **Proof** | [Behaviour findings](docs/behaviour-findings.md) · [The upgrade, three ways](docs/migration-verification.md) · [SonarQube repairs](docs/sonar-repair-evidence.md) · [Recovery](docs/recovery-evidence.md) · [Evaluation](docs/evaluation-results.md) · [Second project](docs/second-target.md) |
+| **How it is made** | [How it works](docs/how-it-works.md) · [Omega](docs/omega.md) · [Built with Tirion](docs/built-with-tirion.md) · [Tech stack](docs/tech-stack.md) · [Build journal](docs/build-journal.md) · [Experiments](docs/experiments.md) · [Finishing the upgrade](docs/finishing-the-upgrade.md) |
+| **For judges** | [Two minutes](JUDGES.md) · [Scoring](docs/scoring/README.md) · [Sponsors](docs/sponsors/README.md) |
+| **The upgrade** | [The stuck PR](https://github.com/seerr-team/seerr/pull/3660) · our fork: [PR 5](https://github.com/Dakshhhhh-ops/seerr/pull/5), [PR 10](https://github.com/Dakshhhhh-ops/seerr/pull/10) |
+| **Given back** | Omega pull requests [809](https://github.com/future-agi/omega/pull/809) and [810](https://github.com/future-agi/omega/pull/810) · [Tirion discussion 8](https://github.com/tirioncode/tirion/discussions/8) |
 
 ## Tools used
 
