@@ -1,0 +1,292 @@
+{
+  "id": "b01",
+  "attempts": 4,
+  "startSha": "ff6633900c5b6492febdd11381dcb2f2d3cf16c6",
+  "lease": {
+    "protocol": "omega-worktree-lease/v0",
+    "createdAt": "2026-12-23T13:54:37.230Z",
+    "status": "released",
+    "owner": {
+      "id": "migrator/b01",
+      "kind": "subagent",
+      "name": "Tirion"
+    },
+    "paths": [
+      "src/components/Blocklist/index.tsx"
+    ],
+    "baseRef": "ff6633900c5b6492febdd11381dcb2f2d3cf16c6",
+    "generatedArtifactRefs": [],
+    "conflictPolicy": "block",
+    "releasedAt": "2026-12-23T13:54:37.230Z",
+    "metadata": {
+      "night": "shift9-web-bugs",
+      "batch": "b01",
+      "transition": {
+        "status": "released",
+        "transitionedAt": "2026-12-23T13:54:37.230Z",
+        "actorId": "landing-crew/lander",
+        "reason": "refused",
+        "previousStatus": "active",
+        "previousCreatedAt": "2026-12-23T13:34:29.954Z",
+        "previousFingerprint": "c89275996ee68915e1c6f747efc9887de86953558b35db4c8ae510c04a547cd0"
+      }
+    },
+    "leaseId": "lease-shift9-web-bugs-b01",
+    "fingerprint": "c0c18c72323f2ecc86393a92812f88305de7e1af8222e199b6a227eace2b8edd"
+  },
+  "sessionId": "sess_0b4cd7aae3c32dc9",
+  "usage": {
+    "input": 926743,
+    "output": 3625,
+    "requests": 44
+  },
+  "sessionUsage": {
+    "id": "sess_0b4cd7aae3c32dc9",
+    "input": 926743,
+    "output": 3625,
+    "requests": 44
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "incomplete"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "incomplete"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_0b4cd7aae3c32dc9",
+    "changedFiles": [
+      "src/components/Blocklist/index.tsx"
+    ],
+    "usage": {
+      "input": 926743,
+      "output": 3625,
+      "requests": 44
+    },
+    "exit": 1,
+    "classification": "incomplete",
+    "outcome": {
+      "status": "incomplete",
+      "reason": "step_limit"
+    }
+  },
+  "checked": {
+    "id": "shift9-web-bugs/b01/10",
+    "result": {
+      "ok": true,
+      "reasons": [],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": {
+        "files": [],
+        "exit": null,
+        "reason": "no related tests"
+      },
+      "warnings": [],
+      "tree": "e06ddc3fcf631096019b330c241ca5624964e051",
+      "files": [
+        "src/components/Blocklist/index.tsx"
+      ]
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [],
+      "exit": null,
+      "reason": "no related tests"
+    },
+    "warnings": [],
+    "tree": "e06ddc3fcf631096019b330c241ca5624964e051",
+    "files": [
+      "src/components/Blocklist/index.tsx"
+    ]
+  },
+  "repairReasons": [
+    [
+      "tsc: 2 errors: src/components/Blocklist/index.tsx(102,9): error TS2304: Cannot find name 'logger'.\r | src/components/Blocklist/index.tsx(138,21): error TS2304: Cannot find name 'logger'.\r"
+    ]
+  ],
+  "repaired": {
+    "id": "shift9-web-bugs/b01/9",
+    "ok": true
+  },
+  "baseSha": "ff6633900c5b6492febdd11381dcb2f2d3cf16c6",
+  "commits": [
+    "b77a3d8d657152d1851a9f76d96b82c6398d8ce7",
+    "f5e2210deccb63d78b472097f8b40b20b9e4aaae"
+  ],
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "SonarQube quality gate failed: new_coverage 79.1 (limit 80)"
+    ],
+    "reverted": "f5e2210deccb63d78b472097f8b40b20b9e4aaae"
+  },
+  "scan": {
+    "id": "shift9-web-bugs/b01/12",
+    "sonar": {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 79.1 (limit 80)",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "ERROR",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "79.1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.3"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "issues": [],
+      "analysisId": "9bf4010c-b702-419f-857b-2345eb418954",
+      "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+      "pullRequest": 10,
+      "rounds": 2
+    }
+  },
+  "gateHistory": [
+    {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 79.1 (limit 80)",
+      "issues": [],
+      "analysisId": "99bebdcf-22b7-433e-bf33-d23ba46147dc",
+      "coverage": 79.1,
+      "onlyCoverage": true
+    },
+    {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 79.1 (limit 80)",
+      "issues": [],
+      "analysisId": "9bf4010c-b702-419f-857b-2345eb418954",
+      "coverage": 79.1,
+      "onlyCoverage": true
+    }
+  ],
+  "gateRepairs": [
+    {
+      "round": 1,
+      "sonarMcp": {
+        "calls": [],
+        "reason": "none in the session export"
+      }
+    }
+  ],
+  "sonar": {
+    "status": "ERROR",
+    "reason": "quality gate failed: new_coverage 79.1 (limit 80)",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "ERROR",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "79.1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.3"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "9bf4010c-b702-419f-857b-2345eb418954",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+    "pullRequest": 10,
+    "rounds": 2
+  }
+}

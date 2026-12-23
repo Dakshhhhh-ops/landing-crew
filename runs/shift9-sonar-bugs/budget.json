@@ -1,0 +1,270 @@
+{
+  "attempts": {
+    "1": {
+      "batch": "b01",
+      "attempt": 1,
+      "estimate": {
+        "inputTokens": 0,
+        "reservedOutputTokens": 0,
+        "totalTokens": 0
+      },
+      "booked": {
+        "inputTokens": 79597,
+        "outputTokens": 446,
+        "totalTokens": 80043
+      }
+    },
+    "2": {
+      "batch": "b02",
+      "attempt": 1,
+      "estimate": {
+        "inputTokens": 79597,
+        "reservedOutputTokens": 446,
+        "totalTokens": 80043
+      },
+      "booked": {
+        "inputTokens": 217676,
+        "outputTokens": 1543,
+        "totalTokens": 219219
+      }
+    },
+    "3": {
+      "batch": "b02",
+      "attempt": 2,
+      "estimate": {
+        "inputTokens": 217676,
+        "reservedOutputTokens": 1543,
+        "totalTokens": 219219
+      },
+      "booked": {
+        "inputTokens": 117189,
+        "outputTokens": 1015,
+        "totalTokens": 118204
+      }
+    },
+    "4": {
+      "batch": "b02",
+      "attempt": 3,
+      "estimate": {
+        "inputTokens": 217676,
+        "reservedOutputTokens": 1543,
+        "totalTokens": 219219
+      },
+      "booked": {
+        "inputTokens": 111757,
+        "outputTokens": 656,
+        "totalTokens": 112413
+      }
+    },
+    "5": {
+      "batch": "b03",
+      "attempt": 1,
+      "estimate": {
+        "inputTokens": 217676,
+        "reservedOutputTokens": 1543,
+        "totalTokens": 219219
+      },
+      "booked": {
+        "inputTokens": 345469,
+        "outputTokens": 1619,
+        "totalTokens": 347088
+      }
+    },
+    "6": {
+      "batch": "b03",
+      "attempt": 2,
+      "estimate": {
+        "inputTokens": 345469,
+        "reservedOutputTokens": 1619,
+        "totalTokens": 347088
+      },
+      "booked": {
+        "inputTokens": 293034,
+        "outputTokens": 345,
+        "totalTokens": 293379
+      }
+    },
+    "7": {
+      "batch": "b03",
+      "attempt": 3,
+      "estimate": {
+        "inputTokens": 345469,
+        "reservedOutputTokens": 1619,
+        "totalTokens": 347088
+      },
+      "booked": {
+        "inputTokens": 133035,
+        "outputTokens": 237,
+        "totalTokens": 133272
+      }
+    },
+    "8": {
+      "batch": "b04",
+      "attempt": 1,
+      "estimate": {
+        "inputTokens": 345469,
+        "reservedOutputTokens": 1619,
+        "totalTokens": 347088
+      },
+      "booked": {
+        "inputTokens": 115049,
+        "outputTokens": 947,
+        "totalTokens": 115996
+      }
+    },
+    "9": {
+      "batch": "b04",
+      "attempt": 2,
+      "estimate": {
+        "inputTokens": 345469,
+        "reservedOutputTokens": 1619,
+        "totalTokens": 347088
+      },
+      "booked": {
+        "inputTokens": 109106,
+        "outputTokens": 1466,
+        "totalTokens": 110572
+      }
+    },
+    "10": {
+      "batch": "b04",
+      "attempt": 3,
+      "estimate": {
+        "inputTokens": 345469,
+        "reservedOutputTokens": 1619,
+        "totalTokens": 347088
+      },
+      "booked": {
+        "inputTokens": 86742,
+        "outputTokens": 1474,
+        "totalTokens": 88216
+      }
+    },
+    "11": {
+      "batch": "b05",
+      "attempt": 1,
+      "estimate": {
+        "inputTokens": 345469,
+        "reservedOutputTokens": 1619,
+        "totalTokens": 347088
+      },
+      "booked": {
+        "inputTokens": 255038,
+        "outputTokens": 1282,
+        "totalTokens": 256320
+      }
+    },
+    "12": {
+      "batch": "b05",
+      "attempt": 2,
+      "estimate": {
+        "inputTokens": 345469,
+        "reservedOutputTokens": 1619,
+        "totalTokens": 347088
+      },
+      "booked": {
+        "inputTokens": 94120,
+        "outputTokens": 472,
+        "totalTokens": 94592
+      }
+    },
+    "13": {
+      "batch": "b05",
+      "attempt": 3,
+      "estimate": {
+        "inputTokens": 345469,
+        "reservedOutputTokens": 1619,
+        "totalTokens": 347088
+      },
+      "booked": {
+        "inputTokens": 75238,
+        "outputTokens": 435,
+        "totalTokens": 75673
+      }
+    },
+    "14": {
+      "batch": "b06",
+      "attempt": 1,
+      "estimate": {
+        "inputTokens": 345469,
+        "reservedOutputTokens": 1619,
+        "totalTokens": 347088
+      },
+      "booked": {
+        "inputTokens": 235301,
+        "outputTokens": 918,
+        "totalTokens": 236219
+      }
+    },
+    "15": {
+      "batch": "b06",
+      "attempt": 2,
+      "estimate": {
+        "inputTokens": 345469,
+        "reservedOutputTokens": 1619,
+        "totalTokens": 347088
+      },
+      "booked": {
+        "inputTokens": 342941,
+        "outputTokens": 1189,
+        "totalTokens": 344130
+      }
+    },
+    "16": {
+      "batch": "b06",
+      "attempt": 3,
+      "estimate": {
+        "inputTokens": 345469,
+        "reservedOutputTokens": 1619,
+        "totalTokens": 347088
+      },
+      "booked": {
+        "inputTokens": 116284,
+        "outputTokens": 172,
+        "totalTokens": 116456
+      }
+    },
+    "17": {
+      "batch": "b07",
+      "attempt": 1,
+      "estimate": {
+        "inputTokens": 345469,
+        "reservedOutputTokens": 1619,
+        "totalTokens": 347088
+      },
+      "booked": {
+        "inputTokens": 269838,
+        "outputTokens": 2052,
+        "totalTokens": 271890
+      }
+    },
+    "18": {
+      "batch": "b07",
+      "attempt": 2,
+      "estimate": {
+        "inputTokens": 345469,
+        "reservedOutputTokens": 1619,
+        "totalTokens": 347088
+      },
+      "booked": {
+        "inputTokens": 122336,
+        "outputTokens": 1725,
+        "totalTokens": 124061
+      }
+    },
+    "19": {
+      "batch": "b07",
+      "attempt": 3,
+      "estimate": {
+        "inputTokens": 345469,
+        "reservedOutputTokens": 1619,
+        "totalTokens": 347088
+      },
+      "booked": {
+        "inputTokens": 104462,
+        "outputTokens": 1625,
+        "totalTokens": 106087
+      }
+    }
+  }
+}

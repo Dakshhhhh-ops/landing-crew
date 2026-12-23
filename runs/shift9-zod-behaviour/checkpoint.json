@@ -1,0 +1,1924 @@
+{
+  "workflowRunId": "workflow_run_bb229671-b62f-426c-af87-d1d94aef94b2",
+  "checkpoint": {
+    "id": "workflow_checkpoint_6910393e-2bb9-4278-b5c8-965594500e3f",
+    "phase": "finished",
+    "superstep": 20,
+    "createdAt": "2026-12-23T11:10:49.121Z",
+    "completedNodeIds": [
+      "input",
+      "scout",
+      "migrate_b01",
+      "verify_b01",
+      "land_b01",
+      "gate_b01",
+      "migrate_b02",
+      "verify_b02",
+      "land_b02",
+      "gate_b02",
+      "migrate_b03",
+      "verify_b03",
+      "land_b03",
+      "gate_b03",
+      "migrate_b04",
+      "verify_b04",
+      "land_b04",
+      "gate_b04",
+      "full_tests",
+      "report",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout",
+      "migrate_b01",
+      "verify_b01",
+      "land_b01",
+      "gate_b01",
+      "migrate_b02",
+      "verify_b02",
+      "land_b02",
+      "gate_b02",
+      "migrate_b03",
+      "verify_b03",
+      "land_b03",
+      "gate_b03",
+      "migrate_b04",
+      "verify_b04",
+      "land_b04",
+      "gate_b04",
+      "full_tests",
+      "report",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-scout",
+      "scout-migrate-b01",
+      "migrate-b01-verify-b01",
+      "verify-b01-land-b01",
+      "land-b01-gate-b01",
+      "gate-b01-migrate-b02",
+      "migrate-b02-verify-b02",
+      "verify-b02-land-b02",
+      "land-b02-gate-b02",
+      "gate-b02-migrate-b03",
+      "migrate-b03-verify-b03",
+      "verify-b03-land-b03",
+      "land-b03-gate-b03",
+      "gate-b03-migrate-b04",
+      "migrate-b04-verify-b04",
+      "verify-b04-land-b04",
+      "land-b04-gate-b04",
+      "gate-b04-full-tests",
+      "full-tests-report",
+      "report-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "night": "shift9-zod-behaviour"
+      },
+      "nodes": {
+        "input": {
+          "night": "shift9-zod-behaviour"
+        },
+        "scout": {
+          "id": "tool_call_a7c0c963-a6d7-42ac-91bd-ed0db707d978",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "total": 6,
+            "batches": 4
+          },
+          "metadata": {
+            "durationMs": 5,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "migrate_b01": {
+          "id": "tool_call_9f6ec2df-51d3-4da2-8ce3-54351e42f635",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 2
+          },
+          "metadata": {
+            "durationMs": 296124,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 24060000
+            }
+          }
+        },
+        "verify_b01": {
+          "id": "tool_call_7e4cac2d-81b7-4bc8-8c23-a76f6a02f68d",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 7
+          },
+          "metadata": {
+            "durationMs": 177453,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 36260000
+            }
+          }
+        },
+        "land_b01": {
+          "id": "tool_call_b09f15dc-713f-4334-91fe-5a3f3a63288d",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "refused",
+              "reasons": [
+                "tsc: 7 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(217,19): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(223,16): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(247,14): error TS2554: Expected 2-3 arguments, but got 1.\r"
+              ]
+            },
+            "sonar": null,
+            "handoffs": 8
+          },
+          "metadata": {
+            "durationMs": 1704,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId"
+            }
+          }
+        },
+        "gate_b01": {
+          "id": "tool_call_1f14ae28-4a62-4b8b-9199-434dac7e91f0",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "refused",
+              "reasons": [
+                "tsc: 7 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(217,19): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(223,16): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(247,14): error TS2554: Expected 2-3 arguments, but got 1.\r"
+              ]
+            },
+            "sonar": null,
+            "handoffs": 8
+          },
+          "metadata": {
+            "durationMs": 34,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 61720000
+            }
+          }
+        },
+        "migrate_b02": {
+          "id": "tool_call_863f4182-cadd-4488-899d-bc1b7a01c5e4",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 2
+          },
+          "metadata": {
+            "durationMs": 209491,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 24060000
+            }
+          }
+        },
+        "verify_b02": {
+          "id": "tool_call_f15718c7-f6a0-4676-b1a9-fef45ae4ec4f",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 7
+          },
+          "metadata": {
+            "durationMs": 704931,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 36260000
+            }
+          }
+        },
+        "land_b02": {
+          "id": "tool_call_fda41513-4027-4bef-88ce-5b55a88bf552",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "refused",
+              "reasons": [
+                "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package-lock.json",
+                "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package.json",
+                "package downgrade: zod 4.6.7 -> 3.25.76",
+                "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r",
+                "newly broken: src/tools/schema/common.ts:14 entity-id-word: The MCP tool get_entity answers differently after the upgrade. Before: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_entity: Invalid uuid at id\"; result.sent.0 = missing. Now: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"entities:get\",\"root\"]. Make it behave as before. Input: {\"id\":\"root\"}.",
+                "still broken: src/tools/schema/common.ts:12 asset-id-above-safe: The MCP tool get_asset answers differently after the upgrade. Before: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"assets:get\",9007199254740992]. Now: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_asset: Invalid input at id\"; result.sent.0 = missing. Make it behave as before. Input: {\"id\":9007199254740992}."
+              ]
+            },
+            "sonar": null,
+            "handoffs": 8
+          },
+          "metadata": {
+            "durationMs": 2202,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId"
+            }
+          }
+        },
+        "gate_b02": {
+          "id": "tool_call_7f89e233-5300-469b-85c4-87625db3f3d9",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "refused",
+              "reasons": [
+                "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package-lock.json",
+                "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package.json",
+                "package downgrade: zod 4.6.7 -> 3.25.76",
+                "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r",
+                "newly broken: src/tools/schema/common.ts:14 entity-id-word: The MCP tool get_entity answers differently after the upgrade. Before: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_entity: Invalid uuid at id\"; result.sent.0 = missing. Now: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"entities:get\",\"root\"]. Make it behave as before. Input: {\"id\":\"root\"}.",
+                "still broken: src/tools/schema/common.ts:12 asset-id-above-safe: The MCP tool get_asset answers differently after the upgrade. Before: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"assets:get\",9007199254740992]. Now: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_asset: Invalid input at id\"; result.sent.0 = missing. Make it behave as before. Input: {\"id\":9007199254740992}."
+              ]
+            },
+            "sonar": null,
+            "handoffs": 8
+          },
+          "metadata": {
+            "durationMs": 41,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 61720000
+            }
+          }
+        },
+        "migrate_b03": {
+          "id": "tool_call_7a2203e6-ec22-463b-b012-c4940f7f73ab",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 2
+          },
+          "metadata": {
+            "durationMs": 1023859,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 24060000
+            }
+          }
+        },
+        "verify_b03": {
+          "id": "tool_call_a2a23e72-3e3e-4fbe-a531-90276930f410",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 7
+          },
+          "metadata": {
+            "durationMs": 281531,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 36260000
+            }
+          }
+        },
+        "land_b03": {
+          "id": "tool_call_c5da928c-618e-42fa-a611-4464208b0af5",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "refused",
+              "reasons": [
+                "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r"
+              ]
+            },
+            "sonar": null,
+            "handoffs": 8
+          },
+          "metadata": {
+            "durationMs": 1848,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId"
+            }
+          }
+        },
+        "gate_b03": {
+          "id": "tool_call_da32beda-c214-4f58-bd58-6f34f5727ac5",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "refused",
+              "reasons": [
+                "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r"
+              ]
+            },
+            "sonar": null,
+            "handoffs": 8
+          },
+          "metadata": {
+            "durationMs": 37,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 61720000
+            }
+          }
+        },
+        "migrate_b04": {
+          "id": "tool_call_04a3d96d-8a6f-4b7f-80bb-334256abd6d3",
+          "name": "migrate",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 2
+          },
+          "metadata": {
+            "durationMs": 817349,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 24060000
+            }
+          }
+        },
+        "verify_b04": {
+          "id": "tool_call_e19cd936-37e9-45f2-870a-53be18959981",
+          "name": "verify",
+          "ok": true,
+          "content": {
+            "landed": null,
+            "sonar": null,
+            "handoffs": 7
+          },
+          "metadata": {
+            "durationMs": 397204,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 36260000
+            }
+          }
+        },
+        "land_b04": {
+          "id": "tool_call_842a27a7-1d4d-4c46-9950-449e2e50c6c4",
+          "name": "land",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "refused",
+              "reasons": [
+                "edited a file outside the batch's lease lease-shift9-zod-behaviour-b04: package-lock.json",
+                "edited a file outside the batch's lease lease-shift9-zod-behaviour-b04: package.json",
+                "package downgrade: zod 4.6.7 -> 3.25.76",
+                "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r"
+              ]
+            },
+            "sonar": null,
+            "handoffs": 8
+          },
+          "metadata": {
+            "durationMs": 1614,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId"
+            }
+          }
+        },
+        "gate_b04": {
+          "id": "tool_call_553d2bd6-bc32-43f0-ab5b-cbfcd4b29e7a",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "landed": {
+              "status": "refused",
+              "reasons": [
+                "edited a file outside the batch's lease lease-shift9-zod-behaviour-b04: package-lock.json",
+                "edited a file outside the batch's lease lease-shift9-zod-behaviour-b04: package.json",
+                "package downgrade: zod 4.6.7 -> 3.25.76",
+                "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r"
+              ]
+            },
+            "sonar": null,
+            "handoffs": 8
+          },
+          "metadata": {
+            "durationMs": 47,
+            "annotations": {
+              "idempotent": true,
+              "idempotencyKeyArgument": "batchId",
+              "timeoutMs": 61720000
+            }
+          }
+        },
+        "full_tests": {
+          "id": "tool_call_2bfa87b6-7445-4b81-b900-f80b29fc55ab",
+          "name": "full_tests",
+          "ok": true,
+          "content": {
+            "status": "not run",
+            "head": "c7a41ff5fe0b97edd8f11075c1df6423c73e4cf3",
+            "exit": null,
+            "reason": "nothing landed"
+          },
+          "metadata": {
+            "durationMs": 254,
+            "annotations": {
+              "idempotent": true,
+              "timeoutMs": 3600000
+            }
+          }
+        },
+        "report": {
+          "id": "tool_call_4faf28bb-6c6a-4715-a50f-d11f3821552a",
+          "name": "report",
+          "ok": true,
+          "content": {
+            "verdict": "NOTHING LANDED",
+            "reasons": [
+              "4 batches refused",
+              "21 behaviour differences unresolved"
+            ],
+            "resume": {
+              "resumes": 0,
+              "skippedSteps": 0,
+              "resumedCalls": 0,
+              "repeatedCalls": 0,
+              "doubleCommits": 0,
+              "handoffsTakenAgain": 0
+            },
+            "fixed": 0,
+            "committed": 0,
+            "refused": 4,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 3922979
+          },
+          "metadata": {
+            "durationMs": 3220,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "final": {
+          "verdict": "NOTHING LANDED",
+          "reasons": [
+            "4 batches refused",
+            "21 behaviour differences unresolved"
+          ],
+          "resume": {
+            "resumes": 0,
+            "skippedSteps": 0,
+            "resumedCalls": 0,
+            "repeatedCalls": 0,
+            "doubleCommits": 0,
+            "handoffsTakenAgain": 0
+          },
+          "fixed": 0,
+          "committed": 0,
+          "refused": 4,
+          "deferred": 0,
+          "unfinished": 0,
+          "activeMs": 3922979
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-23T10:05:24.403Z",
+          "endedAt": "2026-12-23T10:05:24.436Z",
+          "input": {
+            "night": "shift9-zod-behaviour"
+          },
+          "output": {
+            "night": "shift9-zod-behaviour"
+          }
+        },
+        {
+          "nodeId": "scout",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-23T10:05:24.497Z",
+          "endedAt": "2026-12-23T10:05:24.635Z",
+          "input": {
+            "night": "shift9-zod-behaviour"
+          },
+          "output": {
+            "id": "tool_call_a7c0c963-a6d7-42ac-91bd-ed0db707d978",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 6,
+              "batches": 4
+            },
+            "metadata": {
+              "durationMs": 5,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_a7c0c963-a6d7-42ac-91bd-ed0db707d978",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 6,
+              "batches": 4
+            },
+            "metadata": {
+              "durationMs": 5,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-23T10:05:24.734Z",
+          "endedAt": "2026-12-23T10:10:21.140Z",
+          "input": {
+            "id": "tool_call_a7c0c963-a6d7-42ac-91bd-ed0db707d978",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "total": 6,
+              "batches": 4
+            },
+            "metadata": {
+              "durationMs": 5,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_9f6ec2df-51d3-4da2-8ce3-54351e42f635",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 296124,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_9f6ec2df-51d3-4da2-8ce3-54351e42f635",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 296124,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-23T10:10:21.278Z",
+          "endedAt": "2026-12-23T10:13:18.973Z",
+          "input": {
+            "id": "tool_call_9f6ec2df-51d3-4da2-8ce3-54351e42f635",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 296124,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_7e4cac2d-81b7-4bc8-8c23-a76f6a02f68d",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 7
+            },
+            "metadata": {
+              "durationMs": 177453,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_7e4cac2d-81b7-4bc8-8c23-a76f6a02f68d",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 7
+            },
+            "metadata": {
+              "durationMs": 177453,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "land_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-23T10:13:19.030Z",
+          "endedAt": "2026-12-23T10:13:20.918Z",
+          "input": {
+            "id": "tool_call_7e4cac2d-81b7-4bc8-8c23-a76f6a02f68d",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 7
+            },
+            "metadata": {
+              "durationMs": 177453,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_b09f15dc-713f-4334-91fe-5a3f3a63288d",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "tsc: 7 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(217,19): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(223,16): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(247,14): error TS2554: Expected 2-3 arguments, but got 1.\r"
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 1704,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_b09f15dc-713f-4334-91fe-5a3f3a63288d",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "tsc: 7 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(217,19): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(223,16): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(247,14): error TS2554: Expected 2-3 arguments, but got 1.\r"
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 1704,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "gate_b01",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-23T10:13:21.102Z",
+          "endedAt": "2026-12-23T10:13:21.288Z",
+          "input": {
+            "id": "tool_call_b09f15dc-713f-4334-91fe-5a3f3a63288d",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "tsc: 7 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(217,19): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(223,16): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(247,14): error TS2554: Expected 2-3 arguments, but got 1.\r"
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 1704,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_1f14ae28-4a62-4b8b-9199-434dac7e91f0",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "tsc: 7 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(217,19): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(223,16): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(247,14): error TS2554: Expected 2-3 arguments, but got 1.\r"
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 34,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 61720000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_1f14ae28-4a62-4b8b-9199-434dac7e91f0",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "tsc: 7 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(217,19): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(223,16): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(247,14): error TS2554: Expected 2-3 arguments, but got 1.\r"
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 34,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 61720000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b02",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-23T10:13:21.353Z",
+          "endedAt": "2026-12-23T10:16:51.029Z",
+          "input": {
+            "id": "tool_call_1f14ae28-4a62-4b8b-9199-434dac7e91f0",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "tsc: 7 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(217,19): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(223,16): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(247,14): error TS2554: Expected 2-3 arguments, but got 1.\r"
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 34,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 61720000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_863f4182-cadd-4488-899d-bc1b7a01c5e4",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 209491,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_863f4182-cadd-4488-899d-bc1b7a01c5e4",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 209491,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b02",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-23T10:16:51.107Z",
+          "endedAt": "2026-12-23T10:28:36.436Z",
+          "input": {
+            "id": "tool_call_863f4182-cadd-4488-899d-bc1b7a01c5e4",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 209491,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_f15718c7-f6a0-4676-b1a9-fef45ae4ec4f",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 7
+            },
+            "metadata": {
+              "durationMs": 704931,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_f15718c7-f6a0-4676-b1a9-fef45ae4ec4f",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 7
+            },
+            "metadata": {
+              "durationMs": 704931,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "land_b02",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 8,
+          "startedAt": "2026-12-23T10:28:36.642Z",
+          "endedAt": "2026-12-23T10:28:39.383Z",
+          "input": {
+            "id": "tool_call_f15718c7-f6a0-4676-b1a9-fef45ae4ec4f",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 7
+            },
+            "metadata": {
+              "durationMs": 704931,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_fda41513-4027-4bef-88ce-5b55a88bf552",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package-lock.json",
+                  "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package.json",
+                  "package downgrade: zod 4.6.7 -> 3.25.76",
+                  "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r",
+                  "newly broken: src/tools/schema/common.ts:14 entity-id-word: The MCP tool get_entity answers differently after the upgrade. Before: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_entity: Invalid uuid at id\"; result.sent.0 = missing. Now: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"entities:get\",\"root\"]. Make it behave as before. Input: {\"id\":\"root\"}.",
+                  "still broken: src/tools/schema/common.ts:12 asset-id-above-safe: The MCP tool get_asset answers differently after the upgrade. Before: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"assets:get\",9007199254740992]. Now: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_asset: Invalid input at id\"; result.sent.0 = missing. Make it behave as before. Input: {\"id\":9007199254740992}."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 2202,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_fda41513-4027-4bef-88ce-5b55a88bf552",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package-lock.json",
+                  "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package.json",
+                  "package downgrade: zod 4.6.7 -> 3.25.76",
+                  "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r",
+                  "newly broken: src/tools/schema/common.ts:14 entity-id-word: The MCP tool get_entity answers differently after the upgrade. Before: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_entity: Invalid uuid at id\"; result.sent.0 = missing. Now: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"entities:get\",\"root\"]. Make it behave as before. Input: {\"id\":\"root\"}.",
+                  "still broken: src/tools/schema/common.ts:12 asset-id-above-safe: The MCP tool get_asset answers differently after the upgrade. Before: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"assets:get\",9007199254740992]. Now: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_asset: Invalid input at id\"; result.sent.0 = missing. Make it behave as before. Input: {\"id\":9007199254740992}."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 2202,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "gate_b02",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 9,
+          "startedAt": "2026-12-23T10:28:39.809Z",
+          "endedAt": "2026-12-23T10:28:40.035Z",
+          "input": {
+            "id": "tool_call_fda41513-4027-4bef-88ce-5b55a88bf552",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package-lock.json",
+                  "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package.json",
+                  "package downgrade: zod 4.6.7 -> 3.25.76",
+                  "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r",
+                  "newly broken: src/tools/schema/common.ts:14 entity-id-word: The MCP tool get_entity answers differently after the upgrade. Before: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_entity: Invalid uuid at id\"; result.sent.0 = missing. Now: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"entities:get\",\"root\"]. Make it behave as before. Input: {\"id\":\"root\"}.",
+                  "still broken: src/tools/schema/common.ts:12 asset-id-above-safe: The MCP tool get_asset answers differently after the upgrade. Before: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"assets:get\",9007199254740992]. Now: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_asset: Invalid input at id\"; result.sent.0 = missing. Make it behave as before. Input: {\"id\":9007199254740992}."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 2202,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_7f89e233-5300-469b-85c4-87625db3f3d9",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package-lock.json",
+                  "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package.json",
+                  "package downgrade: zod 4.6.7 -> 3.25.76",
+                  "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r",
+                  "newly broken: src/tools/schema/common.ts:14 entity-id-word: The MCP tool get_entity answers differently after the upgrade. Before: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_entity: Invalid uuid at id\"; result.sent.0 = missing. Now: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"entities:get\",\"root\"]. Make it behave as before. Input: {\"id\":\"root\"}.",
+                  "still broken: src/tools/schema/common.ts:12 asset-id-above-safe: The MCP tool get_asset answers differently after the upgrade. Before: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"assets:get\",9007199254740992]. Now: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_asset: Invalid input at id\"; result.sent.0 = missing. Make it behave as before. Input: {\"id\":9007199254740992}."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 41,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 61720000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_7f89e233-5300-469b-85c4-87625db3f3d9",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package-lock.json",
+                  "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package.json",
+                  "package downgrade: zod 4.6.7 -> 3.25.76",
+                  "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r",
+                  "newly broken: src/tools/schema/common.ts:14 entity-id-word: The MCP tool get_entity answers differently after the upgrade. Before: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_entity: Invalid uuid at id\"; result.sent.0 = missing. Now: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"entities:get\",\"root\"]. Make it behave as before. Input: {\"id\":\"root\"}.",
+                  "still broken: src/tools/schema/common.ts:12 asset-id-above-safe: The MCP tool get_asset answers differently after the upgrade. Before: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"assets:get\",9007199254740992]. Now: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_asset: Invalid input at id\"; result.sent.0 = missing. Make it behave as before. Input: {\"id\":9007199254740992}."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 41,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 61720000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b03",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 10,
+          "startedAt": "2026-12-23T10:28:40.109Z",
+          "endedAt": "2026-12-23T10:45:44.114Z",
+          "input": {
+            "id": "tool_call_7f89e233-5300-469b-85c4-87625db3f3d9",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package-lock.json",
+                  "edited a file outside the batch's lease lease-shift9-zod-behaviour-b02: package.json",
+                  "package downgrade: zod 4.6.7 -> 3.25.76",
+                  "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r",
+                  "newly broken: src/tools/schema/common.ts:14 entity-id-word: The MCP tool get_entity answers differently after the upgrade. Before: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_entity: Invalid uuid at id\"; result.sent.0 = missing. Now: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"entities:get\",\"root\"]. Make it behave as before. Input: {\"id\":\"root\"}.",
+                  "still broken: src/tools/schema/common.ts:12 asset-id-above-safe: The MCP tool get_asset answers differently after the upgrade. Before: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"assets:get\",9007199254740992]. Now: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_asset: Invalid input at id\"; result.sent.0 = missing. Make it behave as before. Input: {\"id\":9007199254740992}."
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 41,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 61720000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_7a2203e6-ec22-463b-b012-c4940f7f73ab",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 1023859,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_7a2203e6-ec22-463b-b012-c4940f7f73ab",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 1023859,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b03",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 11,
+          "startedAt": "2026-12-23T10:45:44.207Z",
+          "endedAt": "2026-12-23T10:50:25.896Z",
+          "input": {
+            "id": "tool_call_7a2203e6-ec22-463b-b012-c4940f7f73ab",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 1023859,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_a2a23e72-3e3e-4fbe-a531-90276930f410",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 7
+            },
+            "metadata": {
+              "durationMs": 281531,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_a2a23e72-3e3e-4fbe-a531-90276930f410",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 7
+            },
+            "metadata": {
+              "durationMs": 281531,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "land_b03",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 12,
+          "startedAt": "2026-12-23T10:50:25.953Z",
+          "endedAt": "2026-12-23T10:50:27.922Z",
+          "input": {
+            "id": "tool_call_a2a23e72-3e3e-4fbe-a531-90276930f410",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 7
+            },
+            "metadata": {
+              "durationMs": 281531,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_c5da928c-618e-42fa-a611-4464208b0af5",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r"
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 1848,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_c5da928c-618e-42fa-a611-4464208b0af5",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r"
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 1848,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "gate_b03",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 13,
+          "startedAt": "2026-12-23T10:50:27.987Z",
+          "endedAt": "2026-12-23T10:50:28.152Z",
+          "input": {
+            "id": "tool_call_c5da928c-618e-42fa-a611-4464208b0af5",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r"
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 1848,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_da32beda-c214-4f58-bd58-6f34f5727ac5",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r"
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 37,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 61720000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_da32beda-c214-4f58-bd58-6f34f5727ac5",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r"
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 37,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 61720000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "migrate_b04",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 14,
+          "startedAt": "2026-12-23T10:50:28.217Z",
+          "endedAt": "2026-12-23T11:04:05.689Z",
+          "input": {
+            "id": "tool_call_da32beda-c214-4f58-bd58-6f34f5727ac5",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r"
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 37,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 61720000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_04a3d96d-8a6f-4b7f-80bb-334256abd6d3",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 817349,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_04a3d96d-8a6f-4b7f-80bb-334256abd6d3",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 817349,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "verify_b04",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 15,
+          "startedAt": "2026-12-23T11:04:05.755Z",
+          "endedAt": "2026-12-23T11:10:43.081Z",
+          "input": {
+            "id": "tool_call_04a3d96d-8a6f-4b7f-80bb-334256abd6d3",
+            "name": "migrate",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 2
+            },
+            "metadata": {
+              "durationMs": 817349,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 24060000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_e19cd936-37e9-45f2-870a-53be18959981",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 7
+            },
+            "metadata": {
+              "durationMs": 397204,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_e19cd936-37e9-45f2-870a-53be18959981",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 7
+            },
+            "metadata": {
+              "durationMs": 397204,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "land_b04",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 16,
+          "startedAt": "2026-12-23T11:10:43.146Z",
+          "endedAt": "2026-12-23T11:10:44.882Z",
+          "input": {
+            "id": "tool_call_e19cd936-37e9-45f2-870a-53be18959981",
+            "name": "verify",
+            "ok": true,
+            "content": {
+              "landed": null,
+              "sonar": null,
+              "handoffs": 7
+            },
+            "metadata": {
+              "durationMs": 397204,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 36260000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_842a27a7-1d4d-4c46-9950-449e2e50c6c4",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "edited a file outside the batch's lease lease-shift9-zod-behaviour-b04: package-lock.json",
+                  "edited a file outside the batch's lease lease-shift9-zod-behaviour-b04: package.json",
+                  "package downgrade: zod 4.6.7 -> 3.25.76",
+                  "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r"
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 1614,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_842a27a7-1d4d-4c46-9950-449e2e50c6c4",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "edited a file outside the batch's lease lease-shift9-zod-behaviour-b04: package-lock.json",
+                  "edited a file outside the batch's lease lease-shift9-zod-behaviour-b04: package.json",
+                  "package downgrade: zod 4.6.7 -> 3.25.76",
+                  "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r"
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 1614,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "gate_b04",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 17,
+          "startedAt": "2026-12-23T11:10:44.953Z",
+          "endedAt": "2026-12-23T11:10:45.118Z",
+          "input": {
+            "id": "tool_call_842a27a7-1d4d-4c46-9950-449e2e50c6c4",
+            "name": "land",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "edited a file outside the batch's lease lease-shift9-zod-behaviour-b04: package-lock.json",
+                  "edited a file outside the batch's lease lease-shift9-zod-behaviour-b04: package.json",
+                  "package downgrade: zod 4.6.7 -> 3.25.76",
+                  "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r"
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 1614,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId"
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_553d2bd6-bc32-43f0-ab5b-cbfcd4b29e7a",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "edited a file outside the batch's lease lease-shift9-zod-behaviour-b04: package-lock.json",
+                  "edited a file outside the batch's lease lease-shift9-zod-behaviour-b04: package.json",
+                  "package downgrade: zod 4.6.7 -> 3.25.76",
+                  "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r"
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 47,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 61720000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_553d2bd6-bc32-43f0-ab5b-cbfcd4b29e7a",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "edited a file outside the batch's lease lease-shift9-zod-behaviour-b04: package-lock.json",
+                  "edited a file outside the batch's lease lease-shift9-zod-behaviour-b04: package.json",
+                  "package downgrade: zod 4.6.7 -> 3.25.76",
+                  "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r"
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 47,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 61720000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "full_tests",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 18,
+          "startedAt": "2026-12-23T11:10:45.183Z",
+          "endedAt": "2026-12-23T11:10:45.559Z",
+          "input": {
+            "id": "tool_call_553d2bd6-bc32-43f0-ab5b-cbfcd4b29e7a",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "landed": {
+                "status": "refused",
+                "reasons": [
+                  "edited a file outside the batch's lease lease-shift9-zod-behaviour-b04: package-lock.json",
+                  "edited a file outside the batch's lease lease-shift9-zod-behaviour-b04: package.json",
+                  "package downgrade: zod 4.6.7 -> 3.25.76",
+                  "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r"
+                ]
+              },
+              "sonar": null,
+              "handoffs": 8
+            },
+            "metadata": {
+              "durationMs": 47,
+              "annotations": {
+                "idempotent": true,
+                "idempotencyKeyArgument": "batchId",
+                "timeoutMs": 61720000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_2bfa87b6-7445-4b81-b900-f80b29fc55ab",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "not run",
+              "head": "c7a41ff5fe0b97edd8f11075c1df6423c73e4cf3",
+              "exit": null,
+              "reason": "nothing landed"
+            },
+            "metadata": {
+              "durationMs": 254,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_2bfa87b6-7445-4b81-b900-f80b29fc55ab",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "not run",
+              "head": "c7a41ff5fe0b97edd8f11075c1df6423c73e4cf3",
+              "exit": null,
+              "reason": "nothing landed"
+            },
+            "metadata": {
+              "durationMs": 254,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "report",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 19,
+          "startedAt": "2026-12-23T11:10:45.624Z",
+          "endedAt": "2026-12-23T11:10:48.967Z",
+          "input": {
+            "id": "tool_call_2bfa87b6-7445-4b81-b900-f80b29fc55ab",
+            "name": "full_tests",
+            "ok": true,
+            "content": {
+              "status": "not run",
+              "head": "c7a41ff5fe0b97edd8f11075c1df6423c73e4cf3",
+              "exit": null,
+              "reason": "nothing landed"
+            },
+            "metadata": {
+              "durationMs": 254,
+              "annotations": {
+                "idempotent": true,
+                "timeoutMs": 3600000
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_4faf28bb-6c6a-4715-a50f-d11f3821552a",
+            "name": "report",
+            "ok": true,
+            "content": {
+              "verdict": "NOTHING LANDED",
+              "reasons": [
+                "4 batches refused",
+                "21 behaviour differences unresolved"
+              ],
+              "resume": {
+                "resumes": 0,
+                "skippedSteps": 0,
+                "resumedCalls": 0,
+                "repeatedCalls": 0,
+                "doubleCommits": 0,
+                "handoffsTakenAgain": 0
+              },
+              "fixed": 0,
+              "committed": 0,
+              "refused": 4,
+              "deferred": 0,
+              "unfinished": 0,
+              "activeMs": 3922979
+            },
+            "metadata": {
+              "durationMs": 3220,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_4faf28bb-6c6a-4715-a50f-d11f3821552a",
+            "name": "report",
+            "ok": true,
+            "content": {
+              "verdict": "NOTHING LANDED",
+              "reasons": [
+                "4 batches refused",
+                "21 behaviour differences unresolved"
+              ],
+              "resume": {
+                "resumes": 0,
+                "skippedSteps": 0,
+                "resumedCalls": 0,
+                "repeatedCalls": 0,
+                "doubleCommits": 0,
+                "handoffsTakenAgain": 0
+              },
+              "fixed": 0,
+              "committed": 0,
+              "refused": 4,
+              "deferred": 0,
+              "unfinished": 0,
+              "activeMs": 3922979
+            },
+            "metadata": {
+              "durationMs": 3220,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 20,
+          "startedAt": "2026-12-23T11:10:49.032Z",
+          "endedAt": "2026-12-23T11:10:49.057Z",
+          "input": {
+            "verdict": "NOTHING LANDED",
+            "reasons": [
+              "4 batches refused",
+              "21 behaviour differences unresolved"
+            ],
+            "resume": {
+              "resumes": 0,
+              "skippedSteps": 0,
+              "resumedCalls": 0,
+              "repeatedCalls": 0,
+              "doubleCommits": 0,
+              "handoffsTakenAgain": 0
+            },
+            "fixed": 0,
+            "committed": 0,
+            "refused": 4,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 3922979
+          },
+          "output": {
+            "verdict": "NOTHING LANDED",
+            "reasons": [
+              "4 batches refused",
+              "21 behaviour differences unresolved"
+            ],
+            "resume": {
+              "resumes": 0,
+              "skippedSteps": 0,
+              "resumedCalls": 0,
+              "repeatedCalls": 0,
+              "doubleCommits": 0,
+              "handoffsTakenAgain": 0
+            },
+            "fixed": 0,
+            "committed": 0,
+            "refused": 4,
+            "deferred": 0,
+            "unfinished": 0,
+            "activeMs": 3922979
+          }
+        }
+      ],
+      "toolJournalRunId": "workflow_lineage_92d9be32-6884-4168-861c-8384c5f5158f"
+    },
+    "graphFingerprint": "b1a930927c9dafd42697ed0ddbcabd70a8311977b3a8fca93afcd534aeec0398"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "typescript:S9383": {
+    "name": "Promises should not be left unhandled",
+    "text": "A Promise represents the eventual result of an asynchronous operation. When a Promise is created but neither awaited, returned, nor given a rejection handler, it is said to be \"floating\": nothing in the code observes whether it eventually resolves or rejects. This is a frequent source of bugs: If the Promise rejects, nothing in the code reacts to the failure. The rejection escapes to the..."
+  },
+  "typescript:S6959": {
+    "name": "\"Array.reduce()\" calls should include an initial value",
+    "text": "The Array.prototype.reduce() method in JavaScript is used to apply a function against an accumulator and each element in the array (from left to right) to reduce it to a single output value. It is a convenient method that can simplify logic in your code. However, it’s important to always provide an initial value as the second argument to reduce() . The initial value is used as the first argument..."
+  }
+}

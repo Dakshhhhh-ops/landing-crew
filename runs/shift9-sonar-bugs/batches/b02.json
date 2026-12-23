@@ -1,0 +1,292 @@
+{
+  "id": "b02",
+  "attempts": 3,
+  "startSha": "044209dd8f98c78061759a4cdbd4adc03223c91f",
+  "lease": {
+    "protocol": "omega-worktree-lease/v0",
+    "createdAt": "2026-12-23T11:53:22.512Z",
+    "status": "released",
+    "owner": {
+      "id": "migrator/b02",
+      "kind": "subagent",
+      "name": "Tirion"
+    },
+    "paths": [
+      "server/entity/MediaRequest.ts",
+      "server/entity/MediaRequest.test.ts"
+    ],
+    "baseRef": "044209dd8f98c78061759a4cdbd4adc03223c91f",
+    "generatedArtifactRefs": [],
+    "conflictPolicy": "block",
+    "releasedAt": "2026-12-23T11:53:22.512Z",
+    "metadata": {
+      "night": "shift9-sonar-bugs",
+      "batch": "b02",
+      "transition": {
+        "status": "released",
+        "transitionedAt": "2026-12-23T11:53:22.512Z",
+        "actorId": "landing-crew/lander",
+        "reason": "refused",
+        "previousStatus": "active",
+        "previousCreatedAt": "2026-12-23T11:26:21.507Z",
+        "previousFingerprint": "2bb799dadae5d54ff22aab0cb9191e1fc3654071c0381ea83edcade36e3e9193"
+      }
+    },
+    "leaseId": "lease-shift9-sonar-bugs-b02",
+    "fingerprint": "07759dfc276a09ce133ae7f099d9051ed1670a1b6bece811a274b2efd113704c"
+  },
+  "sessionId": "sess_8254d98d5e148e35",
+  "usage": {
+    "input": 446622,
+    "output": 3214,
+    "requests": 25
+  },
+  "sessionUsage": {
+    "id": "sess_8254d98d5e148e35",
+    "input": 446622,
+    "output": 3214,
+    "requests": 25
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_8254d98d5e148e35",
+    "changedFiles": [],
+    "usage": {
+      "input": 446622,
+      "output": 3214,
+      "requests": 25
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "shift9-sonar-bugs/b02/8",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "tsc: 1 errors: server/entity/MediaRequest.test.ts(11,3): error TS2724: '\"@server/entity/MediaRequest\"' has no exported member named 'MediaRequestStatus'. Did you mean 'MediaRequest'?\r"
+      ],
+      "tscErrors": 1,
+      "deprecatedLeft": 0,
+      "tests": null,
+      "warnings": [],
+      "tree": "30756d4620318ab9b0803d423927bbf865060c01",
+      "files": [
+        "server/entity/MediaRequest.test.ts"
+      ]
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [
+        "server/api/jellyfin.test.ts",
+        "server/entity/MediaRequest.test.ts",
+        "server/lib/availabilitySync.test.ts",
+        "server/lib/notifications/index.test.ts",
+        "server/lib/scanners/baseScanner.test.ts",
+        "server/lib/scanners/jellyfin/jellyfin.test.ts",
+        "server/lib/scanners/plex/plex.test.ts",
+        "server/lib/scanners/radarr/radarr.test.ts",
+        "server/lib/scanners/sonarr/sonarr.test.ts",
+        "server/lib/watchlistsync.test.ts",
+        "server/routes/auth.test.ts",
+        "server/routes/blocklist.test.ts",
+        "server/routes/issue.test.ts",
+        "server/routes/media.test.ts",
+        "server/routes/mediaInfo.test.ts",
+        "server/routes/request.test.ts",
+        "server/routes/settings/index.test.ts",
+        "server/routes/user/index.test.ts",
+        "server/routes/user/usersettings.test.ts",
+        "server/subscriber/MediaSubscriber.test.ts",
+        "server/utils/seedTestDb.test.ts"
+      ],
+      "exit": 0
+    },
+    "warnings": [],
+    "proof": "not feasible: the batch changed no test",
+    "tree": "6a4a0131ab08e70e158dc1a7c19228d78e0eb46e",
+    "files": [
+      "server/entity/MediaRequest.ts"
+    ]
+  },
+  "baseSha": "044209dd8f98c78061759a4cdbd4adc03223c91f",
+  "commits": [
+    "b21a62faf484898817e7b8f9e097836c726c49b1"
+  ],
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "SonarQube quality gate failed: new_coverage 68.0 (limit 80)"
+    ],
+    "reverted": "b21a62faf484898817e7b8f9e097836c726c49b1"
+  },
+  "scan": {
+    "id": "shift9-sonar-bugs/b02/4",
+    "sonar": {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 68.0 (limit 80)",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "ERROR",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "68.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.4"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "issues": [],
+      "analysisId": "26f3346b-49d6-40c4-9a6a-0ea62ace0c63",
+      "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+      "pullRequest": 10,
+      "rounds": 0
+    }
+  },
+  "gateHistory": [
+    {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 68.0 (limit 80)",
+      "issues": [],
+      "analysisId": "26f3346b-49d6-40c4-9a6a-0ea62ace0c63",
+      "coverage": 68,
+      "onlyCoverage": true
+    }
+  ],
+  "repaired": {
+    "id": "shift9-sonar-bugs/b02/7",
+    "ok": true
+  },
+  "gateRepairs": [
+    {
+      "round": 1,
+      "sonarMcp": {
+        "calls": [],
+        "reason": "none in the session export"
+      }
+    }
+  ],
+  "sonar": {
+    "status": "ERROR",
+    "reason": "quality gate failed: new_coverage 68.0 (limit 80)",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "ERROR",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "68.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.4"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "26f3346b-49d6-40c4-9a6a-0ea62ace0c63",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+    "pullRequest": 10,
+    "rounds": 2
+  }
+}

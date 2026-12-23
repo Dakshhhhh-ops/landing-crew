@@ -1,0 +1,151 @@
+{
+  "id": "b03",
+  "attempts": 3,
+  "startSha": "c7a41ff5fe0b97edd8f11075c1df6423c73e4cf3",
+  "lease": {
+    "protocol": "omega-worktree-lease/v0",
+    "createdAt": "2026-12-23T10:50:27.860Z",
+    "status": "released",
+    "owner": {
+      "id": "migrator/b03",
+      "kind": "subagent",
+      "name": "Tirion"
+    },
+    "paths": [
+      "src/tools/asset.ts",
+      "src/tools/asset.test.ts",
+      "src/"
+    ],
+    "baseRef": "c7a41ff5fe0b97edd8f11075c1df6423c73e4cf3",
+    "generatedArtifactRefs": [],
+    "conflictPolicy": "block",
+    "releasedAt": "2026-12-23T10:50:27.860Z",
+    "metadata": {
+      "night": "shift9-zod-behaviour",
+      "batch": "b03",
+      "transition": {
+        "status": "released",
+        "transitionedAt": "2026-12-23T10:50:27.860Z",
+        "actorId": "landing-crew/lander",
+        "reason": "refused",
+        "previousStatus": "active",
+        "previousCreatedAt": "2026-12-23T10:28:42.988Z",
+        "previousFingerprint": "a29b92f8f0c487583bbec0c74e103ff7bf0f89bfaab98f1a7612f1c20a69ecce"
+      }
+    },
+    "leaseId": "lease-shift9-zod-behaviour-b03",
+    "fingerprint": "2cf349d0bbf5d3b35badcbcbd44dc1e08fd9cc736269cbcb5b72a2a92374ee96"
+  },
+  "sessionId": "sess_914bc8dfc70b8cdb",
+  "usage": {
+    "input": 897329,
+    "output": 2000,
+    "requests": 40
+  },
+  "sessionUsage": {
+    "id": "sess_914bc8dfc70b8cdb",
+    "input": 897329,
+    "output": 2000,
+    "requests": 40
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "incomplete"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "incomplete"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_914bc8dfc70b8cdb",
+    "changedFiles": [],
+    "usage": {
+      "input": 897329,
+      "output": 2000,
+      "requests": 40
+    },
+    "exit": 1,
+    "classification": "incomplete",
+    "outcome": {
+      "status": "incomplete",
+      "reason": "step_limit"
+    }
+  },
+  "behaviour": [
+    {
+      "id": "asset-set-no-value",
+      "kind": "silent",
+      "seerrSource": "src/tools/asset.ts:60",
+      "old": "result.refused = false; result.text = \"ok\"; result.sent.0 = [\"assets:modify\",[{\"id\":7,\"path\":\"data.opacity\"}]]",
+      "new": "result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool modify_assets: Invalid input at edits[0]\"; result.sent.0 = missing",
+      "patched": "result.refused = false; result.text = \"ok\"; result.sent.0 = [\"assets:modify\",[{\"id\":7,\"path\":\"data.opacity\"}]]"
+    },
+    {
+      "id": "asset-insert-no-value",
+      "kind": "silent",
+      "seerrSource": "src/tools/asset.ts:66",
+      "old": "result.refused = false; result.text = \"ok\"; result.sent.0 = [\"assets:modify\",[{\"id\":7,\"path\":\"data.layers\",\"op\":\"insert\"}]]",
+      "new": "result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool modify_assets: Invalid input at edits[0]\"; result.sent.0 = missing",
+      "patched": "result.refused = false; result.text = \"ok\"; result.sent.0 = [\"assets:modify\",[{\"id\":7,\"path\":\"data.layers\",\"op\":\"insert\"}]]"
+    }
+  ],
+  "checked": {
+    "id": "shift9-zod-behaviour/b03/6",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r"
+      ],
+      "tscErrors": 13,
+      "deprecatedLeft": 0,
+      "tests": null,
+      "warnings": [],
+      "tree": "6215275d216d9bfdded0fbcd78110b247ad9e173",
+      "files": [
+        "src/tools/asset.ts"
+      ]
+    }
+  },
+  "verified": {
+    "ok": false,
+    "reasons": [
+      "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r"
+    ],
+    "tscErrors": 13,
+    "deprecatedLeft": 0,
+    "tests": null,
+    "warnings": [],
+    "tree": "6215275d216d9bfdded0fbcd78110b247ad9e173",
+    "files": [
+      "src/tools/asset.ts"
+    ]
+  },
+  "repairReasons": [
+    [
+      "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r"
+    ],
+    [
+      "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r"
+    ]
+  ],
+  "repaired": {
+    "id": "shift9-zod-behaviour/b03/5",
+    "ok": true
+  },
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r"
+    ]
+  }
+}

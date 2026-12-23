@@ -1,0 +1,159 @@
+{
+  "id": "b04",
+  "attempts": 3,
+  "startSha": "c7a41ff5fe0b97edd8f11075c1df6423c73e4cf3",
+  "lease": {
+    "protocol": "omega-worktree-lease/v0",
+    "createdAt": "2026-12-23T11:10:44.812Z",
+    "status": "released",
+    "owner": {
+      "id": "migrator/b04",
+      "kind": "subagent",
+      "name": "Tirion"
+    },
+    "paths": [
+      "src/tools/store.ts",
+      "src/tools/store.test.ts",
+      "src/"
+    ],
+    "baseRef": "c7a41ff5fe0b97edd8f11075c1df6423c73e4cf3",
+    "generatedArtifactRefs": [],
+    "conflictPolicy": "block",
+    "releasedAt": "2026-12-23T11:10:44.812Z",
+    "metadata": {
+      "night": "shift9-zod-behaviour",
+      "batch": "b04",
+      "transition": {
+        "status": "released",
+        "transitionedAt": "2026-12-23T11:10:44.812Z",
+        "actorId": "landing-crew/lander",
+        "reason": "refused",
+        "previousStatus": "active",
+        "previousCreatedAt": "2026-12-23T10:50:30.079Z",
+        "previousFingerprint": "93cbc47394f817a2562ee23ec78a616f052cef7eeddb15e5fb3e5d5e6696ed7f"
+      }
+    },
+    "leaseId": "lease-shift9-zod-behaviour-b04",
+    "fingerprint": "bf21f1df66f76ce0a2b415523459e66a96f56811cf078a57f7b416a78d58f160"
+  },
+  "sessionId": "sess_406d3368f8fda783",
+  "usage": {
+    "input": 1023402,
+    "output": 1619,
+    "requests": 46
+  },
+  "sessionUsage": {
+    "id": "sess_406d3368f8fda783",
+    "input": 1023402,
+    "output": 1619,
+    "requests": 46
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "incomplete"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_406d3368f8fda783",
+    "changedFiles": [],
+    "usage": {
+      "input": 1023402,
+      "output": 1619,
+      "requests": 46
+    },
+    "exit": 1,
+    "classification": "incomplete",
+    "outcome": {
+      "status": "incomplete",
+      "reason": "step_limit"
+    }
+  },
+  "behaviour": [
+    {
+      "id": "link-with-spaces",
+      "kind": "silent",
+      "seerrSource": "src/tools/store.ts:84",
+      "old": "result.sent.0.3.authorUrl = \" https://sketchfab.com/ann lee \"",
+      "new": "result.sent.0.3.authorUrl = \"https://sketchfab.com/ann lee\"",
+      "patched": "result.sent.0.3.authorUrl = \" https://sketchfab.com/ann lee \""
+    }
+  ],
+  "checked": {
+    "id": "shift9-zod-behaviour/b04/6",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "edited a file outside the batch's lease lease-shift9-zod-behaviour-b04: package-lock.json",
+        "edited a file outside the batch's lease lease-shift9-zod-behaviour-b04: package.json",
+        "package downgrade: zod 4.6.7 -> 3.25.76",
+        "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r"
+      ],
+      "tscErrors": 13,
+      "deprecatedLeft": 0,
+      "tests": null,
+      "warnings": [],
+      "tree": "c073bdeccb2ab0c1539ff863f55410cc06d614ea",
+      "files": [
+        "package-lock.json",
+        "package.json",
+        "src/tools/store.ts"
+      ]
+    }
+  },
+  "verified": {
+    "ok": false,
+    "reasons": [
+      "edited a file outside the batch's lease lease-shift9-zod-behaviour-b04: package-lock.json",
+      "edited a file outside the batch's lease lease-shift9-zod-behaviour-b04: package.json",
+      "package downgrade: zod 4.6.7 -> 3.25.76",
+      "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r"
+    ],
+    "tscErrors": 13,
+    "deprecatedLeft": 0,
+    "tests": null,
+    "warnings": [],
+    "tree": "c073bdeccb2ab0c1539ff863f55410cc06d614ea",
+    "files": [
+      "package-lock.json",
+      "package.json",
+      "src/tools/store.ts"
+    ]
+  },
+  "repairReasons": [
+    [
+      "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r",
+      "still broken: src/tools/store.ts:84 link-with-spaces: The MCP tool store_download answers differently after the upgrade. Before: result.sent.0.3.authorUrl = \" https://sketchfab.com/ann lee \". Now: result.sent.0.3.authorUrl = \"https://sketchfab.com/ann lee\". Make it behave as before. Input: {\"id\":\"a\",\"name\":\"Car\",\"license\":{\"author\":\"Ann\",\"authorUrl\":\" https://sketchfab.com/ann lee \",\"license\":\"by\"}}.",
+      "newly broken: src/tools/store.ts:84 link-no-scheme: The MCP tool store_download answers differently after the upgrade. Before: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool store_download: Invalid url at license.authorUrl\"; result.sent.0 = missing. Now: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"store:playcanvas:clone\",\"a\",\"Car\",{\"author\":\"Ann\",\"authorUrl\":\"sketchfab.com/ann\",\"license\":\"by\"},null]. Make it behave as before. Input: {\"id\":\"a\",\"name\":\"Car\",\"license\":{\"author\":\"Ann\",\"authorUrl\":\"sketchfab.com/ann\",\"license\":\"by\"}}."
+    ],
+    [
+      "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r",
+      "newly broken: src/tools/store.ts:84 link-no-scheme: The MCP tool store_download answers differently after the upgrade. Before: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool store_download: Invalid url at license.authorUrl\"; result.sent.0 = missing. Now: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"store:playcanvas:clone\",\"a\",\"Car\",{\"author\":\"Ann\",\"authorUrl\":\"sketchfab.com/ann\",\"license\":\"by\"},null]. Make it behave as before. Input: {\"id\":\"a\",\"name\":\"Car\",\"license\":{\"author\":\"Ann\",\"authorUrl\":\"sketchfab.com/ann\",\"license\":\"by\"}}."
+    ]
+  ],
+  "repaired": {
+    "id": "shift9-zod-behaviour/b04/5",
+    "ok": true
+  },
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "edited a file outside the batch's lease lease-shift9-zod-behaviour-b04: package-lock.json",
+      "edited a file outside the batch's lease lease-shift9-zod-behaviour-b04: package.json",
+      "package downgrade: zod 4.6.7 -> 3.25.76",
+      "tsc: 13 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r"
+    ]
+  }
+}

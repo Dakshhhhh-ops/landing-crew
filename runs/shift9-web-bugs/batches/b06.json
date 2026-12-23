@@ -1,0 +1,168 @@
+{
+  "id": "b06",
+  "attempts": 3,
+  "startSha": "51e629ed2a6b1f0a32102f3ef5d7771f7a4d7654",
+  "lease": {
+    "protocol": "omega-worktree-lease/v0",
+    "createdAt": "2026-12-23T15:18:13.739Z",
+    "status": "released",
+    "owner": {
+      "id": "migrator/b06",
+      "kind": "subagent",
+      "name": "Tirion"
+    },
+    "paths": [
+      "src/components/Discover/CreateSlider/index.tsx"
+    ],
+    "baseRef": "51e629ed2a6b1f0a32102f3ef5d7771f7a4d7654",
+    "generatedArtifactRefs": [],
+    "conflictPolicy": "block",
+    "releasedAt": "2026-12-23T15:18:13.739Z",
+    "metadata": {
+      "night": "shift9-web-bugs",
+      "batch": "b06",
+      "transition": {
+        "status": "released",
+        "transitionedAt": "2026-12-23T15:18:13.739Z",
+        "actorId": "landing-crew/lander",
+        "reason": "refused",
+        "previousStatus": "active",
+        "previousCreatedAt": "2026-12-23T15:01:04.239Z",
+        "previousFingerprint": "8c413f1fa960c9587c89f0cafa04ec283a27388dab28cbeaed9062736c40f187"
+      }
+    },
+    "leaseId": "lease-shift9-web-bugs-b06",
+    "fingerprint": "5f39350cd69b882a67d57bc9132c27c5620ca87bd2313068d24265fea38b3fd5"
+  },
+  "sessionId": "sess_db4441a1f2212c8a",
+  "usage": {
+    "input": 1239422,
+    "output": 11876,
+    "requests": 44
+  },
+  "sessionUsage": {
+    "id": "sess_db4441a1f2212c8a",
+    "input": 1239422,
+    "output": 11876,
+    "requests": 44
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "incomplete"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_db4441a1f2212c8a",
+    "changedFiles": [],
+    "usage": {
+      "input": 1239422,
+      "output": 11876,
+      "requests": 44
+    },
+    "exit": 1,
+    "classification": "incomplete",
+    "outcome": {
+      "status": "incomplete",
+      "reason": "step_limit"
+    }
+  },
+  "checked": {
+    "id": "shift9-web-bugs/b06/6",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {",
+        "diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {",
+        "diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {",
+        "diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {",
+        "still broken: src/components/Discover/CreateSlider/index.tsx:396 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+        "still broken: src/components/Discover/CreateSlider/index.tsx:420 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+        "still broken: src/components/Discover/CreateSlider/index.tsx:444 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+        "still broken: src/components/Discover/CreateSlider/index.tsx:468 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+        "still broken: src/components/Discover/CreateSlider/index.tsx:485 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+        "still broken: src/components/Discover/CreateSlider/index.tsx:502 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+      ],
+      "tscErrors": 0,
+      "deprecatedLeft": 6,
+      "tests": null,
+      "warnings": [],
+      "tree": "a0a0273fa4dade4c0e8acc11400aa37b83aae08f",
+      "files": [
+        "src/components/Discover/CreateSlider/index.tsx"
+      ]
+    }
+  },
+  "verified": {
+    "ok": false,
+    "reasons": [
+      "diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {",
+      "diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {",
+      "diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {",
+      "diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {",
+      "still broken: src/components/Discover/CreateSlider/index.tsx:396 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "still broken: src/components/Discover/CreateSlider/index.tsx:420 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "still broken: src/components/Discover/CreateSlider/index.tsx:444 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "still broken: src/components/Discover/CreateSlider/index.tsx:468 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "still broken: src/components/Discover/CreateSlider/index.tsx:485 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "still broken: src/components/Discover/CreateSlider/index.tsx:502 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    ],
+    "tscErrors": 0,
+    "deprecatedLeft": 6,
+    "tests": null,
+    "warnings": [],
+    "tree": "a0a0273fa4dade4c0e8acc11400aa37b83aae08f",
+    "files": [
+      "src/components/Discover/CreateSlider/index.tsx"
+    ]
+  },
+  "repairReasons": [
+    [
+      "still broken: src/components/Discover/CreateSlider/index.tsx:389 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "still broken: src/components/Discover/CreateSlider/index.tsx:406 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "still broken: src/components/Discover/CreateSlider/index.tsx:423 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "still broken: src/components/Discover/CreateSlider/index.tsx:440 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "still broken: src/components/Discover/CreateSlider/index.tsx:457 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "still broken: src/components/Discover/CreateSlider/index.tsx:474 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    ],
+    [
+      "still broken: src/components/Discover/CreateSlider/index.tsx:396 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "still broken: src/components/Discover/CreateSlider/index.tsx:420 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "still broken: src/components/Discover/CreateSlider/index.tsx:444 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "still broken: src/components/Discover/CreateSlider/index.tsx:468 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "still broken: src/components/Discover/CreateSlider/index.tsx:485 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "still broken: src/components/Discover/CreateSlider/index.tsx:502 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    ]
+  ],
+  "repaired": {
+    "id": "shift9-web-bugs/b06/5",
+    "ok": true
+  },
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {",
+      "diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {",
+      "diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {",
+      "diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {",
+      "still broken: src/components/Discover/CreateSlider/index.tsx:396 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "still broken: src/components/Discover/CreateSlider/index.tsx:420 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "still broken: src/components/Discover/CreateSlider/index.tsx:444 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "still broken: src/components/Discover/CreateSlider/index.tsx:468 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "still broken: src/components/Discover/CreateSlider/index.tsx:485 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "still broken: src/components/Discover/CreateSlider/index.tsx:502 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+[
+ {
+  "name": "gemini-3.5-flash-lite",
+  "calls": 12,
+  "emptyCalls": 3,
+  "errorCalls": 0,
+  "emptyConsumedTrips": 0,
+  "repairAttempts": 0
+ }
+]

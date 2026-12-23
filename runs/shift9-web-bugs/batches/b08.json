@@ -1,0 +1,137 @@
+{
+  "id": "b08",
+  "attempts": 3,
+  "startSha": "5674a0dd82c45c59f56e6ff8fc7771f76933c196",
+  "lease": {
+    "protocol": "omega-worktree-lease/v0",
+    "createdAt": "2026-12-23T15:32:45.798Z",
+    "status": "released",
+    "owner": {
+      "id": "migrator/b08",
+      "kind": "subagent",
+      "name": "Tirion"
+    },
+    "paths": [
+      "src/components/Discover/index.tsx"
+    ],
+    "baseRef": "5674a0dd82c45c59f56e6ff8fc7771f76933c196",
+    "generatedArtifactRefs": [],
+    "conflictPolicy": "block",
+    "releasedAt": "2026-12-23T15:32:45.798Z",
+    "metadata": {
+      "night": "shift9-web-bugs",
+      "batch": "b08",
+      "transition": {
+        "status": "released",
+        "transitionedAt": "2026-12-23T15:32:45.798Z",
+        "actorId": "landing-crew/lander",
+        "reason": "refused",
+        "previousStatus": "active",
+        "previousCreatedAt": "2026-12-23T15:28:21.478Z",
+        "previousFingerprint": "f2a8de99477346590127feaacc6da0d08b0fc71295412b265cf171a5984b722a"
+      }
+    },
+    "leaseId": "lease-shift9-web-bugs-b08",
+    "fingerprint": "c2650f9fab57e34db31c2d5f55c17a80544dc2fe0c99045e05271865c3b9120e"
+  },
+  "sessionId": "sess_0c2da7c0ef863af8",
+  "usage": {
+    "input": 224456,
+    "output": 2595,
+    "requests": 10
+  },
+  "sessionUsage": {
+    "id": "sess_0c2da7c0ef863af8",
+    "input": 224456,
+    "output": 2595,
+    "requests": 10
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_0c2da7c0ef863af8",
+    "changedFiles": [
+      "src/components/Discover/index.tsx"
+    ],
+    "usage": {
+      "input": 224456,
+      "output": 2595,
+      "requests": 10
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "shift9-web-bugs/b08/6",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "still broken: src/components/Discover/index.tsx:86 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+        "still broken: src/components/Discover/index.tsx:105 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+      ],
+      "tscErrors": 0,
+      "deprecatedLeft": 2,
+      "tests": null,
+      "warnings": [],
+      "tree": "976927868b7030ab515dddcbf42a0b8375cfec15",
+      "files": [
+        "src/components/Discover/index.tsx"
+      ]
+    }
+  },
+  "verified": {
+    "ok": false,
+    "reasons": [
+      "still broken: src/components/Discover/index.tsx:86 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "still broken: src/components/Discover/index.tsx:105 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    ],
+    "tscErrors": 0,
+    "deprecatedLeft": 2,
+    "tests": null,
+    "warnings": [],
+    "tree": "976927868b7030ab515dddcbf42a0b8375cfec15",
+    "files": [
+      "src/components/Discover/index.tsx"
+    ]
+  },
+  "repairReasons": [
+    [
+      "still broken: src/components/Discover/index.tsx:86 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "still broken: src/components/Discover/index.tsx:105 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    ],
+    [
+      "still broken: src/components/Discover/index.tsx:86 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "still broken: src/components/Discover/index.tsx:106 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    ]
+  ],
+  "repaired": {
+    "id": "shift9-web-bugs/b08/5",
+    "ok": true
+  },
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "still broken: src/components/Discover/index.tsx:86 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "still broken: src/components/Discover/index.tsx:105 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for."
+    ]
+  }
+}

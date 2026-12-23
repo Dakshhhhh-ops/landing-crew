@@ -18,7 +18,7 @@ const SCENARIOS = 'crew/behaviour/scenarios.cjs';
 const HOURS = 6; // the length evaluation/check-claims.mjs checks
 // Every published night in which SonarQube judged a batch. Add a new night here.
 export const JUDGED = ['night2', 'trial1-deprecations', 'trial2-deprecations', 'shift2-deprecations', 'shift2-compile-errors', 'shift2-behaviour', 'shift2-sonar-bugs',
-  'shift3-behaviour', 'shift3-sonar-bugs', 'sonar-judge2', 'sonar-judge4', 'sonar-judge5', 'shift6-deprecations', 'shift8-sonar-bugs'];
+  'shift3-behaviour', 'shift3-sonar-bugs', 'sonar-judge2', 'sonar-judge4', 'sonar-judge5', 'shift6-deprecations', 'shift8-sonar-bugs', 'shift9-sonar-bugs', 'shift9-web-bugs'];
 const REPAIRS = 'docs/sonar-repair-evidence.md';
 const BY_HAND = '## While building the crew';
 const fromRepo = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');

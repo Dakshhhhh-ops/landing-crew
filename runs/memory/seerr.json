@@ -1,0 +1,878 @@
+{
+  "version": 2,
+  "records": [
+    {
+      "kind": "episodic",
+      "scope": "global",
+      "content": "seerr, package typeorm, files server/entity/MediaRequest.ts: taken out in night shift9-sonar-bugs, batch b02, at commit b21a62faf484898817e7b8f9e097836c726c49b1. Tried: 3 Tirion attempts, 2 SonarQube repair rounds, new-code coverage reached 68.0%. Reason: SonarQube quality gate failed: new_coverage 68.0 (limit 80)",
+      "tags": [
+        "landing-crew-lesson",
+        "typeorm"
+      ],
+      "importance": 0.5,
+      "metadata": {
+        "kind": "landing-crew-lesson",
+        "key": "shift9-sonar-bugs/b02",
+        "project": "seerr",
+        "pkg": "typeorm",
+        "files": [
+          "server/entity/MediaRequest.ts"
+        ],
+        "tried": "3 Tirion attempts, 2 SonarQube repair rounds, new-code coverage reached 68.0%",
+        "status": "taken out",
+        "reason": "SonarQube quality gate failed: new_coverage 68.0 (limit 80)",
+        "night": "shift9-sonar-bugs",
+        "batch": "b02",
+        "commit": "b21a62faf484898817e7b8f9e097836c726c49b1"
+      },
+      "id": "mem_10f9fd62-edc5-4c6c-80a3-7617965e56af",
+      "createdAt": "2026-12-23T11:53:22.098Z",
+      "updatedAt": "2026-12-23T11:53:22.098Z"
+    },
+    {
+      "kind": "episodic",
+      "scope": "global",
+      "content": "seerr, package typeorm, files server/job/schedule.ts: refused in night shift9-sonar-bugs, batch b03, at commit 7cdb86855d8cd012d955835f687a3eaa8bc48dfd. Tried: 3 Tirion attempts, coverage not measured. Reason: still broken: server/job/schedule.ts:288 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: server/job/schedule.ts:289 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: server/job/schedule.ts:292 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "tags": [
+        "landing-crew-lesson",
+        "typeorm"
+      ],
+      "importance": 0.5,
+      "metadata": {
+        "kind": "landing-crew-lesson",
+        "key": "shift9-sonar-bugs/b03",
+        "project": "seerr",
+        "pkg": "typeorm",
+        "files": [
+          "server/job/schedule.ts"
+        ],
+        "tried": "3 Tirion attempts, coverage not measured",
+        "status": "refused",
+        "reason": "still broken: server/job/schedule.ts:288 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: server/job/schedule.ts:289 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: server/job/schedule.ts:292 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+        "night": "shift9-sonar-bugs",
+        "batch": "b03",
+        "commit": "7cdb86855d8cd012d955835f687a3eaa8bc48dfd"
+      },
+      "id": "mem_32a4839d-493c-4c14-a156-8e4e7cec37de",
+      "createdAt": "2026-12-23T11:59:38.912Z",
+      "updatedAt": "2026-12-23T11:59:38.912Z"
+    },
+    {
+      "kind": "episodic",
+      "scope": "global",
+      "content": "seerr, package typeorm, files server/lib/imageproxy.ts: refused in night shift9-sonar-bugs, batch b05, at commit b1fbbfb1cc53cc0185c32d11b46147aa8555104b. Tried: 3 Tirion attempts, coverage not measured. Reason: still broken: server/lib/imageproxy.ts:74 typescript:S1751: Invalid loop. Its body allows only one iteration.",
+      "tags": [
+        "landing-crew-lesson",
+        "typeorm"
+      ],
+      "importance": 0.5,
+      "metadata": {
+        "kind": "landing-crew-lesson",
+        "key": "shift9-sonar-bugs/b05",
+        "project": "seerr",
+        "pkg": "typeorm",
+        "files": [
+          "server/lib/imageproxy.ts"
+        ],
+        "tried": "3 Tirion attempts, coverage not measured",
+        "status": "refused",
+        "reason": "still broken: server/lib/imageproxy.ts:74 typescript:S1751: Invalid loop. Its body allows only one iteration.",
+        "night": "shift9-sonar-bugs",
+        "batch": "b05",
+        "commit": "b1fbbfb1cc53cc0185c32d11b46147aa8555104b"
+      },
+      "id": "mem_22e49709-3303-4170-a2c9-b8425a74a79e",
+      "createdAt": "2026-12-23T12:39:25.028Z",
+      "updatedAt": "2026-12-23T12:39:25.028Z"
+    },
+    {
+      "kind": "episodic",
+      "scope": "global",
+      "content": "seerr, package typeorm, files server/lib/scanners/plex/index.ts: taken out in night shift9-sonar-bugs, batch b06, at commit 2dfcd41582702dc4248782c4bb947d5f3a0e5f51. Tried: 3 Tirion attempts, 2 SonarQube repair rounds, new-code coverage reached 77.4%. Reason: SonarQube quality gate failed: new_coverage 77.4 (limit 80)",
+      "tags": [
+        "landing-crew-lesson",
+        "typeorm"
+      ],
+      "importance": 0.5,
+      "metadata": {
+        "kind": "landing-crew-lesson",
+        "key": "shift9-sonar-bugs/b06",
+        "project": "seerr",
+        "pkg": "typeorm",
+        "files": [
+          "server/lib/scanners/plex/index.ts"
+        ],
+        "tried": "3 Tirion attempts, 2 SonarQube repair rounds, new-code coverage reached 77.4%",
+        "status": "taken out",
+        "reason": "SonarQube quality gate failed: new_coverage 77.4 (limit 80)",
+        "night": "shift9-sonar-bugs",
+        "batch": "b06",
+        "commit": "2dfcd41582702dc4248782c4bb947d5f3a0e5f51"
+      },
+      "id": "mem_c990b0f6-47f7-44c1-a9b4-b60cb8ca5637",
+      "createdAt": "2026-12-23T13:03:14.113Z",
+      "updatedAt": "2026-12-23T13:03:14.113Z"
+    },
+    {
+      "kind": "episodic",
+      "scope": "global",
+      "content": "seerr, package typeorm, files server/subscriber/IssueSubscriber.ts: taken out in night shift9-sonar-bugs, batch b07, at commit 0b4b47267b960b419220d983943d1942b76414d3. Tried: 3 Tirion attempts, 2 SonarQube repair rounds, new-code coverage reached 68.8%. Reason: SonarQube quality gate failed: new_coverage 68.8 (limit 80)",
+      "tags": [
+        "landing-crew-lesson",
+        "typeorm"
+      ],
+      "importance": 0.5,
+      "metadata": {
+        "kind": "landing-crew-lesson",
+        "key": "shift9-sonar-bugs/b07",
+        "project": "seerr",
+        "pkg": "typeorm",
+        "files": [
+          "server/subscriber/IssueSubscriber.ts"
+        ],
+        "tried": "3 Tirion attempts, 2 SonarQube repair rounds, new-code coverage reached 68.8%",
+        "status": "taken out",
+        "reason": "SonarQube quality gate failed: new_coverage 68.8 (limit 80)",
+        "night": "shift9-sonar-bugs",
+        "batch": "b07",
+        "commit": "0b4b47267b960b419220d983943d1942b76414d3"
+      },
+      "id": "mem_af1c6727-dfea-4073-829d-aa58eb082eb5",
+      "createdAt": "2026-12-23T13:26:36.438Z",
+      "updatedAt": "2026-12-23T13:26:36.438Z"
+    },
+    {
+      "kind": "episodic",
+      "scope": "global",
+      "content": "seerr, package typeorm, files src/components/Blocklist/index.tsx: taken out in night shift9-web-bugs, batch b01, at commit f5e2210deccb63d78b472097f8b40b20b9e4aaae. Tried: 4 Tirion attempts, 2 SonarQube repair rounds, new-code coverage reached 79.1%. Reason: SonarQube quality gate failed: new_coverage 79.1 (limit 80)",
+      "tags": [
+        "landing-crew-lesson",
+        "typeorm"
+      ],
+      "importance": 0.5,
+      "metadata": {
+        "kind": "landing-crew-lesson",
+        "key": "shift9-web-bugs/b01",
+        "project": "seerr",
+        "pkg": "typeorm",
+        "files": [
+          "src/components/Blocklist/index.tsx"
+        ],
+        "tried": "4 Tirion attempts, 2 SonarQube repair rounds, new-code coverage reached 79.1%",
+        "status": "taken out",
+        "reason": "SonarQube quality gate failed: new_coverage 79.1 (limit 80)",
+        "night": "shift9-web-bugs",
+        "batch": "b01",
+        "commit": "f5e2210deccb63d78b472097f8b40b20b9e4aaae"
+      },
+      "id": "mem_601da530-1fe0-403a-a5fe-318a50ce4ae9",
+      "createdAt": "2026-12-23T13:54:36.800Z",
+      "updatedAt": "2026-12-23T13:54:36.800Z"
+    },
+    {
+      "kind": "episodic",
+      "scope": "global",
+      "content": "seerr, package typeorm, files src/components/BlocklistModal/index.tsx: taken out in night shift9-web-bugs, batch b02, at commit 2224734247cf95857885fc37c9825a8af4334646. Tried: 4 Tirion attempts, 2 SonarQube repair rounds, new-code coverage reached 73.6%. Reason: SonarQube quality gate failed: new_coverage 73.6 (limit 80)",
+      "tags": [
+        "landing-crew-lesson",
+        "typeorm"
+      ],
+      "importance": 0.5,
+      "metadata": {
+        "kind": "landing-crew-lesson",
+        "key": "shift9-web-bugs/b02",
+        "project": "seerr",
+        "pkg": "typeorm",
+        "files": [
+          "src/components/BlocklistModal/index.tsx"
+        ],
+        "tried": "4 Tirion attempts, 2 SonarQube repair rounds, new-code coverage reached 73.6%",
+        "status": "taken out",
+        "reason": "SonarQube quality gate failed: new_coverage 73.6 (limit 80)",
+        "night": "shift9-web-bugs",
+        "batch": "b02",
+        "commit": "2224734247cf95857885fc37c9825a8af4334646"
+      },
+      "id": "mem_ed2f4f9b-5c9d-4740-b0b9-71cb0aae2577",
+      "createdAt": "2026-12-23T14:20:20.684Z",
+      "updatedAt": "2026-12-23T14:20:20.684Z"
+    },
+    {
+      "kind": "episodic",
+      "scope": "global",
+      "content": "seerr, package typeorm, files src/components/BlocklistedTagsSelector/index.tsx: refused in night shift9-web-bugs, batch b03, at commit af356e5b2b97dcb1c535eb369714c61a88717be2. Tried: 3 Tirion attempts, coverage not measured. Reason: still broken: src/components/BlocklistedTagsSelector/index.tsx:71 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "tags": [
+        "landing-crew-lesson",
+        "typeorm"
+      ],
+      "importance": 0.5,
+      "metadata": {
+        "kind": "landing-crew-lesson",
+        "key": "shift9-web-bugs/b03",
+        "project": "seerr",
+        "pkg": "typeorm",
+        "files": [
+          "src/components/BlocklistedTagsSelector/index.tsx"
+        ],
+        "tried": "3 Tirion attempts, coverage not measured",
+        "status": "refused",
+        "reason": "still broken: src/components/BlocklistedTagsSelector/index.tsx:71 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+        "night": "shift9-web-bugs",
+        "batch": "b03",
+        "commit": "af356e5b2b97dcb1c535eb369714c61a88717be2"
+      },
+      "id": "mem_0c089a39-4c04-47d8-8c25-cec02b3effe5",
+      "createdAt": "2026-12-23T14:30:16.250Z",
+      "updatedAt": "2026-12-23T14:30:16.250Z"
+    },
+    {
+      "kind": "episodic",
+      "scope": "global",
+      "content": "seerr, package typeorm, files src/components/CollectionDetails/index.tsx: refused in night shift9-web-bugs, batch b04, at commit af356e5b2b97dcb1c535eb369714c61a88717be2. Tried: 3 Tirion attempts, coverage not measured. Reason: still broken: src/components/CollectionDetails/index.tsx:268 typescript:S6959: Add an initial value to this \"reduce()\" call.",
+      "tags": [
+        "landing-crew-lesson",
+        "typeorm"
+      ],
+      "importance": 0.5,
+      "metadata": {
+        "kind": "landing-crew-lesson",
+        "key": "shift9-web-bugs/b04",
+        "project": "seerr",
+        "pkg": "typeorm",
+        "files": [
+          "src/components/CollectionDetails/index.tsx"
+        ],
+        "tried": "3 Tirion attempts, coverage not measured",
+        "status": "refused",
+        "reason": "still broken: src/components/CollectionDetails/index.tsx:268 typescript:S6959: Add an initial value to this \"reduce()\" call.",
+        "night": "shift9-web-bugs",
+        "batch": "b04",
+        "commit": "af356e5b2b97dcb1c535eb369714c61a88717be2"
+      },
+      "id": "mem_e1788a41-f2e8-4426-9fcb-f81b015c69c9",
+      "createdAt": "2026-12-23T14:46:23.944Z",
+      "updatedAt": "2026-12-23T14:46:23.944Z"
+    },
+    {
+      "kind": "episodic",
+      "scope": "global",
+      "content": "seerr, package typeorm, files src/components/Common/SettingsTabs/index.tsx: taken out in night shift9-web-bugs, batch b05, at commit ce2b27e1dd5f75064abbb79ec534cea9ca279a57. Tried: 4 Tirion attempts, 2 SonarQube repair rounds, new-code coverage reached 79.7%. Reason: SonarQube quality gate failed: new_coverage 79.7 (limit 80)",
+      "tags": [
+        "landing-crew-lesson",
+        "typeorm"
+      ],
+      "importance": 0.5,
+      "metadata": {
+        "kind": "landing-crew-lesson",
+        "key": "shift9-web-bugs/b05",
+        "project": "seerr",
+        "pkg": "typeorm",
+        "files": [
+          "src/components/Common/SettingsTabs/index.tsx"
+        ],
+        "tried": "4 Tirion attempts, 2 SonarQube repair rounds, new-code coverage reached 79.7%",
+        "status": "taken out",
+        "reason": "SonarQube quality gate failed: new_coverage 79.7 (limit 80)",
+        "night": "shift9-web-bugs",
+        "batch": "b05",
+        "commit": "ce2b27e1dd5f75064abbb79ec534cea9ca279a57"
+      },
+      "id": "mem_c9e43451-048a-46fd-9525-e0dfcdf753c0",
+      "createdAt": "2026-12-23T15:01:00.834Z",
+      "updatedAt": "2026-12-23T15:01:00.834Z"
+    },
+    {
+      "kind": "episodic",
+      "scope": "global",
+      "content": "seerr, package typeorm, files src/components/Discover/CreateSlider/index.tsx: refused in night shift9-web-bugs, batch b06, at commit 51e629ed2a6b1f0a32102f3ef5d7771f7a4d7654. Tried: 3 Tirion attempts, coverage not measured. Reason: diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {; diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {; diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {; diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {; still broken: src/components/Discover/CreateSlider/index.tsx:396 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: src/components/Discover/CreateSlider/index.tsx:420 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: src/components/Discover/CreateSlider/index.tsx:444 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: src/components/Discover/CreateSlider/index.tsx:468 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: src/components/Discover/CreateSlider/index.tsx:485 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: src/components/Discover/CreateSlider/index.tsx:502 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "tags": [
+        "landing-crew-lesson",
+        "typeorm"
+      ],
+      "importance": 0.5,
+      "metadata": {
+        "kind": "landing-crew-lesson",
+        "key": "shift9-web-bugs/b06",
+        "project": "seerr",
+        "pkg": "typeorm",
+        "files": [
+          "src/components/Discover/CreateSlider/index.tsx"
+        ],
+        "tried": "3 Tirion attempts, coverage not measured",
+        "status": "refused",
+        "reason": "diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {; diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {; diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {; diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {; still broken: src/components/Discover/CreateSlider/index.tsx:396 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: src/components/Discover/CreateSlider/index.tsx:420 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: src/components/Discover/CreateSlider/index.tsx:444 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: src/components/Discover/CreateSlider/index.tsx:468 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: src/components/Discover/CreateSlider/index.tsx:485 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: src/components/Discover/CreateSlider/index.tsx:502 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+        "night": "shift9-web-bugs",
+        "batch": "b06",
+        "commit": "51e629ed2a6b1f0a32102f3ef5d7771f7a4d7654"
+      },
+      "id": "mem_f15efad1-e843-4e92-80a3-29427ef19751",
+      "createdAt": "2026-12-23T15:18:13.346Z",
+      "updatedAt": "2026-12-23T15:18:13.346Z"
+    },
+    {
+      "kind": "episodic",
+      "scope": "global",
+      "content": "seerr, package typeorm, files src/components/Discover/index.tsx: refused in night shift9-web-bugs, batch b08, at commit 5674a0dd82c45c59f56e6ff8fc7771f76933c196. Tried: 3 Tirion attempts, coverage not measured. Reason: still broken: src/components/Discover/index.tsx:86 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: src/components/Discover/index.tsx:105 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "tags": [
+        "landing-crew-lesson",
+        "typeorm"
+      ],
+      "importance": 0.5,
+      "metadata": {
+        "kind": "landing-crew-lesson",
+        "key": "shift9-web-bugs/b08",
+        "project": "seerr",
+        "pkg": "typeorm",
+        "files": [
+          "src/components/Discover/index.tsx"
+        ],
+        "tried": "3 Tirion attempts, coverage not measured",
+        "status": "refused",
+        "reason": "still broken: src/components/Discover/index.tsx:86 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: src/components/Discover/index.tsx:105 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+        "night": "shift9-web-bugs",
+        "batch": "b08",
+        "commit": "5674a0dd82c45c59f56e6ff8fc7771f76933c196"
+      },
+      "id": "mem_97eb4536-a85d-436a-8a87-0756397e3b00",
+      "createdAt": "2026-12-23T15:32:45.389Z",
+      "updatedAt": "2026-12-23T15:32:45.389Z"
+    },
+    {
+      "kind": "episodic",
+      "scope": "global",
+      "content": "seerr, package typeorm, files src/components/IssueDetails/index.tsx: refused in night shift9-web-bugs, batch b09, at commit 5674a0dd82c45c59f56e6ff8fc7771f76933c196. Tried: 3 Tirion attempts, coverage not measured. Reason: still broken: src/components/IssueDetails/index.tsx:317 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+      "tags": [
+        "landing-crew-lesson",
+        "typeorm"
+      ],
+      "importance": 0.5,
+      "metadata": {
+        "kind": "landing-crew-lesson",
+        "key": "shift9-web-bugs/b09",
+        "project": "seerr",
+        "pkg": "typeorm",
+        "files": [
+          "src/components/IssueDetails/index.tsx"
+        ],
+        "tried": "3 Tirion attempts, coverage not measured",
+        "status": "refused",
+        "reason": "still broken: src/components/IssueDetails/index.tsx:317 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+        "night": "shift9-web-bugs",
+        "batch": "b09",
+        "commit": "5674a0dd82c45c59f56e6ff8fc7771f76933c196"
+      },
+      "id": "mem_6ffa5f9f-fe40-496a-b52d-57cf230e6ff3",
+      "createdAt": "2026-12-23T15:45:08.631Z",
+      "updatedAt": "2026-12-23T15:45:08.631Z"
+    },
+    {
+      "kind": "episodic",
+      "scope": "global",
+      "content": "seerr, package typeorm, files src/components/IssueList/index.tsx: taken out in night shift9-web-bugs, batch b10, at commit 2e1942e81c9e99ba889b3c9ef56ebf5cc155e4ae. Tried: 4 Tirion attempts, 3 SonarQube repair rounds, new-code coverage reached 77.9%. Reason: SonarQube quality gate failed: new_coverage 77.9 (limit 80)",
+      "tags": [
+        "landing-crew-lesson",
+        "typeorm"
+      ],
+      "importance": 0.5,
+      "metadata": {
+        "kind": "landing-crew-lesson",
+        "key": "shift9-web-bugs/b10",
+        "project": "seerr",
+        "pkg": "typeorm",
+        "files": [
+          "src/components/IssueList/index.tsx"
+        ],
+        "tried": "4 Tirion attempts, 3 SonarQube repair rounds, new-code coverage reached 77.9%",
+        "status": "taken out",
+        "reason": "SonarQube quality gate failed: new_coverage 77.9 (limit 80)",
+        "night": "shift9-web-bugs",
+        "batch": "b10",
+        "commit": "2e1942e81c9e99ba889b3c9ef56ebf5cc155e4ae"
+      },
+      "id": "mem_d333d88e-a2af-48a2-b43d-320dafcabcfa",
+      "createdAt": "2026-12-23T16:27:16.524Z",
+      "updatedAt": "2026-12-23T16:27:16.524Z"
+    }
+  ],
+  "blocks": [],
+  "links": [],
+  "operationsInMutationOrder": true,
+  "operations": [
+    {
+      "id": "memop_d4e899e1-b76c-45e8-8ab0-0cac4753ba2d",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T11:53:22.487Z",
+      "memoryId": "mem_10f9fd62-edc5-4c6c-80a3-7617965e56af",
+      "after": {
+        "id": "mem_10f9fd62-edc5-4c6c-80a3-7617965e56af",
+        "kind": "episodic",
+        "scope": "global",
+        "content": "seerr, package typeorm, files server/entity/MediaRequest.ts: taken out in night shift9-sonar-bugs, batch b02, at commit b21a62faf484898817e7b8f9e097836c726c49b1. Tried: 3 Tirion attempts, 2 SonarQube repair rounds, new-code coverage reached 68.0%. Reason: SonarQube quality gate failed: new_coverage 68.0 (limit 80)",
+        "tags": [
+          "landing-crew-lesson",
+          "typeorm"
+        ],
+        "importance": 0.5,
+        "createdAt": "2026-12-23T11:53:22.098Z",
+        "updatedAt": "2026-12-23T11:53:22.098Z",
+        "metadata": {
+          "kind": "landing-crew-lesson",
+          "key": "shift9-sonar-bugs/b02",
+          "project": "seerr",
+          "pkg": "typeorm",
+          "files": [
+            "server/entity/MediaRequest.ts"
+          ],
+          "tried": "3 Tirion attempts, 2 SonarQube repair rounds, new-code coverage reached 68.0%",
+          "status": "taken out",
+          "reason": "SonarQube quality gate failed: new_coverage 68.0 (limit 80)",
+          "night": "shift9-sonar-bugs",
+          "batch": "b02",
+          "commit": "b21a62faf484898817e7b8f9e097836c726c49b1"
+        }
+      }
+    },
+    {
+      "id": "memop_b51305a8-30b6-4e04-99c0-4dcb033e16e7",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T11:59:39.215Z",
+      "memoryId": "mem_32a4839d-493c-4c14-a156-8e4e7cec37de",
+      "after": {
+        "id": "mem_32a4839d-493c-4c14-a156-8e4e7cec37de",
+        "kind": "episodic",
+        "scope": "global",
+        "content": "seerr, package typeorm, files server/job/schedule.ts: refused in night shift9-sonar-bugs, batch b03, at commit 7cdb86855d8cd012d955835f687a3eaa8bc48dfd. Tried: 3 Tirion attempts, coverage not measured. Reason: still broken: server/job/schedule.ts:288 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: server/job/schedule.ts:289 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: server/job/schedule.ts:292 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+        "tags": [
+          "landing-crew-lesson",
+          "typeorm"
+        ],
+        "importance": 0.5,
+        "createdAt": "2026-12-23T11:59:38.912Z",
+        "updatedAt": "2026-12-23T11:59:38.912Z",
+        "metadata": {
+          "kind": "landing-crew-lesson",
+          "key": "shift9-sonar-bugs/b03",
+          "project": "seerr",
+          "pkg": "typeorm",
+          "files": [
+            "server/job/schedule.ts"
+          ],
+          "tried": "3 Tirion attempts, coverage not measured",
+          "status": "refused",
+          "reason": "still broken: server/job/schedule.ts:288 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: server/job/schedule.ts:289 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: server/job/schedule.ts:292 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+          "night": "shift9-sonar-bugs",
+          "batch": "b03",
+          "commit": "7cdb86855d8cd012d955835f687a3eaa8bc48dfd"
+        }
+      }
+    },
+    {
+      "id": "memop_be36a4be-8a78-4b70-a6f1-906e00763277",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T12:39:25.405Z",
+      "memoryId": "mem_22e49709-3303-4170-a2c9-b8425a74a79e",
+      "after": {
+        "id": "mem_22e49709-3303-4170-a2c9-b8425a74a79e",
+        "kind": "episodic",
+        "scope": "global",
+        "content": "seerr, package typeorm, files server/lib/imageproxy.ts: refused in night shift9-sonar-bugs, batch b05, at commit b1fbbfb1cc53cc0185c32d11b46147aa8555104b. Tried: 3 Tirion attempts, coverage not measured. Reason: still broken: server/lib/imageproxy.ts:74 typescript:S1751: Invalid loop. Its body allows only one iteration.",
+        "tags": [
+          "landing-crew-lesson",
+          "typeorm"
+        ],
+        "importance": 0.5,
+        "createdAt": "2026-12-23T12:39:25.028Z",
+        "updatedAt": "2026-12-23T12:39:25.028Z",
+        "metadata": {
+          "kind": "landing-crew-lesson",
+          "key": "shift9-sonar-bugs/b05",
+          "project": "seerr",
+          "pkg": "typeorm",
+          "files": [
+            "server/lib/imageproxy.ts"
+          ],
+          "tried": "3 Tirion attempts, coverage not measured",
+          "status": "refused",
+          "reason": "still broken: server/lib/imageproxy.ts:74 typescript:S1751: Invalid loop. Its body allows only one iteration.",
+          "night": "shift9-sonar-bugs",
+          "batch": "b05",
+          "commit": "b1fbbfb1cc53cc0185c32d11b46147aa8555104b"
+        }
+      }
+    },
+    {
+      "id": "memop_0d3d60e2-c8b3-4cf7-9bc0-a41c99a5c21b",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T13:03:14.488Z",
+      "memoryId": "mem_c990b0f6-47f7-44c1-a9b4-b60cb8ca5637",
+      "after": {
+        "id": "mem_c990b0f6-47f7-44c1-a9b4-b60cb8ca5637",
+        "kind": "episodic",
+        "scope": "global",
+        "content": "seerr, package typeorm, files server/lib/scanners/plex/index.ts: taken out in night shift9-sonar-bugs, batch b06, at commit 2dfcd41582702dc4248782c4bb947d5f3a0e5f51. Tried: 3 Tirion attempts, 2 SonarQube repair rounds, new-code coverage reached 77.4%. Reason: SonarQube quality gate failed: new_coverage 77.4 (limit 80)",
+        "tags": [
+          "landing-crew-lesson",
+          "typeorm"
+        ],
+        "importance": 0.5,
+        "createdAt": "2026-12-23T13:03:14.113Z",
+        "updatedAt": "2026-12-23T13:03:14.113Z",
+        "metadata": {
+          "kind": "landing-crew-lesson",
+          "key": "shift9-sonar-bugs/b06",
+          "project": "seerr",
+          "pkg": "typeorm",
+          "files": [
+            "server/lib/scanners/plex/index.ts"
+          ],
+          "tried": "3 Tirion attempts, 2 SonarQube repair rounds, new-code coverage reached 77.4%",
+          "status": "taken out",
+          "reason": "SonarQube quality gate failed: new_coverage 77.4 (limit 80)",
+          "night": "shift9-sonar-bugs",
+          "batch": "b06",
+          "commit": "2dfcd41582702dc4248782c4bb947d5f3a0e5f51"
+        }
+      }
+    },
+    {
+      "id": "memop_8920c3e9-3c9c-477c-9fd1-6812b5543021",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T13:26:36.792Z",
+      "memoryId": "mem_af1c6727-dfea-4073-829d-aa58eb082eb5",
+      "after": {
+        "id": "mem_af1c6727-dfea-4073-829d-aa58eb082eb5",
+        "kind": "episodic",
+        "scope": "global",
+        "content": "seerr, package typeorm, files server/subscriber/IssueSubscriber.ts: taken out in night shift9-sonar-bugs, batch b07, at commit 0b4b47267b960b419220d983943d1942b76414d3. Tried: 3 Tirion attempts, 2 SonarQube repair rounds, new-code coverage reached 68.8%. Reason: SonarQube quality gate failed: new_coverage 68.8 (limit 80)",
+        "tags": [
+          "landing-crew-lesson",
+          "typeorm"
+        ],
+        "importance": 0.5,
+        "createdAt": "2026-12-23T13:26:36.438Z",
+        "updatedAt": "2026-12-23T13:26:36.438Z",
+        "metadata": {
+          "kind": "landing-crew-lesson",
+          "key": "shift9-sonar-bugs/b07",
+          "project": "seerr",
+          "pkg": "typeorm",
+          "files": [
+            "server/subscriber/IssueSubscriber.ts"
+          ],
+          "tried": "3 Tirion attempts, 2 SonarQube repair rounds, new-code coverage reached 68.8%",
+          "status": "taken out",
+          "reason": "SonarQube quality gate failed: new_coverage 68.8 (limit 80)",
+          "night": "shift9-sonar-bugs",
+          "batch": "b07",
+          "commit": "0b4b47267b960b419220d983943d1942b76414d3"
+        }
+      }
+    },
+    {
+      "id": "memop_c245579e-2ebe-4933-9697-023978e16f8f",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T13:54:37.199Z",
+      "memoryId": "mem_601da530-1fe0-403a-a5fe-318a50ce4ae9",
+      "after": {
+        "id": "mem_601da530-1fe0-403a-a5fe-318a50ce4ae9",
+        "kind": "episodic",
+        "scope": "global",
+        "content": "seerr, package typeorm, files src/components/Blocklist/index.tsx: taken out in night shift9-web-bugs, batch b01, at commit f5e2210deccb63d78b472097f8b40b20b9e4aaae. Tried: 4 Tirion attempts, 2 SonarQube repair rounds, new-code coverage reached 79.1%. Reason: SonarQube quality gate failed: new_coverage 79.1 (limit 80)",
+        "tags": [
+          "landing-crew-lesson",
+          "typeorm"
+        ],
+        "importance": 0.5,
+        "createdAt": "2026-12-23T13:54:36.800Z",
+        "updatedAt": "2026-12-23T13:54:36.800Z",
+        "metadata": {
+          "kind": "landing-crew-lesson",
+          "key": "shift9-web-bugs/b01",
+          "project": "seerr",
+          "pkg": "typeorm",
+          "files": [
+            "src/components/Blocklist/index.tsx"
+          ],
+          "tried": "4 Tirion attempts, 2 SonarQube repair rounds, new-code coverage reached 79.1%",
+          "status": "taken out",
+          "reason": "SonarQube quality gate failed: new_coverage 79.1 (limit 80)",
+          "night": "shift9-web-bugs",
+          "batch": "b01",
+          "commit": "f5e2210deccb63d78b472097f8b40b20b9e4aaae"
+        }
+      }
+    },
+    {
+      "id": "memop_bfae7321-921b-4fe9-8588-8bbdcb1f55f4",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T14:20:21.428Z",
+      "memoryId": "mem_ed2f4f9b-5c9d-4740-b0b9-71cb0aae2577",
+      "after": {
+        "id": "mem_ed2f4f9b-5c9d-4740-b0b9-71cb0aae2577",
+        "kind": "episodic",
+        "scope": "global",
+        "content": "seerr, package typeorm, files src/components/BlocklistModal/index.tsx: taken out in night shift9-web-bugs, batch b02, at commit 2224734247cf95857885fc37c9825a8af4334646. Tried: 4 Tirion attempts, 2 SonarQube repair rounds, new-code coverage reached 73.6%. Reason: SonarQube quality gate failed: new_coverage 73.6 (limit 80)",
+        "tags": [
+          "landing-crew-lesson",
+          "typeorm"
+        ],
+        "importance": 0.5,
+        "createdAt": "2026-12-23T14:20:20.684Z",
+        "updatedAt": "2026-12-23T14:20:20.684Z",
+        "metadata": {
+          "kind": "landing-crew-lesson",
+          "key": "shift9-web-bugs/b02",
+          "project": "seerr",
+          "pkg": "typeorm",
+          "files": [
+            "src/components/BlocklistModal/index.tsx"
+          ],
+          "tried": "4 Tirion attempts, 2 SonarQube repair rounds, new-code coverage reached 73.6%",
+          "status": "taken out",
+          "reason": "SonarQube quality gate failed: new_coverage 73.6 (limit 80)",
+          "night": "shift9-web-bugs",
+          "batch": "b02",
+          "commit": "2224734247cf95857885fc37c9825a8af4334646"
+        }
+      }
+    },
+    {
+      "id": "memop_24833661-e5c2-42bf-bdd9-1ffff6009951",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T14:30:16.731Z",
+      "memoryId": "mem_0c089a39-4c04-47d8-8c25-cec02b3effe5",
+      "after": {
+        "id": "mem_0c089a39-4c04-47d8-8c25-cec02b3effe5",
+        "kind": "episodic",
+        "scope": "global",
+        "content": "seerr, package typeorm, files src/components/BlocklistedTagsSelector/index.tsx: refused in night shift9-web-bugs, batch b03, at commit af356e5b2b97dcb1c535eb369714c61a88717be2. Tried: 3 Tirion attempts, coverage not measured. Reason: still broken: src/components/BlocklistedTagsSelector/index.tsx:71 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+        "tags": [
+          "landing-crew-lesson",
+          "typeorm"
+        ],
+        "importance": 0.5,
+        "createdAt": "2026-12-23T14:30:16.250Z",
+        "updatedAt": "2026-12-23T14:30:16.250Z",
+        "metadata": {
+          "kind": "landing-crew-lesson",
+          "key": "shift9-web-bugs/b03",
+          "project": "seerr",
+          "pkg": "typeorm",
+          "files": [
+            "src/components/BlocklistedTagsSelector/index.tsx"
+          ],
+          "tried": "3 Tirion attempts, coverage not measured",
+          "status": "refused",
+          "reason": "still broken: src/components/BlocklistedTagsSelector/index.tsx:71 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+          "night": "shift9-web-bugs",
+          "batch": "b03",
+          "commit": "af356e5b2b97dcb1c535eb369714c61a88717be2"
+        }
+      }
+    },
+    {
+      "id": "memop_3d33115e-f4b5-42ca-921e-f49602a5a7fd",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T14:46:24.294Z",
+      "memoryId": "mem_e1788a41-f2e8-4426-9fcb-f81b015c69c9",
+      "after": {
+        "id": "mem_e1788a41-f2e8-4426-9fcb-f81b015c69c9",
+        "kind": "episodic",
+        "scope": "global",
+        "content": "seerr, package typeorm, files src/components/CollectionDetails/index.tsx: refused in night shift9-web-bugs, batch b04, at commit af356e5b2b97dcb1c535eb369714c61a88717be2. Tried: 3 Tirion attempts, coverage not measured. Reason: still broken: src/components/CollectionDetails/index.tsx:268 typescript:S6959: Add an initial value to this \"reduce()\" call.",
+        "tags": [
+          "landing-crew-lesson",
+          "typeorm"
+        ],
+        "importance": 0.5,
+        "createdAt": "2026-12-23T14:46:23.944Z",
+        "updatedAt": "2026-12-23T14:46:23.944Z",
+        "metadata": {
+          "kind": "landing-crew-lesson",
+          "key": "shift9-web-bugs/b04",
+          "project": "seerr",
+          "pkg": "typeorm",
+          "files": [
+            "src/components/CollectionDetails/index.tsx"
+          ],
+          "tried": "3 Tirion attempts, coverage not measured",
+          "status": "refused",
+          "reason": "still broken: src/components/CollectionDetails/index.tsx:268 typescript:S6959: Add an initial value to this \"reduce()\" call.",
+          "night": "shift9-web-bugs",
+          "batch": "b04",
+          "commit": "af356e5b2b97dcb1c535eb369714c61a88717be2"
+        }
+      }
+    },
+    {
+      "id": "memop_3f86d393-4337-4e69-aece-03109630bf44",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T15:01:01.305Z",
+      "memoryId": "mem_c9e43451-048a-46fd-9525-e0dfcdf753c0",
+      "after": {
+        "id": "mem_c9e43451-048a-46fd-9525-e0dfcdf753c0",
+        "kind": "episodic",
+        "scope": "global",
+        "content": "seerr, package typeorm, files src/components/Common/SettingsTabs/index.tsx: taken out in night shift9-web-bugs, batch b05, at commit ce2b27e1dd5f75064abbb79ec534cea9ca279a57. Tried: 4 Tirion attempts, 2 SonarQube repair rounds, new-code coverage reached 79.7%. Reason: SonarQube quality gate failed: new_coverage 79.7 (limit 80)",
+        "tags": [
+          "landing-crew-lesson",
+          "typeorm"
+        ],
+        "importance": 0.5,
+        "createdAt": "2026-12-23T15:01:00.834Z",
+        "updatedAt": "2026-12-23T15:01:00.834Z",
+        "metadata": {
+          "kind": "landing-crew-lesson",
+          "key": "shift9-web-bugs/b05",
+          "project": "seerr",
+          "pkg": "typeorm",
+          "files": [
+            "src/components/Common/SettingsTabs/index.tsx"
+          ],
+          "tried": "4 Tirion attempts, 2 SonarQube repair rounds, new-code coverage reached 79.7%",
+          "status": "taken out",
+          "reason": "SonarQube quality gate failed: new_coverage 79.7 (limit 80)",
+          "night": "shift9-web-bugs",
+          "batch": "b05",
+          "commit": "ce2b27e1dd5f75064abbb79ec534cea9ca279a57"
+        }
+      }
+    },
+    {
+      "id": "memop_895fb232-c269-4d4c-8ecd-001470d897b4",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T15:18:13.707Z",
+      "memoryId": "mem_f15efad1-e843-4e92-80a3-29427ef19751",
+      "after": {
+        "id": "mem_f15efad1-e843-4e92-80a3-29427ef19751",
+        "kind": "episodic",
+        "scope": "global",
+        "content": "seerr, package typeorm, files src/components/Discover/CreateSlider/index.tsx: refused in night shift9-web-bugs, batch b06, at commit 51e629ed2a6b1f0a32102f3ef5d7771f7a4d7654. Tried: 3 Tirion attempts, coverage not measured. Reason: diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {; diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {; diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {; diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {; still broken: src/components/Discover/CreateSlider/index.tsx:396 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: src/components/Discover/CreateSlider/index.tsx:420 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: src/components/Discover/CreateSlider/index.tsx:444 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: src/components/Discover/CreateSlider/index.tsx:468 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: src/components/Discover/CreateSlider/index.tsx:485 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: src/components/Discover/CreateSlider/index.tsx:502 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+        "tags": [
+          "landing-crew-lesson",
+          "typeorm"
+        ],
+        "importance": 0.5,
+        "createdAt": "2026-12-23T15:18:13.346Z",
+        "updatedAt": "2026-12-23T15:18:13.346Z",
+        "metadata": {
+          "kind": "landing-crew-lesson",
+          "key": "shift9-web-bugs/b06",
+          "project": "seerr",
+          "pkg": "typeorm",
+          "files": [
+            "src/components/Discover/CreateSlider/index.tsx"
+          ],
+          "tried": "3 Tirion attempts, coverage not measured",
+          "status": "refused",
+          "reason": "diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {; diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {; diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {; diff guard: loadOptions={(inputValue: string, callback: (options: any) => void) => {; still broken: src/components/Discover/CreateSlider/index.tsx:396 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: src/components/Discover/CreateSlider/index.tsx:420 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: src/components/Discover/CreateSlider/index.tsx:444 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: src/components/Discover/CreateSlider/index.tsx:468 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: src/components/Discover/CreateSlider/index.tsx:485 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: src/components/Discover/CreateSlider/index.tsx:502 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+          "night": "shift9-web-bugs",
+          "batch": "b06",
+          "commit": "51e629ed2a6b1f0a32102f3ef5d7771f7a4d7654"
+        }
+      }
+    },
+    {
+      "id": "memop_0ae35843-30da-4a26-b62f-a40626e0b047",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T15:32:45.770Z",
+      "memoryId": "mem_97eb4536-a85d-436a-8a87-0756397e3b00",
+      "after": {
+        "id": "mem_97eb4536-a85d-436a-8a87-0756397e3b00",
+        "kind": "episodic",
+        "scope": "global",
+        "content": "seerr, package typeorm, files src/components/Discover/index.tsx: refused in night shift9-web-bugs, batch b08, at commit 5674a0dd82c45c59f56e6ff8fc7771f76933c196. Tried: 3 Tirion attempts, coverage not measured. Reason: still broken: src/components/Discover/index.tsx:86 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: src/components/Discover/index.tsx:105 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+        "tags": [
+          "landing-crew-lesson",
+          "typeorm"
+        ],
+        "importance": 0.5,
+        "createdAt": "2026-12-23T15:32:45.389Z",
+        "updatedAt": "2026-12-23T15:32:45.389Z",
+        "metadata": {
+          "kind": "landing-crew-lesson",
+          "key": "shift9-web-bugs/b08",
+          "project": "seerr",
+          "pkg": "typeorm",
+          "files": [
+            "src/components/Discover/index.tsx"
+          ],
+          "tried": "3 Tirion attempts, coverage not measured",
+          "status": "refused",
+          "reason": "still broken: src/components/Discover/index.tsx:86 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.; still broken: src/components/Discover/index.tsx:105 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+          "night": "shift9-web-bugs",
+          "batch": "b08",
+          "commit": "5674a0dd82c45c59f56e6ff8fc7771f76933c196"
+        }
+      }
+    },
+    {
+      "id": "memop_b47e1c66-5f96-4c66-809d-ba90b6fa75c5",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T15:45:08.990Z",
+      "memoryId": "mem_6ffa5f9f-fe40-496a-b52d-57cf230e6ff3",
+      "after": {
+        "id": "mem_6ffa5f9f-fe40-496a-b52d-57cf230e6ff3",
+        "kind": "episodic",
+        "scope": "global",
+        "content": "seerr, package typeorm, files src/components/IssueDetails/index.tsx: refused in night shift9-web-bugs, batch b09, at commit 5674a0dd82c45c59f56e6ff8fc7771f76933c196. Tried: 3 Tirion attempts, coverage not measured. Reason: still broken: src/components/IssueDetails/index.tsx:317 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+        "tags": [
+          "landing-crew-lesson",
+          "typeorm"
+        ],
+        "importance": 0.5,
+        "createdAt": "2026-12-23T15:45:08.631Z",
+        "updatedAt": "2026-12-23T15:45:08.631Z",
+        "metadata": {
+          "kind": "landing-crew-lesson",
+          "key": "shift9-web-bugs/b09",
+          "project": "seerr",
+          "pkg": "typeorm",
+          "files": [
+            "src/components/IssueDetails/index.tsx"
+          ],
+          "tried": "3 Tirion attempts, coverage not measured",
+          "status": "refused",
+          "reason": "still broken: src/components/IssueDetails/index.tsx:317 typescript:S9383: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. If it fails, nobody finds out. Handle the failure where the call is made, with the logger and log format this file or its neighbours already use. Do not silence it with `void`, and do not make the caller wait for something it did not wait for.",
+          "night": "shift9-web-bugs",
+          "batch": "b09",
+          "commit": "5674a0dd82c45c59f56e6ff8fc7771f76933c196"
+        }
+      }
+    },
+    {
+      "id": "memop_b201484e-3e19-4371-8e02-7302746b87f0",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T16:27:17.023Z",
+      "memoryId": "mem_d333d88e-a2af-48a2-b43d-320dafcabcfa",
+      "after": {
+        "id": "mem_d333d88e-a2af-48a2-b43d-320dafcabcfa",
+        "kind": "episodic",
+        "scope": "global",
+        "content": "seerr, package typeorm, files src/components/IssueList/index.tsx: taken out in night shift9-web-bugs, batch b10, at commit 2e1942e81c9e99ba889b3c9ef56ebf5cc155e4ae. Tried: 4 Tirion attempts, 3 SonarQube repair rounds, new-code coverage reached 77.9%. Reason: SonarQube quality gate failed: new_coverage 77.9 (limit 80)",
+        "tags": [
+          "landing-crew-lesson",
+          "typeorm"
+        ],
+        "importance": 0.5,
+        "createdAt": "2026-12-23T16:27:16.524Z",
+        "updatedAt": "2026-12-23T16:27:16.524Z",
+        "metadata": {
+          "kind": "landing-crew-lesson",
+          "key": "shift9-web-bugs/b10",
+          "project": "seerr",
+          "pkg": "typeorm",
+          "files": [
+            "src/components/IssueList/index.tsx"
+          ],
+          "tried": "4 Tirion attempts, 3 SonarQube repair rounds, new-code coverage reached 77.9%",
+          "status": "taken out",
+          "reason": "SonarQube quality gate failed: new_coverage 77.9 (limit 80)",
+          "night": "shift9-web-bugs",
+          "batch": "b10",
+          "commit": "2e1942e81c9e99ba889b3c9ef56ebf5cc155e4ae"
+        }
+      }
+    }
+  ]
+}

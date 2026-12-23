@@ -1,0 +1,80 @@
+{
+  "createdAt": "2026-12-23T09:57:10.293Z",
+  "pkg": "zod",
+  "base": "c7a41ff5fe0b97edd8f11075c1df6423c73e4cf3",
+  "total": 8,
+  "untracked": [],
+  "unit": "TypeScript error",
+  "batches": [
+    {
+      "id": "b01",
+      "files": [
+        "src/tools/asset.ts",
+        "src/tools/build.ts",
+        "src/tools/entity.ts",
+        "src/tools/processing.ts",
+        "src/tools/project.ts",
+        "src/tools/schema/asset.ts",
+        "src/tools/schema/entity.ts"
+      ],
+      "hits": [
+        {
+          "id": "src/tools/asset.ts TS18047 'raw' is possibly 'null'.",
+          "file": "src/tools/asset.ts",
+          "line": 150,
+          "symbol": "TS18047",
+          "problem": "'raw' is possibly 'null'."
+        },
+        {
+          "id": "src/tools/asset.ts TS2554 Expected 2-3 arguments, but got 1.",
+          "file": "src/tools/asset.ts",
+          "line": 332,
+          "symbol": "TS2554",
+          "problem": "Expected 2-3 arguments, but got 1."
+        },
+        {
+          "id": "src/tools/build.ts TS2345 Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.",
+          "file": "src/tools/build.ts",
+          "line": 252,
+          "symbol": "TS2345",
+          "problem": "Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'."
+        },
+        {
+          "id": "src/tools/entity.ts TS2554 Expected 2-3 arguments, but got 1.",
+          "file": "src/tools/entity.ts",
+          "line": 320,
+          "symbol": "TS2554",
+          "problem": "Expected 2-3 arguments, but got 1. Also on line 348."
+        },
+        {
+          "id": "src/tools/processing.ts TS2554 Expected 2-3 arguments, but got 1.",
+          "file": "src/tools/processing.ts",
+          "line": 22,
+          "symbol": "TS2554",
+          "problem": "Expected 2-3 arguments, but got 1."
+        },
+        {
+          "id": "src/tools/project.ts TS2554 Expected 2-3 arguments, but got 1.",
+          "file": "src/tools/project.ts",
+          "line": 94,
+          "symbol": "TS2554",
+          "problem": "Expected 2-3 arguments, but got 1."
+        },
+        {
+          "id": "src/tools/schema/asset.ts TS2554 Expected 2-3 arguments, but got 1.",
+          "file": "src/tools/schema/asset.ts",
+          "line": 265,
+          "symbol": "TS2554",
+          "problem": "Expected 2-3 arguments, but got 1. Also on line 305. Also on line 350."
+        },
+        {
+          "id": "src/tools/schema/entity.ts TS2554 Expected 2-3 arguments, but got 1.",
+          "file": "src/tools/schema/entity.ts",
+          "line": 217,
+          "symbol": "TS2554",
+          "problem": "Expected 2-3 arguments, but got 1. Also on line 223. Also on line 247."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "id": "b05",
+  "attempts": 4,
+  "startSha": "af356e5b2b97dcb1c535eb369714c61a88717be2",
+  "lease": {
+    "protocol": "omega-worktree-lease/v0",
+    "createdAt": "2026-12-23T15:01:01.427Z",
+    "status": "released",
+    "owner": {
+      "id": "migrator/b05",
+      "kind": "subagent",
+      "name": "Tirion"
+    },
+    "paths": [
+      "src/components/Common/SettingsTabs/index.tsx"
+    ],
+    "baseRef": "af356e5b2b97dcb1c535eb369714c61a88717be2",
+    "generatedArtifactRefs": [],
+    "conflictPolicy": "block",
+    "releasedAt": "2026-12-23T15:01:01.427Z",
+    "metadata": {
+      "night": "shift9-web-bugs",
+      "batch": "b05",
+      "transition": {
+        "status": "released",
+        "transitionedAt": "2026-12-23T15:01:01.427Z",
+        "actorId": "landing-crew/lander",
+        "reason": "refused",
+        "previousStatus": "active",
+        "previousCreatedAt": "2026-12-23T14:46:27.710Z",
+        "previousFingerprint": "72213de8c922e918c7d4a08338b4c1c87709ba6e4de289d43e4b979ddc0c428c"
+      }
+    },
+    "leaseId": "lease-shift9-web-bugs-b05",
+    "fingerprint": "ba079575d132142a60a3b4e8ecf3d2fdf94a5b9626dc4c8549dbb0eb483cdca2"
+  },
+  "sessionId": "sess_9156830baa6c3a8a",
+  "usage": {
+    "input": 549087,
+    "output": 1741,
+    "requests": 31
+  },
+  "sessionUsage": {
+    "id": "sess_9156830baa6c3a8a",
+    "input": 549087,
+    "output": 1741,
+    "requests": 31
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "incomplete"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "quota"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_9156830baa6c3a8a",
+    "changedFiles": [],
+    "usage": {
+      "input": 549087,
+      "output": 1741,
+      "requests": 31
+    },
+    "exit": 1,
+    "classification": "incomplete",
+    "outcome": {
+      "status": "incomplete",
+      "reason": "step_limit"
+    }
+  },
+  "checked": {
+    "id": "shift9-web-bugs/b05/8",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "Tirion changed nothing"
+      ],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": null,
+      "warnings": [],
+      "tree": "e2e140f06408a3f78314b727ef486db093210f2d",
+      "files": []
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [],
+      "exit": null,
+      "reason": "no related tests"
+    },
+    "warnings": [],
+    "tree": "e2e140f06408a3f78314b727ef486db093210f2d",
+    "files": [
+      "src/components/Common/SettingsTabs/index.tsx"
+    ]
+  },
+  "baseSha": "af356e5b2b97dcb1c535eb369714c61a88717be2",
+  "commits": [
+    "ce2b27e1dd5f75064abbb79ec534cea9ca279a57"
+  ],
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "SonarQube quality gate failed: new_coverage 79.7 (limit 80)"
+    ],
+    "reverted": "ce2b27e1dd5f75064abbb79ec534cea9ca279a57"
+  },
+  "scan": {
+    "id": "shift9-web-bugs/b05/4",
+    "sonar": {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 79.7 (limit 80)",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "ERROR",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "79.7"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.3"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "issues": [],
+      "analysisId": "39280e17-995c-465e-b893-fccb886ff2bb",
+      "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+      "pullRequest": 10,
+      "rounds": 0
+    }
+  },
+  "gateHistory": [
+    {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 79.7 (limit 80)",
+      "issues": [],
+      "analysisId": "39280e17-995c-465e-b893-fccb886ff2bb",
+      "coverage": 79.7,
+      "onlyCoverage": true
+    }
+  ],
+  "repaired": {
+    "id": "shift9-web-bugs/b05/7",
+    "ok": true
+  },
+  "gateRepairs": [
+    {
+      "round": 1,
+      "sonarMcp": {
+        "calls": [],
+        "reason": "none in the session export"
+      }
+    }
+  ],
+  "sonar": {
+    "status": "ERROR",
+    "reason": "quality gate failed: new_coverage 79.7 (limit 80)",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "ERROR",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "79.7"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.3"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "39280e17-995c-465e-b893-fccb886ff2bb",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+    "pullRequest": 10,
+    "rounds": 2
+  }
+}
