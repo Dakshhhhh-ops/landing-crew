@@ -19,6 +19,8 @@ It reads the repo and reports:
 
 A number that could not be measured says `not measured` with the reason, never 0. That includes a tsc run that was stopped or crashed, and a configuration error, after which tsc checks no types.
 
+Start the scan in the repo, or in a folder above it and name the repo as `folder`: a path outside the folder you start in is refused.
+
 ## Options
 
 - `folder`: the repo to scan, by default the current folder.

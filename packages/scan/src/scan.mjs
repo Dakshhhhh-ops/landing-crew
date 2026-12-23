@@ -7,6 +7,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { BATCH_SIZE, planBatches } from './batches.mjs';
 import { findDeprecations, ownFiles, readProject } from './deprecations.mjs';
 import { ERROR_LINE, parseErrors } from './tsc-errors.mjs';
+import { insideProject } from './inside-project.cjs';
 
 export class ScanError extends Error {}
 
@@ -15,8 +16,8 @@ const TEXT_BATCHES = 10;
 const toSlash = (p) => p.replaceAll('\\', '/');
 
 export function scan({ folder = '.', pkg, tsconfig = 'tsconfig.json' }) {
-  const root = resolve(folder);
-  if (!existsSync(join(root, tsconfig))) throw new ScanError(`no ${tsconfig} in ${root}: give the right one with --tsconfig`);
+  const root = rootOf(folder);
+  if (!existsSync(tsconfigIn(root, tsconfig))) throw new ScanError(`no ${tsconfig} in ${root}: give the right one with --tsconfig`);
   const installed = findPackage(root, pkg);
   const { ts, tsc, folderOwn } = loadTypeScript(root);
   const parsed = readProject(ts, root, tsconfig);
@@ -43,6 +44,24 @@ export function scan({ folder = '.', pkg, tsconfig = 'tsconfig.json' }) {
     batches: hits && planBatches(hits, BATCH_SIZE).map((b) => ({ id: b.id, uses: b.hits.length, files: b.files })),
     notMeasured,
   };
+}
+
+// The folder may be the one the scan was started in, or inside it.
+function rootOf(folder) {
+  if (resolve(folder) === process.cwd()) return process.cwd();
+  try {
+    return insideProject(folder);
+  } catch {
+    throw new ScanError(`${resolve(folder)} is outside ${process.cwd()}: start the scan in that folder instead`);
+  }
+}
+
+function tsconfigIn(root, tsconfig) {
+  try {
+    return insideProject(join(root, tsconfig));
+  } catch {
+    throw new ScanError(`${tsconfig} is outside ${process.cwd()}: the tsconfig must be inside the folder you start the scan in`);
+  }
 }
 
 // Where Node would find the package, also in a parent folder's node_modules. Its package.json is read directly: exports may hide it.
