@@ -49,6 +49,7 @@ Until 21 December 2026 we have no Tirion records for this repository, so treat t
 | Give a repair to the next model when its model cannot take it (found in shifts 6 and 7) | `crew/night.mjs`, `crew/night.test.mjs` | [repair-fallback](../runs/tirion-build/repair-fallback.json) | `9b31057` |
 | Ask Omega before every commit, push, pull request and revert, keep the answers in a chained audit log, mask keys in the log, and `npm run verify` | `crew/permissions.mjs`, `crew/night.mjs`, `evaluation/verify.mjs` | [omega-audit](../runs/tirion-build/omega-audit.json) | `b19a2cb` |
 | Lease a batch's files to its worker, check the change against the lease, and take a rejected batch out through Omega's compensation | `crew/night.mjs` | [omega-lease](../runs/tirion-build/omega-lease.json) | `c4ce966` |
+| Keep a lesson for each batch a night gave up on, and show it to Tirion as fenced data the next time that file comes up | `crew/memory.mjs`, `crew/night.mjs`, `crew/report.mjs` | [omega-memory](../runs/tirion-build/omega-memory.json) | `b66c62f` |
 
 `changed` in a record is what git listed right after the session. It is empty when nothing was left uncommitted in that copy of the repository, so check the commit as well.
 
