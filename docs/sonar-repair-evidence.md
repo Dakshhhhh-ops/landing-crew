@@ -91,6 +91,15 @@ This was an interactive session, stopped by hand, and its record says so. Its te
 | The fix: git is started through `GIT_EXE`, as elsewhere in the crew | 23:03 | [`dd1416a`](https://github.com/Dakshhhhh-ops/landing-crew/commit/dd1416a) |
 | SonarQube passes the PR | 23:05:13 | [check on `76c3598`](https://github.com/Dakshhhhh-ops/landing-crew/runs/157190115889) |
 
+### PR #42: Security B
+
+| Step | Time (UTC, 22 Dec) | Proof |
+|---|---|---|
+| SonarQube fails the PR: Security B, must be A. Finding S4036: Tirion's new permission check started git through `PATH` | 23:10:54 | [check on `4849781`](https://github.com/Dakshhhhh-ops/landing-crew/runs/158121998052) |
+| Tirion gets the finding | | [session `sess_c7b0d57b79c4ea55`](../runs/tirion-build/omega-audit-sonar.json), prompt included |
+| The fix: find the shared `.git` folder without starting git | 23:20 | [`ef89102`](https://github.com/Dakshhhhh-ops/landing-crew/commit/ef89102) |
+| SonarQube passes the PR | 23:21:50 | [check on `f3c6381`](https://github.com/Dakshhhhh-ops/landing-crew/runs/158128938248) |
+
 ## Rejected inside a night and taken out again
 
 None of these batches passed, so none stayed on the branch.
