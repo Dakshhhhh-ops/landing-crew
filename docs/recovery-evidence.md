@@ -15,6 +15,10 @@ Real stops, from the published logs. For how Omega does it, see [omega.md](omega
 | 14:50:47 | `migrate.done` b02 | |
 | 14:54:46 | `gate.done` b02 | SonarQube passes the batch |
 
+## Pull the plug yourself
+
+`npm run plug-test` needs no key. It uses a stand-in for Tirion and kills the crew 16 times: before a claim, after a claim, around the answers, in the middle of a repair, and in the middle of a batch. It checks that no finished call, commit or handoff is repeated. Then it kills a shift and checks that the watchdog starts it again.
+
 ## Every resume in the published nights
 
 | Night | Resumes | Log |
@@ -30,5 +34,5 @@ These are the `night.resumed` lines. In shift2 the 11 resumes skipped 360 finish
 ## What did not go well
 
 - Most of these restarts were made by hand. In shift2 the watchdog died with the crew several times, and the cause of five silent stops is still unknown: [every stop](shift2-stops.md).
-- All 11 resumes of shift2 are outside its [6 hours without a stop](../README.md#the-6-hour-run). The fourth one, at 12:40:17 UTC, is where those hours begin.
+- All 11 resumes of shift2 are outside its [6 hours without a stop](three-runs.md#the-6-hour-run). The fourth one, at 12:40:17 UTC, is where those hours begin.
 - `npm run plug-test` kills the crew at 16 chosen moments, but with a stand-in for Tirion.

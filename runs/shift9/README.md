@@ -1,6 +1,6 @@
 # Shift 9: a clean run in which little landed
 
-23 December 2026, started 15:26:34 IST. **6 h 30 min from the first line of the log to the last, with no restart and nobody touching the crew.** [3 of 22 batches landed](../../README.md#run-3-23-december).
+23 December 2026, started 15:26:34 IST. **6 h 30 min from the first line of the log to the last, with no restart and nobody touching the crew.** [3 of 22 batches landed](../../docs/three-runs.md#run-3-23-december).
 
 The plan is [shifts/shift9.json](../../shifts/shift9.json): Zod 3 to 4 in a second project, then the SonarQube bugs in seerr's server that shift 8 could not fix, then the bugs in its web pages. It ran on Google's free Gemini models. We stopped it by hand between two batches, because the crew has no setting to stop after some hours. That is why its last step, the web pages, has no morning report.
 

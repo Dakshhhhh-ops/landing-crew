@@ -4,6 +4,55 @@ Landing Crew uses `@future-agi/omega-core` 1.4.2, pinned in `package.json`. Omeg
 
 Line numbers in our code are those of commit `ccc61ec`, except where a function is named instead. Omega's are in `node_modules/@future-agi/omega-core/dist/`.
 
+## Every part, and what goes wrong without it
+
+Everything below is imported from `@future-agi/omega-core` 1.4.2 and runs in the crew or its checks. The last column says since when, because the 6-hour run on 20 December did not have all of it.
+
+| Omega part | Where | What goes wrong without it | Since |
+|---|---|---|---|
+| `defineWorkflow`, `inputStep`, `toolStep`, `workflowEdge`, `outputStep` | `crew/night.mjs` | The night is a script, and a kill means starting over | the 6-hour run |
+| `AgentWorkflowRunner` with checkpoints and `resume`, on `OmegaRuntime`, `ToolRegistry`, `ProviderRegistry` | `crew/night.mjs` | A restart does not know which steps are finished | the 6-hour run |
+| `FileOmegaDurableTaskJournalStore` | `crew/night.mjs` | A finished step runs, commits or gets paid for twice | the 6-hour run |
+| `FileAgentMailboxStore` | `crew/handoffs.mjs` | A handoff between roles is lost or handled twice | the 6-hour run |
+| `SubagentSupervisor`, `FileSubagentSessionStore` | `crew/night.mjs` | Nobody knows which Tirion call the kill cut off | the 6-hour run |
+| `LocalSandbox` | `crew/night.mjs` | A hanging Tirion holds up the night, and it could see our SonarQube token | 21 December |
+| `createOmegaEvidenceProofReceipt`, `FileOmegaProofReceiptStore` | `crew/night.mjs` | "Landed" is only a word in our own log | 22 December |
+| `FileTraceSink` | `crew/trace.mjs` | A slow or failed step cannot be traced afterwards | 21 December |
+| `authorizeOmegaOperation` | `crew/permissions.mjs` | Any role could push, revert or open a PR. Now only the named role can, and a merge is denied | 23 December |
+| `FileOmegaAuditLogStore` | `crew/permissions.mjs` | An edited record of who did what looks like the real one | 23 December |
+| `redactSecretsInText`, `withTracePayloadRedaction` | `crew/night.mjs`, `crew/trace.mjs` | A key printed by a tool ends up in a published log or trace | 23 December |
+| `runOmegaDurableTaskEpoch`, `compensateOmegaDurableTaskEpoch`, `omegaDurableTaskCompensationReceiptToJson` | `crew/night.mjs` | Nobody can prove that a batch taken out of the PR was really undone, once | 23 December |
+| `createOmegaWorktreeLease`, `evaluateOmegaWorktreeScopeHandoff`, `transitionOmegaWorktreeLease` | `crew/night.mjs` | Tirion can edit files that were not given to it. Each batch now holds a lease on its files, and an edit outside it is refused | 23 December |
+| `FileMemoryStore`, `fenceUntrustedMemoryData` | `crew/memory.mjs` | Every night makes the last night's mistakes again. A refused batch leaves a lesson, and Tirion reads it before it gets the same file | 23 December |
+| `createSpendBudgetLedger`, `evaluateSpendBudget`, `settleSpendBudgetCall` | `crew/budget.mjs` | A night can use any number of tokens. `LC_NIGHT_TOKENS` sets a limit that a restart does not reset | 23 December |
+| `ToolHealthLedger`, `FileToolHealthStore`, `isUnhealthy` | `crew/model-health.mjs` | A model that keeps failing is asked first every time. After 3 calls, one that mostly failed or changed nothing goes behind the other free models | 23 December |
+| `makeVerifiedHandoff`, `buildReconciliationPrompt` | `crew/repair-prompt.mjs` | A refusal is one more message in the chat. Now Tirion gets it as proof against its own work, to be fixed or answered | 23 December |
+| `verifyOmegaAuditLogChain`, `readAuditChainAnchor` | `evaluation/verify.mjs` | You have to trust our records instead of checking them | 23 December |
+| `replayOmegaDurableTaskEpoch`, `createSubagentSessionReplay`, `compareSubagentSessionReplays` | `evaluation/replay.mjs` | The report could say something the journal does not | 23 December |
+| `toOtelSpans` | `evaluation/replay.mjs` | The trace opens only in our own tools | 23 December |
+| `WorkflowEvalRunner`, `createWorkflowRegressionSuiteFromTraceEvents` | `evaluation/preflight.mjs` | A change that breaks the night shows up during the night instead of before it (`npm run preflight`) | 23 December |
+
+### Where to see them in run 3
+
+[Run 3](three-runs.md#run-3-23-december) ran with the parts from 23 December. Where to see each one:
+
+| Part | In run 3 |
+|---|---|
+| File lease | held 22 times; [refused an edit outside its files](../runs/shift9/night-shift.log#L93) 4 times |
+| Memory | 19 lessons saved, [read again](../runs/shift9/night-shift.log#L53) 2 times |
+| Token budget | [settled after every Tirion call](../runs/shift9/night-shift.log#L12), 66 times |
+| Undo with a receipt | 7 batches [taken out](../runs/shift9/night-shift.log#L227); receipts in [undo.json](../runs/shift9-sonar-bugs/undo.json) |
+| Permissions and audit log | 54 pushes, commits and undos allowed and recorded in [audit.json](../runs/shift9-sonar-bugs/audit.json) and [the web one](../runs/shift9-web-bugs/audit.json); nothing had to be denied |
+| Model health | [kept for each model](../runs/shift9-sonar-bugs/model-health.json); no model was bad enough to go last |
+
+Replay, trace export, the eval runner and the audit check run in our checks after a night, not during one. On run 3 the replay agrees with the report for every batch in all four steps, and the audit chain is whole: 54 decisions. Run `npm run verify` and `npm run replay -- runs/shift9-sonar-bugs` to see it.
+
+The roles' rules, the stall rule for Tirion's provider retries, the spend cap and the locks are our own code.
+
+### What resuming saved
+
+The morning report counts what resuming saved. Counted afterwards from the shift2 logs, Omega resumed the nights 11 times and skipped 360 finished steps; 2 Tirion calls cut off by a kill were resumed in their own sessions, and 0 calls or commits were repeated. The logs of every resume are linked in [recovery-evidence.md](recovery-evidence.md).
+
 ## What we use, and what it gives us
 
 ### The night is one workflow
