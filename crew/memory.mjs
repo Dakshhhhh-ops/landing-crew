@@ -50,12 +50,17 @@ function lessonOf(cfg, batch, j) {
 }
 
 // Once per batch and night: a restarted night finds the lesson by its key and does not write it again.
+// A kill between the save and its log line leaves the line out; the next call writes it, so the report still counts it as new.
 async function learn(cfg, batch, j, say) {
   const key = `${cfg.night}/${batch.id}`;
-  if ((await lessons(cfg)).some((r) => r.metadata.key === key)) return;
-  const record = await storeOf(cfg).put(lessonOf(cfg, batch, j));
+  const kept = (await lessons(cfg)).find((r) => r.metadata.key === key);
+  if (kept && loggedAsLearned(cfg.runDir, kept.id)) return;
+  const record = kept ?? await storeOf(cfg).put(lessonOf(cfg, batch, j));
   say('memory.learned', { batch: batch.id, id: record.id });
 }
+
+const loggedAsLearned = (runDir, id) => existsSync(join(runDir, 'log.jsonl'))
+  && events(runDir).some((e) => e.event === 'memory.learned' && e.id === id);
 
 async function solve(cfg, batch, j, say) {
   const open = (await lessons(cfg)).filter((r) => !r.metadata.solved && onFiles(r, batch.files));

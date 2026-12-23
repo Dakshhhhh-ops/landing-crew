@@ -2,12 +2,12 @@
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { FileMemoryStore } from '@future-agi/omega-core';
-import { memoryPath } from './memory.mjs';
+import { memoryPath, remember } from './memory.mjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const lines = (f) => (existsSync(f) ? readFileSync(f, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
@@ -56,6 +56,22 @@ function setup() {
     commitFile(name, text) { writeFileSync(join(repo, 'src', name), text); g('add', '-A'); g('commit', '-qm', `add ${name}`); },
   };
 }
+
+test('a lesson saved just before a kill gets its memory.learned line once, after any number of later calls', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'landing-crew-memory-'));
+  dirs.push(dir);
+  const runDir = join(dir, 'runs', 'night0');
+  mkdirSync(runDir, { recursive: true });
+  const cfg = { runDir, night: 'night0', pkg: 'fakeorm', project: 'repo' };
+  const batch = { id: 'b01', files: ['src/app.ts'] };
+  const j = { id: 'b01', attempts: 3, startSha: 'a'.repeat(40), landed: { status: 'refused', reasons: ['tsc: 1 errors'] } };
+  const say = (event, data) => appendFileSync(join(runDir, 'log.jsonl'), `${JSON.stringify({ event, ...data })}\n`);
+  await remember(cfg, batch, j, () => {}); // killed after the save, before the log line
+  await remember({ ...cfg }, batch, j, say);
+  await remember({ ...cfg }, batch, j, say);
+  const [lesson] = await new FileMemoryStore(memoryPath(runDir, 'repo'), { encryption: false }).list();
+  assert.deepEqual(lines(join(runDir, 'log.jsonl')).map((l) => [l.event, l.id]), [['memory.learned', lesson.id]]);
+});
 
 // night0 refuses src/app.ts; night1 has src/app.ts and a new file, and lands both; night2 brings src/app.ts back.
 let story;
