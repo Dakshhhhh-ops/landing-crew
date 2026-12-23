@@ -42,5 +42,27 @@
       "?? packages/"
     ],
     "prompt": "Good work. Corrections from the review, same rules as before (no commit, only packages/scan/scan.test.mjs and the two crew/scout-*.test.mjs, nothing that can hang). Finish in about 5 minutes.\n\n1. errorsOf in packages/scan/src/scan.mjs may print a partial number as measured. Not measured, with the reason, when: the child was stopped or crashed (r.error is set, or status is not 0, 1 or 2), even if some error lines were printed; or tsc reports an error without a file (a line that starts with \"error TS\") or an error in a .json file: those are configuration errors, and tsc then stops before it checks types. The reason names that first line. Add a test for the configuration error (for example \"types\": [\"not-there\"] in a temporary project gives error TS2688) next to a real type error in the same project.\n2. \"of at most 5 uses\" is wrong: a file is never split, so a file with 20 uses is one batch of 20. Print the row as: number of batches, then \", grouped by file, about 5 uses each\". Put the note about the migration guide on its own last line, starting with \"  This is the most a night would plan: ...\".\n3. In --json, a batch lists its file paths (files: [...]) instead of their number. The text keeps the number.\n4. If packages/scan/README.md is not written yet, write it; make it agree with the output.\n5. A night also plans batches from the type errors (that is what crew/scout-tsc.mjs is for), so 17 type errors with \"1 batch\" below it reads wrong. Add the number of batches for the type errors: planBatches(parseErrors(stdout)).length, as typeErrors.batches in --json and in the text as \"17 in 10 files, 4 batches\". Print the other row as \"9 for the deprecated uses, grouped by file, about 5 uses each\".\n"
+  },
+  {
+    "started": "2026-12-23T17:17:01.893Z",
+    "minutes": 4.7,
+    "session": "sess_7728e8561e28ab80",
+    "resumed": true,
+    "model": "claude-opus-5-5",
+    "provider": "Claude plan, through Tirion",
+    "exit": 0,
+    "outcome": "completed",
+    "tokens": {
+      "input": 294804,
+      "output": 4640
+    },
+    "changed": [
+      "M crew/paths.cjs",
+      " M packages/scan/README.md",
+      " M packages/scan/scan.test.mjs",
+      " M packages/scan/src/scan.mjs",
+      "?? packages/scan/src/inside-project.cjs"
+    ],
+    "prompt": "SonarQube refused the pull request with one finding: jssecurity:S8707, packages/scan/src/scan.mjs, readdirSync reads a path that comes from the command line. Fix it with this repository's own rule (crew/paths.cjs, insideProject: a path from the command line may only point inside the folder the tool was started in). You have 3 minutes: make exactly this change, run only packages/scan/scan.test.mjs once, and stop.\n\n- Move insideProject unchanged to packages/scan/src/inside-project.cjs (CommonJS, exports.insideProject). crew/paths.cjs takes it from there with require and exports it as before; tempInWork stays.\n- In scan(): root is process.cwd() when resolve(folder) equals process.cwd(), else insideProject(folder). The tsconfig must pass insideProject too (its path is join(root, tsconfig)) before anything reads it.\n- A path outside gives a ScanError that ends with \"start the scan in that folder instead\" for the folder, and says the tsconfig must be inside the folder you start in for the tsconfig. Exit 1.\n- The tests start the bin with cwd set to the scanned folder and without the folder argument, or with cwd at its parent and the folder as argument (cover both, and \".\"), and a new test checks the refusal of \"..\".\n- packages/scan/README.md: say in one line that the scan is started in the repo or in a folder above it.\n- Do not commit. Same rules as before.\n"
   }
 ]
