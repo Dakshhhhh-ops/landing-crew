@@ -59,6 +59,7 @@ Until 21 December 2026 we have no Tirion records for this repository, so treat t
 | Report a file outside the lease once, and expect the lease's reason in the cheats test | `crew/night.mjs`, `crew/cheats.test.mjs` | [omega-lease-cheat](../runs/tirion-build/omega-lease-cheat.json) | `50fcb3a` |
 | Count the SonarQube refusals of three more published nights, link each pass next to its refusal, and fail a test when a night is left out | \`crew/certificate.mjs\` | [cert-judged](../runs/tirion-build/cert-judged.json) | `2992ad0` |
 | A model that keeps failing is tried last; a refusal reaches Tirion as Omega's unverified handoff | `crew/model-health.mjs`, `crew/repair-prompt.mjs`, `crew/night.mjs` | [omega-health](../runs/tirion-build/omega-health.json) | `840cd57` |
+| One command runs the checks a judge needs, with a PASS or FAIL line for each | `evaluation/judge-verify.mjs` | [judge-verify](../runs/tirion-build/judge-verify.json) | `3501036` |
 | Every new test must check something itself; always-true checks do not count | `crew/guards.mjs`, `crew/night.mjs` | [weak-tests](../runs/tirion-build/weak-tests.json) | `05f219d` |
 | A change that takes out a sign-in, permission or owner check is refused | `crew/guards.mjs` | [access-guard](../runs/tirion-build/access-guard.json) | `804a246` |
 | The kill tests run about four times as fast on a slow laptop | `crew/limit.mjs` | [fast-kill-tests](../runs/tirion-build/fast-kill-tests.json) | `6c6b182` |
