@@ -11,7 +11,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { FileOmegaAuditLogStore, FileOmegaDurableTaskJournalStore, FileOmegaProofReceiptStore } from '@future-agi/omega-core';
 import { FileSubagentSessionStore } from '@future-agi/omega-core/subagents';
 import { receiptMismatches } from '../evaluation/check-claims.mjs';
-import { leaseFor, mayEdit, outsideLease, prompt, receiptsPath, sh, shAsync } from './night.mjs';
+import { gate, leaseFor, mayEdit, outsideLease, parseArgs, prompt, receiptsPath, sh, shAsync } from './night.mjs';
 import { auditKey, auditPath } from './permissions.mjs';
 import { SPEND_CAP_USD, classify, reservationUsd, routesOf } from './providers.mjs';
 
@@ -497,6 +497,32 @@ test('a night killed while Tirion holds the lease finds the same lease when it s
   assert.deepEqual([lease.leaseId, lease.status, was.previousStatus, was.previousFingerprint, was.previousCreatedAt], [held.leaseId, 'released', 'active', held.fingerprint, held.createdAt]);
   assert.equal(n.log().filter((l) => l.event === 'lease.held' && l.batch === 'b01').length, 1, 'one lease');
   assert.equal(n.commits().length, 2);
+});
+
+test('a batch landed by a night started before the undo epoch is journaled, then taken out', async () => {
+  const n = setup();
+  assert.equal(n.run().status, 0);
+  const remote = join(n.dir, 'remote.git');
+  n.g(['init', '-q', '--bare', remote]);
+  n.g(['remote', 'add', 'fork', remote]);
+  // as such a night left it: no commits in the journal, no undo journal, and a scan that failed
+  const night = join(n.runs, 'night0');
+  const old = n.journal('b02');
+  delete old.commits;
+  delete old.sonar;
+  old.scan = { id: 'd1', sonar: { status: 'ERROR', reason: 'new_violations 1', issues: [], conditions: [{ status: 'ERROR', metricKey: 'new_violations', actualValue: '1', errorThreshold: '0' }] } };
+  writeFileSync(join(night, 'batches', 'b02.json'), JSON.stringify(old));
+  rmSync(join(night, 'undo-journal.jsonl'));
+  const cfg = { ...parseArgs(n.args.slice(1)), gate: { remote: 'fork' } };
+  // only the take-out is judged here: a push that fails must not wait for the internet
+  const ping = process.env.LANDING_CREW_PING;
+  process.env.LANDING_CREW_PING = 'data:,online';
+  await gate(cfg, 'b02', {}, { id: 'd1', message: { from: { id: 'verifier' } } }).catch((error) => assert.match(error.message, /push of the revert failed/));
+  if (ping === undefined) delete process.env.LANDING_CREW_PING; else process.env.LANDING_CREW_PING = ping;
+  const undo = JSON.parse(readFileSync(join(night, 'undo.json'), 'utf8'));
+  assert.deepEqual(undo.b02.commits.map((c) => c.commit), [old.landed.sha]);
+  assert.equal(n.g(['log', '--format=%H', '-F', `--grep=Landing-Crew-Reverts: ${old.landed.sha}`]).stdout.trim(), undo.b02.commits[0].revert);
+  assert.match(readFileSync(join(n.repo, 'src', 'other.ts'), 'utf8'), /\bexist\b/, 'b02 is back as it was');
 });
 
 for (const [how, extra, repairs, kills] of [

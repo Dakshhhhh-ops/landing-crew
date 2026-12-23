@@ -83,6 +83,7 @@ import { impactFor, renderReport } from './report.mjs';
 import { discordMessage, sendToDiscord } from './discord.mjs';
 import { toSonar } from './sonar-external.mjs';
 import { nightTrace, withRedactedTrace } from './trace.mjs';
+import { earlierNights, projectName, remember, safely } from './memory.mjs';
 import { MAX_COVERAGE_REPAIRS, MAX_REPAIRS, SONAR_MCP, coverageOf, mayRepairAgain, sonarGate, sonarMeasures, sonarRule, tirionFixPrompt } from './sonar-gate.mjs';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
@@ -112,6 +113,7 @@ export function parseArgs(argv) {
   const runDir = resolve(a.runs ?? join(HERE, '..', 'runs'), a.night);
   return {
     repo: resolve(a.repo),
+    project: projectName(resolve(a.repo)), // names the lesson store (crew/memory.mjs)
     night: a.night,
     repoUrl: a['repo-url'], // for commit links in the report
     tsconfig: a.tsconfig,
@@ -374,7 +376,7 @@ async function fetchRules(cfg, batch) {
   writeJsonAtomic(rulesPath(cfg), rules);
 }
 
-export function prompt(cfg, batch) {
+export function prompt(cfg, batch, lessons = '') {
   const lines = batch.hits.map((h) => `- ${h.file}:${h.line} \`${h.symbol}\`: ${h.problem ?? cfg.guide[h.symbol]}`);
   const rules = readJson(rulesPath(cfg), {});
   const known = [...new Set(batch.hits.map((h) => h.symbol))].filter((k) => rules[k]);
@@ -383,11 +385,16 @@ export function prompt(cfg, batch) {
       : `Landing Crew batch ${batch.id}. Migrate these deprecated ${cfg.pkg} uses to their replacements:`,
     ...lines,
     ...(known.length ? ['What these SonarQube rules mean:', ...known.map((k) => `- ${k} (${rules[k].name}): ${rules[k].text}`)] : []),
+    ...(lessons ? [lessons] : []),
     scope(cfg, batch),
     'Keep all other behaviour exactly the same. Never add eslint-disable, @ts-ignore, @ts-expect-error, NOSONAR or `any`, never set invalidWhereValuesBehavior to \'ignore\'; never skip, delete or weaken a test assertion.',
     'Do not run builds, tests or linters, and never run a git command that changes anything (add, commit, reset, checkout, restore, stash). The crew verifies and commits your change itself; if you did commit, it has already undone that commit and kept your edits.',
   ].join('\n');
 }
+
+// Lessons from earlier nights (crew/memory.mjs) only inform Tirion; a store that cannot be read leaves the prompt as it was.
+const sayTo = (cfg) => (event, data) => log(cfg, event, data);
+const lessonsFor = (cfg, batch) => safely(sayTo(cfg), 'recall', () => earlierNights(cfg, batch, sayTo(cfg)), '');
 
 const SHORT_WAITS = 3;
 
@@ -480,7 +487,7 @@ async function runBatch(cfg, batch, j, route, maxRequests, providers, repairText
   const [cmd, ...pre] = (process.env.TIRION_CMD ?? 'tirion').split('|');
   const args = [
     ...pre,
-    '--prompt', repairText ?? prompt(cfg, batch),
+    '--prompt', repairText ?? prompt(cfg, batch, await lessonsFor(cfg, batch)),
     '--format', 'result-json',
     '--result-file', resultFile,
     '--prompt-permission-mode', 'auto-approve-ask',
@@ -811,9 +818,6 @@ async function check(cfg, batchId, deliveryId, { repairing }) {
   const changed = changedFiles(cfg);
   holdLease(cfg, j, batch); // a night started before leases
   const outside = outsideLease(j.lease, changed, j.sessionId);
-  if (outside.length) { // back to Tirion before any check runs
-    return verdict(cfg, j, deliveryId, repairing, { ok: false, reasons: outside.map((f) => `edited a file outside the batch's lease ${j.lease.leaseId}: ${f}`), tscErrors: null, deprecatedLeft: null, tests: null, warnings: [], files: changed });
-  }
   for (const f of newFiles(cfg)) must(cfg, `add -N -- "${f}"`); // so a new file shows up in the diffs below
   const diff = git(cfg, 'diff HEAD -U0').out;
   const tree = treeOf(cfg, changed); // what is judged from here on; the Lander compares its commit with it
@@ -824,6 +828,7 @@ async function check(cfg, batchId, deliveryId, { repairing }) {
     if (removed.length) reasons.push(`removed lines from an existing test file: ${f}; only add to it`);
   }
   if (!changed.length) reasons.push('Tirion changed nothing');
+  reasons.push(...outside.map((f) => `edited a file outside the batch's lease ${j.lease.leaseId}: ${f}`));
   for (const f of changed) if (!mayEdit(cfg, batch, f)) reasons.push(`edited a file outside the batch: ${f}`);
   for (const f of list(cfg, 'diff HEAD --diff-filter=D --name-only')) {
     if (isTest(f)) reasons.push(`deleted a test file: ${f}`);
@@ -1088,6 +1093,8 @@ async function takeOut(cfg, j, reason, branch) {
     log(cfg, 'gate.reconciled', { batch: j.id, found: `undo.json already names ${undo[j.id].commits.length} reverts` });
     return;
   }
+  // a night started before the undo epoch has not journaled what it landed: Omega only compensates what it knows
+  if (!j.commits?.includes(j.landed.sha)) await journalCommit(cfg, j, j.landed.sha);
   const receipt = await compensateOmegaDurableTaskEpoch({
     ...epochOf(cfg, j),
     compensate: ({ rollbackRefs }) => revertCommit(cfg, j, rollbackRefs.rollbackBundleId, reason, branch),
@@ -1095,12 +1102,17 @@ async function takeOut(cfg, j, reason, branch) {
   // a start killed after a step was compensated leaves it out of this receipt; the journal has every one
   const done = await undoJournal(cfg).list({ taskId: `${cfg.night}/${j.id}`, epochId: 'landed', status: 'compensated' });
   const commits = done.sort((a, b) => b.metadata.sequence - a.metadata.sequence).map((r) => r.metadata.compensationResult);
+  const left = notReverted(cfg, j, commits);
+  if (left.length) throw new Error(`${j.id} failed SonarQube but was not taken out: no revert of ${left.map((s) => s.slice(0, 8)).join(', ')}. Look at git log ${j.baseSha.slice(0, 8)}..HEAD and take the batch out by hand.`);
   undo[j.id] = { ...omegaDurableTaskCompensationReceiptToJson(receipt), commits };
   writeJsonAtomic(undoPath(cfg), undo);
   log(cfg, 'gate.undo', { batch: j.id, commits });
 }
 
 const hasLine = (cfg, sha, line) => git(cfg, `log -1 --format=%B ${sha}`).out.split('\n').some((l) => l.trim() === line);
+// The batch's commits since its base, as git has them, that no compensation reverted.
+const notReverted = (cfg, j, compensated) => list(cfg, `rev-list ${j.baseSha}..HEAD`)
+  .filter((s) => hasLine(cfg, s, `Landing-Crew-Batch: ${cfg.night}/${j.id}`) && !compensated.some((c) => c?.commit === s && c.revert));
 
 // One commit out, in a commit of its own. Its marks let a resumed gate find it, and a commit that is not the batch's own
 // is never reverted.
@@ -1484,6 +1496,7 @@ export function createRunner(cfg) {
   const turnIn = (where, ...names) => async ({ batchId }) => {
     await mailbox(cfg).work(batchId, Object.fromEntries(names.map((n) => [n, (work, d) => crew[n](where, batchId, work, d)])));
     await storeReceipt(cfg, batchId);
+    await safely(sayTo(cfg), 'remember', () => remember(cfg, batchOf(cfg, batchId), readJournal(cfg, batchId), sayTo(cfg)));
     releaseLease(cfg, batchId);
     const j = readJournal(cfg, batchId);
     return { landed: j.landed ?? null, sonar: j.sonar?.status ?? null, handoffs: (await mailbox(cfg).chain(batchId)).length };
