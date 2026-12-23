@@ -34,34 +34,53 @@ function decisionList(d) {
   const decided = d.map.filter((m) => m.result.startsWith('now '));
   return [
     { short: 'Merge the upgrade?', ask: 'Do we merge pull request #5?', why: d.verdict,
-      choices: [['Merge', 'The app moves to the new TypeORM and the new SQLite driver together. Back up the database first.'], ['Wait', 'Nothing changes. seerr stays on the old version, and the pull request has to be kept up to date.']], sources: [{ label: 'pull request #5', url: d.pullRequest }] },
-    { short: 'Does anyone run seerr on Postgres?', ask: 'Will this version run on Postgres?', why: risk('postgres').detail,
+      choices: [['Merge', 'Move TypeORM and the SQLite driver together after review. Back up the database first.'], ['Wait', 'Nothing changes. seerr stays on the old version, and the pull request has to be kept up to date.']], sources: [{ label: 'pull request #5', url: d.pullRequest }] },
+    { short: 'Does this deployment need Postgres?', ask: 'Will this version run on Postgres?', why: risk('postgres').detail,
       choices: [['Yes', 'Run the scenarios and the database check on Postgres before the merge. Nothing here covers it.'], ['No, SQLite only', 'The evidence on this page covers your database.']], sources: risk('postgres').sources },
-    { short: 'Who reads the permission checks?', ask: 'Will a person read the permission checks in the changed routes?', why: 'We took out an owner check on purpose, and every check still passed.',
+    { short: 'Who will check permissions?', ask: 'Will a person read the permission checks in the changed routes?', why: 'We took out an owner check on purpose, and every check still passed.',
       choices: [['Yes', 'One reviewer compares who may edit what, before and after. This is the one security gap we know our checks have.'], ['No', 'You accept that a lost permission check in these files may have gone unnoticed.']], sources: risk('missed').sources.slice(0, 1) },
     { short: 'Is 400 the right answer in two cases?', ask: `Should ${decided.map((m) => m.id).join(' and ')} answer 400?`, why: 'Before the upgrade these requests used some other row in the database. A person on our side chose 400. The seerr team has not confirmed it.',
       choices: [['Keep 400', 'A client that leaves the field out gets a clear error.'], ['Choose another answer', 'Change the two routes and the two scenarios before the merge.']], sources: claim('behaviour').sources.slice(1) },
-    { short: 'Read the batches without a test?', ask: `Will a person read the ${risk('untested').what}?`.replace(' had no related test', ' that had no related test'), why: risk('untested').detail,
+    { short: 'Which batches lack a related test?', ask: `Will a person read the ${risk('untested').what}?`.replace(' had no related test', ' that had no related test'), why: risk('untested').detail,
       choices: [['Read them', 'They are small. The batch table links each commit.'], ['Skip them', 'You rely on types, lint and the full suite for these files.']], sources: risk('untested').sources },
   ];
 }
 
 function briefing(d, decisions) {
   const claim = (id) => d.claims.find((c) => c.id === id);
-  const figures = [['types', 'TypeScript errors'], ['tests', "seerr's tests"], ['behaviour', 'Behaviour'], ['database', 'Database'], ['sonar', 'SonarQube'], ['sonar-new_coverage', 'Coverage of new code']];
-  return html`<section>${heading('briefing')}
-<p class="verdict ${d.ready ? 'ok' : 'no'}">${d.verdict}</p>
-<p>Landing Crew moved seerr from TypeORM 0.3 to 1.1. Tirion wrote the fixes, Omega ran the nights and SonarQube judged the pull request. Final commit: <a href="${d.pullRequest}/commits/${d.final}"><code>${d.final.slice(0, 8)}</code></a>.</p>
-<h3>You need to decide</h3>
-<ol class="asks">${decisions.map((q, i) => html`<li><a href="#d${i + 1}">${q.short}</a></li>`)}</ol>
-<h3>Checked on the final commit</h3>
-<dl class="figures">${figures.filter(([id]) => claim(id)).map(([id, name]) => html`<div><dt>${name}</dt><dd>${claim(id).result}</dd><dd>${evidence(id)}</dd></div>`)}</dl>
-<h3>Read this too</h3>
-<ul>
-<li>Unattended time was ${claim('unattended').result}. ${claim('unattended').scope} ${evidence('unattended')}</li>
-<li>The crew's own report said READY FOR REVIEW in shift 3 and was wrong. A review outside the crew found the fault. <a href="#nearly-setting">What happened</a></li>
-<li>SonarQube refusals that ended in a pass inside a night: ${claim('refusals').result}. ${evidence('refusals')}</li>
-</ul></section>`;
+  const figures = [['types', 'TypeScript errors'], ['tests', 'Tests passed'], ['sonar-new_coverage', 'New code coverage'], ['sonar', 'SonarQube gate']];
+  const risk = (id) => d.risks.find((r) => r.id === id);
+  const metric = (c) => c.result.replace(' -> ', ' → ').replace(/^(\d+) of (\d+) passed$/, '$1 / $2');
+  return html`<section class="brief">
+<div class="overview">
+<div><p class="kicker">seerr &nbsp; / &nbsp; TypeORM 0.3 → 1.1</p>
+<h1>${d.ready ? 'Ready for human review' : 'Not ready for review'}</h1>${heading('briefing')}
+<p class="verdict">${d.verdict}</p></div>
+<div class="revision"><a class="primary" href="${d.pullRequest}">Review PR #5 ↗</a>
+<a href="${d.pullRequest}/commits/${d.final}">Commit <code>${d.final.slice(0, 8)}</code></a></div>
+</div>
+<dl class="stats">${figures.filter(([id]) => claim(id)).map(([id, name]) => html`<div><dt>${name}</dt><dd><a href="#c-${id}">${metric(claim(id))} <span aria-hidden="true">↗</span></a></dd></div>`)}</dl>
+<div class="brief-grid">
+<div>
+<h3>Final checks</h3>
+<ul class="summary-list">
+<li><a href="#c-behaviour">Behavior comparison</a><p>${claim('behaviour').result}. Two responses changed by decision, and one synthetic case still differs.</p></li>
+<li><a href="#c-database">Existing SQLite database</a><p>${claim('database').result}.</p></li>
+<li><a href="#timeline">Agent timeline</a><p>${claim('unattended').result}. Tirion wrote the fixes, Omega recorded progress and SonarQube checked the PR.</p></li>
+</ul>
+</div>
+<div class="risk-list">
+<h3>Where to look closer</h3>
+<ul class="summary-list">
+<li><a href="#nearly-setting">A reviewer had to intervene</a><p>Shift 3 called this ready with an unsafe database setting. A person removed it before the final checks.</p></li>
+<li><a href="#results">${risk('missed').what}</a><p>One planted bug removed an ownership check. Review who can change each record.</p></li>
+<li><a href="#d2">${risk('postgres').what}</a><p>${risk('untested').what}. Check those changes by hand.</p></li>
+</ul></div></div>
+<div class="review">
+<div class="review-top"><h3>Review checklist</h3><span id="review-count" role="status" hidden></span></div>
+<p class="quiet" id="review-note">Compare the options for each question. This checklist is local and never approves a PR.</p>
+<ol class="asks">${decisions.map((q, i) => html`<li><input type="checkbox" aria-label="Reviewed — ${q.short}" value="d${i + 1}"><a href="#d${i + 1}">${q.short}</a></li>`)}</ol>
+</div></section>`;
 }
 
 const status = (s) => /result\.status = (\d{3})/.exec(s)?.[1];
@@ -132,7 +151,7 @@ function results(d) {
 <h3>Missed</h3>
 <p>${claim('planted').scope}</p>
 <ul>${missed.map((b) => html`<li><strong>${b.id}</strong>, <code>${b.file}</code>: ${b.bug} ${a(b.source)}</li>`)}
-<li><strong>The setting in shift 3.</strong> The crew landed it and called the result ready. <a href="#nearly-setting">What happened</a></li></ul>
+<li><strong>The setting in shift 3.</strong> The crew committed it and called the result ready. <a href="#nearly-setting">What happened</a></li></ul>
 <h3>Unresolved</h3>
 <ul>${d.risks.map((r) => html`<li><strong>${r.what}.</strong> ${r.detail} ${links(r.sources)}</li>`)}</ul></section>`;
 }
@@ -159,13 +178,15 @@ ${decisions.map((q, i) => html`<article class="ask" id="d${i + 1}"><h3>${i + 1}.
 <ul>${d.humanEdits.map((h) => html`<li><strong>${h.what}.</strong> ${h.detail} ${links(h.sources)}</li>`)}</ul></section>`;
 
 const REPLAY_COMMANDS = `git clone https://github.com/Dakshhhhh-ops/landing-crew && cd landing-crew
-npm ci
+npm ci --ignore-scripts
+npm run judge-verify   # public records, private worker sessions excluded
 npm run certificate    # reads the sources again and rewrites this page
 npm run check-claims   # recounts the batches, the six hours and the planted bugs
 npm run plug-test      # kills the crew again and again, no keys needed`;
 
-const index = (d) => html`<section>${heading('evidence')}
+const index = (d) => html`<section class="sources">${heading('evidence')}
 <p>Every claim on this page, with its limits. A script reads the results from the linked files. If a file is missing the script stops, and a value it cannot find says "not measured". The same data is in <a href="seerr-typeorm.json">seerr-typeorm.json</a>.</p>
+<label class="search" hidden>Find evidence <input type="search" id="find" placeholder="Try coverage, SQLite or a commit" autocomplete="off"><span role="status" id="matches"></span></label>
 ${table(`${d.claims.length} claims`, ['Claim', 'Result', 'Scope and limits', 'Revision', 'How it was measured', 'Source'], d.claims.map((c) => ({ id: `c-${c.id}`, cells: [
     html`<strong>${c.what}</strong>`, c.result, c.scope, c.revision, c.how, links(c.sources)] })))}
 <h3>Check it yourself</h3>
@@ -181,15 +202,17 @@ export function renderPage(d, { css }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <title>${d.title}, morning report</title>
 <style>${new Safe(css)}</style>
 </head>
 <body>
 <a class="skip" href="#briefing">Skip to the report</a>
-<header><p class="quiet">Landing Crew, morning report and migration certificate</p><h1>${d.title}</h1>
-<nav aria-label="Sections"><ol>${SECTIONS.map(([id, name]) => html`<li><a href="#${id}">${name}</a></li>`)}</ol></nav></header>
-<main>${briefing(d, decisions)}${nearly(d)}${impact(d)}${timeline(d)}${results(d)}${map(d)}${decide(decisions, d)}${index(d)}</main>
+<header><a class="brand" href="../"><svg aria-hidden="true" width="32" height="30" viewBox="0 0 44 40" fill="currentColor"><path d="M0 5h42L23 36l-5-10 13-14H6zM7 16h17l-9 9z"/></svg> Landing Crew</a><span>Morning report</span><a href="seerr-typeorm.json" class="export" download>Export JSON ↓</a></header>
+<div class="layout">
+<nav aria-label="Sections"><p class="kicker">Report</p><ol>${SECTIONS.map(([id, name], i) => html`<li><a href="#${id}"><span aria-hidden="true">0${i + 1}</span> ${name}</a></li>`)}</ol>
+<a href="../#monitor" class="back">← Run monitor</a><a href="../morning/">All three nights ↗</a></nav>
+<main>${briefing(d, decisions)}${nearly(d)}${impact(d)}${timeline(d)}${results(d)}${map(d)}${decide(decisions, d)}${index(d)}</main></div>
 <script type="application/json" id="replay-data">${data}</script>
 <script src="replay.js"></script>
 </body>

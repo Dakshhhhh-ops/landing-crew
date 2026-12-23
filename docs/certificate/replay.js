@@ -137,4 +137,68 @@ function start(document) {
 }
 
 globalThis.nightReplay = { indexAt, clockAt, duration }; // for crew/certificate.test.mjs
-if (globalThis.document) start(globalThis.document);
+// Reviews are local to this open page. They cannot approve or merge a PR.
+function reviewChecklist(doc) {
+  const boxes = [...doc.querySelectorAll('.asks input')];
+  const count = doc.getElementById('review-count');
+  const update = () => {
+    count.textContent = boxes.filter(box => box.checked).length + ' / ' + boxes.length + ' reviewed';
+  };
+  boxes.forEach(box => box.addEventListener('change', update));
+  update();
+  count.hidden = false;
+}
+
+function evidenceFilter(doc) {
+  const input = doc.getElementById('find');
+  const rows = [...doc.querySelectorAll('.sources tbody tr')];
+  const filter = () => {
+    const query = input.value.trim().toLowerCase();
+    for (const row of rows) row.hidden = !row.textContent.toLowerCase().includes(query);
+    doc.getElementById('matches').textContent = rows.filter(r => !r.hidden).length + ' of ' + rows.length;
+  };
+  input.parentElement.hidden = false;
+  input.addEventListener('input', filter);
+  filter();
+  // Direct evidence links must always reveal their target even after a previous search.
+  function reveal() {
+    const row = doc.getElementById(location.hash.slice(1));
+    if (row?.hidden && rows.includes(row)) {
+      input.value = '';
+      filter();
+      row.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', reveal);
+  doc.addEventListener('click', event => {
+    if (event.target.closest('a[href^="#c-"]')) {
+      input.value = '';
+      filter();
+    }
+  });
+  reveal();
+}
+
+function reportNavigation(doc) {
+  const items = [...doc.querySelectorAll('nav ol a')];
+  const sections = [...doc.querySelectorAll('main > section')];
+  let current;
+  function highlight() {
+    const last = sections.findLastIndex(section => section.getBoundingClientRect().top <= 100);
+    const active = items[Math.max(0, last)];
+    if (current === active) return;
+    current?.removeAttribute('aria-current');
+    active.setAttribute('aria-current', 'location');
+    current = active;
+  }
+  window.addEventListener('scroll', highlight, { passive: true });
+  highlight();
+}
+
+if (globalThis.document) {
+  const doc = globalThis.document;
+  start(doc);
+  reviewChecklist(doc);
+  evidenceFilter(doc);
+  reportNavigation(doc);
+}
