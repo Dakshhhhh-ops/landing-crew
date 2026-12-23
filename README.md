@@ -1,8 +1,10 @@
 # Landing Crew
 
+[![Landing Crew: a runway at night with the flight path of the first long run](docs/assets/cover.webp)](https://dakshhhhh-ops.github.io/landing-crew/)
+
 **Landing Crew finishes the breaking upgrades that survive the codemod, the compiler and the tests.** Dependency bots open upgrade PRs and leave them red. This crew migrates the code overnight, checks every change, and leaves one PR and a report to read in the morning.
 
-**[Watch the film (2:55)](https://youtu.be/6ndPotyeu_Y)** · [Website](https://dakshhhhh-ops.github.io/landing-crew/) · [Docs](https://dakshhhhh-ops.github.io/landing-crew/docs/) · [Morning dashboard for the three long runs](https://dakshhhhh-ops.github.io/landing-crew/morning/) · [npm](https://www.npmjs.com/package/landing-crew)
+**[Watch the film (2:55)](https://youtu.be/6ndPotyeu_Y)** · [Two minutes for judges](JUDGES.md) · [Website](https://dakshhhhh-ops.github.io/landing-crew/) · [Docs](https://dakshhhhh-ops.github.io/landing-crew/docs/) · [Morning dashboard for the three long runs](https://dakshhhhh-ops.github.io/landing-crew/morning/) · [npm](https://www.npmjs.com/package/landing-crew)
 
 Evidence: [built with Tirion](docs/built-with-tirion.md) · [SonarQube rejections and repairs](docs/sonar-repair-evidence.md) · [recovery after a kill](docs/recovery-evidence.md) · [the same upgrade, three ways](docs/migration-verification.md) · [migration certificate with a replay of the nights](https://dakshhhhh-ops.github.io/landing-crew/certificate/) · [every raw log](runs/README.md)
 
@@ -47,6 +49,8 @@ flowchart LR
 Tirion is the only model in the crew. The other roles are plain code. [What each role does](docs/how-it-works.md#the-crew).
 
 ## Judge's 2-minute tour
+
+More: [every judging criterion with its evidence](docs/scoring/README.md) · [tech stack](docs/tech-stack.md) · [build journal](docs/build-journal.md)
 
 | You score | What we have | Shortest proof |
 |---|---|---|

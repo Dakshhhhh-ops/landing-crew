@@ -7,21 +7,31 @@ import GithubSlugger from 'github-slugger';
 
 const REPO = 'https://github.com/Dakshhhhh-ops/landing-crew';
 const GROUPS = [
+  ['Judge tour', [['JUDGES.md', 'Two minutes for judges'], ['docs/scoring/README.md', 'Criteria and evidence'], ['docs/sponsors/README.md', 'Sponsor integrations'], ['docs/tech-stack.md', 'Technology stack'], ['docs/experiments.md', 'Repeat the experiments'], ['docs/build-journal.md', 'Engineering journal']]],
+  ['Scorecard', [['docs/scoring/tirion-and-sonarqube.md', 'Tirion and SonarQube'], ['docs/scoring/omega.md', 'Omega recovery'], ['docs/scoring/integration.md', 'One repair in detail'], ['docs/scoring/trust.md', 'Trust and safeguards'], ['docs/scoring/demo.md', 'Film companion'], ['docs/scoring/morning-report.md', 'Morning decision']]],
   ['Start here', [['docs/three-runs.md', 'The three long runs'], ['docs/finishing-the-upgrade.md', 'Finishing the upgrade'], ['docs/how-it-works.md', 'How it works']]],
-  ['Evidence', [['docs/behaviour-findings.md', 'Behaviour, old and new'], ['docs/migration-verification.md', 'The same upgrade, three ways'], ['docs/sonar-repair-evidence.md', 'SonarQube refusals and repairs'], ['docs/recovery-evidence.md', 'Recovery after a kill'], ['docs/evaluation-results.md', 'How well the checks work'], ['runs/README.md', 'Every raw log']]],
+  ['Evidence', [['docs/behaviour-findings.md', 'Behaviour, old and new'], ['docs/migration-verification.md', 'The same upgrade, three ways'], ['docs/sonar-repair-evidence.md', 'SonarQube refusals and repairs'], ['docs/recovery-evidence.md', 'Recovery after a kill'], ['docs/evaluation-results.md', 'How well the checks work'], ['docs/second-target.md', 'The Zod attempt'], ['runs/README.md', 'Every raw log']]],
   ['The tools', [['docs/omega.md', 'Omega, part by part'], ['docs/built-with-tirion.md', 'Built with Tirion'], ['docs/sonarqube-setup.md', 'SonarQube setup'], ['docs/run-overnight.md', 'Leave it on overnight']]],
   ['Morning reports', [['docs/morning-reports/README.md', 'The newer form'], ['docs/morning-reports/run-1-deprecations.md', 'Run 1, deprecations'], ['docs/morning-reports/run-2-sonar-bugs.md', 'Run 2, SonarQube bugs'], ['docs/morning-reports/run-3-zod-compile-errors.md', 'Run 3, compile errors'], ['docs/morning-reports/run-3-zod-behaviour.md', 'Run 3, behaviour'], ['docs/morning-reports/run-3-sonar-bugs.md', 'Run 3, SonarQube bugs'], ['docs/morning-reports/run-3-web-bugs.md', 'Run 3, web pages']]],
 ];
-const pageOf = (file) => (file.endsWith('README.md') ? posix.basename(posix.dirname(file)) : posix.basename(file, '.md')) + '.html';
+function pageOf(file) {
+  const name = file.endsWith('README.md') ? posix.basename(posix.dirname(file)) : posix.basename(file, '.md');
+  const score = file.startsWith('docs/scoring/') && !file.endsWith('README.md');
+  return (score ? 'score-' : '') + name + '.html';
+}
 const all = GROUPS.flatMap(([, docs]) => docs);
 const pages = new Map(all.map(([file]) => [file, pageOf(file)]));
+if (new Set(pages.values()).size !== pages.size) throw new Error('Duplicate documentation page name');
 const esc = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 
 function target(href, from, image) {
+  const site = 'https://dakshhhhh-ops.github.io/landing-crew/';
+  if (href.startsWith(site)) return '../' + href.slice(site.length);
   if (/^(https?:|mailto:|#)/.test(href)) return href;
   const [path, hash] = href.split('#');
   const file = posix.normalize(posix.join(posix.dirname(from), decodeURI(path)));
   const tail = hash ? `#${hash}` : '';
+  if (file.startsWith('docs/certificate/')) return '../' + file.slice(5) + tail;
   if (pages.has(file)) return pages.get(file) + tail;
   if (image) return `https://raw.githubusercontent.com/Dakshhhhh-ops/landing-crew/main/${file}`;
   return `${REPO}/${posix.extname(file) ? 'blob' : 'tree'}/main/${file}${tail}`;
@@ -32,6 +42,10 @@ function render(file) {
   const heads = [];
   const marked = new Marked({ gfm: true });
   marked.use({ renderer: {
+    code({ lang }) {
+      if (lang !== 'mermaid') return false;
+      return '<p><a href="' + REPO + '/blob/main/' + file + '">View the workflow diagram on GitHub ↗</a></p>';
+    },
     heading({ tokens, depth }) {
       const text = this.parser.parseInline(tokens);
       const plain = this.parser.parseInline(tokens, this.parser.textRenderer);
