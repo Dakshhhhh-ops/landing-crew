@@ -113,7 +113,7 @@ export function mayRepairAgain(rounds, scans) {
 // What mayRepairAgain needs to know about one scan.
 export function coverageOf({ issues, conditions }) {
   const failed = conditions.filter((c) => c.status === 'ERROR');
-  const coverage = Number(conditions.find((c) => c.metricKey === 'new_coverage')?.actualValue ?? NaN);
+  const coverage = Number(conditions.find((c) => c.metricKey === 'new_coverage')?.actualValue ?? Number.NaN);
   return { coverage: Number.isNaN(coverage) ? null : coverage, onlyCoverage: !issues.length && failed.length > 0 && failed.every((c) => c.metricKey === 'new_coverage') };
 }
 

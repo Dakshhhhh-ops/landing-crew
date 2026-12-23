@@ -3,7 +3,7 @@
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -11,7 +11,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { FileOmegaAuditLogStore, FileOmegaDurableTaskJournalStore, FileOmegaProofReceiptStore } from '@future-agi/omega-core';
 import { FileSubagentSessionStore } from '@future-agi/omega-core/subagents';
 import { receiptMismatches } from '../evaluation/check-claims.mjs';
-import { gate, leaseFor, mayEdit, outsideLease, parseArgs, prompt, receiptsPath, sh, shAsync } from './night.mjs';
+import { gate, leaseFor, mayEdit, outsideLease, parseArgs, prompt, receiptsPath, sh, shAsync, workState } from './night.mjs';
 import { auditKey, auditPath } from './permissions.mjs';
 import { SPEND_CAP_USD, classify, reservationUsd, routesOf } from './providers.mjs';
 
@@ -720,6 +720,17 @@ test('work that Tirion staged or committed by itself is still checked and landed
     assert.equal(n.g(['rev-list', '--count', 'HEAD']).stdout.trim(), '3', `${how}: fixture + two batches`);
     assert.ok(n.clean());
   }
+});
+
+test('a Tirion call that only committed its work counts as a change for the model health', () => {
+  const n = setup();
+  const cfg = { repo: n.repo, runDir: join(n.dir, 'run') };
+  mkdirSync(cfg.runDir);
+  writeFileSync(join(cfg.runDir, 'plan.json'), JSON.stringify({ untracked: [] }));
+  const before = workState(cfg);
+  writeFileSync(join(n.repo, 'src', 'other.ts'), 'export const ok = 1;\n');
+  n.g(['commit', '-qam', 'mine']);
+  assert.notEqual(workState(cfg), before);
 });
 
 test('a line that Tirion staged and then took back is not committed', () => {
