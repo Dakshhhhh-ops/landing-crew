@@ -2,6 +2,8 @@
 
 **Landing Crew finishes the breaking upgrades that survive the codemod, the compiler and the tests.** Dependency bots open upgrade PRs and leave them red. This crew migrates the code overnight, checks every change, and leaves one PR and a report to read in the morning.
 
+[Website](https://dakshhhhh-ops.github.io/landing-crew/) · [Morning dashboard for the three long runs](https://dakshhhhh-ops.github.io/landing-crew/morning/) · [npm](https://www.npmjs.com/package/landing-crew)
+
 Evidence: [built with Tirion](docs/built-with-tirion.md) · [SonarQube rejections and repairs](docs/sonar-repair-evidence.md) · [recovery after a kill](docs/recovery-evidence.md) · [the same upgrade, three ways](docs/migration-verification.md) · [migration certificate with a replay of the nights](https://dakshhhhh-ops.github.io/landing-crew/certificate/) · [every raw log](runs/README.md)
 
 ## Look at these first
@@ -53,6 +55,14 @@ Tirion is the only model in the crew. The other roles are plain code. [What each
 | **The three as one crew** | Tirion makes every change, SonarQube judges what lands, and Omega carries a rejection back to the same Tirion session. | [One night's issues](docs/journeys/shift2-behaviour.md), followed from Tirion to SonarQube |
 | **Would a team leave it running?** | Two runs of 6 hours or more with nobody touching the crew, limits on everything, and it [never merges](#what-keeps-it-safe-to-leave-alone). | [The 6-hour log](runs/shift2/night-shift.log), from line 76 on |
 | **Morning report** | One page, and the first line is a verdict. It says NOT READY when it is not. | [A bad night](runs/shift8-sonar-bugs/morning-report.md) and [a good one](runs/shift3-behaviour/morning-report.md), whose verdict was wrong, and [we say how](#shift-3-finishing-the-upgrade) |
+
+### Try it on your own repo
+
+```bash
+npx landing-crew scan --pkg typeorm    # any package you want to upgrade
+```
+
+Run it inside the repo; add `--tsconfig server/tsconfig.json` if the code has its own. It counts the type errors and the deprecated uses, and shows the batches a night would make of them. It needs no key and changes nothing in your repo. [More](packages/scan/README.md).
 
 ### Check it yourself
 
@@ -127,7 +137,7 @@ It ended NOT READY, with 3 behaviour differences unresolved. The shift also stop
 
 ### Run 3: 23 December
 
-[Shift 9](runs/shift9/README.md) ran with Omega's newest parts and nobody touching the crew. We stopped it by hand, because the crew had no setting for that, so its last step has no morning report.
+[Shift 9](runs/shift9/README.md) ran with Omega's newest parts and nobody touching the crew. We stopped it by hand, because the crew had no setting for that then, so its last step has no morning report. It has one now, `LC_SHIFT_HOURS`; no published night has used it yet.
 
 **Little landed: 3 of 22 batches.** We chose hard work badly: server files that run 2 had already failed on, and web pages that no test reaches. In seerr, SonarQube took out 7 batches, all because too few of the new lines were tested. Our own checks refused 7 more: in 6 of them the bug was still there. In the second project our checks refused all 5 batches, and twice Tirion had put Zod back from 4.6.7 to 3.25.76 instead of fixing the code. [The crew refused both](runs/shift9/night-shift.log#L102).
 
@@ -157,7 +167,9 @@ We put ten bugs into the final code, one at a time. The behaviour comparison cau
 
 ## The morning report
 
-The first line is `READY FOR REVIEW`, `NOT READY` or `NOTHING LANDED`, with the reason. Then come time, cost and three boxes: **Proven**, **Not proven** and **Your decision**. Anything not measured says "not measured".
+The first line is `READY FOR REVIEW`, `NOT READY` or `NOTHING LANDED`, with the reason. Then come at most three things to do first, the night hour by hour, and three boxes: **Proven**, **Not proven** and **Your decision**. Anything not measured says "not measured".
+
+See [run 2's report in this form](docs/morning-reports/run-2-sonar-bugs.md), made again later from its records, and [the one written that night](runs/shift8-sonar-bugs/morning-report.md). The [dashboard](https://dakshhhhh-ops.github.io/landing-crew/morning/) puts all three long runs on one page.
 
 ![The morning comic of the deprecations night: one panel for each of its nine batches](runs/shift2-deprecations/morning-comic.svg)
 
@@ -167,6 +179,7 @@ Code draws this comic from the real handoffs. This one was drawn later, from the
 
 - **Spending:** a hard cap for the whole project ($3 here). The worst case is reserved before each paid call.
 - **Limits:** on requests, time, crashes and repairs for each batch. A night has no token limit unless you set `LC_NIGHT_TOKENS`.
+- **Stop time:** set `LC_SHIFT_HOURS` and it takes no new batch after that. It finishes the one it is on, writes the report and stops.
 - **Scope:** a batch may edit only its own files. Your repo's scripts never see the crew's keys.
 - **No merging:** it opens a PR inside your fork and stops. A person reviews and merges.
 - **No cheating:** [a test](crew/cheats.test.mjs) tries eleven ways to make checks go quiet. [Each must be refused](docs/how-it-works.md#bad-patches-it-refuses).
