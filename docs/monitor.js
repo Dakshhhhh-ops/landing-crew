@@ -58,7 +58,7 @@
   }
 
   function updateWhenVisible() {
-    if (visible && !document.hidden && Date.now() - lastRequest >= 120000) load();
+    if (visible && !document.hidden && Date.now() - lastRequest >= 120000) void load();
   }
   refresh.hidden = false;
   refresh.addEventListener('click', load);
