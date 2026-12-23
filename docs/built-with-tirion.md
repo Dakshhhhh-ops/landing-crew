@@ -63,6 +63,7 @@ Until 21 December 2026 we have no Tirion records for this repository, so treat t
 | Every new test must check something itself; always-true checks do not count | `crew/guards.mjs`, `crew/night.mjs` | [weak-tests](../runs/tirion-build/weak-tests.json) | `05f219d` |
 | A change that takes out a sign-in, permission or owner check is refused | `crew/guards.mjs` | [access-guard](../runs/tirion-build/access-guard.json) | `804a246` |
 | The kill tests run about four times as fast on a slow laptop | `crew/limit.mjs` | [fast-kill-tests](../runs/tirion-build/fast-kill-tests.json) | `6c6b182` |
+| A run in which Tirion committed its own work counted as no change in the model health; three SonarQube issues | `crew/night.mjs`, `crew/sonar-gate.mjs`, `crew/certificate-page.mjs` | [last-polish](../runs/tirion-build/last-polish.json) | `48912c4` |
 
 `changed` in a record is what git listed right after the session. It is empty when nothing was left uncommitted in that copy of the repository, so check the commit as well.
 
