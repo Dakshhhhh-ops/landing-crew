@@ -58,6 +58,8 @@ Everything below is imported from `@future-agi/omega-core` 1.4.2 and runs in the
 | `createOmegaWorktreeLease`, `evaluateOmegaWorktreeScopeHandoff`, `transitionOmegaWorktreeLease` | `crew/night.mjs` | Tirion can edit files that were not given to it. Each batch now holds a lease on its files, and an edit outside it is refused | 23 December |
 | `FileMemoryStore`, `fenceUntrustedMemoryData` | `crew/memory.mjs` | Every night makes the last night's mistakes again. A refused batch leaves a lesson, and Tirion reads it before it gets the same file | 23 December |
 | `createSpendBudgetLedger`, `evaluateSpendBudget`, `settleSpendBudgetCall` | `crew/budget.mjs` | A night can use any number of tokens. `LC_NIGHT_TOKENS` sets a limit that a restart does not reset | 23 December |
+| `ToolHealthLedger`, `FileToolHealthStore`, `isUnhealthy` | `crew/model-health.mjs` | A model that keeps failing is asked first every time. After 3 calls, one that mostly failed or changed nothing goes behind the other free models | 23 December |
+| `makeVerifiedHandoff`, `buildReconciliationPrompt` | `crew/repair-prompt.mjs` | A refusal is one more message in the chat. Now Tirion gets it as proof against its own work, to be fixed or answered | 23 December |
 | `verifyOmegaAuditLogChain`, `readAuditChainAnchor` | `evaluation/verify.mjs` | You have to trust our records instead of checking them | 23 December |
 | `replayOmegaDurableTaskEpoch`, `createSubagentSessionReplay`, `compareSubagentSessionReplays` | `evaluation/replay.mjs` | The report could say something the journal does not | 23 December |
 | `toOtelSpans` | `evaluation/replay.mjs` | The trace opens only in our own tools | 23 December |

@@ -425,6 +425,7 @@ export function renderReport({ night, plan, journals = [], events = [], meta = {
     ...nightLines,
     `- Batches tried: ${tried.length}. Extra attempts: ${tried.length ? tried.reduce((n, b) => n + b.j.attempts - 1, 0) : NM}. Model switches: ${withModels.length ? `${switches}${coverage(withModels)}` : NM}.`,
     `- Lessons from earlier nights: ${new Set(events.filter((e) => e.event === 'memory.used').flatMap((e) => e.lessons)).size} used, ${new Set(events.filter((e) => e.event === 'memory.learned').map((e) => e.id)).size} new.`,
+    ...(meta.modelHealth ? [`- Model health: ${meta.modelHealth}.`] : []),
     `- Tirion tokens: ${counted.length ? `${tokens.toLocaleString('en-US')}${coverage(counted)}, all attempts` : NM}.`,
     ...fold(modelLines, 4, 'model histories'),
     '',
