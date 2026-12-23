@@ -1,0 +1,105 @@
+[
+  {
+    "started": "2026-12-23T17:04:09.394Z",
+    "minutes": 18.6,
+    "session": "sess_6751fff82de1a656",
+    "resumed": false,
+    "model": "claude-opus-5-5",
+    "provider": "Claude plan, through Tirion",
+    "exit": 0,
+    "outcome": "completed",
+    "tokens": {
+      "input": 3795140,
+      "output": 54594
+    },
+    "changed": [
+      "M crew/report.mjs",
+      " M crew/report.test.mjs",
+      " M package.json",
+      "?? crew/report-again.mjs",
+      "?? crew/report-again.test.mjs",
+      "?? crew/report-first.mjs",
+      "?? crew/report-first.test.mjs",
+      "?? crew/report-text.mjs",
+      "?? crew/report-timeline.mjs",
+      "?? crew/report-timeline.test.mjs",
+      "?? docs/morning-reports/"
+    ],
+    "prompt": "Make the morning report (crew/report.mjs) easy to act on for a developer with coffee and two minutes. It is a pure rendering of the night's records. You have about 12 minutes, so read only crew/report.mjs, crew/report.test.mjs and, for real examples, runs/shift8-sonar-bugs/{log.jsonl,batches,plan.json,morning-report.md} and runs/shift9-sonar-bugs. Every number must come from the records. Nothing guessed; bad news stays in.\n\nDo NOT change: the first line (verdict words, their logic, the reasons), `summary`, the contents of `boxes` (comic, Discord and tests read them), nightTime, resumeStats. Another branch is changing these lines of crew/report.mjs, so leave them and their direct neighbours exactly as they are: the import of node:util, the `notLanded` const, the \"deferred\" lines in `blockers` and `decisions`, `explain`, and the `budgetLine` const plus its line in `markdown`.\n\nNew modules, pure, no import cycle with report.mjs:\n\n1. crew/report-text.mjs: move `NM`, `plain`, `code`, `link`, `count`, `ids`, `fold`, `utc`, `duration`, `GAP_MS` there as they are and import them in report.mjs.\n\n2. crew/report-timeline.mjs, `timeline(events)`: Markdown lines for a section \"## The night, hour by hour (UTC)\": a table `| Hour | Landed | Taken out again | Refused | What else happened |`, one row per clock hour of the log.\n   - Landed: batches with a `land.committed` (status committed), in the hour of their FIRST one, unless a `gate.reverted` for that batch exists; those stand only under \"Taken out again\", in the hour of the gate.reverted. Refused: `land.refused`. So the columns add up to the report's landed and refused counts. Each batch counts once.\n   - What else, short plain words with the clock time where one helps: night started; stopped and resumed (`night.resumed`: \"resumed at 13:15 after 28 min\", the time since the log line before it); every silence over GAP_MS with its length; model quota ran out (`migrate.retryable` with outcome quota: how many times in that hour, model name in a code span); other failed Tirion calls that were tried again (count); network.down; night.waiting / migrate.waiting; night.finished; the full tests' result (`tests.full`); batches deferred. If the log ends with no night.finished: \"the log stops at 16:27, with no finish event\".\n   - Hours in a row with nothing to show in any column become one row, \"17:00 to 20:00\", saying \"working, nothing finished\" when the log has lines there, or \"no log lines\". A silence that began before is not told twice.\n   - Dates: when the log crosses midnight, put the date in the first row of each day (\"22 Dec 23:00\"). No events: no section.\n\n3. crew/report-first.mjs:\n   - `causeOf(reason)`: turns one raw refusal into { cause, detail } in plain words. Cases seen: `SonarQube quality gate failed: new_coverage 63.6 (limit 80)` -> cause \"SonarQube turned it down: too little of the pull request's new code is run by tests (it wants 80%)\", detail \"63.6%\"; `still broken: file:76 typescript:S1751: ...` -> \"the bug SonarQube reported is still there\", detail \"S1751 in `file:76`\"; `still broken: ... The call behaves differently after the upgrade. ...` -> \"the app still behaves differently after the upgrade\"; `tsc: 2 errors: ...` -> \"the code does not compile\", detail \"2 TypeScript errors\"; `diff guard: ...` -> \"it used a shortcut the crew does not allow\"; `edited a file outside the batch's lease ...: package.json` -> \"it edited a file outside its batch\", detail the file; `package downgrade: zod 4.6.7 -> 3.25.76` -> \"it moved a package back to an older version\", detail; `lint failed (exit 1): ...` -> \"the linter failed\"; `tests failed (exit n): ...` -> \"its tests failed\"; `no test runs these changed lines: ...` -> \"no test runs the lines it changed\". Anything else: \"our checks refused it\", no detail. A table of small regexes that cannot backtrack.\n   - \"Not landed\" then has one line per state and set of causes: `- **Refused** b01, b04, b07 (11 SonarQube bugs): SonarQube turned it down: ... (b01 63.6%, b04 61.5%, b07 70.4%).` Same cause several times in one batch (many \"still broken\" lines) is said once, with the count. Where the batch has a Tirion failure (`b.failure`), or its state is not refused, keep today's text from `explain`. One <details> below holds, per batch, the raw reasons in code spans (identical ones once), files and Tirion session. Existing tests about crashes, quota and deferred batches must keep passing.\n   - `opening(...)`: one plain paragraph right under the title: how many batches were tried and landed, what was fixed (`fixed`, the plan's unit), how many did not land and their causes with counts (\"5 because ..., 1 because ...\"), the full test suite's result, active time, Tirion tokens and cost, each \"not measured\" when not recorded. Short sentences. Keep today's \"Landing Crew morning report for ...\" line below it, and the time/cost, budget and resume lines.\n   - `doFirst(...)`: \"## Do this first\", a numbered list of AT MOST 3, taken in this order from what applies: (a) anything wrong with code that landed: suite failed, no passing verification, SonarQube gate failed or not run; (b) open behaviour differences and Skeptic differences, as ONE item: how many, the first one in the words of today's decision (with its \"How to check it\" link), and a link to #behaviour-differences or #skeptic; (c) review the landed batches: \"Review the 9 landed batches in [pull request #10](<https://github.com/owner/repo/pull/10>)\" from the `gate.pull-request` event (no event: link to #landed), saying which to open first: those with no test run, then those whose warnings say no test calls a function in the changed file; (d) the first `unchecked` route decision; (e) batches not landed: run again or do by hand, with a link to #not-landed. End each with \"Risk: ...\" or \"Spent so far: N Tirion calls\" (count the `migrate.started` events of those batches), only from recorded facts; do not guess minutes. When nothing applies: \"Nothing beyond normal code review.\"\n\nIn report.mjs the sections then go: title, opening, the existing small lines, \"## Do this first\", the comic, the timeline section, \"## Proven\", \"## Not proven\", \"## Your decision\" (`- [ ]` list of all decisions; everything after the first 3 folded), \"## Not checked\", and the rest as today.\n   - \"## Not proven\": the lines about one single batch (warnings, weak tests, \"not exactly what was checked\") go into one <details> with a summary that counts them by kind, for example \"2 batches where no test calls the changed code, 5 commits a hook reformatted\". boxes.notProven keeps all of them.\n   - \"## Not checked\": keep the intro line, then one line per changed file with its number of routes, and the list of routes folded.\n   - Leave a blank line before and after every <details>, <summary> and list so GitHub renders the Markdown inside.\n\n4. crew/report-again.mjs <run dir> <out.md>: renders the report of an old night again WITHOUT writing into its run folder. Move the reading of the records out of the command-line block of report.mjs into an exported `readRun(dir, reproduced)` both use. For this command take missing meta from the records: repoUrl `https://github.com/<repo>` of the gate.pull-request event, headSha of the last tests.full event with a head, budget from the last budget.settled event ({ used, limit, notStarted: 0 }) only if it exists. The impact map must come from the night's own state, not today's checkout: pass impact undefined, and say in \"Not checked\": \"The impact map was not made again; see the original report.\" only if the original report has a \"## Not checked\" section. First line of the file, before the title, as a quote: \"> Made again on 23 December 2026 from this night's records in [runs/<night>](<relative path>), with newer report code. The original: [morning-report.md](<relative path>).\" or, when the night never wrote one: \"This night never wrote a report of its own.\" Point the comic at the night's own morning-comic.svg by relative path, or leave the comic out when there is none. Paths with '/'. Use today's date in that line.\n   Do not run it into docs/; I will do that.\n\nTests: new crew/report-timeline.test.mjs, crew/report-first.test.mjs and crew/report-again.test.mjs (temp folder), short, added to the \"test\" script; one of them renders runs/shift8-sonar-bugs and checks that the table's columns add up to 9 landed, 5 taken out and 2 refused. Update crew/report.test.mjs where the order of sections changed. Run ONLY crew/report.test.mjs and the new tests, plus crew/comic.test.mjs once. A child process that hangs can't be killed in your sandbox, so start none that could.\n\nRules for this repository:\n- Follow the style of the code around: small functions, few comments that say why, plain words. No new dependency.\n- The smallest complete change. Do not refactor or reformat other code.\n- Tests with node:test. A test must fail without your change.\n- Everything must also work on Linux in a fresh clone: no work/ folder exists there, paths use '/'.\n- SonarQube must pass: no nested ternaries, no unused code, no regular expressions that can backtrack badly, cognitive complexity under 15 per function, reduce with a first value, no test without an assertion.\n- Do not commit, push, use the network, or change anything outside this folder. Do not touch runs/, docs/ or README.md. Leave no command running when you finish.\n- At the end say what you changed, which tests you ran with their real result, and what you did not check.\n"
+  },
+  {
+    "started": "2026-12-23T17:22:54.406Z",
+    "minutes": 2.5,
+    "session": "sess_6751fff82de1a656",
+    "resumed": true,
+    "model": "claude-opus-5-5",
+    "provider": "Claude plan, through Tirion",
+    "exit": 0,
+    "outcome": "completed",
+    "tokens": {
+      "input": 616664,
+      "output": 13208
+    },
+    "changed": [
+      "M crew/report.mjs",
+      " M crew/report.test.mjs",
+      " M package.json",
+      "?? crew/report-again.mjs",
+      "?? crew/report-again.test.mjs",
+      "?? crew/report-first.mjs",
+      "?? crew/report-first.test.mjs",
+      "?? crew/report-text.mjs",
+      "?? crew/report-timeline.mjs",
+      "?? crew/report-timeline.test.mjs",
+      "?? docs/morning-reports/"
+    ],
+    "prompt": "Good work. A second, small pass after reading the real pages it makes; keep it under 6 minutes. Same rules as before (no commits, no docs/ or runs/, small tests, low complexity).\n1. `opening` must read like a person wrote it, not like labels. For runs/shift8-sonar-bugs: \"The crew tried all 16 batches in 4 h 20 min of work. 9 landed and fixed 17 SonarQube bugs; 7 did not. Why: 5 times SonarQube turned it down, because tests run too little of the pull request's new code (it wants 80%); once the code does not compile; once the bug SonarQube reported is still there. The full test suite passed on the final commit. Tirion used 7,294,281 tokens; the cost was not measured.\" Not all tried: \"tried 10 of 81 batches\". Nothing landed: \"None landed.\" All landed: \"All 9 landed and fixed 72 deprecated uses.\" A suite that did not run: \"The full test suite was not run.\" When meta.budget is there, leave the token count to the budget line below (the two are counted differently), and when usd is known leave the cost to the cost line below.\n2. The sonar cause then reads \"SonarQube turned it down, because tests run too little of the pull request's new code (it wants 80%)\".\n3. \"Not landed\" lines: more than 8 batches in one line: fold runs of ids into ranges, \"b11 to b81\". At most 2 details per batch, then \"and 4 more\". A refused batch with a Tirion failure: the failure's text, then the plain causes, not raw code spans (keep existing tests passing; the raw reasons stay in the <details>).\n4. doFirst: one batch reads \"Review the landed batch ... \" and \"Risk: it landed with no test run\". \n5. Timeline: \"full tests not run\", without a code span, for that status.\n6. report.mjs imports stripVTControlCharacters from node:util but no longer uses it: remove it from that import, whatever I said about that line.\n7. Finish crew/report-again.test.mjs if it is not done, and run crew/report.test.mjs, the three new test files and crew/comic.test.mjs once.\n"
+  },
+  {
+    "started": "2026-12-23T17:25:48.106Z",
+    "minutes": 0.9,
+    "session": "sess_6751fff82de1a656",
+    "resumed": true,
+    "model": "claude-opus-5-5",
+    "provider": "Claude plan, through Tirion",
+    "exit": 0,
+    "outcome": "completed",
+    "tokens": {
+      "input": 387044,
+      "output": 2126
+    },
+    "changed": [
+      "M crew/report.mjs",
+      " M crew/report.test.mjs",
+      " M package.json",
+      "?? crew/report-again.mjs",
+      "?? crew/report-again.test.mjs",
+      "?? crew/report-first.mjs",
+      "?? crew/report-first.test.mjs",
+      "?? crew/report-text.mjs",
+      "?? crew/report-timeline.mjs",
+      "?? crew/report-timeline.test.mjs",
+      "?? docs/morning-reports/"
+    ],
+    "prompt": "Last tiny pass, 3 minutes, same rules:\n1. crew/report-again.mjs `metaFrom`: `notStarted: 0` is a claim, not a record. Count it from the journals as crew/night.mjs does (`landed.reasons` includes BUDGET_REACHED, from crew/budget.mjs). Extend the test so it fails with the 0.\n2. `causeOf` in crew/report-first.mjs: `night budget reached` -> \"the night's token budget was used up\"; `newly broken: ...` (see crew/verify or runs/shift9-zod-behaviour/batches/b02.json) -> \"it broke something that worked before\", tested before the \"behaves differently\" pattern. Add both to its test.\nRun only crew/report-first.test.mjs and crew/report-again.test.mjs.\n"
+  },
+  {
+    "started": "2026-12-23T17:33:04.535Z",
+    "minutes": 1,
+    "session": "sess_6751fff82de1a656",
+    "resumed": true,
+    "model": "claude-opus-5-5",
+    "provider": "Claude plan, through Tirion",
+    "exit": 0,
+    "outcome": "completed",
+    "tokens": {
+      "input": 401734,
+      "output": 1445
+    },
+    "changed": [
+      "M crew/report-first.mjs",
+      " M crew/report-first.test.mjs"
+    ],
+    "prompt": "One last pass, 2 minutes, same rules. (origin/stop-after is merged and all of it is committed; still commit nothing.)\n`causeOf` in crew/report-first.mjs says \"our checks refused it\" for two reasons in real nights:\n- `still broken: src/tools/asset.ts:332 TS2554: Expected 2-3 arguments, but got 1.` -> cause \"a type error it was given is still there\", detail \"TS2554 in `src/tools/asset.ts:332`\".\n- `still broken: src/tools/... asset-id-above-safe: The MCP tool ... answers differently after the upgrade. ...` -> the same cause as \"behaves differently after the upgrade\".\nAdd both to its test and run only crew/report-first.test.mjs.\n"
+  }
+]

@@ -63,7 +63,10 @@ Until 21 December 2026 we have no Tirion records for this repository, so treat t
 | Every new test must check something itself; always-true checks do not count | `crew/guards.mjs`, `crew/night.mjs` | [weak-tests](../runs/tirion-build/weak-tests.json) | `05f219d` |
 | A change that takes out a sign-in, permission or owner check is refused | `crew/guards.mjs` | [access-guard](../runs/tirion-build/access-guard.json) | `804a246` |
 | The kill tests run about four times as fast on a slow laptop | `crew/limit.mjs` | [fast-kill-tests](../runs/tirion-build/fast-kill-tests.json) | `6c6b182` |
+| Morning report: one paragraph, at most three things to do first, the night hour by hour, plain reasons, folded lists | crew/report.mjs, crew/report-first.mjs, crew/report-timeline.mjs, crew/report-text.mjs, crew/report-again.mjs | [better-report](../runs/tirion-build/better-report.json) | `d8dc475` |
 | A shift can stop after a set number of hours, and its night still writes the morning report | `crew/stop-time.mjs`, `crew/shift.mjs`, `crew/night.mjs`, `crew/report.mjs` | [stop-after](../runs/tirion-build/stop-after.json) | `d550ff5` |
+| Scan a repo with `npx landing-crew scan` and see its type errors, deprecated uses and batches, without a key or a model | `packages/scan/src/scan.mjs`, `packages/scan/src/deprecations.mjs`, `crew/night.mjs` | [npm-scan](../runs/tirion-build/npm-scan.json) | `564348a` |
+| Fix what SonarQube rejected on PR #61: the scan reads only inside the folder it was started in | `packages/scan/src/scan.mjs`, `packages/scan/src/inside-project.cjs`, `crew/paths.cjs` | [npm-scan](../runs/tirion-build/npm-scan.json) | `a139c8d` |
 | A run in which Tirion committed its own work counted as no change in the model health; three SonarQube issues | `crew/night.mjs`, `crew/sonar-gate.mjs`, `crew/certificate-page.mjs` | [last-polish](../runs/tirion-build/last-polish.json) | `48912c4` |
 
 `changed` in a record is what git listed right after the session. It is empty when nothing was left uncommitted in that copy of the repository, so check the commit as well.
