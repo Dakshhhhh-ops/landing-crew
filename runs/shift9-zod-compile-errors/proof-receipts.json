@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "id": "lc-shift9-zod-compile-errors-b01",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "landing-crew-batch",
+      "source": "landing-crew shift9-zod-compile-errors",
+      "generatedAt": "2026-12-23T10:05:03.267Z",
+      "createdAt": "2026-12-23T10:05:03.279Z",
+      "fingerprint": "5e3675a9a23fa80fe7d50ea547134b9761627b193d87ba8b7239aca5e83df3d4",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "landing-crew-batch",
+        "generatedAt": "2026-12-23T10:05:03.267Z",
+        "checks": 5,
+        "failedChecks": 3,
+        "warningChecks": 0,
+        "skippedChecks": 2,
+        "summary": "omega-evidence-proof/v0 status=failed surface=landing-crew-batch subject=batch:shift9-zod-compile-errors/b01 checks=5 failed=3 skipped=2",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-23T10:05:03.267Z",
+        "surface": "landing-crew-batch",
+        "subject": {
+          "kind": "batch",
+          "id": "shift9-zod-compile-errors/b01"
+        },
+        "checks": [
+          {
+            "id": "tsc",
+            "status": "failed",
+            "assertions": [
+              "tsc errors: 11"
+            ]
+          },
+          {
+            "id": "deprecated-uses",
+            "status": "failed",
+            "assertions": [
+              "left in the batch: 6"
+            ]
+          },
+          {
+            "id": "related-tests",
+            "status": "skipped",
+            "assertions": [
+              "not run"
+            ]
+          },
+          {
+            "id": "verifier",
+            "status": "failed",
+            "assertions": [
+              "diff guard: const done = pipeline(Readable.fromWeb(response.body as any), createWriteStream(temp, { flags: 'wx' })).then(",
+              "tsc: 11 errors: src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(305,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(350,29): error TS2554: Expected 2-3 arguments, but got 1.",
+              "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\zod-target-v4\\src\\tools\\build.ts\n  252:69  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any\n\n✖ 1 problem (1 error, 0 warnings)\n\nnpm warn Unknown env config \"use-node-version\". This will stop working in the next major version of npm.",
+              "still broken: src/tools/asset.ts:332 TS2554: Expected 2-3 arguments, but got 1.",
+              "still broken: src/tools/entity.ts:320 TS2554: Expected 2-3 arguments, but got 1. Also on line 348.",
+              "still broken: src/tools/processing.ts:22 TS2554: Expected 2-3 arguments, but got 1.",
+              "still broken: src/tools/project.ts:94 TS2554: Expected 2-3 arguments, but got 1.",
+              "still broken: src/tools/schema/asset.ts:265 TS2554: Expected 2-3 arguments, but got 1. Also on line 305. Also on line 350.",
+              "still broken: src/tools/schema/entity.ts:217 TS2554: Expected 2-3 arguments, but got 1. Also on line 223. Also on line 247."
+            ]
+          },
+          {
+            "id": "sonarqube",
+            "status": "skipped",
+            "assertions": [
+              "not scanned: refused before it landed"
+            ]
+          }
+        ],
+        "evidenceRefs": {
+          "journal": [
+            "batches/b01.json"
+          ]
+        },
+        "metadata": {
+          "night": "shift9-zod-compile-errors",
+          "batch": "b01",
+          "session": "sess_9fcbab0630041777",
+          "status": "refused",
+          "reasons": [
+            "diff guard: const done = pipeline(Readable.fromWeb(response.body as any), createWriteStream(temp, { flags: 'wx' })).then(",
+            "tsc: 11 errors: src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(305,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(350,29): error TS2554: Expected 2-3 arguments, but got 1.\r",
+            "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\zod-target-v4\\src\\tools\\build.ts\n  252:69  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any\n\n✖ 1 problem (1 error, 0 warnings)\n\nnpm warn Unknown env config \"use-node-version\". This will stop working in the next major version of npm.",
+            "still broken: src/tools/asset.ts:332 TS2554: Expected 2-3 arguments, but got 1.",
+            "still broken: src/tools/entity.ts:320 TS2554: Expected 2-3 arguments, but got 1. Also on line 348.",
+            "still broken: src/tools/processing.ts:22 TS2554: Expected 2-3 arguments, but got 1.",
+            "still broken: src/tools/project.ts:94 TS2554: Expected 2-3 arguments, but got 1.",
+            "still broken: src/tools/schema/asset.ts:265 TS2554: Expected 2-3 arguments, but got 1. Also on line 305. Also on line 350.",
+            "still broken: src/tools/schema/entity.ts:217 TS2554: Expected 2-3 arguments, but got 1. Also on line 223. Also on line 247."
+          ]
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "e98541a372fb5e1fa1de9044eb42e055b31403ede2b78fe255c32049ce1e782b"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "landing-crew-batch",
+        "failed"
+      ]
+    }
+  ]
+}

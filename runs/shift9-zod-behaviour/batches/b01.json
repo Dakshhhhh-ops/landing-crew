@@ -1,0 +1,157 @@
+{
+  "id": "b01",
+  "attempts": 3,
+  "startSha": "c7a41ff5fe0b97edd8f11075c1df6423c73e4cf3",
+  "lease": {
+    "protocol": "omega-worktree-lease/v0",
+    "createdAt": "2026-12-23T10:13:20.788Z",
+    "status": "released",
+    "owner": {
+      "id": "migrator/b01",
+      "kind": "subagent",
+      "name": "Tirion"
+    },
+    "paths": [
+      "src/tools/entity.ts",
+      "src/tools/entity.test.ts",
+      "src/"
+    ],
+    "baseRef": "c7a41ff5fe0b97edd8f11075c1df6423c73e4cf3",
+    "generatedArtifactRefs": [],
+    "conflictPolicy": "block",
+    "releasedAt": "2026-12-23T10:13:20.788Z",
+    "metadata": {
+      "night": "shift9-zod-behaviour",
+      "batch": "b01",
+      "transition": {
+        "status": "released",
+        "transitionedAt": "2026-12-23T10:13:20.788Z",
+        "actorId": "landing-crew/lander",
+        "reason": "refused",
+        "previousStatus": "active",
+        "previousCreatedAt": "2026-12-23T10:05:26.754Z",
+        "previousFingerprint": "ec83f77623076d6cc3fc08108a021e9ca529a81596965048da2cd711b8cd53c8"
+      }
+    },
+    "leaseId": "lease-shift9-zod-behaviour-b01",
+    "fingerprint": "9f52b4165ec55b339bd4aef947089cc96bcb9fed7eb90e2b4e86f6bb870bb107"
+  },
+  "sessionId": "sess_4265d96b3b7ce9c1",
+  "usage": {
+    "input": 440535,
+    "output": 2807,
+    "requests": 20
+  },
+  "sessionUsage": {
+    "id": "sess_4265d96b3b7ce9c1",
+    "input": 440535,
+    "output": 2807,
+    "requests": 20
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "incomplete"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_4265d96b3b7ce9c1",
+    "changedFiles": [
+      "src/tools/asset.ts",
+      "src/tools/entity.ts",
+      "src/tools/project.ts",
+      "src/tools/schema/asset.ts",
+      "src/tools/schema/entity.ts"
+    ],
+    "usage": {
+      "input": 440535,
+      "output": 2807,
+      "requests": 20
+    },
+    "exit": 1,
+    "classification": "incomplete",
+    "outcome": {
+      "status": "incomplete",
+      "reason": "step_limit"
+    }
+  },
+  "behaviour": [
+    {
+      "id": "tool-list",
+      "kind": "loud",
+      "seerrSource": "src/tools/entity.ts:15",
+      "old": "130 tools listed",
+      "new": "tools/list fails with \"MCP error -32603: Custom types cannot be represented in JSON Schema\", so a client sees no tools",
+      "patched": "130 tools listed"
+    }
+  ],
+  "checked": {
+    "id": "shift9-zod-behaviour/b01/6",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "tsc: 7 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(217,19): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(223,16): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(247,14): error TS2554: Expected 2-3 arguments, but got 1.\r"
+      ],
+      "tscErrors": 7,
+      "deprecatedLeft": 0,
+      "tests": null,
+      "warnings": [],
+      "tree": "b2d324b328d5fc471fb6a1d71edb8340395bb082",
+      "files": [
+        "src/tools/asset.ts",
+        "src/tools/entity.ts",
+        "src/tools/project.ts",
+        "src/tools/schema/asset.ts"
+      ]
+    }
+  },
+  "verified": {
+    "ok": false,
+    "reasons": [
+      "tsc: 7 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(217,19): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(223,16): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(247,14): error TS2554: Expected 2-3 arguments, but got 1.\r"
+    ],
+    "tscErrors": 7,
+    "deprecatedLeft": 0,
+    "tests": null,
+    "warnings": [],
+    "tree": "b2d324b328d5fc471fb6a1d71edb8340395bb082",
+    "files": [
+      "src/tools/asset.ts",
+      "src/tools/entity.ts",
+      "src/tools/project.ts",
+      "src/tools/schema/asset.ts"
+    ]
+  },
+  "repairReasons": [
+    [
+      "tsc: 7 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(217,19): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(223,16): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(247,14): error TS2554: Expected 2-3 arguments, but got 1.\r",
+      "newly broken: src/tools/schema/entity.ts:223 script-attributes: The MCP tool add_components answers differently after the upgrade. Before: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"entities:components:add\",\"123e4567-e89b-42d3-a456-426614174000\",{\"script\":{\"scripts\":{\"mover\":{\"enabled\":true,\"attributes\":{\"speed\":3,\"target\":null,\"path\":[1,2]}}}}}]. Now: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool add_components: Invalid input: expected record, received number at components.script.scripts.mover.attributes.speed\\nInvalid input; result.sent.0 = missing. Make it behave as before. Input: {\"id\":\"123e4567-e89b-42d3-a456-426614174000\",\"components\":{\"script\":{\"scripts\":{\"mover\":{\"enabled\":true,\"attributes\":{\"speed\":3,\"target\":null,\"path\":[1,2]}}}}}}."
+    ],
+    [
+      "tsc: 7 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(217,19): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(223,16): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(247,14): error TS2554: Expected 2-3 arguments, but got 1.\r",
+      "still broken: src/tools/entity.ts:15 tool-list: The server can no longer list its tools. Before: 130 tools listed. Now: tools/list fails with \"MCP error -32603: Custom types cannot be represented in JSON Schema\", so a client sees no tools. Find every schema that cannot be written as JSON Schema and give it one that can, without changing which inputs it accepts."
+    ]
+  ],
+  "repaired": {
+    "id": "shift9-zod-behaviour/b01/5",
+    "ok": true
+  },
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "tsc: 7 errors: src/tools/asset.ts(150,14): error TS18047: 'raw' is possibly 'null'.\r | src/tools/build.ts(252,52): error TS2345: Argument of type 'ReadableStream<Uint8Array<ArrayBuffer>>' is not assignable to parameter of type 'ReadableStream<any>'.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(217,19): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(223,16): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/entity.ts(247,14): error TS2554: Expected 2-3 arguments, but got 1.\r"
+    ]
+  }
+}

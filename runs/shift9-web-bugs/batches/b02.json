@@ -1,0 +1,316 @@
+{
+  "id": "b02",
+  "attempts": 4,
+  "startSha": "8d1229b763169d167b059780d1b59d61fce24cd6",
+  "lease": {
+    "protocol": "omega-worktree-lease/v0",
+    "createdAt": "2026-12-23T14:20:21.470Z",
+    "status": "released",
+    "owner": {
+      "id": "migrator/b02",
+      "kind": "subagent",
+      "name": "Tirion"
+    },
+    "paths": [
+      "src/components/BlocklistModal/index.tsx"
+    ],
+    "baseRef": "8d1229b763169d167b059780d1b59d61fce24cd6",
+    "generatedArtifactRefs": [],
+    "conflictPolicy": "block",
+    "releasedAt": "2026-12-23T14:20:21.470Z",
+    "metadata": {
+      "night": "shift9-web-bugs",
+      "batch": "b02",
+      "transition": {
+        "status": "released",
+        "transitionedAt": "2026-12-23T14:20:21.470Z",
+        "actorId": "landing-crew/lander",
+        "reason": "refused",
+        "previousStatus": "active",
+        "previousCreatedAt": "2026-12-23T13:54:39.796Z",
+        "previousFingerprint": "04816bd0aa0283eeb2a906483dc93d6c96eb7c4a60a1941ff9a85abbce9915d3"
+      }
+    },
+    "leaseId": "lease-shift9-web-bugs-b02",
+    "fingerprint": "f996de3b3a93d44ee8fa8d76427cb5802e4d8217520cf334da1b021bb5535f24"
+  },
+  "sessionId": "sess_3680c160e223ece7",
+  "usage": {
+    "input": 495543,
+    "output": 2645,
+    "requests": 23
+  },
+  "sessionUsage": {
+    "id": "sess_3680c160e223ece7",
+    "input": 495543,
+    "output": 2645,
+    "requests": 23
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_3680c160e223ece7",
+    "changedFiles": [
+      "src/components/BlocklistModal/index.tsx"
+    ],
+    "usage": {
+      "input": 495543,
+      "output": 2645,
+      "requests": 23
+    },
+    "exit": 0,
+    "classification": "success",
+    "outcome": {
+      "status": "completed"
+    }
+  },
+  "checked": {
+    "id": "shift9-web-bugs/b02/12",
+    "result": {
+      "ok": true,
+      "reasons": [],
+      "tscErrors": 0,
+      "deprecatedLeft": 0,
+      "tests": {
+        "files": [],
+        "exit": null,
+        "reason": "no related tests"
+      },
+      "warnings": [],
+      "tree": "4c62f370bbbe4a9646e15448880cfcf5e2b4e299",
+      "files": [
+        "src/components/BlocklistModal/index.tsx"
+      ]
+    }
+  },
+  "verified": {
+    "ok": true,
+    "reasons": [],
+    "tscErrors": 0,
+    "deprecatedLeft": 0,
+    "tests": {
+      "files": [],
+      "exit": null,
+      "reason": "no related tests"
+    },
+    "warnings": [],
+    "tree": "4c62f370bbbe4a9646e15448880cfcf5e2b4e299",
+    "files": [
+      "src/components/BlocklistModal/index.tsx"
+    ]
+  },
+  "repairReasons": [
+    [
+      "the compiler was told to accept a type it had rejected: src/components/BlocklistModal/index.tsx: setError(err as unknown as null);"
+    ]
+  ],
+  "repaired": {
+    "id": "shift9-web-bugs/b02/11",
+    "ok": true
+  },
+  "baseSha": "8d1229b763169d167b059780d1b59d61fce24cd6",
+  "commits": [
+    "953bc6735b7fb64e1b0e87465669402d23513ff2",
+    "4644896bfb9acd4ee2cb6f5d4ba491510242a133",
+    "2224734247cf95857885fc37c9825a8af4334646"
+  ],
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "SonarQube quality gate failed: new_coverage 73.6 (limit 80)"
+    ],
+    "reverted": "2224734247cf95857885fc37c9825a8af4334646"
+  },
+  "scan": {
+    "id": "shift9-web-bugs/b02/14",
+    "sonar": {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 73.6 (limit 80)",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "ERROR",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "73.6"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.3"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ],
+      "issues": [],
+      "analysisId": "3f095bdb-6682-47d7-84f0-d132859c42ca",
+      "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+      "pullRequest": 10,
+      "rounds": 2
+    }
+  },
+  "gateHistory": [
+    {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_reliability_rating 3 (limit 1), new_coverage 74.6 (limit 80)",
+      "issues": [
+        {
+          "key": "AaKjOLw1Pz3OZibHYsWz",
+          "rule": "typescript:S9383",
+          "severity": "MEDIUM",
+          "file": "src/components/BlocklistModal/index.tsx",
+          "line": 79,
+          "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator."
+        }
+      ],
+      "analysisId": "020f87ef-fef2-41f1-86fc-da104659d838",
+      "coverage": 74.6,
+      "onlyCoverage": false
+    },
+    {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 73.6 (limit 80)",
+      "issues": [],
+      "analysisId": "6131c125-52bb-47df-89dc-2c9e6155bf90",
+      "coverage": 73.6,
+      "onlyCoverage": true
+    },
+    {
+      "status": "ERROR",
+      "reason": "quality gate failed: new_coverage 73.6 (limit 80)",
+      "issues": [],
+      "analysisId": "3f095bdb-6682-47d7-84f0-d132859c42ca",
+      "coverage": 73.6,
+      "onlyCoverage": true
+    }
+  ],
+  "gateRepairs": [
+    {
+      "round": 1,
+      "sonarMcp": {
+        "calls": [],
+        "reason": "none in the session export"
+      }
+    },
+    {
+      "round": 2,
+      "sonarMcp": {
+        "calls": [],
+        "reason": "none in the session export"
+      }
+    }
+  ],
+  "sonar": {
+    "status": "ERROR",
+    "reason": "quality gate failed: new_coverage 73.6 (limit 80)",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "ERROR",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "73.6"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.3"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "issues": [],
+    "analysisId": "3f095bdb-6682-47d7-84f0-d132859c42ca",
+    "dashboardUrl": "https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_seerr&pullRequest=10",
+    "pullRequest": 10,
+    "rounds": 2
+  }
+}

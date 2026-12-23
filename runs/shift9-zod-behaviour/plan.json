@@ -1,0 +1,288 @@
+{
+  "createdAt": "2026-12-23T10:05:22.060Z",
+  "pkg": "zod",
+  "base": "c7a41ff5fe0b97edd8f11075c1df6423c73e4cf3",
+  "total": 6,
+  "untracked": [],
+  "needsHuman": [
+    {
+      "id": "entity-id-word",
+      "kind": "silent",
+      "seerrSource": "src/tools/schema/common.ts:14",
+      "old": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_entity: Invalid uuid at id\"",
+      "new": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_entity: Invalid UUID at id\"",
+      "decision": "Still refused, but Zod words the error differently. Keep the old text or accept the new one?"
+    },
+    {
+      "id": "entity-id-missing",
+      "kind": "silent",
+      "seerrSource": "src/tools/schema/common.ts:14",
+      "old": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_entity: Required at id\"",
+      "new": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_entity: Invalid input: expected string, received undefined at id\"",
+      "decision": "Still refused, but Zod words the error differently. Keep the old text or accept the new one?"
+    },
+    {
+      "id": "create-nested-bad-child",
+      "kind": "silent",
+      "seerrSource": "src/tools/schema/entity.ts:307",
+      "old": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool create_entities: Array must contain exactly 3 element(s) at entities[0].entity.children[0].position\"",
+      "new": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool create_entities: Too small: expected array to have exactly 3 items at entities[0].entity.children[0].position\"",
+      "decision": "Still refused, but Zod words the error differently. Keep the old text or accept the new one?"
+    },
+    {
+      "id": "create-none",
+      "kind": "silent",
+      "seerrSource": "src/tools/entity.ts:24",
+      "old": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool create_entities: Array must contain at least 1 element(s) at entities\"",
+      "new": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool create_entities: Too small: expected array to have >=1 items at entities\"",
+      "decision": "Still refused, but Zod words the error differently. Keep the old text or accept the new one?"
+    },
+    {
+      "id": "sound-bad-slot",
+      "kind": "silent",
+      "seerrSource": "src/tools/schema/entity.ts:247",
+      "old": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool add_components: Number must be less than or equal to 1 at components.sound.slots.2.volume\"",
+      "new": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool add_components: Too big: expected number to be <=1 at components.sound.slots.2.volume\"",
+      "decision": "Still refused, but Zod words the error differently. Keep the old text or accept the new one?"
+    },
+    {
+      "id": "light-colour-short",
+      "kind": "silent",
+      "seerrSource": "src/tools/schema/common.ts:3",
+      "old": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool add_components: Array must contain exactly 3 element(s) at components.light.color\"",
+      "new": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool add_components: Too small: expected array to have exactly 3 items at components.light.color\"",
+      "decision": "Still refused, but Zod words the error differently. Keep the old text or accept the new one?"
+    },
+    {
+      "id": "light-too-bright",
+      "kind": "silent",
+      "seerrSource": "src/tools/schema/entity.ts:115",
+      "old": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool add_components: Number must be less than or equal to 32 at components.light.intensity\"",
+      "new": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool add_components: Too big: expected number to be <=32 at components.light.intensity\"",
+      "decision": "Still refused, but Zod words the error differently. Keep the old text or accept the new one?"
+    },
+    {
+      "id": "light-bad-type",
+      "kind": "silent",
+      "seerrSource": "src/tools/schema/entity.ts:107",
+      "old": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool add_components: Invalid enum value. Expected 'directional' | 'spot' | 'omni', received 'neon' at components.light.type\"",
+      "new": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool add_components: Invalid option: expected one of \\\"directional\\\"|\\\"spot\\\"|\\\"omni\\\" at components.light.type\"",
+      "decision": "Still refused, but Zod words the error differently. Keep the old text or accept the new one?"
+    },
+    {
+      "id": "attach-script-array",
+      "kind": "silent",
+      "seerrSource": "src/tools/entity.ts:320",
+      "old": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool attach_script: Expected object, received array at attributes\"",
+      "new": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool attach_script: Invalid input: expected record, received array at attributes\"",
+      "decision": "Still refused, but Zod words the error differently. Keep the old text or accept the new one?"
+    },
+    {
+      "id": "list-limit-text",
+      "kind": "silent",
+      "seerrSource": "src/tools/entity.ts:158",
+      "old": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool list_entities: Expected number, received string at limit\"",
+      "new": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool list_entities: Invalid input: expected number, received string at limit\"",
+      "decision": "Still refused, but Zod words the error differently. Keep the old text or accept the new one?"
+    },
+    {
+      "id": "list-limit-high",
+      "kind": "silent",
+      "seerrSource": "src/tools/entity.ts:158",
+      "old": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool list_entities: Number must be less than or equal to 500 at limit\"",
+      "new": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool list_entities: Too big: expected number to be <=500 at limit\"",
+      "decision": "Still refused, but Zod words the error differently. Keep the old text or accept the new one?"
+    },
+    {
+      "id": "edit-unset-with-value",
+      "kind": "silent",
+      "seerrSource": "src/tools/entity.ts:16",
+      "old": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool modify_entities: Unrecognized key(s) in object: 'value' at edits[0]\"",
+      "new": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool modify_entities: Unrecognized key: \\\"value\\\" at edits[0]\"",
+      "decision": "Still refused, but Zod words the error differently. Keep the old text or accept the new one?"
+    },
+    {
+      "id": "settings-bad-scope",
+      "kind": "silent",
+      "seerrSource": "src/tools/project.ts:61",
+      "old": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool modify_settings: Invalid enum value. Expected 'project' | 'projectUser' | 'projectPrivate' | 'user' | 'session' | 'scene', receive",
+      "new": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool modify_settings: Invalid option: expected one of \\\"project\\\"|\\\"projectUser\\\"|\\\"projectPrivate\\\"|\\\"user\\\"|\\\"session\\\"|\\\"scene\\\" at ",
+      "decision": "Still refused, but Zod words the error differently. Keep the old text or accept the new one?"
+    },
+    {
+      "id": "asset-id-fraction",
+      "kind": "silent",
+      "seerrSource": "src/tools/schema/common.ts:12",
+      "old": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_asset: Expected integer, received float at id\"",
+      "new": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_asset: Invalid input: expected int, received number at id\"",
+      "decision": "Still refused, but Zod words the error differently. Keep the old text or accept the new one?"
+    },
+    {
+      "id": "asset-id-null",
+      "kind": "silent",
+      "seerrSource": "src/tools/schema/common.ts:12",
+      "old": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_asset: Expected number, received null at id\"",
+      "new": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_asset: Invalid input: expected number, received null at id\"",
+      "decision": "Still refused, but Zod words the error differently. Keep the old text or accept the new one?"
+    },
+    {
+      "id": "reimport-unknown-key",
+      "kind": "silent",
+      "seerrSource": "src/tools/asset.ts:52",
+      "old": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool reimport_assets: Unrecognized key(s) in object: 'quality' at settings\"",
+      "new": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool reimport_assets: Unrecognized key: \\\"quality\\\" at settings\"",
+      "decision": "Still refused, but Zod words the error differently. Keep the old text or accept the new one?"
+    },
+    {
+      "id": "sprite-bad-frame",
+      "kind": "silent",
+      "seerrSource": "src/tools/processing.ts:22",
+      "old": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool modify_sprite_asset: Array must contain exactly 4 element(s) at props.frames.0.rect\"",
+      "new": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool modify_sprite_asset: Too small: expected array to have exactly 4 items at props.frames.0.rect\"",
+      "decision": "Still refused, but Zod words the error differently. Keep the old text or accept the new one?"
+    },
+    {
+      "id": "anim-bad-key-and-value",
+      "kind": "silent",
+      "seerrSource": "src/tools/animation.ts:8",
+      "old": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool modify_animation_events: Number must be less than or equal to 1 at operations[0].properties.time\\nUnrecognized key(s) in object: '",
+      "new": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool modify_animation_events: Too big: expected number to be <=1 at operations[0].properties.time\\nUnrecognized key: \\\"colour\\\" at oper",
+      "decision": "Still refused, but Zod words the error differently. Keep the old text or accept the new one?"
+    },
+    {
+      "id": "link-no-scheme",
+      "kind": "silent",
+      "seerrSource": "src/tools/store.ts:84",
+      "old": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool store_download: Invalid url at license.authorUrl\"",
+      "new": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool store_download: Invalid URL at license.authorUrl\"",
+      "decision": "Still refused, but Zod words the error differently. Keep the old text or accept the new one?"
+    },
+    {
+      "id": "project-settings-text",
+      "kind": "silent",
+      "seerrSource": "src/tools/project.ts:94",
+      "old": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool modify_project_settings: Expected object, received string at settings\"",
+      "new": "result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool modify_project_settings: Invalid input: expected record, received string at settings\"",
+      "decision": "Still refused, but Zod words the error differently. Keep the old text or accept the new one?"
+    }
+  ],
+  "unit": "behaviour change",
+  "batches": [
+    {
+      "id": "b01",
+      "files": [
+        "src/tools/entity.ts"
+      ],
+      "hits": [
+        {
+          "id": "tool-list",
+          "file": "src/tools/entity.ts",
+          "line": 15,
+          "symbol": "tool-list",
+          "behaviour": {
+            "id": "tool-list",
+            "kind": "loud",
+            "seerrSource": "src/tools/entity.ts:15",
+            "old": "130 tools listed",
+            "new": "tools/list fails with \"MCP error -32603: Custom types cannot be represented in JSON Schema\", so a client sees no tools"
+          },
+          "problem": "The server can no longer list its tools. Before: 130 tools listed. Now: tools/list fails with \"MCP error -32603: Custom types cannot be represented in JSON Schema\", so a client sees no tools. Find every schema that cannot be written as JSON Schema and give it one that can, without changing which inputs it accepts."
+        }
+      ]
+    },
+    {
+      "id": "b02",
+      "files": [
+        "src/tools/schema/common.ts"
+      ],
+      "hits": [
+        {
+          "id": "entity-id-not-rfc",
+          "file": "src/tools/schema/common.ts",
+          "line": 14,
+          "symbol": "entity-id-not-rfc",
+          "behaviour": {
+            "id": "entity-id-not-rfc",
+            "kind": "silent",
+            "seerrSource": "src/tools/schema/common.ts:14",
+            "old": "result.refused = false; result.text = \"ok\"; result.sent.0 = [\"entities:get\",\"11111111-2222-3333-4444-555555555555\"]",
+            "new": "result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_entity: Invalid UUID at id\"; result.sent.0 = missing"
+          },
+          "problem": "The MCP tool get_entity answers differently after the upgrade. Before: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"entities:get\",\"11111111-2222-3333-4444-555555555555\"]. Now: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_entity: Invalid UUID at id\"; result.sent.0 = missing. Make it behave as before. Input: {\"id\":\"11111111-2222-3333-4444-555555555555\"}."
+        },
+        {
+          "id": "asset-id-above-safe",
+          "file": "src/tools/schema/common.ts",
+          "line": 12,
+          "symbol": "asset-id-above-safe",
+          "behaviour": {
+            "id": "asset-id-above-safe",
+            "kind": "silent",
+            "seerrSource": "src/tools/schema/common.ts:12",
+            "old": "result.refused = false; result.text = \"ok\"; result.sent.0 = [\"assets:get\",9007199254740992]",
+            "new": "result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_asset: Too big: expected int to be <=9007199254740991 at id\"; result.sent.0 = missing"
+          },
+          "problem": "The MCP tool get_asset answers differently after the upgrade. Before: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"assets:get\",9007199254740992]. Now: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool get_asset: Too big: expected int to be <=9007199254740991 at id\"; result.sent.0 = missing. Make it behave as before. Input: {\"id\":9007199254740992}."
+        }
+      ]
+    },
+    {
+      "id": "b03",
+      "files": [
+        "src/tools/asset.ts"
+      ],
+      "hits": [
+        {
+          "id": "asset-set-no-value",
+          "file": "src/tools/asset.ts",
+          "line": 60,
+          "symbol": "asset-set-no-value",
+          "behaviour": {
+            "id": "asset-set-no-value",
+            "kind": "silent",
+            "seerrSource": "src/tools/asset.ts:60",
+            "old": "result.refused = false; result.text = \"ok\"; result.sent.0 = [\"assets:modify\",[{\"id\":7,\"path\":\"data.opacity\"}]]",
+            "new": "result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool modify_assets: Invalid input at edits[0]\"; result.sent.0 = missing"
+          },
+          "problem": "The MCP tool modify_assets answers differently after the upgrade. Before: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"assets:modify\",[{\"id\":7,\"path\":\"data.opacity\"}]]. Now: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool modify_assets: Invalid input at edits[0]\"; result.sent.0 = missing. Make it behave as before. Input: {\"edits\":[{\"id\":7,\"path\":\"data.opacity\"}]}."
+        },
+        {
+          "id": "asset-insert-no-value",
+          "file": "src/tools/asset.ts",
+          "line": 66,
+          "symbol": "asset-insert-no-value",
+          "behaviour": {
+            "id": "asset-insert-no-value",
+            "kind": "silent",
+            "seerrSource": "src/tools/asset.ts:66",
+            "old": "result.refused = false; result.text = \"ok\"; result.sent.0 = [\"assets:modify\",[{\"id\":7,\"path\":\"data.layers\",\"op\":\"insert\"}]]",
+            "new": "result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool modify_assets: Invalid input at edits[0]\"; result.sent.0 = missing"
+          },
+          "problem": "The MCP tool modify_assets answers differently after the upgrade. Before: result.refused = false; result.text = \"ok\"; result.sent.0 = [\"assets:modify\",[{\"id\":7,\"path\":\"data.layers\",\"op\":\"insert\"}]]. Now: result.refused = true; result.text = \"MCP error -32602: Input validation error: Invalid arguments for tool modify_assets: Invalid input at edits[0]\"; result.sent.0 = missing. Make it behave as before. Input: {\"edits\":[{\"id\":7,\"path\":\"data.layers\",\"op\":\"insert\"}]}."
+        }
+      ]
+    },
+    {
+      "id": "b04",
+      "files": [
+        "src/tools/store.ts"
+      ],
+      "hits": [
+        {
+          "id": "link-with-spaces",
+          "file": "src/tools/store.ts",
+          "line": 84,
+          "symbol": "link-with-spaces",
+          "behaviour": {
+            "id": "link-with-spaces",
+            "kind": "silent",
+            "seerrSource": "src/tools/store.ts:84",
+            "old": "result.sent.0.3.authorUrl = \" https://sketchfab.com/ann lee \"",
+            "new": "result.sent.0.3.authorUrl = \"https://sketchfab.com/ann lee\""
+          },
+          "problem": "The MCP tool store_download answers differently after the upgrade. Before: result.sent.0.3.authorUrl = \" https://sketchfab.com/ann lee \". Now: result.sent.0.3.authorUrl = \"https://sketchfab.com/ann lee\". Make it behave as before. Input: {\"id\":\"a\",\"name\":\"Car\",\"license\":{\"author\":\"Ann\",\"authorUrl\":\" https://sketchfab.com/ann lee \",\"license\":\"by\"}}."
+        }
+      ]
+    }
+  ]
+}

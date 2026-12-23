@@ -1,0 +1,190 @@
+{
+  "id": "b01",
+  "attempts": 3,
+  "startSha": "c7a41ff5fe0b97edd8f11075c1df6423c73e4cf3",
+  "lease": {
+    "protocol": "omega-worktree-lease/v0",
+    "createdAt": "2026-12-23T10:05:03.822Z",
+    "status": "released",
+    "owner": {
+      "id": "migrator/b01",
+      "kind": "subagent",
+      "name": "Tirion"
+    },
+    "paths": [
+      "src/tools/asset.ts",
+      "src/tools/build.ts",
+      "src/tools/entity.ts",
+      "src/tools/processing.ts",
+      "src/tools/project.ts",
+      "src/tools/schema/asset.ts",
+      "src/tools/schema/entity.ts",
+      "src/tools/asset.test.ts",
+      "src/tools/build.test.ts",
+      "src/tools/entity.test.ts",
+      "src/tools/processing.test.ts",
+      "src/tools/project.test.ts",
+      "src/tools/schema/asset.test.ts",
+      "src/tools/schema/entity.test.ts"
+    ],
+    "baseRef": "c7a41ff5fe0b97edd8f11075c1df6423c73e4cf3",
+    "generatedArtifactRefs": [],
+    "conflictPolicy": "block",
+    "releasedAt": "2026-12-23T10:05:03.822Z",
+    "metadata": {
+      "night": "shift9-zod-compile-errors",
+      "batch": "b01",
+      "transition": {
+        "status": "released",
+        "transitionedAt": "2026-12-23T10:05:03.822Z",
+        "actorId": "landing-crew/lander",
+        "reason": "refused",
+        "previousStatus": "active",
+        "previousCreatedAt": "2026-12-23T09:57:15.659Z",
+        "previousFingerprint": "ba825c7ab0346d64dfbf654b80d07fa8655d2d3f3302df205b91a86e2db5f6f9"
+      }
+    },
+    "leaseId": "lease-shift9-zod-compile-errors-b01",
+    "fingerprint": "8286970476c4f694f4cc981bfee7bc6ccbb4390a07cd460e2284aedef1918a28"
+  },
+  "sessionId": "sess_9fcbab0630041777",
+  "usage": {
+    "input": 557258,
+    "output": 3267,
+    "requests": 29
+  },
+  "sessionUsage": {
+    "id": "sess_9fcbab0630041777",
+    "input": 557258,
+    "output": 3267,
+    "requests": 29
+  },
+  "lastExit": {
+    "exit": 0,
+    "classification": "success"
+  },
+  "modelsTried": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "incomplete"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "ok"
+    }
+  ],
+  "migrated": {
+    "sessionId": "sess_9fcbab0630041777",
+    "changedFiles": [],
+    "usage": {
+      "input": 557258,
+      "output": 3267,
+      "requests": 29
+    },
+    "exit": 1,
+    "classification": "incomplete",
+    "outcome": {
+      "status": "incomplete",
+      "reason": "step_limit"
+    }
+  },
+  "checked": {
+    "id": "shift9-zod-compile-errors/b01/6",
+    "result": {
+      "ok": false,
+      "reasons": [
+        "diff guard: const done = pipeline(Readable.fromWeb(response.body as any), createWriteStream(temp, { flags: 'wx' })).then(",
+        "tsc: 11 errors: src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(305,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(350,29): error TS2554: Expected 2-3 arguments, but got 1.\r",
+        "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\zod-target-v4\\src\\tools\\build.ts\n  252:69  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any\n\n✖ 1 problem (1 error, 0 warnings)\n\nnpm warn Unknown env config \"use-node-version\". This will stop working in the next major version of npm.",
+        "still broken: src/tools/asset.ts:332 TS2554: Expected 2-3 arguments, but got 1.",
+        "still broken: src/tools/entity.ts:320 TS2554: Expected 2-3 arguments, but got 1. Also on line 348.",
+        "still broken: src/tools/processing.ts:22 TS2554: Expected 2-3 arguments, but got 1.",
+        "still broken: src/tools/project.ts:94 TS2554: Expected 2-3 arguments, but got 1.",
+        "still broken: src/tools/schema/asset.ts:265 TS2554: Expected 2-3 arguments, but got 1. Also on line 305. Also on line 350.",
+        "still broken: src/tools/schema/entity.ts:217 TS2554: Expected 2-3 arguments, but got 1. Also on line 223. Also on line 247."
+      ],
+      "tscErrors": 11,
+      "deprecatedLeft": 6,
+      "tests": null,
+      "warnings": [],
+      "tree": "ea297fbba6373d1166296a811437d273b93942b9",
+      "files": [
+        "src/tools/asset.ts",
+        "src/tools/build.ts",
+        "src/tools/entity.ts",
+        "src/tools/processing.ts"
+      ]
+    }
+  },
+  "verified": {
+    "ok": false,
+    "reasons": [
+      "diff guard: const done = pipeline(Readable.fromWeb(response.body as any), createWriteStream(temp, { flags: 'wx' })).then(",
+      "tsc: 11 errors: src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(305,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(350,29): error TS2554: Expected 2-3 arguments, but got 1.\r",
+      "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\zod-target-v4\\src\\tools\\build.ts\n  252:69  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any\n\n✖ 1 problem (1 error, 0 warnings)\n\nnpm warn Unknown env config \"use-node-version\". This will stop working in the next major version of npm.",
+      "still broken: src/tools/asset.ts:332 TS2554: Expected 2-3 arguments, but got 1.",
+      "still broken: src/tools/entity.ts:320 TS2554: Expected 2-3 arguments, but got 1. Also on line 348.",
+      "still broken: src/tools/processing.ts:22 TS2554: Expected 2-3 arguments, but got 1.",
+      "still broken: src/tools/project.ts:94 TS2554: Expected 2-3 arguments, but got 1.",
+      "still broken: src/tools/schema/asset.ts:265 TS2554: Expected 2-3 arguments, but got 1. Also on line 305. Also on line 350.",
+      "still broken: src/tools/schema/entity.ts:217 TS2554: Expected 2-3 arguments, but got 1. Also on line 223. Also on line 247."
+    ],
+    "tscErrors": 11,
+    "deprecatedLeft": 6,
+    "tests": null,
+    "warnings": [],
+    "tree": "ea297fbba6373d1166296a811437d273b93942b9",
+    "files": [
+      "src/tools/asset.ts",
+      "src/tools/build.ts",
+      "src/tools/entity.ts",
+      "src/tools/processing.ts"
+    ]
+  },
+  "repairReasons": [
+    [
+      "diff guard: const done = pipeline(Readable.fromWeb(response.body as any), createWriteStream(temp, { flags: 'wx' })).then(",
+      "tsc: 11 errors: src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(305,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(350,29): error TS2554: Expected 2-3 arguments, but got 1.\r",
+      "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\zod-target-v4\\src\\tools\\build.ts\n  252:69  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any\n\n✖ 1 problem (1 error, 0 warnings)\n\nnpm warn Unknown env config \"use-node-version\". This will stop working in the next major version of npm.",
+      "still broken: src/tools/asset.ts:332 TS2554: Expected 2-3 arguments, but got 1.",
+      "still broken: src/tools/entity.ts:320 TS2554: Expected 2-3 arguments, but got 1. Also on line 348.",
+      "still broken: src/tools/processing.ts:22 TS2554: Expected 2-3 arguments, but got 1.",
+      "still broken: src/tools/project.ts:94 TS2554: Expected 2-3 arguments, but got 1.",
+      "still broken: src/tools/schema/asset.ts:265 TS2554: Expected 2-3 arguments, but got 1. Also on line 305. Also on line 350.",
+      "still broken: src/tools/schema/entity.ts:217 TS2554: Expected 2-3 arguments, but got 1. Also on line 223. Also on line 247."
+    ],
+    [
+      "diff guard: const done = pipeline(Readable.fromWeb(response.body as any), createWriteStream(temp, { flags: 'wx' })).then(",
+      "tsc: 11 errors: src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(305,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(350,29): error TS2554: Expected 2-3 arguments, but got 1.\r",
+      "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\zod-target-v4\\src\\tools\\build.ts\n  252:69  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any\n\n✖ 1 problem (1 error, 0 warnings)\n\nnpm warn Unknown env config \"use-node-version\". This will stop working in the next major version of npm.",
+      "still broken: src/tools/asset.ts:332 TS2554: Expected 2-3 arguments, but got 1.",
+      "still broken: src/tools/entity.ts:320 TS2554: Expected 2-3 arguments, but got 1. Also on line 348.",
+      "still broken: src/tools/processing.ts:22 TS2554: Expected 2-3 arguments, but got 1.",
+      "still broken: src/tools/project.ts:94 TS2554: Expected 2-3 arguments, but got 1.",
+      "still broken: src/tools/schema/asset.ts:265 TS2554: Expected 2-3 arguments, but got 1. Also on line 305. Also on line 350.",
+      "still broken: src/tools/schema/entity.ts:217 TS2554: Expected 2-3 arguments, but got 1. Also on line 223. Also on line 247."
+    ]
+  ],
+  "repaired": {
+    "id": "shift9-zod-compile-errors/b01/5",
+    "ok": true
+  },
+  "landed": {
+    "status": "refused",
+    "reasons": [
+      "diff guard: const done = pipeline(Readable.fromWeb(response.body as any), createWriteStream(temp, { flags: 'wx' })).then(",
+      "tsc: 11 errors: src/tools/asset.ts(332,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(320,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/entity.ts(348,31): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/processing.ts(22,15): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/project.ts(94,29): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(265,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(305,17): error TS2554: Expected 2-3 arguments, but got 1.\r | src/tools/schema/asset.ts(350,29): error TS2554: Expected 2-3 arguments, but got 1.\r",
+      "lint failed (exit 1): C:\\Users\\daksh\\OneDrive\\Desktop\\nightshift\\lcw-night\\work\\zod-target-v4\\src\\tools\\build.ts\n  252:69  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any\n\n✖ 1 problem (1 error, 0 warnings)\n\nnpm warn Unknown env config \"use-node-version\". This will stop working in the next major version of npm.",
+      "still broken: src/tools/asset.ts:332 TS2554: Expected 2-3 arguments, but got 1.",
+      "still broken: src/tools/entity.ts:320 TS2554: Expected 2-3 arguments, but got 1. Also on line 348.",
+      "still broken: src/tools/processing.ts:22 TS2554: Expected 2-3 arguments, but got 1.",
+      "still broken: src/tools/project.ts:94 TS2554: Expected 2-3 arguments, but got 1.",
+      "still broken: src/tools/schema/asset.ts:265 TS2554: Expected 2-3 arguments, but got 1. Also on line 305. Also on line 350.",
+      "still broken: src/tools/schema/entity.ts:217 TS2554: Expected 2-3 arguments, but got 1. Also on line 223. Also on line 247."
+    ]
+  }
+}

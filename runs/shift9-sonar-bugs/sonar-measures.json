@@ -1,0 +1,29 @@
+{
+  "before": {
+    "coverage": "0.0",
+    "bugs": "392",
+    "duplicated_lines_density": "11.6",
+    "code_smells": "36",
+    "violations": "430",
+    "vulnerabilities": "2"
+  },
+  "after": {
+    "main": {
+      "coverage": "0.0",
+      "bugs": "392",
+      "duplicated_lines_density": "11.6",
+      "code_smells": "36",
+      "violations": "430",
+      "vulnerabilities": "2"
+    },
+    "pullRequest": 10,
+    "pr": {
+      "coverage": "53.1",
+      "bugs": "0",
+      "duplicated_lines_density": "11.6",
+      "code_smells": "1",
+      "violations": "1",
+      "vulnerabilities": "0"
+    }
+  }
+}

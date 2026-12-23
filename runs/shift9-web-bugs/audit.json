@@ -1,0 +1,1070 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "entryId": "audit-000000000000-0b806ca0b0c0",
+      "recordedAt": "2026-12-23T13:39:27.424Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/lander",
+        "action": "commit",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b01@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "lander",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "commit",
+            "revert"
+          ]
+        },
+        "reasons": [
+          "role \"lander\" grants commit on branch/shift9-web-bugs/b01@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-0b806ca0b0c0de57",
+        "fingerprint": "0b806ca0b0c0de578a25ca3b8c7af18f6606be44c2c051959d82f6641769522c",
+        "at": "2026-12-23T13:39:27.419Z"
+      },
+      "previousHash": null,
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "f62cc5a2b507b882682190256970b07aa19cf59422421ef7849a012fa908e70a"
+    },
+    {
+      "entryId": "audit-000000000001-25af40e4e7bf",
+      "recordedAt": "2026-12-23T13:40:05.672Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/gate",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b01@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "gate",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"gate\" grants push on branch/shift9-web-bugs/b01@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-25af40e4e7bf026a",
+        "fingerprint": "25af40e4e7bf026a64d05f6e37afe58a159df339cb8fdf710f3a1244ac3c1ac7",
+        "at": "2026-12-23T13:40:05.666Z"
+      },
+      "previousHash": "f62cc5a2b507b882682190256970b07aa19cf59422421ef7849a012fa908e70a",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "a2d1893cc109d11fa451a5c55cc2c64cdd8692cdc6fcadb40948284f747cf97b"
+    },
+    {
+      "entryId": "audit-000000000002-0b806ca0b0c0",
+      "recordedAt": "2026-12-23T13:48:31.248Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/lander",
+        "action": "commit",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b01@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "lander",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "commit",
+            "revert"
+          ]
+        },
+        "reasons": [
+          "role \"lander\" grants commit on branch/shift9-web-bugs/b01@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-0b806ca0b0c0de57",
+        "fingerprint": "0b806ca0b0c0de578a25ca3b8c7af18f6606be44c2c051959d82f6641769522c",
+        "at": "2026-12-23T13:48:31.240Z"
+      },
+      "previousHash": "a2d1893cc109d11fa451a5c55cc2c64cdd8692cdc6fcadb40948284f747cf97b",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "6ba02db05acc68c78d5d9603dca40a926e1a62e8999dfb6b2434cea4d566232a"
+    },
+    {
+      "entryId": "audit-000000000003-25af40e4e7bf",
+      "recordedAt": "2026-12-23T13:49:09.652Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/gate",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b01@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "gate",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"gate\" grants push on branch/shift9-web-bugs/b01@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-25af40e4e7bf026a",
+        "fingerprint": "25af40e4e7bf026a64d05f6e37afe58a159df339cb8fdf710f3a1244ac3c1ac7",
+        "at": "2026-12-23T13:49:09.647Z"
+      },
+      "previousHash": "6ba02db05acc68c78d5d9603dca40a926e1a62e8999dfb6b2434cea4d566232a",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "eb10d2779a6c4ae38fdc40cc9e73390aacef28f16f6cef9349741609d0a40246"
+    },
+    {
+      "entryId": "audit-000000000004-9a1326c4cd9b",
+      "recordedAt": "2026-12-23T13:53:06.511Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/lander",
+        "action": "revert",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b01@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "lander",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "commit",
+            "revert"
+          ]
+        },
+        "reasons": [
+          "role \"lander\" grants revert on branch/shift9-web-bugs/b01@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-9a1326c4cd9bc2d5",
+        "fingerprint": "9a1326c4cd9bc2d53f31aeabcf4c6a5f64b12aa1e9061446e9b5e68dfea51cc4",
+        "at": "2026-12-23T13:53:06.501Z"
+      },
+      "previousHash": "eb10d2779a6c4ae38fdc40cc9e73390aacef28f16f6cef9349741609d0a40246",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "19aeff7fbb49792bb3100113601a0ffb24b912cb189b83ffbfa12db7e0a98cc8"
+    },
+    {
+      "entryId": "audit-000000000005-9a1326c4cd9b",
+      "recordedAt": "2026-12-23T13:53:47.109Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/lander",
+        "action": "revert",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b01@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "lander",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "commit",
+            "revert"
+          ]
+        },
+        "reasons": [
+          "role \"lander\" grants revert on branch/shift9-web-bugs/b01@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-9a1326c4cd9bc2d5",
+        "fingerprint": "9a1326c4cd9bc2d53f31aeabcf4c6a5f64b12aa1e9061446e9b5e68dfea51cc4",
+        "at": "2026-12-23T13:53:47.103Z"
+      },
+      "previousHash": "19aeff7fbb49792bb3100113601a0ffb24b912cb189b83ffbfa12db7e0a98cc8",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "397c11112c01574ec9f995119bc9f27c488acaf2ff5a158d04b82e455688b44d"
+    },
+    {
+      "entryId": "audit-000000000006-25af40e4e7bf",
+      "recordedAt": "2026-12-23T13:54:32.412Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/gate",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b01@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "gate",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"gate\" grants push on branch/shift9-web-bugs/b01@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-25af40e4e7bf026a",
+        "fingerprint": "25af40e4e7bf026a64d05f6e37afe58a159df339cb8fdf710f3a1244ac3c1ac7",
+        "at": "2026-12-23T13:54:32.403Z"
+      },
+      "previousHash": "397c11112c01574ec9f995119bc9f27c488acaf2ff5a158d04b82e455688b44d",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "0b4fcc631258415854e6218b92ad5bef813a1bdcda2f06a17fca315793075a84"
+    },
+    {
+      "entryId": "audit-000000000007-bfbad2fd7f51",
+      "recordedAt": "2026-12-23T14:01:21.732Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/lander",
+        "action": "commit",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b02@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "lander",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "commit",
+            "revert"
+          ]
+        },
+        "reasons": [
+          "role \"lander\" grants commit on branch/shift9-web-bugs/b02@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-bfbad2fd7f51c3dd",
+        "fingerprint": "bfbad2fd7f51c3dd139a88bc027c341392bfe1589fa42b3d855e839615fe7ddd",
+        "at": "2026-12-23T14:01:21.727Z"
+      },
+      "previousHash": "0b4fcc631258415854e6218b92ad5bef813a1bdcda2f06a17fca315793075a84",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "4ec9129b73e8245e24f1d0838e5a4fea6d21c0535b879af30d1da22fabccdbc6"
+    },
+    {
+      "entryId": "audit-000000000008-fe5fb2a0ff3e",
+      "recordedAt": "2026-12-23T14:01:57.445Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/gate",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b02@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "gate",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"gate\" grants push on branch/shift9-web-bugs/b02@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-fe5fb2a0ff3e81b7",
+        "fingerprint": "fe5fb2a0ff3e81b7fa2522924d8d2fd992c9eb04d9a1381b880a90c0e23e4a0b",
+        "at": "2026-12-23T14:01:57.432Z"
+      },
+      "previousHash": "4ec9129b73e8245e24f1d0838e5a4fea6d21c0535b879af30d1da22fabccdbc6",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "0efd64e344d5702f8740bb3240b5b20c34b27c6dd212c908ca2f2ab54d5bdc30"
+    },
+    {
+      "entryId": "audit-000000000009-bfbad2fd7f51",
+      "recordedAt": "2026-12-23T14:07:16.996Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/lander",
+        "action": "commit",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b02@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "lander",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "commit",
+            "revert"
+          ]
+        },
+        "reasons": [
+          "role \"lander\" grants commit on branch/shift9-web-bugs/b02@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-bfbad2fd7f51c3dd",
+        "fingerprint": "bfbad2fd7f51c3dd139a88bc027c341392bfe1589fa42b3d855e839615fe7ddd",
+        "at": "2026-12-23T14:07:16.990Z"
+      },
+      "previousHash": "0efd64e344d5702f8740bb3240b5b20c34b27c6dd212c908ca2f2ab54d5bdc30",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "e24097b07383071bf4ab96d7a5709b01ebf174bdf0b52a9444152d0c0f8425e9"
+    },
+    {
+      "entryId": "audit-000000000010-fe5fb2a0ff3e",
+      "recordedAt": "2026-12-23T14:07:52.565Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/gate",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b02@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "gate",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"gate\" grants push on branch/shift9-web-bugs/b02@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-fe5fb2a0ff3e81b7",
+        "fingerprint": "fe5fb2a0ff3e81b7fa2522924d8d2fd992c9eb04d9a1381b880a90c0e23e4a0b",
+        "at": "2026-12-23T14:07:52.556Z"
+      },
+      "previousHash": "e24097b07383071bf4ab96d7a5709b01ebf174bdf0b52a9444152d0c0f8425e9",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "0e77a2cc499b63dc79e222b41a79fb95f5bda89b33cc6e5742ff8c88af7dd716"
+    },
+    {
+      "entryId": "audit-000000000011-bfbad2fd7f51",
+      "recordedAt": "2026-12-23T14:13:03.188Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/lander",
+        "action": "commit",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b02@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "lander",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "commit",
+            "revert"
+          ]
+        },
+        "reasons": [
+          "role \"lander\" grants commit on branch/shift9-web-bugs/b02@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-bfbad2fd7f51c3dd",
+        "fingerprint": "bfbad2fd7f51c3dd139a88bc027c341392bfe1589fa42b3d855e839615fe7ddd",
+        "at": "2026-12-23T14:13:03.181Z"
+      },
+      "previousHash": "0e77a2cc499b63dc79e222b41a79fb95f5bda89b33cc6e5742ff8c88af7dd716",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "3a1669f14803eda454ceb3eed98b5cb37cdac23cd8aed8c10b746a8c0eebc635"
+    },
+    {
+      "entryId": "audit-000000000012-fe5fb2a0ff3e",
+      "recordedAt": "2026-12-23T14:13:53.351Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/gate",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b02@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "gate",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"gate\" grants push on branch/shift9-web-bugs/b02@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-fe5fb2a0ff3e81b7",
+        "fingerprint": "fe5fb2a0ff3e81b7fa2522924d8d2fd992c9eb04d9a1381b880a90c0e23e4a0b",
+        "at": "2026-12-23T14:13:53.345Z"
+      },
+      "previousHash": "3a1669f14803eda454ceb3eed98b5cb37cdac23cd8aed8c10b746a8c0eebc635",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "07d9c254d4da920b8a00d646430a7b2964259ddcc987f84d442f3b39033dd38c"
+    },
+    {
+      "entryId": "audit-000000000013-7f767c38f8bb",
+      "recordedAt": "2026-12-23T14:18:05.881Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/lander",
+        "action": "revert",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b02@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "lander",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "commit",
+            "revert"
+          ]
+        },
+        "reasons": [
+          "role \"lander\" grants revert on branch/shift9-web-bugs/b02@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-7f767c38f8bbc84c",
+        "fingerprint": "7f767c38f8bbc84cef3a719ff4efd3dbbe701a76f4a7a77fa80ccc0e2f92088e",
+        "at": "2026-12-23T14:18:05.870Z"
+      },
+      "previousHash": "07d9c254d4da920b8a00d646430a7b2964259ddcc987f84d442f3b39033dd38c",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "3fa445b76e2999936a88987d1ae80791e4b335e919c2c7b8495608e4848cdfb5"
+    },
+    {
+      "entryId": "audit-000000000014-7f767c38f8bb",
+      "recordedAt": "2026-12-23T14:18:52.872Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/lander",
+        "action": "revert",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b02@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "lander",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "commit",
+            "revert"
+          ]
+        },
+        "reasons": [
+          "role \"lander\" grants revert on branch/shift9-web-bugs/b02@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-7f767c38f8bbc84c",
+        "fingerprint": "7f767c38f8bbc84cef3a719ff4efd3dbbe701a76f4a7a77fa80ccc0e2f92088e",
+        "at": "2026-12-23T14:18:52.865Z"
+      },
+      "previousHash": "3fa445b76e2999936a88987d1ae80791e4b335e919c2c7b8495608e4848cdfb5",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "b5348546ced0903a30821207e9c6ff09ee24b5c98a92cd8b65b73532b9b8077c"
+    },
+    {
+      "entryId": "audit-000000000015-7f767c38f8bb",
+      "recordedAt": "2026-12-23T14:19:31.537Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/lander",
+        "action": "revert",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b02@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "lander",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "commit",
+            "revert"
+          ]
+        },
+        "reasons": [
+          "role \"lander\" grants revert on branch/shift9-web-bugs/b02@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-7f767c38f8bbc84c",
+        "fingerprint": "7f767c38f8bbc84cef3a719ff4efd3dbbe701a76f4a7a77fa80ccc0e2f92088e",
+        "at": "2026-12-23T14:19:31.529Z"
+      },
+      "previousHash": "b5348546ced0903a30821207e9c6ff09ee24b5c98a92cd8b65b73532b9b8077c",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "6eca836f60304bf86638cb762071650c0e08e0d21fb6e170e0ef831e5f823e99"
+    },
+    {
+      "entryId": "audit-000000000016-fe5fb2a0ff3e",
+      "recordedAt": "2026-12-23T14:20:16.970Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/gate",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b02@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "gate",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"gate\" grants push on branch/shift9-web-bugs/b02@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-fe5fb2a0ff3e81b7",
+        "fingerprint": "fe5fb2a0ff3e81b7fa2522924d8d2fd992c9eb04d9a1381b880a90c0e23e4a0b",
+        "at": "2026-12-23T14:20:16.945Z"
+      },
+      "previousHash": "6eca836f60304bf86638cb762071650c0e08e0d21fb6e170e0ef831e5f823e99",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "feb1874a01254f480138d5a5d7b8aa974ef6bd3d40f637ebdcb6649a832be8c0"
+    },
+    {
+      "entryId": "audit-000000000017-b07cee6ecc83",
+      "recordedAt": "2026-12-23T14:51:24.829Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/lander",
+        "action": "commit",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b05@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "lander",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "commit",
+            "revert"
+          ]
+        },
+        "reasons": [
+          "role \"lander\" grants commit on branch/shift9-web-bugs/b05@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-b07cee6ecc83a7ae",
+        "fingerprint": "b07cee6ecc83a7ae445d5a8de782c9a5a8698aa582864b03170d12e5d6b9fcc9",
+        "at": "2026-12-23T14:51:24.826Z"
+      },
+      "previousHash": "feb1874a01254f480138d5a5d7b8aa974ef6bd3d40f637ebdcb6649a832be8c0",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "189755cceb202e8e12d839c8e74f02914e152d1dab38fb101c7306d47b501ccf"
+    },
+    {
+      "entryId": "audit-000000000018-ac8d124172b3",
+      "recordedAt": "2026-12-23T14:52:01.239Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/gate",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b05@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "gate",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"gate\" grants push on branch/shift9-web-bugs/b05@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-ac8d124172b3fdea",
+        "fingerprint": "ac8d124172b3fdea9da8378efa8a65f0e75bb3dbc26e7b735a2ad4131cb30007",
+        "at": "2026-12-23T14:52:01.234Z"
+      },
+      "previousHash": "189755cceb202e8e12d839c8e74f02914e152d1dab38fb101c7306d47b501ccf",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "2a1aa0ab2f00f6d97ad7d294e960d4c6272afbe77c1bbfd6e67dd7b14240c8fc"
+    },
+    {
+      "entryId": "audit-000000000019-1468479ad6db",
+      "recordedAt": "2026-12-23T15:00:22.075Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/lander",
+        "action": "revert",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b05@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "lander",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "commit",
+            "revert"
+          ]
+        },
+        "reasons": [
+          "role \"lander\" grants revert on branch/shift9-web-bugs/b05@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-1468479ad6dbd540",
+        "fingerprint": "1468479ad6dbd540f1ab35d3c129afb9e459277a7669bb88875fb44a4470a090",
+        "at": "2026-12-23T15:00:22.068Z"
+      },
+      "previousHash": "2a1aa0ab2f00f6d97ad7d294e960d4c6272afbe77c1bbfd6e67dd7b14240c8fc",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "439fd6a25c432203a481d346818276f04efbf1c25beafe02c1dbd5ecb0ccb5ce"
+    },
+    {
+      "entryId": "audit-000000000020-ac8d124172b3",
+      "recordedAt": "2026-12-23T15:00:56.343Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/gate",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b05@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "gate",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"gate\" grants push on branch/shift9-web-bugs/b05@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-ac8d124172b3fdea",
+        "fingerprint": "ac8d124172b3fdea9da8378efa8a65f0e75bb3dbc26e7b735a2ad4131cb30007",
+        "at": "2026-12-23T15:00:56.337Z"
+      },
+      "previousHash": "439fd6a25c432203a481d346818276f04efbf1c25beafe02c1dbd5ecb0ccb5ce",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "65675e51f8c885c229193bdf34de8a831563dd3331a4ff5f9dc2179e27814caa"
+    },
+    {
+      "entryId": "audit-000000000021-4f29793d6ded",
+      "recordedAt": "2026-12-23T15:23:04.359Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/lander",
+        "action": "commit",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b07@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "lander",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "commit",
+            "revert"
+          ]
+        },
+        "reasons": [
+          "role \"lander\" grants commit on branch/shift9-web-bugs/b07@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-4f29793d6dedadcb",
+        "fingerprint": "4f29793d6dedadcbd597fb86acdae485fe12ede0919444eb07028ce974b2c8bc",
+        "at": "2026-12-23T15:23:04.350Z"
+      },
+      "previousHash": "65675e51f8c885c229193bdf34de8a831563dd3331a4ff5f9dc2179e27814caa",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "5111a67aae9a5a996cc5ef2dc4207d046e0cca789150bb96e7aa4fe8c65a110b"
+    },
+    {
+      "entryId": "audit-000000000022-2f707167213b",
+      "recordedAt": "2026-12-23T15:23:41.390Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/gate",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b07@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "gate",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"gate\" grants push on branch/shift9-web-bugs/b07@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-2f707167213becff",
+        "fingerprint": "2f707167213becff63c152c86d2be804ad1d8499f381d0d8a443e0eca9a07eb3",
+        "at": "2026-12-23T15:23:41.385Z"
+      },
+      "previousHash": "5111a67aae9a5a996cc5ef2dc4207d046e0cca789150bb96e7aa4fe8c65a110b",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "c0d66597689211d1180956cb8a7fad34f1580e3f6dc49228e5483e93dcafa864"
+    },
+    {
+      "entryId": "audit-000000000023-29921dcdb062",
+      "recordedAt": "2026-12-23T15:50:11.133Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/lander",
+        "action": "commit",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b10@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "lander",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "commit",
+            "revert"
+          ]
+        },
+        "reasons": [
+          "role \"lander\" grants commit on branch/shift9-web-bugs/b10@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-29921dcdb062b362",
+        "fingerprint": "29921dcdb062b3628fb989ce489c39eca6916afa08d38b2aae39a1dcae7cd7fb",
+        "at": "2026-12-23T15:50:11.124Z"
+      },
+      "previousHash": "c0d66597689211d1180956cb8a7fad34f1580e3f6dc49228e5483e93dcafa864",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "1da7362002a00fd5924281875b1cec9b5912ef9663306e2ee2a7e5cb8550a57e"
+    },
+    {
+      "entryId": "audit-000000000024-c5c41d8de2f0",
+      "recordedAt": "2026-12-23T15:50:48.948Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/gate",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b10@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "gate",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"gate\" grants push on branch/shift9-web-bugs/b10@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-c5c41d8de2f08a71",
+        "fingerprint": "c5c41d8de2f08a716f3bb69a5b4faadc02fc6395a494202f7d4186f716c785c2",
+        "at": "2026-12-23T15:50:48.943Z"
+      },
+      "previousHash": "1da7362002a00fd5924281875b1cec9b5912ef9663306e2ee2a7e5cb8550a57e",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "b39c796cb374f493db00bdd2c3c1849b2496d0b09fb99273dcd5569211ec9c33"
+    },
+    {
+      "entryId": "audit-000000000025-29921dcdb062",
+      "recordedAt": "2026-12-23T15:58:14.732Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/lander",
+        "action": "commit",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b10@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "lander",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "commit",
+            "revert"
+          ]
+        },
+        "reasons": [
+          "role \"lander\" grants commit on branch/shift9-web-bugs/b10@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-29921dcdb062b362",
+        "fingerprint": "29921dcdb062b3628fb989ce489c39eca6916afa08d38b2aae39a1dcae7cd7fb",
+        "at": "2026-12-23T15:58:14.711Z"
+      },
+      "previousHash": "b39c796cb374f493db00bdd2c3c1849b2496d0b09fb99273dcd5569211ec9c33",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "fb4f5eff7fb6448a2d94903aca4a245fcf80a3be3713c0bfd21c03ae8b0a0ef6"
+    },
+    {
+      "entryId": "audit-000000000026-c5c41d8de2f0",
+      "recordedAt": "2026-12-23T15:59:11.884Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/gate",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b10@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "gate",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"gate\" grants push on branch/shift9-web-bugs/b10@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-c5c41d8de2f08a71",
+        "fingerprint": "c5c41d8de2f08a716f3bb69a5b4faadc02fc6395a494202f7d4186f716c785c2",
+        "at": "2026-12-23T15:59:11.873Z"
+      },
+      "previousHash": "fb4f5eff7fb6448a2d94903aca4a245fcf80a3be3713c0bfd21c03ae8b0a0ef6",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "b2cbd94a67a53cf3af7c9e5c9d6da4fe6ad60a565773351cd295f0ef19deabaf"
+    },
+    {
+      "entryId": "audit-000000000027-29921dcdb062",
+      "recordedAt": "2026-12-23T16:09:49.932Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/lander",
+        "action": "commit",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b10@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "lander",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "commit",
+            "revert"
+          ]
+        },
+        "reasons": [
+          "role \"lander\" grants commit on branch/shift9-web-bugs/b10@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-29921dcdb062b362",
+        "fingerprint": "29921dcdb062b3628fb989ce489c39eca6916afa08d38b2aae39a1dcae7cd7fb",
+        "at": "2026-12-23T16:09:49.919Z"
+      },
+      "previousHash": "b2cbd94a67a53cf3af7c9e5c9d6da4fe6ad60a565773351cd295f0ef19deabaf",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "03642cd4f8e5dffd011b11ac83a42313104fb1307cd63d426623403f99d67db1"
+    },
+    {
+      "entryId": "audit-000000000028-c5c41d8de2f0",
+      "recordedAt": "2026-12-23T16:10:49.142Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/gate",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b10@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "gate",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"gate\" grants push on branch/shift9-web-bugs/b10@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-c5c41d8de2f08a71",
+        "fingerprint": "c5c41d8de2f08a716f3bb69a5b4faadc02fc6395a494202f7d4186f716c785c2",
+        "at": "2026-12-23T16:10:49.135Z"
+      },
+      "previousHash": "03642cd4f8e5dffd011b11ac83a42313104fb1307cd63d426623403f99d67db1",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "017070127c9451f6a46ee6fd6f0e3a39a921d5517cf7d57e44083c259874aaca"
+    },
+    {
+      "entryId": "audit-000000000029-29921dcdb062",
+      "recordedAt": "2026-12-23T16:18:00.383Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/lander",
+        "action": "commit",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b10@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "lander",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "commit",
+            "revert"
+          ]
+        },
+        "reasons": [
+          "role \"lander\" grants commit on branch/shift9-web-bugs/b10@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-29921dcdb062b362",
+        "fingerprint": "29921dcdb062b3628fb989ce489c39eca6916afa08d38b2aae39a1dcae7cd7fb",
+        "at": "2026-12-23T16:18:00.368Z"
+      },
+      "previousHash": "017070127c9451f6a46ee6fd6f0e3a39a921d5517cf7d57e44083c259874aaca",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "62bc7e8a56f11e43d3dbda0ecbf5d8f57609baf560f85ef078ffd90fdc2fab0f"
+    },
+    {
+      "entryId": "audit-000000000030-c5c41d8de2f0",
+      "recordedAt": "2026-12-23T16:18:52.180Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/gate",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b10@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "gate",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"gate\" grants push on branch/shift9-web-bugs/b10@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-c5c41d8de2f08a71",
+        "fingerprint": "c5c41d8de2f08a716f3bb69a5b4faadc02fc6395a494202f7d4186f716c785c2",
+        "at": "2026-12-23T16:18:52.173Z"
+      },
+      "previousHash": "62bc7e8a56f11e43d3dbda0ecbf5d8f57609baf560f85ef078ffd90fdc2fab0f",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "a02701f488b7435d0399ba50f2af796913d232b955a90cb3794021f625a88ffc"
+    },
+    {
+      "entryId": "audit-000000000031-9e60dca74459",
+      "recordedAt": "2026-12-23T16:23:53.750Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/lander",
+        "action": "revert",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b10@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "lander",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "commit",
+            "revert"
+          ]
+        },
+        "reasons": [
+          "role \"lander\" grants revert on branch/shift9-web-bugs/b10@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-9e60dca7445943e5",
+        "fingerprint": "9e60dca7445943e593012605ed65672c162087330c464aea22e50d91dcf81b48",
+        "at": "2026-12-23T16:23:53.742Z"
+      },
+      "previousHash": "a02701f488b7435d0399ba50f2af796913d232b955a90cb3794021f625a88ffc",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "c747373d51dba69c0d239255bcae88676be276e1befcb2405bbe458335b5d8a6"
+    },
+    {
+      "entryId": "audit-000000000032-9e60dca74459",
+      "recordedAt": "2026-12-23T16:24:40.671Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/lander",
+        "action": "revert",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b10@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "lander",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "commit",
+            "revert"
+          ]
+        },
+        "reasons": [
+          "role \"lander\" grants revert on branch/shift9-web-bugs/b10@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-9e60dca7445943e5",
+        "fingerprint": "9e60dca7445943e593012605ed65672c162087330c464aea22e50d91dcf81b48",
+        "at": "2026-12-23T16:24:40.651Z"
+      },
+      "previousHash": "c747373d51dba69c0d239255bcae88676be276e1befcb2405bbe458335b5d8a6",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "00da353c4a3f05ef28d2e9e4f7b5381f3324a32e7f2df88b69da9bf354a8abe3"
+    },
+    {
+      "entryId": "audit-000000000033-9e60dca74459",
+      "recordedAt": "2026-12-23T16:25:22.684Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/lander",
+        "action": "revert",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b10@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "lander",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "commit",
+            "revert"
+          ]
+        },
+        "reasons": [
+          "role \"lander\" grants revert on branch/shift9-web-bugs/b10@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-9e60dca7445943e5",
+        "fingerprint": "9e60dca7445943e593012605ed65672c162087330c464aea22e50d91dcf81b48",
+        "at": "2026-12-23T16:25:22.677Z"
+      },
+      "previousHash": "00da353c4a3f05ef28d2e9e4f7b5381f3324a32e7f2df88b69da9bf354a8abe3",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "fd45646e9e26c3415dfb08b21846c5d3b69a22d6466efcd154ea4222892731f1"
+    },
+    {
+      "entryId": "audit-000000000034-9e60dca74459",
+      "recordedAt": "2026-12-23T16:26:13.898Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/lander",
+        "action": "revert",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b10@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "lander",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "commit",
+            "revert"
+          ]
+        },
+        "reasons": [
+          "role \"lander\" grants revert on branch/shift9-web-bugs/b10@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-9e60dca7445943e5",
+        "fingerprint": "9e60dca7445943e593012605ed65672c162087330c464aea22e50d91dcf81b48",
+        "at": "2026-12-23T16:26:13.891Z"
+      },
+      "previousHash": "fd45646e9e26c3415dfb08b21846c5d3b69a22d6466efcd154ea4222892731f1",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "7212c598acd60cf823bde11bee8445153aa76bd42a2c5eab049f91defbd437c7"
+    },
+    {
+      "entryId": "audit-000000000035-c5c41d8de2f0",
+      "recordedAt": "2026-12-23T16:27:10.851Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "landing-crew/gate",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "shift9-web-bugs/b10@landing-crew/shift6",
+        "decision": "allow",
+        "matchedRole": "gate",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"gate\" grants push on branch/shift9-web-bugs/b10@landing-crew/shift6"
+        ],
+        "authorizationId": "operation-authorization-c5c41d8de2f08a71",
+        "fingerprint": "c5c41d8de2f08a716f3bb69a5b4faadc02fc6395a494202f7d4186f716c785c2",
+        "at": "2026-12-23T16:27:10.842Z"
+      },
+      "previousHash": "7212c598acd60cf823bde11bee8445153aa76bd42a2c5eab049f91defbd437c7",
+      "alg": "hmac-sha256",
+      "anchored": true,
+      "hash": "782c34ce7ec676d0e02cfc3f03f39472578f0a6617f2837031deece579aba1c3"
+    }
+  ]
+}

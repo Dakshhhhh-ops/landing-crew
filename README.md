@@ -8,7 +8,7 @@ Evidence: [built with Tirion](docs/built-with-tirion.md) · [SonarQube rejection
 
 1. **The job:** seerr's stuck upgrade from TypeORM 0.3 to 1.1, a major version with 76 compile errors.
 2. **The crew:** Tirion writes every fix. Omega runs the night and the handoffs. SonarQube scans the PR after every landed batch. Tirion also wrote [46% of Landing Crew's own code](docs/built-with-tirion.md#how-much-of-it-counted), and all but one line added since 01:00 IST on 22 December.
-3. **The run:** [8 hours 4 minutes without a restart](#the-6-hour-run), the first 6 with nobody touching it, then more with restarts. 27 of 29 batches landed (committed after every check passed, then scanned by SonarQube; a person still merges) and 18 of the 29 were sent back at least once first.
+3. **The runs:** [three long ones](#three-long-runs): 8 h 4 min, 4 h 20 min and 6 h 30 min, each without a restart. In the first, 27 of 29 batches landed in the end (committed after every check passed, then scanned by SonarQube; a person still merges) and 18 of the 29 were sent back at least once first.
 4. **The catch:** it compares the app's answers before and after the upgrade, and found a bug that compiles fine (the table below).
 5. **The finish:** that run ended NOT READY. [Shift 3](#shift-3-finishing-the-upgrade) fixed what was left. The final code passes [every check in a clean copy](#the-final-check), and a person still has to review and merge it.
 
@@ -33,7 +33,7 @@ One row for each thing you score. Every claim links to its proof.
 | **Tirion + SonarQube** | Tirion wrote every fix in seerr. SonarQube rejected 8 batches in [shift 8](runs/shift8/README.md) with nobody at the keyboard, and each one went back to the Tirion session that wrote it. 3 were repaired and passed, 5 were taken out again. Landing Crew itself is built with Tirion, too: it repaired 7 of our own pull requests after SonarQube rejected them. Nothing was planted. | Batch b03: [failed at 52.9% coverage](https://github.com/Dakshhhhh-ops/seerr/runs/157849126057), [passed at 94.4%](https://github.com/Dakshhhhh-ops/seerr/runs/157852644504) less than 5 minutes later. [Every rejection](docs/sonar-repair-evidence.md) · [every Tirion session on our code](docs/built-with-tirion.md) | Without Tirion nothing writes a fix; without SonarQube a batch lands marked "NOT scanned by SonarQube" and no finding sends it back. |
 | **Omega** | It runs the whole night: steps, checkpoints, the handoffs between roles, the Tirion processes, undo, permissions and the records. [Each part, its file, and what goes wrong without it](#what-omega-does-here). | [A real kill](#pull-the-plug) in the middle of a Tirion edit, resumed in the same session. `npm run plug-test` repeats it with a stand-in for Tirion, no keys needed | The night does not run: its workflow, checkpoints, mailbox and records are all Omega's. |
 | **The three as one crew** | Omega's workflow sends every code change through Tirion, and no batch stays in the PR unless SonarQube passes it. A rejection travels back the same way: SonarQube, Omega's mailbox, the same Tirion session. | [One night's issues](docs/journeys/shift2-behaviour.md), followed from Tirion to the commit and SonarQube | A SonarQube rejection stays a red check: nothing takes it back to the Tirion session that wrote the batch. |
-| **Would a team leave it running?** | [6 hours unattended](#the-6-hour-run), a spending cap, limits on everything, and it [never merges](#what-keeps-it-safe-to-leave-alone). We [planted ten bugs](#ten-planted-bugs-7-caught) to test the checks and publish the three they missed. | [The 6-hour log](runs/shift2/night-shift.log), from line 76 on. `npm run check-claims` recounts this page's main numbers from the logs, offline | A killed shift stays down until someone starts it again, and without `LC_NIGHT_TOKENS` a night can use any number of tokens. |
+| **Would a team leave it running?** | [Three long runs](#three-long-runs), two of them 6 hours or more with nobody touching the crew, a spending cap, limits on everything, and it [never merges](#what-keeps-it-safe-to-leave-alone). We [planted ten bugs](#ten-planted-bugs-7-caught) to test the checks and publish the three they missed. | [The 6-hour log](runs/shift2/night-shift.log), from line 76 on. `npm run check-claims` recounts this page's main numbers from the logs, offline | A killed shift stays down until someone starts it again, and without `LC_NIGHT_TOKENS` a night can use any number of tokens. |
 | **Morning report** | One page: proven, not proven, your decision. The first line is a verdict, and it says NOT READY when it is not. | [A bad night](runs/shift8-sonar-bugs/morning-report.md) and [a good one](runs/shift3-behaviour/morning-report.md), whose verdict was wrong, and [we say how](#shift-3-finishing-the-upgrade) | Someone has to read the logs to know whether the PR is ready for review. |
 
 Four commands, no keys and no accounts, after `npm ci`:
@@ -73,7 +73,18 @@ Everything below is imported from `@future-agi/omega-core` 1.4.2 and runs in the
 | `toOtelSpans` | `evaluation/replay.mjs` | The trace opens only in our own tools | 23 December |
 | `WorkflowEvalRunner`, `createWorkflowRegressionSuiteFromTraceEvents` | `evaluation/preflight.mjs` | A change that breaks the night shows up during the night instead of before it (`npm run preflight`) | 23 December |
 
-The parts from 23 December have tests, but no published night has run with them yet.
+[Run 3](#run-3-23-december) ran with the parts from 23 December. Where to see each one:
+
+| Part | In run 3 |
+|---|---|
+| File lease | held 22 times; [refused an edit outside its files](runs/shift9/night-shift.log#L93) 4 times |
+| Memory | 19 lessons saved, [read again](runs/shift9/night-shift.log#L53) 2 times |
+| Token budget | [settled after every Tirion call](runs/shift9/night-shift.log#L12), 66 times |
+| Undo with a receipt | 7 batches [taken out](runs/shift9/night-shift.log#L227); receipts in [undo.json](runs/shift9-sonar-bugs/undo.json) |
+| Permissions and audit log | 54 pushes, commits and undos allowed and recorded in [audit.json](runs/shift9-sonar-bugs/audit.json) and [the web one](runs/shift9-web-bugs/audit.json); nothing had to be denied |
+| Model health | [kept for each model](runs/shift9-sonar-bugs/model-health.json); no model was bad enough to go last |
+
+Replay, trace export, the eval runner and the audit check run in our checks after a night, not during one. On run 3 the replay agrees with the report for every batch in all four steps, and the audit chain is whole: 54 decisions. Run `npm run verify` and `npm run replay -- runs/shift9-sonar-bugs` to see it.
 
 The roles' rules, the stall rule for Tirion's provider retries, the spend cap and the locks are our own code.
 
@@ -229,6 +240,23 @@ node --env-file=.env crew/watchdog.mjs shifts/<shift>.json runs/<shift>
 
 If the shift ends before it is done, [crew/watchdog.mjs](crew/watchdog.mjs) writes the reason to the log and runs the same command again after 30 seconds, then 60, 120 and so on, at most 5 times in a row. When the internet is down the crew checks every 30 seconds and goes on once it is back; that time is not counted as work. Locks make sure that a shift, or two nights in one checkout, never run twice at once. The watchdog dies with the terminal that started it, so use one that stays open.
 
+## Three long runs
+
+We ran the crew for a long stretch three times, each time on harder work or with more of Omega in it. All three logs are published whole.
+
+| | [Run 1](#the-6-hour-run): 20 December | [Run 2](#run-2-22-december): 22 December | [Run 3](#run-3-23-december): 23 December |
+|---|---|---|---|
+| Log | [shift2](runs/shift2/night-shift.log), lines 76 to 403 | [shift8](runs/shift8/night-shift.log) | [shift9](runs/shift9/night-shift.log) |
+| Work | the TypeORM upgrade in seerr | 47 SonarQube bugs in seerr's old code | Zod 3 to 4 in a second project, then the server bugs run 2 could not fix, then bugs in seerr's web pages |
+| Without a restart | **8 h 4 min**, the first 6 with nobody touching it | **4 h 20 min**, until the work ran out | **6 h 30 min**, then we stopped it between two batches |
+| Batches that passed SonarQube and stayed | 16 | 9 | 3 |
+| Taken out after SonarQube said no | 0 | 5 | 7 |
+| Refused by our own checks | 1 | 2 | 12 |
+| Tirion's model | gpt-6-luna, behind a spending cap | Gemini, free | Gemini, free |
+| What it shows | the crew can carry a real upgrade through the night | a SonarQube rejection goes back to Tirion and comes back as a pass | the crew keeps bad and untested work out, with Omega's newest parts running |
+
+Run 1 counts the 8 h 4 min only; [all of shift2](#the-6-hour-run) landed 27 of 29 batches.
+
 ## The 6-hour run
 
 `shift2` worked on seerr without a stop from 18:10 IST on 20 December to past 00:10 IST on 21 December 2026 (12:40 to 18:40 UTC, 20 December). Nobody touched the crew in that time and the watchdog had nothing to restart. It ran on without a restart until 02:14 IST, 8 hours and 4 minutes in all. The proof is [the log](runs/shift2/night-shift.log), lines 76 to 403. In those first 6 hours the longest silence in it is 21.5 minutes, while seerr's tests ran.
@@ -266,6 +294,42 @@ The shift also stopped 4 times before those 6 hours and 8 times after them. Seve
 Every restart resumed from its checkpoint. The full list, with log lines: [docs/shift2-stops.md](docs/shift2-stops.md).
 
 **Side-by-side test files.** seerr's suite took 2,018 s with one test file at a time. With `--test-files-at-once 4` it took 455 s. Each file got its own config folder (`--test-private-dir CONFIG_DIRECTORY`), so files could not share `settings.json`. Both runs passed 351 of 351 tests, and a test-by-test comparison found no difference. See `crew/fast-tests.cjs`.
+
+## Run 2: 22 December
+
+[Shift 8](runs/shift8/README.md) started at 21:58 IST and ended at 02:18, when the work ran out. It is not a 6-hour night and we do not count it as one. We moved its processes to faster cores in the first 3 minutes; nobody touched it after that.
+
+- **9 of 16 batches landed** and fixed 17 bugs. The full test suite passed on the final commit.
+- **SonarQube rejected 8 batches**, all for untested code. Three were repaired in the same Tirion session and passed; five were taken out again. [Batch by batch](#when-sonarqube-says-no).
+- At 00:07 the first free model ran out of its daily quota. The crew went on with the next one by itself.
+- The report said [NOT READY](runs/shift8-sonar-bugs/morning-report.md).
+
+## Run 3: 23 December
+
+[Shift 9](runs/shift9/README.md) started at 15:26 IST and ran 6 h 30 min without a restart. Nobody touched the crew in that time. The crew has no setting to stop after some hours, so we stopped it by hand between two batches; its last step has no morning report for that reason.
+
+| Step | Landed | Taken out after SonarQube | Refused by our own checks |
+|---|---:|---:|---:|
+| zod-compile-errors | 0 | 0 | 1 |
+| zod-behaviour | 0 | 0 | 4 |
+| sonar-bugs | 2 | 3 | 2 |
+| web-bugs | 1 | 4 | 5 |
+
+**Little landed, and that is the honest result.** We chose the work badly. The server files were the ones run 2 had already failed on. No test reaches seerr's web pages, so SonarQube's 80% coverage limit stopped fixes in which it found no issue. The Zod batches could not pass one by one, because the type check wants the whole project clean.
+
+One batch went round the whole loop with nobody stepping in. SonarQube refused `downloadtracker.ts` at 76.3% coverage, the same Tirion session wrote more tests, the Verifier sent those back once, and [SonarQube passed the next version](runs/shift9/night-shift.log#L293). When the first free model ran out of quota at 20:29 IST, the crew went on with the next one by itself.
+
+| Hour | Tirion calls | Verifier passed / sent back | Commits | SonarQube answers |
+|---|---|---|---|---|
+| 1 | 13 | 0 / 12 | 0 | 0 |
+| 2 | 8 | 2 / 6 | 2 | 3 |
+| 3 | 8 | 3 / 6 | 3 | 2 |
+| 4 | 10 | 3 / 6 | 3 | 6 |
+| 5 | 11 | 4 / 7 | 4 | 4 |
+| 6 | 14 | 2 / 11 | 2 | 3 |
+| 7 | 2 | 3 / 0 | 3 | 3 |
+
+What the newest Omega parts did in this run: [the table under What Omega does here](#what-omega-does-here).
 
 ## Shift 3: finishing the upgrade
 
@@ -364,6 +428,7 @@ Everything in [runs/](runs/) is raw output, failures included.
 | [sonar-judge](runs/sonar-judge/), [2](runs/sonar-judge2/), [3](runs/sonar-judge3/), [4](runs/sonar-judge4/), [5](runs/sonar-judge5/) | [Small nights](#when-sonarqube-says-no) to see SonarQube reject real work. |
 | [shift4](runs/shift4/), [5](runs/shift5/), [6](runs/shift6/), [7](runs/shift7/) | New tries at an unattended night on 22 December. We stopped all four by hand. The Verifier had missed failing tests, an old git lock blocked every commit, a package was missing in our second checkout, and the crew gave up a batch without asking its other models. The three faults in the crew are fixed. |
 | [shift8](runs/shift8/) | 4 hours 20 minutes with nobody at the keyboard, until the work ran out. [SonarQube rejected 8 batches](#when-sonarqube-says-no). |
+| [shift9](runs/shift9/) | 6 h 30 min on 23 December with nobody touching the crew and no restart. [Little landed](#run-3-23-december). One folder for each step: `runs/shift9-*`. |
 | [planted-bugs](runs/planted-bugs/) | Not a night: [ten bugs planted on purpose](#ten-planted-bugs-7-caught). |
 | [skeptic](runs/skeptic/) | Not a night: a second Tirion session tries to break the finished change. |
 | [zod-compile-errors](runs/zod-compile-errors/) | A second project, [Zod 3 to 4](docs/second-target.md). Nothing landed: the last repair left a syntax error and the Verifier refused it. |
