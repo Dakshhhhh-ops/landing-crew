@@ -6,6 +6,8 @@ Every case where SonarQube rejected real work, with how it ended. No fault was p
 
 [Shift 8](../runs/shift8/README.md), 22 December 2026, on seerr [pull request 10](https://github.com/Dakshhhhh-ops/seerr/pull/10). SonarQube rejected 8 batches, all because tests ran too little of the new code. The crew sent each one back to the Tirion session that had written it. Three passed after that. Five were taken out again. Times and sessions are in [the log](../runs/shift8-sonar-bugs/log.jsonl).
 
+The night worked through 47 real SonarQube bugs in seerr's old code, in 16 batches. Two of the three passes are weaker than they look. One test Tirion wrote for b05 asserts nothing, and the test for b13 checks only the status code. SonarQube passed both. It found no wrong logic in this night; all 8 rejections were about coverage. The upgrade PR already fixes the same bugs, so this was a test of the loop, not new work.
+
 ### Batch b03: 52.9%, then 94.4%
 
 | Step | Time (UTC, 22 Dec) | Proof |
@@ -133,6 +135,6 @@ The handoffs between the roles are in each log as `handoff` events, `gate` to `m
 
 ## Rejections fixed without Tirion
 
-PR #15 was merged before its scan had finished. The scan then failed on two findings (S8707 and S8786) and the gate on `main` turned red. [PR #16](https://github.com/Dakshhhhh-ops/landing-crew/pull/16) fixed them by hand and `main` passed again. Since then we wait for the scan before merging.
+PR #15 was merged on 21 December, 32 seconds before its SonarQube check failed. The scan failed on two findings (S8707 and S8786) and the gate on `main` turned red. [PR #16](https://github.com/Dakshhhhh-ops/landing-crew/pull/16) fixed them by hand and `main` passed again. Since then we wait for the scan before merging.
 
 PR #40 published the logs of shifts 4 to 8. SonarQube [failed it](https://github.com/Dakshhhhh-ops/landing-crew/runs/158042572087): the log of a failing test held the password hash of seerr's own test user (S8215). We took the hash out by hand and [the next scan passed](https://github.com/Dakshhhhh-ops/landing-crew/runs/158043852869).

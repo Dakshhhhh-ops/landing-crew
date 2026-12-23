@@ -2,10 +2,10 @@
 
 # READY FOR REVIEW: all 9 batches landed, verified and passed the SonarQube gate
 
-The crew tried all 9 batches in 2 h 56 min of work. All 9 landed and fixed 72 deprecated uses. The full test suite passed on the final commit. Tirion used 2,012,881 tokens.
+The crew tried all 9 batches in 2 h 56 min of work. All 9 landed and fixed 72 deprecated uses. The full test suite passed on the final commit. Tirion used 2,012,881 tokens; the cost was not measured.
 
 Landing Crew morning report for `shift2-deprecations`, package `typeorm`. 9 of 9 batches landed. Base [`a60e1da6`](<https://github.com/Dakshhhhh-ops/seerr/commit/a60e1da6>), head [`f37a6874`](<https://github.com/Dakshhhhh-ops/seerr/commit/f37a6874a880f6faeee43590b0ec31e8b4d2e7da>).
-Time worked: **2 h 56 min**. Cost: **$0.30**
+Time worked: **2 h 56 min**
 
 Omega resumed this night 4 times and skipped 51 finished steps. Repeated work: 0 finished Tirion calls run again, 0 batches committed twice. 2 Tirion calls cut off by a stop resumed in their own session; 0 handoffs taken up again.
 

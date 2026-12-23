@@ -1,6 +1,6 @@
 # Every stop of shift2
 
-The [6-hour run](../README.md#the-6-hour-run) itself had no stop. This is what happened before and after it.
+The [6-hour run](three-runs.md#the-6-hour-run) itself had no stop. This is what happened before and after it.
 
 ## Before
 
@@ -13,7 +13,7 @@ After the 6 hours the crew kept going with the SonarQube-bugs phase, and it stop
 | Log line | Stopped (UTC, 20 Dec) | What happened | Started again |
 |---|---|---|---|
 | 404 | 20:44, silently | The whole process tree, watchdog included, ended without an error. | 20:57, by hand |
-| 421-425 | 21:56, by us | We stopped it on purpose to switch on side-by-side test files ([README](../README.md#the-6-hour-run)). The restart came too soon: Windows was still ending the old night, so the new one refused to start ("already running"). The old `goOn` rule then saved the step as done, and the shift logged "shift finished". We fixed `crew/shift.mjs` so a failed step stays unfinished, added a test, and removed the wrong entry from `shift-state.json` by hand. | 21:56, by hand, and it ended at 21:57 |
+| 421-425 | 21:56, by us | We stopped it on purpose to switch on side-by-side test files ([how](three-runs.md#the-6-hour-run)). The restart came too soon: Windows was still ending the old night, so the new one refused to start ("already running"). The old `goOn` rule then saved the step as done, and the shift logged "shift finished". We fixed `crew/shift.mjs` so a failed step stays unfinished, added a test, and removed the wrong entry from `shift-state.json` by hand. | 21:56, by hand, and it ended at 21:57 |
 | 426 | | The real restart. | 21:58, by hand |
 | 430 | 21:58, silently | Same as line 404. | 22:08, by hand |
 | 446 | 22:40, silently | Same as line 404. | 22:40, by hand |

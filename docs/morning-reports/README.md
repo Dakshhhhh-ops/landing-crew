@@ -15,4 +15,4 @@ These six pages were made again on 23 December 2026 from the records of nights t
 
 To make one yourself: `node crew/report-again.mjs runs/shift8-sonar-bugs docs/morning-reports/run-2-sonar-bugs.md`. It never writes into the run folder.
 
-What they leave out: how long the reading takes, which nobody measured, and the map of routes no behaviour check covers. That map needs the code as it was that night, so it is only in the originals. The cost in run 1's page comes from the crew's spending record, which is not in this repository.
+What they leave out: how long the reading takes, which nobody measured, and the map of routes no behaviour check covers. That map needs the code as it was that night, so it is only in the originals. No page has a cost, because these nights' own files do not hold one.

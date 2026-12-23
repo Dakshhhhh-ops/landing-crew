@@ -3,7 +3,7 @@
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -11,8 +11,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { FileOmegaAuditLogStore, FileOmegaDurableTaskJournalStore, FileOmegaProofReceiptStore } from '@future-agi/omega-core';
 import { FileSubagentSessionStore } from '@future-agi/omega-core/subagents';
 import { receiptMismatches } from '../evaluation/check-claims.mjs';
-import { gate, leaseFor, mayEdit, outsideLease, parseArgs, prompt, receiptsPath, sh, shAsync } from './night.mjs';
+import { gate, leaseFor, mayEdit, outsideLease, parseArgs, prompt, receiptsPath, sh, shAsync, workState } from './night.mjs';
 import { auditKey, auditPath } from './permissions.mjs';
+import { TIME_UP } from './stop-time.mjs';
 import { SPEND_CAP_USD, classify, reservationUsd, routesOf } from './providers.mjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
@@ -722,6 +723,17 @@ test('work that Tirion staged or committed by itself is still checked and landed
   }
 });
 
+test('a Tirion call that only committed its work counts as a change for the model health', () => {
+  const n = setup();
+  const cfg = { repo: n.repo, runDir: join(n.dir, 'run') };
+  mkdirSync(cfg.runDir);
+  writeFileSync(join(cfg.runDir, 'plan.json'), JSON.stringify({ untracked: [] }));
+  const before = workState(cfg);
+  writeFileSync(join(n.repo, 'src', 'other.ts'), 'export const ok = 1;\n');
+  n.g(['commit', '-qam', 'mine']);
+  assert.notEqual(workState(cfg), before);
+});
+
 test('a line that Tirion staged and then took back is not committed', () => {
   const n = setup();
   const r = n.run({ env: { FAKE_TIRION_BAD_FIRST: 'b01', FAKE_TIRION_LEAVES_STAGED: 'src/other.ts' } });
@@ -1028,6 +1040,49 @@ test('budget: without LC_NIGHT_TOKENS the night logs and reports as before', () 
   const bad = n.run({ more: free, env: { LC_NIGHT_TOKENS: '1.5' } });
   assert.notEqual(bad.status, 0, 'not a whole number: the night does not start');
   assert.match(bad.all, /LC_NIGHT_TOKENS must be a whole number/);
+});
+
+// ---------- LC_STOP_AT: the stop time crew/shift.mjs hands every night ----------
+test('stop time: the batch in flight is resumed and lands, the next one is not reached, and a later night lands it', async (t) => {
+  const n = setup();
+  const nightLog = join(n.runs, 'night0', 'log.jsonl');
+  const inFlight = () => existsSync(nightLog) && /"event":"migrate\.session","batch":"b01"/.test(readFileSync(nightLog, 'utf8'));
+  const child = spawn(process.execPath, [...n.args, ...free], { env: { ...n.env, FAKE_TIRION_HANG: 'b01' }, stdio: 'ignore' });
+  t.after(() => child.kill('SIGKILL'));
+  for (const t0 = Date.now(); !inFlight(); ) {
+    assert.ok(Date.now() - t0 < 300_000, 'night never reached batch 1');
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  child.kill('SIGKILL');
+  await new Promise((r) => child.once('exit', r));
+
+  const stopped = n.run({ more: free, env: { LC_STOP_AT: new Date(Date.now() - 60_000).toISOString() } });
+  assert.equal(stopped.status, 0, stopped.all);
+  assert.deepEqual(n.calls().map((c) => [c.batch, c.resumed]), [['b01', false], ['b01', true]], 'b02 never reached Tirion');
+  assert.equal(n.journal('b01').landed.status, 'committed');
+  assert.deepEqual(n.journal('b02').landed.reasons, [TIME_UP]);
+  assert.equal(n.journal('b02').landed.status, 'deferred');
+  const report = readFileSync(join(n.runs, 'night0', 'morning-report.md'), 'utf8');
+  assert.match(report, /^Stopped on time at \d{4}-\d\d-\d\d \d\d:\d\d UTC: the crew took no new batch after that\. Not reached: b02\.$/m);
+  assert.match(report, /b02: not reached before the stop time\. Run the same command again with more hours\?/);
+
+  const later = n.run({ more: free, env: { LC_STOP_AT: '' } });
+  assert.equal(later.status, 0, later.all);
+  assert.equal(n.journal('b02').landed.status, 'committed', later.all);
+  assert.equal(n.commits().length, 2);
+});
+
+test('stop time: --wait-for-quota does not wait past the stop time, and the night ends by itself', () => {
+  const n = setup();
+  const env = { ...n.env, FAKE_TIRION_MODES: JSON.stringify({ [A]: 'quota', [B]: 'quota' }), LC_STOP_AT: new Date(Date.now() + 20_000).toISOString() };
+  const r = spawnSync(process.execPath, n.argsFor({ more: [...free, '--wait-for-quota'] }), { env, encoding: 'utf8', timeout: 180_000 });
+  assert.equal(r.status, 0, `${r.error ?? ''}${r.stdout}${r.stderr}`);
+  assert.match(r.stdout, /night.waiting/);
+  for (const id of ['b01', 'b02']) {
+    const { landed } = n.journal(id);
+    assert.deepEqual([landed.status, landed.reasons, landed.retryAt], ['deferred', [TIME_UP], undefined]);
+  }
+  assert.match(readFileSync(join(n.runs, 'night0', 'morning-report.md'), 'utf8'), /Not reached: b01, b02\./);
 });
 
 test('a key that a tool printed does not reach trace.json, and the trace keeps its shape', () => {

@@ -531,8 +531,8 @@
           "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9-web-bugs/log.jsonl#L472"
         },
         {
-          "label": "docs/sonar-repair-evidence.md, line 41",
-          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/sonar-repair-evidence.md?plain=1#L41"
+          "label": "docs/sonar-repair-evidence.md, line 43",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/sonar-repair-evidence.md?plain=1#L43"
         }
       ]
     },
@@ -743,8 +743,8 @@
       "detail": "Node counts the functions of a class as covered even when no test creates that class. Here that concerns 5 of 343 changed lines.",
       "sources": [
         {
-          "label": "README.md, line 409",
-          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/README.md?plain=1#L409"
+          "label": "README.md, line 169",
+          "url": "https://github.com/Dakshhhhh-ops/landing-crew/blob/main/README.md?plain=1#L169"
         }
       ]
     },

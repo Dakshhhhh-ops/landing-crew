@@ -24,8 +24,8 @@ section { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--lin
 p, li { max-width: 46rem; }
 li { margin: .4rem 0; }
 code, pre { font: .875em/1.5 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
-pre { padding: 1rem; background: var(--panel); overflow-x: auto; }
-pre code { font-size: .875rem; overflow-wrap: normal; }
+pre { padding: 1rem; background: var(--panel); white-space: pre-wrap; }
+pre code { font-size: .875rem; }
 .quiet { margin: 0; color: var(--quiet); font-size: .9375rem; }
 nav ol { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 1rem 0 0; padding: 0; list-style: none; font-size: .9375rem; }
 nav li { margin: 0; }

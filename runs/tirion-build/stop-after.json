@@ -1,0 +1,47 @@
+[
+  {
+    "started": "2026-12-23T16:40:22.952Z",
+    "minutes": 24.8,
+    "session": "sess_f6ed4af5ab5854a1",
+    "resumed": false,
+    "model": "claude-opus-5-5",
+    "provider": "Claude plan, through Tirion",
+    "exit": 1,
+    "outcome": null,
+    "tokens": null,
+    "changed": [
+      "M crew/night.mjs",
+      " M crew/night.test.mjs",
+      " M crew/report.mjs",
+      " M crew/report.test.mjs",
+      " M crew/shift.mjs",
+      " M crew/shift.test.mjs",
+      "?? crew/stop-time.mjs"
+    ],
+    "prompt": "Add a stop time for a whole shift. Today a 6.5 hour run had to be killed by hand, because the crew has no setting to stop after some hours, so its last night has no morning report. Follow the way LC_NIGHT_TOKENS was built (crew/budget.mjs, `BUDGET_REACHED`, `budgetAdmits`, `budgetLine` in crew/report.mjs, its tests in crew/night.test.mjs). Design, already decided:\n\n1. New small file crew/stop-time.mjs:\n   - `export const TIME_UP = 'stop time reached';`\n   - `shiftHours(text = process.env.LC_SHIFT_HOURS)`: null when unset or empty; otherwise a number of hours above 0, decimals allowed (\"6.5\"), at most 3 digits before the point; anything else throws `LC_SHIFT_HOURS must be a number of hours above 0, not \"...\"`.\n   - `stopTime(text = process.env.LC_STOP_AT)`: null when unset or empty; otherwise the time in ms; an unreadable date throws in the same style.\n\n2. crew/shift.mjs:\n   - With LC_SHIFT_HOURS set, the stop time is the shift's recorded start plus those hours. The recorded start is the time stamp of the first `shift started: ` line in the shift's own night-shift.log, so a restart by the watchdog keeps the original stop time. No new state file. Check the setting before anything is started.\n   - Every step gets it as LC_STOP_AT (ISO) in its env. Unset: the env is as today.\n   - Once the stop time has passed, no new step is started. One exception: a step that a crash cut off is run again, so that the night in it can finish its current batch and write its report. Cut off means: the last line in night-shift.log about that step is `<name>: started` or `<name>: finished with exit <not 0>`. After `finished with exit 0` it is not run again while the stop time is past.\n   - A step that ends with exit 0 after the stop time is NOT saved as done in shift-state.json: its night may have left batches. So the same command with more hours goes on there (a night with nothing left finishes at once). Say this in one comment line.\n   - A failed step behaves as today (exit 1, the watchdog tries again).\n   - When the stop time has passed and nothing failed, the last log line is `shift stopped on time, <hours> h after its start; steps not started: <names or none>. To go on, run the same command with a higher LC_SHIFT_HOURS`, and the exit code is 0, so the watchdog does not start it again. When every step was already saved as done, it is `shift finished` as today.\n   - Name the setting in the header comment of the file. Keep the complexity low: small helpers.\n\n3. crew/night.mjs:\n   - parseArgs: `stopAt: stopTime()`, with a comment like the one for nightTokens. Name LC_STOP_AT in the `Env:` part of the header (set by crew/shift.mjs from LC_SHIFT_HOURS).\n   - `migrate`: after the block that resets a deferred batch and after the `j.migrated` skip, before fetchRules: when the stop time has passed and the batch has no `j.sessionId`, defer it with reason TIME_UP and no retryAt, without calling a model. A batch that already has a session is the current one: it goes on, and so do its repairs, its commit and its gate. Do not check the time anywhere else inside a batch.\n   - The --wait-for-quota loop at the end of the file: never sleep past the stop time (sleep until the earlier of retryAt and the stop time). The pass after it then defers what is left with TIME_UP and writes the report again, and the loop ends because no retryAt is left.\n   - The full test suite and the report still run after the stop.\n   - `report`: give the stop time to renderReport in meta (ISO), only when it is set.\n\n4. crew/report.mjs: batches deferred with TIME_UP are the ones not reached.\n   - When there are any, a line next to budgetLine: `Stopped on time at <time as in the rest of the report>: the crew took no new batch after that. Not reached: b02, b03.` The time comes from meta; leave it out if meta has none.\n   - blockers: `<n> of <m batches> not reached before the stop time`, and count the other deferred ones as today.\n   - Not landed: the explanation is `not reached before the stop time`, with no \"retry time not recorded\".\n   - Your decision: ONE line for all of them, `b02, b03: not reached before the stop time. Run the same command again with more hours?`, instead of one \"let it retry\" line each.\n   - summary.deferred keeps counting them.\n   A report without such batches must stay byte for byte the same.\n\nTests, none with a long real wait:\n   - crew/shift.test.mjs: write a run folder whose night-shift.log says the shift started some hours ago and that step `one` was started and never finished. Run it through crew/watchdog.mjs with LC_SHIFT_HOURS=1: `one` runs once with LC_STOP_AT = that recorded start + 1 h, `two` does not start, exit 0, no restart line, the last lines say it stopped on time and name `two`. Again with the same setting: nothing runs, exit 0. Then with a much higher LC_SHIFT_HOURS: `one` and `two` run, `shift finished`. Also: a bad LC_SHIFT_HOURS starts nothing and names the setting.\n   - crew/night.test.mjs: kill the night while b01 is in flight (session saved, as the budget and plug tests do), start it again with LC_STOP_AT in the past: b01 is resumed in its session and lands, b02 never reaches Tirion and is deferred with TIME_UP, exit 0, the report names b02 as not reached. Then run without LC_STOP_AT: b02 lands.\n   - crew/night.test.mjs: --wait-for-quota with every model on quota and LC_STOP_AT a few seconds ahead: the night ends by itself with exit 0 (give spawnSync a timeout) instead of waiting for the quota.\n   - crew/report.test.mjs: the report text for two batches not reached and one landed, and that an ordinary deferred batch reads as before.\nIn night.test.mjs run only your own tests and the budget and quota ones: `node --test --test-name-pattern=\"stop time|budget|quota\" crew/night.test.mjs`. Name your night tests so that they start with \"stop time:\".\n\n\nRules for this repository:\n- Read the code you touch first and follow its style: small functions, few comments that say why, plain words in messages. No new dependency.\n- The smallest complete change. Do not refactor or reformat other code.\n- Add tests with node:test. A test must fail without your change: check that once, and never print an expected result from a stand-in instead of measuring it. New test files must be added to the \"test\" script in package.json.\n- Everything must also work on Linux in a fresh clone: no work/ folder exists there, git hooks need the executable bit, paths use '/'.\n- SonarQube must pass: no nested ternaries, no unused code, no regular expressions that can backtrack badly, low complexity per function, reduce with a first value, and no test without an assertion.\n- Do not commit, push, use the network, or change anything outside this folder. Do not touch runs/, docs/ or README.md. Other tasks are running on this machine, so run single test files, not the whole suite, and leave no command running when you finish.\n- At the end say what you changed, which tests you ran with their real result, and what you did not check.\n- The laptop is busy rendering a video: be quick, one test process at a time. This must be finished within 15 minutes.\n"
+  },
+  {
+    "started": "2026-12-23T17:05:23.424Z",
+    "minutes": 1.8,
+    "session": "sess_f6ed4af5ab5854a1",
+    "resumed": true,
+    "model": "claude-opus-5-5",
+    "provider": "Claude plan, through Tirion",
+    "exit": 0,
+    "outcome": "completed",
+    "tokens": {
+      "input": 274190,
+      "output": 2193
+    },
+    "changed": [
+      "M crew/night.mjs",
+      " M crew/night.test.mjs",
+      " M crew/report.mjs",
+      " M crew/report.test.mjs",
+      " M crew/shift.mjs",
+      " M crew/shift.test.mjs",
+      "?? crew/stop-time.mjs"
+    ],
+    "prompt": "The run was stopped from outside at 22:35: your second pass of the night tests was still going and the pattern \"quota\" also matched slow parallel tests. The reviewer runs the night tests now; do not run crew/night.test.mjs again. The change reads well. Corrections, in crew/shift.mjs and its test only, within three minutes:\n1. night-shift.log is read twice; build `lastLine` from `logLines`.\n2. `notStarted` and `leftUnfinished` become one list `open`: the steps that never started and those that ended after the stop time and so were not saved as done. The last line becomes: `shift stopped on time, 1 h after its start; still open: one, two. To go on, run the same command with a higher LC_SHIFT_HOURS`. Today a second start says \"steps not started: one\" about a step that did run.\nUpdate the header, the test and nothing else. Run crew/shift.test.mjs once and leave nothing running. Same rules as before.\n"
+  }
+]
