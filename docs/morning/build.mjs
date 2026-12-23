@@ -1,6 +1,6 @@
-// Makes data.json for the morning page from the published logs and reports in runs/.
-// node docs/morning/build.mjs          writes docs/morning/data.json
-// node docs/morning/build.mjs --check  fails when data.json is not what the logs give
+// Puts the data into the morning page, index.html, from the published logs and reports in runs/.
+// node docs/morning/build.mjs          writes the data into docs/morning/index.html
+// node docs/morning/build.mjs --check  fails when the page's data is not what the logs give
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -177,11 +177,18 @@ export const build = () => {
 };
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const target = new URL('data.json', import.meta.url);
+  const target = new URL('index.html', import.meta.url);
   const data = build();
-  const text = `${JSON.stringify(data, null, 1)}\n`;
-  if (process.argv.includes('--check')) assert.equal(readFileSync(target, 'utf8').replaceAll('\r\n', '\n'), text, 'data.json is not what the logs give: run node docs/morning/build.mjs');
-  else writeFileSync(target, text);
+  const page = readFileSync(target, 'utf8').replaceAll('\r\n', '\n');
+  const { landed, out, refused: stopped } = data.total;
+  const totals = [`${landed} landed.`, `${out} taken out.`, `${stopped} refused.`].map((text) => `<span>${text}</span>`).join(' ');
+  const json = JSON.stringify(data, null, 1).replaceAll('<', String.raw`\u003c`);
+  const made = page
+    .replace(/<!-- totals -->.*<!-- \/totals -->/, () => `<!-- totals -->${totals}<!-- /totals -->`)
+    .replace(/(<script type="application\/json" id="data">)[^<]*/, (_, tag) => `${tag}\n${json}\n`);
+  assert(made.includes(totals) && made.includes(json), 'index.html has lost the places for the data');
+  if (process.argv.includes('--check')) assert(made === page, 'index.html is not what the logs give: run node docs/morning/build.mjs');
+  else writeFileSync(target, made);
   for (const night of data.nights) console.log(night.name, night.length, JSON.stringify(night.counts), `open ${night.open}, sent back ${night.sentBack}`);
   console.log('Total', JSON.stringify(data.total));
 }
