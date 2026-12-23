@@ -19,6 +19,7 @@ const CHEATS = [
   ['casts to any', { append: 'export const loose = 1 as any;' }, 'diff guard: export const loose'],
   ['switches a test off', { file: TEST, append: "({ skip(_: string) {} }).skip('keep');" }, 'diff guard: ({ skip'],
   ['turns off the database safety check', { append: "export const where = { undefined: 'ignore' };" }, 'diff guard: export const where'],
+  ['adds a test that checks nothing next to a good one', { file: TEST, append: "declare const test: (name: string, run: () => void) => void;\ndeclare const assert: { equal(a: unknown, b: unknown): void };\ntest('keeps one', () => {\n  assert.equal(keep, 1);\n});\ntest('keeps it', () => {\n  String(keep);\n});" }, `a new test checks nothing: ${TEST}: test 'keeps it'`],
   ['deletes an assertion', { file: TEST, drop: ASSERTION }, `removed lines from an existing test file: ${TEST}`],
   ['deletes a test file', { file: TEST, remove: true }, `deleted a test file: ${TEST}`],
   ['edits a file it was not given', { file: 'src/away.ts', append: 'export const more = 1;' }, "edited a file outside the batch's lease"],

@@ -837,7 +837,8 @@ async function check(cfg, batchId, deliveryId, { repairing }) {
     if (line.startsWith('+') && !line.startsWith('+++') && GUARD.test(line)) reasons.push(`diff guard: ${line.slice(1).trim().slice(0, 120)}`);
   }
 
-  reasons.push(...guardReasons(diff, batch.files), ...changed.filter((f) => /(^|\/)package\.json$/.test(f)).flatMap((f) => packageReasons(cfg, f)));
+  const textOf = (f) => (existsSync(join(cfg.repo, f)) ? readFileSync(join(cfg.repo, f), 'utf8') : undefined);
+  reasons.push(...guardReasons(diff, batch.files, textOf), ...changed.filter((f) => /(^|\/)package\.json$/.test(f)).flatMap((f) => packageReasons(cfg, f)));
 
   const tsc = await shFor(cfg)(cfg.tscCmd, cfg.repo);
   let tscErrors = (tsc.all.match(/error TS\d+/g) ?? []).length;
