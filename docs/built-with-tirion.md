@@ -58,6 +58,7 @@ Until 21 December 2026 we have no Tirion records for this repository, so treat t
 | Fix what SonarQube rejected on PR #47, and make its restart test read the check made after the restart | `crew/budget.mjs` | [omega-budget-ci](../runs/tirion-build/omega-budget-ci.json) | `3184092` |
 | Report a file outside the lease once, and expect the lease's reason in the cheats test | `crew/night.mjs`, `crew/cheats.test.mjs` | [omega-lease-cheat](../runs/tirion-build/omega-lease-cheat.json) | `50fcb3a` |
 | Count the SonarQube refusals of three more published nights, link each pass next to its refusal, and fail a test when a night is left out | \`crew/certificate.mjs\` | [cert-judged](../runs/tirion-build/cert-judged.json) | `2992ad0` |
+| One command runs the checks a judge needs, with a PASS or FAIL line for each | `evaluation/judge-verify.mjs` | [judge-verify](../runs/tirion-build/judge-verify.json) | `3501036` |
 
 `changed` in a record is what git listed right after the session. It is empty when nothing was left uncommitted in that copy of the repository, so check the commit as well.
 
