@@ -238,7 +238,7 @@ It uses the free Gemini Flash tier by default. Without `--pr-repo` nothing is pu
 | OpenAI gpt-6-luna | | The model Tirion used in shift2, behind a hard spending cap (`crew/providers.mjs`). |
 | Google Gemini (free tier) | gemini-3.6-flash in shift2; mostly gemini-3.5-flash-lite in shift3 | Tirion's fallback model in shift2, its only one in shift3. Google often answered with gemini-3.5-flash-lite when another model was asked for; `served_model` in each `*.tirion.json` says which one answered. |
 | Claude Code | | Helped with code, tests, reviews and docs. [Details](docs/built-with-tirion.md). |
-| Claude Opus 5.5 | | Landing Crew's own code was made with this model, through Tirion. |
+| Claude Opus 5.5 | | Tirion used this model to write code for Landing Crew. |
 | OpenRouter (free models) | flint-v1.1, glm-5.3 | Tried as Tirion's model at the start of sonar-judge5. No change came out of it. |
 | Node.js, pnpm, TypeScript, ESLint, git, GitHub CLI | Node 24 | The checks the Verifier runs, and the commits and PR. |
 
