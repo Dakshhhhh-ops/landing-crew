@@ -91,6 +91,20 @@ The commands are [in the README](../README.md#run-it).
 - To leave it running overnight: [docs/run-overnight.md](run-overnight.md).
 - Another package needs a short replacement guide in [crew/migrations/](../crew/migrations/). All other options are at the top of [crew/night.mjs](../crew/night.mjs).
 
+## Checks you can run
+
+None of these needs a key.
+
+```bash
+npm run judge-verify                         # the next three in one go
+npm run check-claims                         # the README's main numbers against the logs
+npm run verify                               # what each published night recorded, read with Omega's own stores
+npm run replay -- runs/shift8-sonar-bugs     # Omega replays that night's journal and compares it with what was reported
+npm run judge-verify -- --full               # also preflight (seconds) and plug-test (minutes)
+npm test                                     # about a minute
+npm run test:all                             # every night scenario, several minutes
+```
+
 ## Limits, in full
 
 - Only TypeScript repos. Only the seerr upgrade is finished; [one night on a second project](second-target.md) landed nothing.

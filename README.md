@@ -55,7 +55,7 @@ npm run judge-verify    # one PASS, FAIL or SKIPPED line for each check
 npm run plug-test       # kills the crew 16 times, takes minutes
 ```
 
-`judge-verify` recounts this page's main numbers from the logs, reads each published night with Omega's own stores, and compares a night's report with Omega's replay.
+`judge-verify` recounts this page's main numbers from the logs, reads each published night with Omega's own stores, and compares a night's report with Omega's replay. [More checks](docs/how-it-works.md#checks-you-can-run).
 
 ## What each tool does
 
