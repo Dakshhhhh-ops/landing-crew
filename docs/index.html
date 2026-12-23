@@ -145,7 +145,7 @@ figcaption { margin-top: 10px; }
 .rows { border-top: 2px solid var(--edge); margin-top: 28px; }
 .rows > div { padding: 14px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 2px 28px; }
 .rows dt { font-weight: 700; }
-pre { margin: 16px 0 0; padding: 18px 20px; overflow-x: auto; background: #17191D; color: #E9E4D8; border: 2px solid var(--ink); font: 500 .875rem/1.65 var(--mono); }
+pre { margin: 16px 0 0; padding: 18px 20px; white-space: pre-wrap; overflow-wrap: anywhere; background: #17191D; color: #E9E4D8; border: 2px solid var(--ink); font: 500 .875rem/1.65 var(--mono); }
 .evidence { columns: 300px 3; column-gap: 48px; list-style: none; padding: 0; margin-top: 28px; }
 .evidence li { break-inside: avoid; border-top: 1px solid var(--rule); } .evidence a { display: block; padding: 11px 0; }
 footer { background: var(--ink); color: #EEF2EF; padding-block: 32px; font-size: .9375rem; }
@@ -420,13 +420,13 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 40px; } footer p:last-c
 <section class="day" id="run-it"><div class="wrap two">
 <div><h2>Check it yourself</h2>
 <p class="lead">No keys, no accounts and no model. It recounts the main numbers from the logs and prints PASS, FAIL or SKIPPED for each check.</p>
-<pre tabindex="0" aria-label="Commands to check the project">git clone https://github.com/Dakshhhhh-ops/landing-crew
+<pre>git clone https://github.com/Dakshhhhh-ops/landing-crew
 cd landing-crew
 npm ci
 npm run judge-verify</pre></div>
 <div><h2>Run a night</h2>
 <p class="lead">You need Node 24, git, the GitHub CLI and Tirion 0.5 or later. Check out your fork at <code>work/&lt;repo&gt;</code>.</p>
-<pre tabindex="0" aria-label="Commands to run a night">cp .env.example .env   # add your keys
+<pre>cp .env.example .env   # add your keys
 node --env-file=.env crew/night.mjs \
   --repo work/seerr --night night1 \
   --pkg typeorm \
