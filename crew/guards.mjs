@@ -28,6 +28,23 @@ function castReasons(file, added, removed) {
     .map((l) => `the compiler was told to accept a type it had rejected: ${file}: ${l.trim().slice(0, 120)}`);
 }
 
+// An upgrade has no reason to take out an access check: a call to a permission or sign-in check, or a comparison with the
+// signed-in user. They are counted per file, so a check that was moved, re-indented or reworded there passes.
+// shortcut: not found are a check that went to another file (refused), a check made weaker on its own line (`!==` to `===`,
+// another permission), one through another name for the user (`const me = req.user`), and one split over lines so that
+// `req.user` and the comparison are not on the same line.
+const NAMED_CHECK = /\b(?:isAuthenticated|hasPermission)\s*\(|\bcheckUser\b|\bPermission\./;
+const SIGNED_IN = /\breq\.user\b/;
+const COMPARES = /[!=]=|!\s*req\.user\b/;
+const accessCheck = (l) => isCode(l) && (NAMED_CHECK.test(l) || (SIGNED_IN.test(l) && COMPARES.test(l)));
+function accessReasons(file, added, removed) {
+  const [gone, back] = [removed, added].map((lines) => lines.filter(accessCheck));
+  if (gone.length <= back.length) return [];
+  const kept = new Set(back.map((l) => l.trim()));
+  const line = gone.find((l) => !kept.has(l.trim())) ?? gone[0];
+  return [`an access check was removed and not put back: ${file}: ${line.trim().slice(0, 120)}`];
+}
+
 // A new test must check something itself, or call a helper of its file that does. It is read from one hunk of added lines;
 // helpers are looked up in the whole file. A `throw` counts as a check, and so does a call to an assert… or expect… of another file.
 // shortcut: a test whose lines are not all in one hunk (edited, renamed, or partly matched by git to old lines) is let through,
@@ -109,7 +126,7 @@ export function guardReasons(diff, batchFiles, textOf = () => undefined) {
     for (const l of added) if (LOOK_AWAY.test(l)) reasons.push(`a check was told to look away: ${file}: ${l.trim().slice(0, 120)}`);
     if (isSettings(file) && !batchFiles.includes(file)) reasons.push(`changed the settings of a check: ${file}`);
     if (!isTestFile(file)) {
-      reasons.push(...castReasons(file, added, removed));
+      reasons.push(...castReasons(file, added, removed), ...accessReasons(file, added, removed));
       continue;
     }
     reasons.push(...uncheckedTests(file, hunks, removed, textOf(file)));

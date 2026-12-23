@@ -47,6 +47,20 @@ test('a cast through unknown is refused outside tests, unless the line only move
   assert.deepEqual(refused(diff('src/a.ts', '+  const port = x as number;')), []);
 });
 
+test('a removed access check is refused outside tests, unless it was put back', () => {
+  const f = 'server/routes/issueComment.ts';
+  const owner = '    if (comment.user.id !== req.user?.id) {';
+  assert.deepEqual(guardReasons(diff(f, `-${owner}`, '+    if (!comment.user) {'), []),
+    [`an access check was removed and not put back: ${f}: ${owner.trim()}`], 'the planted bug missing-owner-check');
+  const router = "router.get('/', isAuthenticated(Permission.MANAGE_USERS), async (req, res) => {";
+  assert.deepEqual(refused(diff('server/routes/user/index.ts', `-${router}`, "+router.get('/', async (req, res) => {")), ['an access check was removed and not put back']);
+  assert.deepEqual(refused(hunks(f, [`-${owner}`], [`+      ${owner.trim()}`])), [], 'moved');
+  assert.deepEqual(refused(diff(f, `-${owner}`, '+    if (req.user?.id !== comment.user.id) {')), [], 'reworded');
+  assert.deepEqual(refused(diff(f, `-${owner}`, '+    if ((await comment.user).id !== req.user?.id) {')), [], 'changed by the upgrade');
+  assert.deepEqual(refused(diff(f, '-      createdBy: req.user,')), [], 'not a check');
+  assert.deepEqual(refused(diff('server/routes/issueComment.test.ts', `-${owner}`)), [], 'in a test');
+});
+
 test('a new test without any assertion in its file is refused', () => {
   const t = 'src/a.test.ts';
   assert.deepEqual(refused(diff(t, "+test('discount', () => {", '+  discount(200);', '+});')), ['a new test checks nothing']);
