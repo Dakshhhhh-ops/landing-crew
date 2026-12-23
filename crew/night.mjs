@@ -287,7 +287,7 @@ export function scout(cfg) {
 const batchOf = (cfg, id) => scout(cfg).batches.find((b) => b.id === id);
 
 // Scout hands every batch to the Migrator, and hands a deferred one out again on a later pass.
-async function handOut(cfg) {
+export async function handOut(cfg) {
   const box = mailbox(cfg);
   const plan = scout(cfg);
   await box.open(`Finish the ${cfg.pkg} migration in ${plan.batches.length} batches`);
@@ -1369,7 +1369,7 @@ function pipelineWorkflow(cfg, plan) {
   return defineWorkflow({ id: `landing-crew-${cfg.night}`, name: `Landing Crew ${cfg.night}`, steps, edges }).workflow;
 }
 
-function createRunner(cfg) {
+export function createRunner(cfg) {
   cfg.trace ??= nightTrace(cfg.runDir);
   const tools = new ToolRegistry();
   // Every tool is idempotent per batch (each keeps its own journal under runs/<night>/batches),
