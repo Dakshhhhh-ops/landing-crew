@@ -1,12 +1,12 @@
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FileOmegaAuditLogStore } from '@future-agi/omega-core';
-import { act, auditKey, auditPath } from './permissions.mjs';
+import { act, auditKey, auditPath, gitHome } from './permissions.mjs';
 
 const dirs = [];
 after(() => { for (const d of dirs) rmSync(d, { recursive: true, force: true }); });
@@ -56,6 +56,32 @@ test("no role may touch the crew's own repository", async () => {
   const r = await attempt(cfg, 'lander', 'commit');
   assert.equal(r.done, false);
   assert.match(r.error.message, /may not commit own-repository/);
+});
+
+// git must not be needed: with no PATH no program can be found
+const withoutPath = (fn) => {
+  const saved = process.env.PATH;
+  process.env.PATH = '';
+  try { return fn(); } finally { process.env.PATH = saved; }
+};
+const committed = () => {
+  const { repo, runDir } = night();
+  spawnSync('git', ['-C', repo, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '--allow-empty', '-m', 'first']);
+  return { repo, runDir, home: realpathSync.native(join(repo, '.git')) };
+};
+
+test("a worktree has its repository's shared .git folder", () => {
+  const { repo, runDir, home } = committed();
+  const worktree = join(runDir, 'worktree');
+  assert.equal(spawnSync('git', ['-C', repo, 'worktree', 'add', '-q', worktree]).status, 0);
+  assert.equal(withoutPath(() => gitHome(worktree)), home);
+});
+
+test("a plain folder inside a repository has the repository's .git folder", () => {
+  const { repo, home } = committed();
+  const deep = join(repo, 'src', 'deep');
+  mkdirSync(deep, { recursive: true });
+  assert.equal(withoutPath(() => gitHome(deep)), home);
 });
 
 test('a lock left by a writer killed during a write is moved aside, and the chain goes on', async () => {
