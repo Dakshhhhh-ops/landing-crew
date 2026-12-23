@@ -1,6 +1,6 @@
 # A second target: Zod 3 to 4 in PlayCanvas editor-mcp-server
 
-**The crew has not finished this upgrade.** One night ran and [nothing landed](#the-first-night-nothing-landed). This page shows a real project, its state before and after the version bump, and a frozen list of answers to hold the upgrade against. Nothing was sent to PlayCanvas.
+**The crew has not finished this upgrade.** A first night ran and [nothing landed](#the-first-night-nothing-landed), and neither did the 5 batches of [23 December](three-runs.md#run-3-23-december). This page shows a real project, its state before and after the version bump, and a frozen list of answers to hold the upgrade against. Nothing was sent to PlayCanvas.
 
 | | |
 |---|---|

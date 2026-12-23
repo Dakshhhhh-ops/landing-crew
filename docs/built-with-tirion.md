@@ -77,15 +77,3 @@ Until 21 December 2026 we have no Tirion records for this repository, so treat t
 Claude Code wrote both. It also wrote most of the code from before 21 December and the docs.
 
 It also wrote the benchmark of 22 December and what the benchmark showed was missing: `evaluation/faults.json` and its runner, `crew/guards.mjs`, its tests, and 13 scenarios in `crew/behaviour/scenarios.cjs`. Tirion did not take part in those.
-
-## How much of it, counted
-
-Counted from git on 23 December 2026, 17:55 IST, on `main` after PR #55. A commit counts as Tirion's if it is in the first table above, small edits by others included. Lines on `main` are counted with `git blame` over every `.js`, `.mjs` and `.cjs` file outside `docs/`; the same count gave 1,122 of 7,063 (16%) at `c06fb0d` and 2,687 of 9,044 (30%) after PR #31.
-
-| Code | Tirion | Everyone else |
-|---|---|---|
-| seerr's upgrade, `.ts` lines added on the branch | 2,080 | 0, and 15 lines removed by hand |
-| Landing Crew, `.js` lines on `main` today, tests included | 5,408 of 11,654 (46%) | 6,246 (54%) |
-| Landing Crew, `.js` lines added since 21 December | 5,606 in 55 commits | 3,475 in 34 commits, none of them after 01:00 IST on 22 December except a 1-line fixture fix and a merge |
-
-Until 22 December the README said that Tirion wrote most of the changes to Landing Crew since 21 December. That was wrong.
