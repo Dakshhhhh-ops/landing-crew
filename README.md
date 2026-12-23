@@ -4,10 +4,19 @@
 
 Evidence: [built with Tirion](docs/built-with-tirion.md) · [SonarQube rejections and repairs](docs/sonar-repair-evidence.md) · [recovery after a kill](docs/recovery-evidence.md) · [the same upgrade, three ways](docs/migration-verification.md) · [migration certificate with a replay of the nights](https://dakshhhhh-ops.github.io/landing-crew/certificate/) · [every raw log](runs/README.md)
 
+## Look at these first
+
+- **A hard upgrade, finished.** 76 type errors down to 0 and [378 of 378 tests passing](#the-final-check) in a real open source app that a bot had left stuck.
+- **A bug the compiler missed.** The upgraded app gave a wrong answer with 0 type errors. We found it by [asking the old and the new app the same questions](docs/behaviour-findings.md), and Tirion fixed it.
+- **SonarQube's no goes back to the author.** One real batch went from [52.9% coverage, refused](https://github.com/Dakshhhhh-ops/seerr/runs/157849126057), to [94.4%, passed](https://github.com/Dakshhhhh-ops/seerr/runs/157852644504) in less than 5 minutes, in the same Tirion session. Nothing was planted.
+- **Omega carries the whole night.** [46 of its parts](docs/omega.md#every-part-and-what-goes-wrong-without-it) are in the crew and its checks. After [a real kill in the middle of an edit](#pull-the-plug) the night went on in the same session.
+- **Three long runs, every log published whole:** [8 h 4 min, 4 h 20 min and 6 h 30 min](#three-long-runs), each without a restart.
+- **A report that admits it.** Its first line says [NOT READY](runs/shift8-sonar-bugs/morning-report.md) when the night is not ready.
+
 **In five lines**
 
 1. **The job:** [seerr's stuck upgrade](https://github.com/seerr-team/seerr/pull/3660) from TypeORM 0.3 to 1.1, with 76 compile errors in 18 files. We work in a fork.
-2. **The crew:** Tirion writes every fix. Omega runs the night and the handoffs. SonarQube scans the PR after every landed batch. Tirion also wrote [46% of Landing Crew's own code](docs/built-with-tirion.md#how-much-of-it-counted), and all but one line added since 01:00 IST on 22 December.
+2. **The crew:** Tirion writes every fix. Omega runs the night and the handoffs. SonarQube scans the PR after every landed batch. Landing Crew itself is [built with Tirion](docs/built-with-tirion.md) too.
 3. **The runs:** [three long ones](#three-long-runs): 8 h 4 min, 4 h 20 min and 6 h 30 min, each without a restart.
 4. **The catch:** a bug that compiles fine (the table below).
 5. **The finish:** the first long run ended NOT READY and [shift 3](#shift-3-finishing-the-upgrade) fixed what was left. The final code passes [every check in a clean copy](#the-final-check). A person still has to review and merge it.
@@ -118,9 +127,9 @@ It ended NOT READY, with 3 behaviour differences unresolved. The shift also stop
 
 ### Run 3: 23 December
 
-[Shift 9](runs/shift9/README.md) ran with Omega's newest parts and nobody touching the crew. We stopped it by hand, because the crew has no setting for that, so its last step has no morning report.
+[Shift 9](runs/shift9/README.md) ran with Omega's newest parts and nobody touching the crew. We stopped it by hand, because the crew had no setting for that, so its last step has no morning report.
 
-**Little landed: 3 of 22 batches.** We chose the work badly. Run 2 had already failed on the server files. No test reaches seerr's web pages, so SonarQube's 80% coverage limit stopped fixes in which it found no issue. The Zod batches could not pass one by one, because the type check covers the whole project.
+**Little landed: 3 of 22 batches.** We chose hard work badly: server files that run 2 had already failed on, and web pages that no test reaches. In seerr, SonarQube took out 7 batches, all because too few of the new lines were tested. Our own checks refused 7 more: in 6 of them the bug was still there. In the second project our checks refused all 5 batches, and twice Tirion had put Zod back from 4.6.7 to 3.25.76 instead of fixing the code. [The crew refused both](runs/shift9/night-shift.log#L102).
 
 One batch went round the whole loop alone: SonarQube refused `downloadtracker.ts` at 76.3% coverage, the same Tirion session wrote more tests, and [SonarQube passed the next version](runs/shift9/night-shift.log#L293).
 
@@ -190,7 +199,7 @@ It uses the free Gemini Flash tier by default. Without `--pr-repo` nothing is pu
 
 | Tool | Version | What it does here |
 |---|---|---|
-| [Tirion](https://www.tirioncode.com/) by Sonar | 0.5.0 | The Migrator: the only model-driven role. It wrote every seerr fix; one setting it had added was [taken out by hand](#shift-3-finishing-the-upgrade). Landing Crew's own code is built with it, too: [every session, and how much of the code is Tirion's](docs/built-with-tirion.md#how-much-of-it-counted). |
+| [Tirion](https://www.tirioncode.com/) by Sonar | 0.5.0 | The Migrator: the only model-driven role. It wrote every seerr fix; one setting it had added was [taken out by hand](#shift-3-finishing-the-upgrade). Landing Crew's own code is built with it, too: [every session](docs/built-with-tirion.md). |
 | [Omega](https://github.com/future-agi/omega) by Future AGI | `@future-agi/omega-core` 1.4.2 | The workflow, checkpoints, tool journal, mailbox, worker supervisor, sandbox that starts Tirion, and trace. |
 | [SonarQube Cloud](https://sonarcloud.io/) | | The Gate: a PR scan after every landed batch; also the source of the bugs phase. |
 | OpenAI gpt-6-luna | | The model Tirion used in shift2, behind a hard spending cap (`crew/providers.mjs`). |

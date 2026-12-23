@@ -101,13 +101,13 @@ npm run check-claims                         # the README's main numbers against
 npm run verify                               # what each published night recorded, read with Omega's own stores
 npm run replay -- runs/shift8-sonar-bugs     # Omega replays that night's journal and compares it with what was reported
 npm run judge-verify -- --full               # also preflight (seconds) and plug-test (minutes)
-npm test                                     # about a minute
+npm test                                     # a minute or two
 npm run test:all                             # every night scenario, several minutes
 ```
 
 ## Limits, in full
 
-- Only TypeScript repos. Only the seerr upgrade is finished; [one night on a second project](second-target.md) landed nothing.
+- Only TypeScript repos. Only the seerr upgrade is finished; [two nights on a second project](second-target.md) landed nothing.
 - The behaviour scenarios were written for seerr by hand. Another repo needs its own.
 - Behaviour was compared on SQLite, not Postgres.
 - The night cannot tell yet when Tirion commits its own work, which our prompt forbids. We reported some of those runs [to the Tirion team](https://github.com/tirioncode/tirion/discussions/8#discussioncomment-20656100) as "no file changed", and that was wrong. From our logs they found the cause, a fault in Tirion's own reminder, and said the fix comes with the next release.

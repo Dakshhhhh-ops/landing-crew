@@ -68,7 +68,7 @@ Every restart resumed from its checkpoint. The full list, with log lines: [docs/
 
 ## Run 3: 23 December
 
-[Shift 9](../runs/shift9/README.md) started at 15:26 IST and ran 6 h 30 min without a restart. Nobody touched the crew in that time. The crew has no setting to stop after some hours, so we stopped it by hand between two batches; its last step has no morning report for that reason.
+[Shift 9](../runs/shift9/README.md) started at 15:26 IST and ran 6 h 30 min without a restart. Nobody touched the crew in that time. The crew had no setting to stop after some hours, so we stopped it by hand between two batches; its last step has no morning report for that reason.
 
 | Step | Landed | Taken out after SonarQube | Refused by our own checks |
 |---|---:|---:|---:|
@@ -77,7 +77,7 @@ Every restart resumed from its checkpoint. The full list, with log lines: [docs/
 | sonar-bugs | 2 | 3 | 2 |
 | web-bugs | 1 | 4 | 5 |
 
-**Little landed, and that is the honest result.** We chose the work badly. The server files were the ones run 2 had already failed on. No test reaches seerr's web pages, so SonarQube's 80% coverage limit stopped fixes in which it found no issue. The Zod batches could not pass one by one, because the type check wants the whole project clean.
+**Little landed, and that is the honest result.** We chose the work badly. The server files were the ones run 2 had already failed on, and no test reaches seerr's web pages. In seerr, SonarQube took out 7 batches, all because too few of the new lines were tested. Our own checks refused 7 more: in 6 of them the bug was still there. In the second project our checks refused all 5 batches, and twice Tirion had put Zod back from 4.6.7 to 3.25.76 instead of fixing the code. [The crew refused both](../runs/shift9/night-shift.log#L102). The other Zod batches could not pass one by one, because the type check wants the whole project clean.
 
 One batch went round the whole loop with nobody stepping in. SonarQube refused `downloadtracker.ts` at 76.3% coverage, the same Tirion session wrote more tests, the Verifier sent those back once, and [SonarQube passed the next version](../runs/shift9/night-shift.log#L293). When the first free model ran out of quota at 20:29 IST, the crew went on with the next one by itself.
 
