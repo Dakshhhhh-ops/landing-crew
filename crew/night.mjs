@@ -814,7 +814,7 @@ async function check(cfg, batchId, deliveryId, { repairing }) {
   }
   if (!changed.length) reasons.push('Tirion changed nothing');
   reasons.push(...outside.map((f) => `edited a file outside the batch's lease ${j.lease.leaseId}: ${f}`));
-  for (const f of changed) if (!mayEdit(cfg, batch, f)) reasons.push(`edited a file outside the batch: ${f}`);
+  for (const f of changed) if (!mayEdit(cfg, batch, f) && !outside.includes(f)) reasons.push(`edited a file outside the batch: ${f}`);
   for (const f of list(cfg, 'diff HEAD --diff-filter=D --name-only')) {
     if (isTest(f)) reasons.push(`deleted a test file: ${f}`);
   }
