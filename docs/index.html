@@ -1,6 +1,478 @@
 <!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
-<title>Landing Crew</title>
-<meta http-equiv="refresh" content="0; url=certificate/">
-<link rel="canonical" href="certificate/">
-<p><a href="certificate/">Landing Crew: the migration certificate and a replay of the nights</a></p>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landing Crew: finishes the upgrade your bot leaves behind</title>
+<meta name="description" content="A night crew that finishes breaking dependency upgrades. Tirion writes the fixes, SonarQube judges them, Omega runs the night, and a person decides in the morning.">
+<link rel="canonical" href="https://dakshhhhh-ops.github.io/landing-crew/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Landing Crew">
+<meta property="og:description" content="Finishes the upgrade your bot leaves behind. Tirion writes the fixes, SonarQube judges them, Omega runs the night.">
+<meta property="og:url" content="https://dakshhhhh-ops.github.io/landing-crew/">
+<meta property="og:image" content="https://dakshhhhh-ops.github.io/landing-crew/site/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Landing Crew. SonarQube said no at 52.9%, Tirion fixed it at 94.4%.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E3E9E6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%2314191B' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23F2B705' d='M3 10h10v3H3z'/%3E%3C/svg%3E">
+<link rel="preload" href="site/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="site/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Archivo; src: url(site/archivo.woff2) format("woff2"); font-weight: 400 800; font-stretch: 100% 112%; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url(site/geist-mono.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root { --ground: #E3E9E6; --night: #1F2D34; --sheet: #FCFDFC; --ink: #14191B; --quiet: #4C5855; --rule: #B4BFBB; --amber: #F2B705; --no: #C62A1E; --ok: #0E7A4A; --edge: var(--ink); --gut: clamp(16px, 5vw, 72px); --mono: "Geist Mono", ui-monospace, Consolas, monospace; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 500 1.0625rem/1.55 Archivo, "Segoe UI", Arial, sans-serif; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ink); }
+.skip { position: absolute; left: -999px; z-index: 9; background: var(--sheet); padding: 12px 16px; }
+.skip:focus { left: 8px; top: 8px; }
+h1, h2, h3, p, dl, dd, ol, ul, figure { margin: 0; }
+h1, h2 { font-stretch: 112%; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 4.2vw, 3.25rem); line-height: 1.08; font-weight: 720; }
+h3 { font-size: 1.1875rem; line-height: 1.3; font-weight: 700; }
+.wrap { max-width: 1344px; margin: 0 auto; padding-inline: var(--gut); }
+.lead { max-width: 62ch; margin-top: 18px; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); }
+section { padding-block: clamp(56px, 8vw, 112px); }
+section.day + section.day, #upgrade { padding-top: 0; }
+.night { --edge: #6B7F86; --rule: #44565E; --quiet: #A9B8B6; --no: #FF8A7A; --ok: #6FCF97; background: var(--night); color: #EEF2EF; }
+.panel { --rule: #B4BFBB; --quiet: #4C5855; --no: #C62A1E; --ok: #0E7A4A; background: var(--sheet); color: #14191B; border: 2px solid var(--edge); }
+.mono, code, time { font-family: var(--mono); font-variant-numeric: tabular-nums; font-variant-ligatures: none; }
+.proof { font-size: .9375rem; color: var(--quiet); }
+
+header { position: sticky; top: 0; z-index: 5; background: var(--ink); color: #EEF2EF; }
+header .wrap { display: flex; align-items: stretch; gap: 28px; }
+header a { display: flex; align-items: center; min-height: 48px; white-space: nowrap; font-size: .9375rem; text-decoration: none; }
+header a:hover { text-decoration: underline; }
+header .name { font-weight: 750; font-stretch: 112%; font-size: 1.0625rem; }
+nav { display: flex; gap: 24px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+
+.top { padding-block: clamp(24px, 3.4vw, 44px) clamp(48px, 6vw, 80px); }
+h1 { font-size: clamp(2.6rem, 7.2vw, 6rem); line-height: .98; font-weight: 750; }
+.promise { margin-top: 12px; font-size: clamp(1.2rem, 2.1vw, 1.75rem); line-height: 1.25; font-weight: 600; }
+.intro { display: grid; gap: 16px 48px; align-items: end; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 24px; font-weight: 650; }
+.links a { padding-block: 8px; }
+.ask { margin-top: clamp(20px, 2.6vw, 36px); padding-block: 12px; border-top: 2px solid var(--ink); font-size: clamp(1.0625rem, 1.5vw, 1.25rem); font-weight: 600; }
+.answers { list-style: none; padding: 0; display: grid; gap: 12px; }
+.answers li { position: relative; padding: 24px 20px 18px; }
+.answers li::before { content: ""; position: absolute; inset: 0 0 auto; height: 10px; background: var(--ok); transform-origin: left; animation: draw .5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * .55s); }
+.answers .bad { background: var(--no); color: #fff; }
+.answers .bad::before { background: var(--ink); }
+.answers p { font-weight: 600; line-height: 1.35; }
+.answers .code { font: 600 clamp(4.2rem, 11vw, 9.5rem)/1 var(--mono); letter-spacing: -.05em; margin-block: 6px 8px; color: var(--ok); }
+.answers .bad .code { color: #fff; }
+.answers q { font-family: var(--mono); font-size: .9375rem; font-weight: 500; }
+.caught { display: grid; gap: 6px 48px; margin-top: 16px; }
+.caught strong { font-weight: 700; }
+@keyframes draw { from { transform: scaleX(0); } }
+
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 2px solid var(--ink); margin-top: 28px; }
+.film { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; margin-top: 40px; border: 2px solid var(--ink); }
+.facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 14px 16px 18px 0; border-bottom: 1px solid var(--rule); }
+.facts dt { font-size: .9375rem; line-height: 1.35; }
+.facts dd { font-size: clamp(1.5rem, 2.8vw, 2.3rem); line-height: 1.15; font-weight: 700; letter-spacing: -.02em; margin-bottom: 4px; }
+
+.clock { list-style: none; padding: 0; margin-top: 32px; border-top: 2px solid var(--edge); }
+.clock li { display: grid; grid-template-columns: 1fr; gap: 2px 28px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.clock time { font-weight: 600; }
+.clock .no { color: var(--no); font-weight: 700; } .clock .ok { color: var(--ok); font-weight: 700; }
+
+.turn { display: grid; gap: 12px; margin-top: 36px; }
+.turn .panel { padding: 20px 22px; border-top: 12px solid var(--no); }
+.turn .panel.good { border-top-color: var(--ok); }
+.turn b { display: block; font-size: clamp(4rem, 9.4vw, 8.4rem); line-height: 1; font-weight: 650; letter-spacing: -.035em; margin-bottom: 8px; color: var(--no); }
+.turn .good b { color: var(--ok); }
+.turn .between { font-weight: 650; padding-block: 4px; }
+.turn .between span { display: block; font: 600 1.5rem/1.3 var(--mono); color: var(--amber); }
+
+.crew { list-style: none; padding: 0; margin-top: 36px; display: grid; }
+.crew li { padding: 14px 18px; margin-bottom: -2px; }
+.crew h3 { display: flex; align-items: center; gap: 10px; min-height: 32px; }
+.crew p, .base p { font-size: .9375rem; line-height: 1.45; margin-top: 4px; }
+.base { padding: 18px; border-top: 10px solid var(--amber) !important; }
+.parts { margin-top: 40px; padding: 22px clamp(16px, 2.4vw, 32px) 10px; }
+.parts dl { columns: 330px 3; column-gap: 32px; margin-top: 18px; }
+.parts dl div { break-inside: avoid; border-top: 2px solid var(--ink); padding: 6px 0 16px; }
+.parts dt { font-weight: 700; }
+.parts dd { font: 500 .8125rem/1.6 var(--mono); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.two { display: grid; gap: 40px 72px; } .two > * { min-width: 0; }
+.sub { margin-top: clamp(48px, 6vw, 80px); }
+.sub h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.15; font-stretch: 108%; }
+
+.runs { --lab: 116px; margin-top: 36px; }
+.scale, .track { position: relative; display: block; }
+.scale { height: 24px; margin-left: var(--lab); font: 500 .8125rem/24px var(--mono); color: var(--quiet); }
+.scale span { position: absolute; left: calc(var(--h) / 8.25 * 100%); white-space: nowrap; }
+.run { border-top: 2px solid var(--edge); padding: 16px 0 28px; }
+.run h3 span { display: block; font-weight: 500; }
+.len { font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.2; font-weight: 700; letter-spacing: -.02em; margin-block: 6px 12px; }
+.len span { font: 500 1rem/1.4 Archivo, sans-serif; letter-spacing: 0; display: inline-block; margin-left: 6px; }
+.lane { display: grid; grid-template-columns: var(--lab) 1fr; align-items: center; height: 34px; }
+.lane .k { font-size: .9375rem; } .lane b { display: inline-block; min-width: 1.6em; font-family: var(--mono); }
+.track { height: 34px; }
+.track::before { content: ""; position: absolute; left: 0; top: 16px; height: 2px; width: calc(var(--len) / 8.25 * 100%); background: var(--edge); }
+.m { position: absolute; top: 4px; left: calc(var(--h) / 8.25 * 100% - 4px); width: 8px; height: 26px; background: var(--ok); }
+.m::after { content: ""; position: absolute; inset: -4px -3px; }
+.m.out { background: var(--night); border: 2px solid var(--no); }
+.m.refused { background: var(--no); height: 12px; top: 11px; }
+.m:hover { outline: 2px solid var(--amber); outline-offset: 1px; }
+.note { margin-top: 12px; max-width: 78ch; color: var(--quiet); font-size: .9375rem; }
+.sweep { display: none; }
+.wait .m { opacity: 0; }
+.play .m { animation: mark .25s both; animation-delay: calc(var(--h) * .45s); }
+.runs { position: relative; overflow-x: clip; }
+.play .sweep { display: block; position: absolute; inset: 24px 0 0 var(--lab); pointer-events: none; animation: sweep 3.72s linear both; }
+.sweep::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--amber); }
+@keyframes mark { from { opacity: 0; transform: scaleY(.2); } }
+@keyframes sweep { from { transform: translateX(0); opacity: 1; } 97% { opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
+details { margin-top: 20px; } summary { cursor: pointer; font-weight: 650; padding: 10px 0; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9375rem; }
+th, td { text-align: left; padding: 7px 16px 7px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+
+.report { margin-top: 36px; }
+.report .verdict { padding: 16px 22px; font: 650 clamp(1.15rem, 2.4vw, 1.75rem)/1.3 var(--mono); letter-spacing: -.03em; background: #14191B; color: #FCFDFC; }
+.boxes { display: grid; }
+.boxes > div { padding: 18px 22px 22px; border-top: 2px solid var(--ink); }
+.boxes ul { padding-left: 1.1em; margin-top: 8px; } .boxes li { margin-bottom: 6px; }
+.comic { margin-top: 40px; } .comic img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); }
+figcaption { margin-top: 10px; }
+.rows { border-top: 2px solid var(--edge); margin-top: 28px; }
+.rows > div { padding: 14px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 2px 28px; }
+.rows dt { font-weight: 700; }
+pre { margin: 16px 0 0; padding: 18px 20px; overflow-x: auto; background: #17191D; color: #E9E4D8; border: 2px solid var(--ink); font: 500 .875rem/1.65 var(--mono); }
+.evidence { columns: 300px 3; column-gap: 48px; list-style: none; padding: 0; margin-top: 28px; }
+.evidence li { break-inside: avoid; border-top: 1px solid var(--rule); } .evidence a { display: block; padding: 11px 0; }
+footer { background: var(--ink); color: #EEF2EF; padding-block: 32px; font-size: .9375rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 40px; } footer p:last-child { margin-left: auto; }
+
+@media (min-width: 640px) {
+  .clock li { grid-template-columns: 150px 1fr; }
+  .facts { grid-template-columns: repeat(5, auto); } .facts div { border: 0; }
+  .crew { grid-template-columns: repeat(3, 1fr); } .crew li { margin-right: -2px; }
+  .rows > div { grid-template-columns: 240px 1fr; }
+}
+@media (min-width: 900px) {
+  .intro { grid-template-columns: 1fr auto; }
+  .answers { grid-template-columns: 1fr 1.35fr 1fr; gap: 16px; }
+  .answers li { padding: 28px 26px 22px; }
+  .caught { grid-template-columns: 1fr auto; align-items: baseline; }
+  .turn { grid-template-columns: 1fr auto 1fr; gap: 32px; } .turn .between { text-align: center; align-self: center; }
+  .crew { grid-template-columns: repeat(6, 1fr); } .crew li { padding: 14px; }
+  .two { grid-template-columns: 1fr 1fr; }
+  .runs { --lab: 150px; }
+  .run h3 span { display: inline; margin-left: 12px; }
+  .boxes { grid-template-columns: repeat(3, 1fr); } .boxes > div + div { border-left: 2px solid var(--ink); }
+}
+@media (max-width: 639px) {
+  header .wrap { gap: 20px; } nav { gap: 20px; }
+  .answers li { display: grid; grid-template-columns: 9.6rem 1fr; column-gap: 12px; align-items: center; padding: 20px 14px 12px; }
+  .answers .code { grid-row: 1 / 3; margin: 0; font-size: 4.4rem; } .answers p { align-self: end; } .answers p + .code + p { align-self: start; }
+  .m { width: 5px; left: calc(var(--h) / 8.25 * 100% - 2px); }
+  .runs { --lab: 0px; } .lane { display: block; height: auto; margin-bottom: 4px; } .lane .k { display: block; line-height: 1.3; }
+  .facts div:last-child { grid-column: 1 / -1; } .parts dd { font-size: .72rem; }
+  .scale span:nth-child(even) { display: none; } .scale span:last-child { transform: translateX(-60%); }
+  .links { gap: 0 18px; font-size: .9375rem; } .len span { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header><div class="wrap">
+<a class="name" href="#main">Landing Crew</a>
+<nav aria-label="Sections"><a href="#upgrade">Upgrade</a><a href="#refusal">Refusal</a><a href="#omega">Omega</a><a href="#runs">Runs</a><a href="#report">Report</a><a href="#run-it">Run it</a><a href="#evidence">Evidence</a></nav>
+</div></header>
+<main id="main">
+<div class="top wrap">
+<div class="intro">
+<div><h1>Landing Crew</h1>
+<p class="promise">Finishes the upgrade your bot leaves behind.</p></div>
+<p class="links"><a href="https://github.com/Dakshhhhh-ops/landing-crew">Repository</a> <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8-sonar-bugs/morning-report.md">A morning report</a> <a href="certificate/">Certificate</a></p>
+</div>
+<p class="ask">An app called seerr is asked to add a title that is already blocklisted. It answers:</p>
+<ol class="answers">
+<li class="panel" style="--i:0"><p>Before the upgrade</p><p class="code">412</p><p><q>Item already blocklisted</q></p></li>
+<li class="panel bad" style="--i:1"><p>After the upgrade, with a clean compile</p><p class="code">409</p><p><q>Something wrong</q></p></li>
+<li class="panel" style="--i:2"><p>After Tirion’s fix</p><p class="code">412</p><p><q>Item already blocklisted</q></p></li>
+</ol>
+<div class="caught"><p><strong>The compiler saw nothing. The crew asked both versions the same question and compared the answers.</strong></p>
+<p class="proof"><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-behaviour/batches/b02.json#L51">The recorded answers</a> · <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/behaviour-findings.md">Why it broke</a></p></div>
+<dl class="facts">
+<div><dt><a href="https://github.com/Dakshhhhh-ops/landing-crew/tree/main/runs/final-check">type errors</a></dt><dd>76 → 0</dd></div>
+<div><dt><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/final-check/tests.log">of seerr’s tests passed</a></dt><dd>378 of 378</dd></div>
+<div><dt><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/final-check/sonar.json">from SonarQube, gate passed</a></dt><dd>0 issues</dd></div>
+<div><dt><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/final-check/sonar.json">coverage on new code</a></dt><dd>96.7%</dd></div>
+<div><dt><a href="https://github.com/Dakshhhhh-ops/seerr/pull/5">a person decides</a></dt><dd>Not merged</dd></div>
+</dl>
+<!-- VIDEO -->
+<!-- Put the film here in one edit: <iframe class="film" src="https://www.youtube-nocookie.com/embed/ID" title="The Landing Crew film" allowfullscreen loading="lazy"></iframe> -->
+</div>
+
+<section class="day" id="upgrade"><div class="wrap">
+<h2>One stuck upgrade, finished</h2>
+<p class="lead">seerr’s move from TypeORM 0.3 to 1.1 sat in <a href="https://github.com/seerr-team/seerr/pull/3660">an open pull request</a> with 76 compile errors in 18 files. We finished it in a fork, then ran every check again in a fresh clone.</p>
+<ol class="clock">
+<li><time datetime="2026-12-20T18:10+05:30">20 Dec, 18:10</time><p>The first long run starts on the upgrade. Times on this page are IST. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L76">Log</a></p></li>
+<li><time datetime="2026-12-20T20:41+05:30">20 Dec, 20:41</time><p>The blocklist fix passes SonarQube and lands. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L206">Log</a></p></li>
+<li><time datetime="2026-12-21T02:14+05:30">21 Dec, 02:14</time><p>8 h 4 min without a restart. The crew’s verdict is <strong>NOT READY</strong>: 3 behaviour differences are still open. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2-behaviour/morning-report.md">Report</a></p></li>
+<li><time datetime="2026-12-21T16:20+05:30">21 Dec, 16:20</time><p>A shorter, watched shift fixes what was left. A review then takes out one unsafe setting by hand. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/finishing-the-upgrade.md">The whole story</a></p></li>
+<li><time datetime="2026-12-21T18:42+05:30">21 Dec, 18:42</time><p>Every check runs again on the final commit, in a fresh clone. <a href="https://github.com/Dakshhhhh-ops/landing-crew/tree/main/runs/final-check">Raw output</a></p></li>
+</ol>
+</div></section>
+
+<section class="night" id="refusal"><div class="wrap">
+<h2>SonarQube said no.<br>The same Tirion session fixed it.</h2>
+<p class="lead">Batch b03 of the second run, 22 December. Nobody was at the keyboard and nothing was planted.</p>
+<div class="turn">
+<div class="panel"><b>52.9%</b><p>of the new code was tested. SonarQube wants 80%. <a href="https://github.com/Dakshhhhh-ops/seerr/runs/157849126057">The failed check</a></p></div>
+<p class="between"><span>4 min 26 s</span>one Tirion session</p>
+<div class="panel good"><b>94.4%</b><p>and the gate passed. <a href="https://github.com/Dakshhhhh-ops/seerr/runs/157852644504">The passed check</a></p></div>
+</div>
+<ol class="clock">
+<li><time datetime="2026-12-22T22:26:47+05:30">22:26:47</time><p><span class="no">SonarQube fails the pull request.</span></p></li>
+<li><time datetime="2026-12-22T22:26:53+05:30">22:26:53</time><p>Omega hands the finding back to the session that wrote the code, <code>sess_b11c6f2f3a4c08af</code>. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L70">Log</a></p></li>
+<li><time datetime="2026-12-22T22:27:53+05:30">22:27:53</time><p><span class="no">Tirion’s first test has a type error.</span> Our Verifier sends it back. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L73">Log</a></p></li>
+<li><time datetime="2026-12-22T22:29:19+05:30">22:29:19</time><p>The second test compiles, passes and is committed. <a href="https://github.com/Dakshhhhh-ops/seerr/commit/a5779c9b58bbe6c487580ee60c98070bda88d591">Commit</a></p></li>
+<li><time datetime="2026-12-22T22:31:13+05:30">22:31:13</time><p><span class="ok">SonarQube passes it.</span> <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/sonar-repair-evidence.md">Every refusal, and how it ended</a></p></li>
+</ol>
+</div></section>
+
+<section class="night" id="omega" style="padding-top:0"><div class="wrap">
+<h2>Omega runs the whole night</h2>
+<p class="lead">Each role does one job and hands the work on. Omega runs each step, remembers what is finished and carries every handoff.</p>
+<ol class="crew">
+<li class="panel"><h3>Scout</h3><p>Finds the work and cuts it into small batches.</p></li>
+<li class="panel"><h3><img src="site/tirion.svg" width="28" height="28" alt="">Tirion</h3><p>Fixes one batch. It is the only model in the crew.</p></li>
+<li class="panel"><h3>Verifier</h3><p>Runs types, lint and tests, and refuses shortcuts.</p></li>
+<li class="panel"><h3>Lander</h3><p>Commits the batch, with the Tirion session in the message.</p></li>
+<li class="panel"><h3><img src="site/sonar.png" width="30" height="28" alt="">SonarQube</h3><p>Judges the pull request, and can send the batch back.</p></li>
+<li class="panel"><h3>Herald</h3><p>Writes the morning report from the logs.</p></li>
+</ol>
+<div class="panel base"><img src="site/omega.png" width="130" height="31" alt="Omega"><p>Under all of them: the workflow, the journal, the mailbox, the permissions and the undo.</p></div>
+
+<div class="panel parts"><h3>46 parts of Omega, in the crew and in its checks</h3>
+<p class="proof"><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/omega.md">Where each one is used, and what goes wrong without it</a></p>
+<dl>
+<div><dt>The night, step by step</dt><dd>defineWorkflow</dd><dd>inputStep</dd><dd>toolStep</dd><dd>workflowEdge</dd><dd>outputStep</dd></div>
+<div><dt>Run it, resume it</dt><dd>AgentWorkflowRunner</dd><dd>OmegaRuntime</dd><dd>ToolRegistry</dd><dd>ProviderRegistry</dd><dd>tool</dd></div>
+<div><dt>No step twice</dt><dd>FileOmegaDurableTaskJournalStore</dd></div>
+<div><dt>Hand work on</dt><dd>FileAgentMailboxStore</dd><dd>makeVerifiedHandoff</dd><dd>buildReconciliationPrompt</dd></div>
+<div><dt>Proof for each batch</dt><dd>createOmegaEvidenceProofReceipt</dd><dd>FileOmegaProofReceiptStore</dd></div>
+<div><dt>Start and watch Tirion</dt><dd>SubagentSupervisor</dd><dd>FileSubagentSessionStore</dd><dd>LocalSandbox</dd></div>
+<div><dt>Undo, with a receipt</dt><dd>runOmegaDurableTaskEpoch</dd><dd>compensateOmegaDurableTaskEpoch</dd><dd>omegaDurableTaskCompensationReceiptToJson</dd></div>
+<div><dt>Only its own files</dt><dd>createOmegaWorktreeLease</dd><dd>evaluateOmegaWorktreeScopeHandoff</dd><dd>transitionOmegaWorktreeLease</dd></div>
+<div><dt>Learn from last night</dt><dd>FileMemoryStore</dd><dd>fenceUntrustedMemoryData</dd></div>
+<div><dt>A token budget</dt><dd>createSpendBudgetLedger</dd><dd>evaluateSpendBudget</dd><dd>settleSpendBudgetCall</dd></div>
+<div><dt>Who may do what, on record</dt><dd>authorizeOmegaOperation</dd><dd>FileOmegaAuditLogStore</dd><dd>verifyOmegaAuditLogChain</dd><dd>readAuditChainAnchor</dd></div>
+<div><dt>Failing models go last</dt><dd>ToolHealthLedger</dd><dd>FileToolHealthStore</dd><dd>isUnhealthy</dd></div>
+<div><dt>Trace it, hide the keys</dt><dd>FileTraceSink</dd><dd>withTracePayloadRedaction</dd><dd>redactSecretsInText</dd><dd>toOtelSpans</dd></div>
+<div><dt>Replay and rehearse</dt><dd>replayOmegaDurableTaskEpoch</dd><dd>createSubagentSessionReplay</dd><dd>compareSubagentSessionReplays</dd><dd>WorkflowEvalRunner</dd><dd>createWorkflowRegressionSuiteFromTraceEvents</dd></div>
+</dl></div>
+
+<div class="sub two">
+<div><h3>Pull the plug</h3>
+<p class="lead">On 19 December we force-killed the crew while Tirion was editing. The night went on 12 seconds later, in the same Tirion session, and skipped what was already done.</p>
+<p class="lead"><code>npm run plug-test</code> kills the crew 16 times with a stand-in for Tirion.</p></div>
+<ol class="clock" style="margin-top:0">
+<li><time datetime="2026-12-19T20:19:59+05:30">20:19:59</time><p>Tirion starts batch 2, <code>sess_71d18673a1674207</code></p></li>
+<li><time datetime="2026-12-19T20:20:22+05:30">20:20:22</time><p><span class="no">Killed.</span></p></li>
+<li><time datetime="2026-12-19T20:20:34+05:30">20:20:34</time><p>The night resumes and reopens the same session.</p></li>
+<li><time datetime="2026-12-19T20:24:46+05:30">20:24:46</time><p><span class="ok">SonarQube passes the batch.</span> <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/recovery-evidence.md">Evidence</a> · <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/night2/log.jsonl">Log</a></p></li>
+</ol>
+</div>
+</div></section>
+
+<section class="night" id="runs" style="padding-top:0"><div class="wrap">
+<h2>Three long runs, on one clock</h2>
+<p class="lead">Every mark is a batch, placed at the minute it was decided. Click one to open its line in the log. All three logs are published whole.</p>
+<div class="runs" id="clock">
+<div class="scale" aria-hidden="true"><span style="--h:0">0 h</span><span style="--h:1">1 h</span><span style="--h:2">2 h</span><span style="--h:3">3 h</span><span style="--h:4">4 h</span><span style="--h:5">5 h</span><span style="--h:6">6 h</span><span style="--h:7">7 h</span><span style="--h:8">8 h</span></div>
+<div class="sweep" aria-hidden="true"></div>
+<article class="run" style="--len:8.067">
+<h3>Run 1, 20 December <span>The TypeORM upgrade in seerr</span></h3>
+<p class="len">8 h 4 min <span>without a restart, 18:10 to 02:14 IST</span></p>
+<div class="lane"><span class="k"><b>16</b> Landed</span><span class="track" aria-hidden="true"><a class="m landed" style="--h:0.125" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L83" tabindex="-1" title="18:17 IST, b05: passed SonarQube"></a><a class="m landed" style="--h:0.283" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L94" tabindex="-1" title="18:27 IST, b06: passed SonarQube"></a><a class="m landed" style="--h:0.796" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L110" tabindex="-1" title="18:57 IST, b07: passed SonarQube"></a><a class="m landed" style="--h:1.048" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L126" tabindex="-1" title="19:12 IST, b08: passed SonarQube"></a><a class="m landed" style="--h:1.168" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L137" tabindex="-1" title="19:20 IST, b09: passed SonarQube"></a><a class="m landed" style="--h:1.803" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L161" tabindex="-1" title="19:58 IST, b01: passed SonarQube"></a><a class="m landed" style="--h:2.211" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L185" tabindex="-1" title="20:22 IST, b01: passed SonarQube"></a><a class="m landed" style="--h:2.519" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L206" tabindex="-1" title="20:41 IST, b02: passed SonarQube"></a><a class="m landed" style="--h:3.052" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L265" tabindex="-1" title="21:13 IST, b01: passed SonarQube"></a><a class="m landed" style="--h:3.792" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L281" tabindex="-1" title="21:57 IST, b02: passed SonarQube"></a><a class="m landed" style="--h:4.55" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L297" tabindex="-1" title="22:43 IST, b03: passed SonarQube"></a><a class="m landed" style="--h:5.466" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L318" tabindex="-1" title="23:37 IST, b04: passed SonarQube"></a><a class="m landed" style="--h:5.605" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L335" tabindex="-1" title="23:46 IST, b05: passed SonarQube"></a><a class="m landed" style="--h:6.102" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L351" tabindex="-1" title="00:16 IST, b06: passed SonarQube"></a><a class="m landed" style="--h:6.98" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L372" tabindex="-1" title="01:08 IST, b07: passed SonarQube"></a><a class="m landed" style="--h:7.453" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L383" tabindex="-1" title="01:37 IST, b08: passed SonarQube"></a></span></div>
+<div class="lane"><span class="k"><b>0</b> Taken out</span><span class="track" aria-hidden="true"></span></div>
+<div class="lane"><span class="k"><b>1</b> Refused</span><span class="track" aria-hidden="true"><a class="m refused" style="--h:2.677" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L224" tabindex="-1" title="20:50 IST, b03: the problem was still there"></a></span></div>
+<p class="note">Nobody touched it for the first 6 hours. The longest silence in the log is 21.5 minutes. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L76">The whole log</a></p>
+</article>
+<article class="run" style="--len:4.333">
+<h3>Run 2, 22 December <span>47 SonarQube bugs in seerr’s old code</span></h3>
+<p class="len">4 h 20 min <span>without a restart, 21:58 to 02:18 IST</span></p>
+<div class="lane"><span class="k"><b>9</b> Landed</span><span class="track" aria-hidden="true"><a class="m landed" style="--h:0.343" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L57" tabindex="-1" title="22:18 IST, b02: passed SonarQube"></a><a class="m landed" style="--h:0.553" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L84" tabindex="-1" title="22:31 IST, b03: passed SonarQube"></a><a class="m landed" style="--h:1.102" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L163" tabindex="-1" title="23:04 IST, b05: passed SonarQube"></a><a class="m landed" style="--h:1.589" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L223" tabindex="-1" title="23:33 IST, b08: passed SonarQube"></a><a class="m landed" style="--h:1.923" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L260" tabindex="-1" title="23:53 IST, b10: passed SonarQube"></a><a class="m landed" style="--h:2.157" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L272" tabindex="-1" title="00:07 IST, b11: passed SonarQube"></a><a class="m landed" style="--h:2.724" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L321" tabindex="-1" title="00:41 IST, b13: passed SonarQube"></a><a class="m landed" style="--h:2.93" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L335" tabindex="-1" title="00:53 IST, b14: passed SonarQube"></a><a class="m landed" style="--h:4.19" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L377" tabindex="-1" title="02:09 IST, b16: passed SonarQube"></a></span></div>
+<div class="lane"><span class="k"><b>5</b> Taken out</span><span class="track" aria-hidden="true"><a class="m out" style="--h:0.225" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L44" tabindex="-1" title="22:11 IST, b01: coverage 63.6%, 80% needed"></a><a class="m out" style="--h:0.865" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L123" tabindex="-1" title="22:50 IST, b04: coverage 61.5%, 80% needed"></a><a class="m out" style="--h:1.417" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L205" tabindex="-1" title="23:23 IST, b07: coverage 70.4%, 80% needed"></a><a class="m out" style="--h:2.471" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L297" tabindex="-1" title="00:26 IST, b12: coverage 77.0%, 80% needed"></a><a class="m out" style="--h:3.373" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L364" tabindex="-1" title="01:20 IST, b15: coverage 68.8%, 80% needed"></a></span></div>
+<div class="lane"><span class="k"><b>2</b> Refused</span><span class="track" aria-hidden="true"><a class="m refused" style="--h:1.203" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L182" tabindex="-1" title="23:10 IST, b06: 2 type errors"></a><a class="m refused" style="--h:1.663" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L242" tabindex="-1" title="23:37 IST, b09: the problem was still there"></a></span></div>
+<p class="note">It ran until the work ran out. SonarQube refused 8 batches; 3 were repaired and passed, 5 were taken out. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log">The whole log</a></p>
+</article>
+<article class="run" style="--len:6.5">
+<h3>Run 3, 23 December <span>Zod 3 to 4 in a second project, then bugs in seerr</span></h3>
+<p class="len">6 h 30 min <span>without a restart, 15:26 to 21:56 IST</span></p>
+<div class="lane"><span class="k"><b>3</b> Landed</span><span class="track" aria-hidden="true"><a class="m landed" style="--h:1.496" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L195" tabindex="-1" title="16:56 IST, b01: passed SonarQube"></a><a class="m landed" style="--h:2.564" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L293" tabindex="-1" title="18:00 IST, b04: passed SonarQube"></a><a class="m landed" style="--h:5.529" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L720" tabindex="-1" title="20:58 IST, b07: passed SonarQube"></a></span></div>
+<div class="lane"><span class="k"><b>7</b> Taken out</span><span class="track" aria-hidden="true"><a class="m out" style="--h:1.946" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L228" tabindex="-1" title="17:23 IST, b02: coverage 68.0%, 80% needed"></a><a class="m out" style="--h:3.111" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L353" tabindex="-1" title="18:33 IST, b06: coverage 77.4%, 80% needed"></a><a class="m out" style="--h:3.501" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L387" tabindex="-1" title="18:56 IST, b07: coverage 68.8%, 80% needed"></a><a class="m out" style="--h:3.967" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L527" tabindex="-1" title="19:24 IST, b01: coverage 79.1%, 80% needed"></a><a class="m out" style="--h:4.396" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L578" tabindex="-1" title="19:50 IST, b02: coverage 73.6%, 80% needed"></a><a class="m out" style="--h:5.074" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L673" tabindex="-1" title="20:31 IST, b05: coverage 79.7%, 80% needed"></a><a class="m out" style="--h:6.511" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L830" tabindex="-1" title="21:57 IST, b10: coverage 77.9%, 80% needed"></a></span></div>
+<div class="lane"><span class="k"><b>12</b> Refused</span><span class="track" aria-hidden="true"><a class="m refused" style="--h:0.141" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L31" tabindex="-1" title="15:35 IST, b01: a shortcut the rules forbid"></a><a class="m refused" style="--h:0.279" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L74" tabindex="-1" title="15:43 IST, b01: 7 type errors"></a><a class="m refused" style="--h:0.534" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L102" tabindex="-1" title="15:58 IST, b02: edited a file outside its own"></a><a class="m refused" style="--h:0.898" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L131" tabindex="-1" title="16:20 IST, b03: 13 type errors"></a><a class="m refused" style="--h:1.236" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L159" tabindex="-1" title="16:40 IST, b04: edited a file outside its own"></a><a class="m refused" style="--h:2.051" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L257" tabindex="-1" title="17:29 IST, b03: the problem was still there"></a><a class="m refused" style="--h:2.714" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L320" tabindex="-1" title="18:09 IST, b05: the problem was still there"></a><a class="m refused" style="--h:4.561" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L607" tabindex="-1" title="20:00 IST, b03: the problem was still there"></a><a class="m refused" style="--h:4.83" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L635" tabindex="-1" title="20:16 IST, b04: the problem was still there"></a><a class="m refused" style="--h:5.361" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L702" tabindex="-1" title="20:48 IST, b06: a shortcut the rules forbid"></a><a class="m refused" style="--h:5.603" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L747" tabindex="-1" title="21:02 IST, b08: the problem was still there"></a><a class="m refused" style="--h:5.809" href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L775" tabindex="-1" title="21:15 IST, b09: the problem was still there"></a></span></div>
+<p class="note">The newest Omega parts were on. An edit outside a batch’s own files was refused 4 times. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log">The whole log</a></p>
+</article>
+</div>
+<details><summary>All 55 batches as a table, with their clock times</summary>
+<div class="scroll"><table><thead><tr><th scope="col">Run</th><th scope="col">IST</th><th scope="col">Batch</th><th scope="col">What happened</th><th scope="col">Why</th></tr></thead><tbody>
+<tr><td>1</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L83">18:17</a></td><td>b05</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>1</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L94">18:27</a></td><td>b06</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>1</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L110">18:57</a></td><td>b07</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>1</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L126">19:12</a></td><td>b08</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>1</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L137">19:20</a></td><td>b09</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>1</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L161">19:58</a></td><td>b01</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>1</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L185">20:22</a></td><td>b01</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>1</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L206">20:41</a></td><td>b02</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>1</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L224">20:50</a></td><td>b03</td><td>Refused by our checks</td><td>the problem was still there</td></tr>
+<tr><td>1</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L265">21:13</a></td><td>b01</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>1</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L281">21:57</a></td><td>b02</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>1</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L297">22:43</a></td><td>b03</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>1</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L318">23:37</a></td><td>b04</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>1</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L335">23:46</a></td><td>b05</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>1</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L351">00:16</a></td><td>b06</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>1</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L372">01:08</a></td><td>b07</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>1</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift2/night-shift.log#L383">01:37</a></td><td>b08</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>2</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L44">22:11</a></td><td>b01</td><td>Taken out after SonarQube</td><td>coverage 63.6%, 80% needed</td></tr>
+<tr><td>2</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L57">22:18</a></td><td>b02</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>2</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L84">22:31</a></td><td>b03</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>2</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L123">22:50</a></td><td>b04</td><td>Taken out after SonarQube</td><td>coverage 61.5%, 80% needed</td></tr>
+<tr><td>2</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L163">23:04</a></td><td>b05</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>2</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L182">23:10</a></td><td>b06</td><td>Refused by our checks</td><td>2 type errors</td></tr>
+<tr><td>2</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L205">23:23</a></td><td>b07</td><td>Taken out after SonarQube</td><td>coverage 70.4%, 80% needed</td></tr>
+<tr><td>2</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L223">23:33</a></td><td>b08</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>2</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L242">23:37</a></td><td>b09</td><td>Refused by our checks</td><td>the problem was still there</td></tr>
+<tr><td>2</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L260">23:53</a></td><td>b10</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>2</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L272">00:07</a></td><td>b11</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>2</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L297">00:26</a></td><td>b12</td><td>Taken out after SonarQube</td><td>coverage 77.0%, 80% needed</td></tr>
+<tr><td>2</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L321">00:41</a></td><td>b13</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>2</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L335">00:53</a></td><td>b14</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>2</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L364">01:20</a></td><td>b15</td><td>Taken out after SonarQube</td><td>coverage 68.8%, 80% needed</td></tr>
+<tr><td>2</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8/night-shift.log#L377">02:09</a></td><td>b16</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>3</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L31">15:35</a></td><td>b01</td><td>Refused by our checks</td><td>a shortcut the rules forbid</td></tr>
+<tr><td>3</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L74">15:43</a></td><td>b01</td><td>Refused by our checks</td><td>7 type errors</td></tr>
+<tr><td>3</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L102">15:58</a></td><td>b02</td><td>Refused by our checks</td><td>edited a file outside its own</td></tr>
+<tr><td>3</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L131">16:20</a></td><td>b03</td><td>Refused by our checks</td><td>13 type errors</td></tr>
+<tr><td>3</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L159">16:40</a></td><td>b04</td><td>Refused by our checks</td><td>edited a file outside its own</td></tr>
+<tr><td>3</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L195">16:56</a></td><td>b01</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>3</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L228">17:23</a></td><td>b02</td><td>Taken out after SonarQube</td><td>coverage 68.0%, 80% needed</td></tr>
+<tr><td>3</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L257">17:29</a></td><td>b03</td><td>Refused by our checks</td><td>the problem was still there</td></tr>
+<tr><td>3</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L293">18:00</a></td><td>b04</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>3</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L320">18:09</a></td><td>b05</td><td>Refused by our checks</td><td>the problem was still there</td></tr>
+<tr><td>3</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L353">18:33</a></td><td>b06</td><td>Taken out after SonarQube</td><td>coverage 77.4%, 80% needed</td></tr>
+<tr><td>3</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L387">18:56</a></td><td>b07</td><td>Taken out after SonarQube</td><td>coverage 68.8%, 80% needed</td></tr>
+<tr><td>3</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L527">19:24</a></td><td>b01</td><td>Taken out after SonarQube</td><td>coverage 79.1%, 80% needed</td></tr>
+<tr><td>3</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L578">19:50</a></td><td>b02</td><td>Taken out after SonarQube</td><td>coverage 73.6%, 80% needed</td></tr>
+<tr><td>3</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L607">20:00</a></td><td>b03</td><td>Refused by our checks</td><td>the problem was still there</td></tr>
+<tr><td>3</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L635">20:16</a></td><td>b04</td><td>Refused by our checks</td><td>the problem was still there</td></tr>
+<tr><td>3</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L673">20:31</a></td><td>b05</td><td>Taken out after SonarQube</td><td>coverage 79.7%, 80% needed</td></tr>
+<tr><td>3</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L702">20:48</a></td><td>b06</td><td>Refused by our checks</td><td>a shortcut the rules forbid</td></tr>
+<tr><td>3</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L720">20:58</a></td><td>b07</td><td>Landed</td><td>passed SonarQube</td></tr>
+<tr><td>3</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L747">21:02</a></td><td>b08</td><td>Refused by our checks</td><td>the problem was still there</td></tr>
+<tr><td>3</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L775">21:15</a></td><td>b09</td><td>Refused by our checks</td><td>the problem was still there</td></tr>
+<tr><td>3</td><td><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L830">21:57</a></td><td>b10</td><td>Taken out after SonarQube</td><td>coverage 77.9%, 80% needed</td></tr>
+</tbody></table></div></details>
+</div></section>
+
+<section class="day" id="report"><div class="wrap">
+<h2>The report says NOT READY when it isn’t</h2>
+<p class="lead">The first line is a verdict. Then come three boxes, written by fixed rules from the logs. This is the morning after the second run, shortened.</p>
+<div class="panel report">
+<p class="verdict">NOT READY: 7 batches refused</p>
+<div class="boxes">
+<div><h3>Proven</h3><ul><li>9 batches passed the SonarQube gate</li><li>The full test suite passed on the final commit</li></ul></div>
+<div><h3>Not proven</h3><ul><li>9 batches landed without a behaviour comparison</li><li>1 batch landed without a test run: b14</li></ul></div>
+<div><h3>Your decision</h3><ul><li>7 batches: try again, or migrate by hand?</li><li>b14: review it by hand</li></ul></div>
+</div></div>
+<p class="proof" style="margin-top:12px"><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift8-sonar-bugs/morning-report.md">The full report</a> · <a href="certificate/">The certificate for the whole upgrade, with a replay of the nights</a></p>
+<figure class="comic two"><a href="site/morning-comic.svg"><img src="site/morning-comic.svg" width="1450" height="1358" loading="lazy" alt="Morning comic of one night in run 1: a panel for each of its nine batches, all landed."></a>
+<figcaption><h3>A night as a comic</h3><p class="lead">Code draws it from the real handoffs, one panel for each batch. This one shows the nine batches of the deprecations night.</p></figcaption></figure>
+</div></section>
+
+<section class="day" id="tirion"><div class="wrap two">
+<div><h2>Built with Tirion</h2>
+<p class="lead">Tirion writes the fixes inside the night, and we used it to build the crew too.</p>
+<p class="lead"><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/built-with-tirion.md">Built with Tirion: each change and its session</a></p></div>
+<dl class="rows" style="margin-top:0">
+<div><dt>One batch, one session</dt><dd>The session stays open through repairs and restarts.</dd></div>
+<div><dt>Every call on record</dt><dd>The prompt, the model, the session id and the result. <a href="https://github.com/Dakshhhhh-ops/landing-crew/tree/main/runs/tirion-build">Records</a></dd></div>
+<div><dt>Traceable to the commit</dt><dd>The commit message names the session. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/journeys/shift2-behaviour.md">Follow one issue</a></dd></div>
+</dl>
+</div></section>
+
+<section class="day" id="safe"><div class="wrap">
+<h2>Safe to leave alone</h2>
+<dl class="rows">
+<div><dt>It never merges</dt><dd>It opens a pull request in your fork and stops. Omega’s permissions deny a merge. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/permissions.mjs">Code</a></dd></div>
+<div><dt>It has a spending cap</dt><dd>One hard limit for the project, $3 here. The worst case is reserved before each paid call. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/providers.mjs">Code</a></dd></div>
+<div><dt>It stays in its own files</dt><dd>Each batch holds a lease on its files. An edit outside them is refused. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9/night-shift.log#L93">A refusal in run 3</a></dd></div>
+<div><dt>It can undo, with a receipt</dt><dd>A batch SonarQube still refuses is taken out again, and the undo is recorded. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/shift9-sonar-bugs/undo.json">Receipts from run 3</a></dd></div>
+<div><dt>It can’t quiet the checks</dt><dd>A test tries eleven ways to make them go silent. Each must be refused. <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/crew/cheats.test.mjs">Test</a></dd></div>
+</dl>
+</div></section>
+
+<section class="day" id="run-it"><div class="wrap two">
+<div><h2>Check it yourself</h2>
+<p class="lead">No keys, no accounts and no model. It recounts the main numbers from the logs and prints PASS, FAIL or SKIPPED for each check.</p>
+<pre tabindex="0" aria-label="Commands to check the project">git clone https://github.com/Dakshhhhh-ops/landing-crew
+cd landing-crew
+npm ci
+npm run judge-verify</pre></div>
+<div><h2>Run a night</h2>
+<p class="lead">You need Node 24, git, the GitHub CLI and Tirion 0.5 or later. Check out your fork at <code>work/&lt;repo&gt;</code>.</p>
+<pre tabindex="0" aria-label="Commands to run a night">cp .env.example .env   # add your keys
+node --env-file=.env crew/night.mjs \
+  --repo work/seerr --night night1 \
+  --pkg typeorm \
+  --tsconfig server/tsconfig.json \
+  --tsc "pnpm -s typecheck:server" \
+  --lint "pnpm -s exec eslint" \
+  --test "pnpm -s test" \
+  --pr-repo &lt;you&gt;/&lt;fork&gt; \
+  --pr-base develop --push-remote fork</pre>
+<p class="proof" style="margin-top:12px"><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/how-it-works.md">All options</a> · <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/sonarqube-setup.md">SonarQube setup</a> · <a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/run-overnight.md">Leaving it on overnight</a></p></div>
+</div></section>
+
+<section class="day" id="evidence"><div class="wrap">
+<h2>All the evidence</h2>
+<ul class="evidence">
+<li><a href="certificate/">Migration certificate and replay</a></li>
+<li><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/README.md">README, with every number and its limits</a></li>
+<li><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/runs/README.md">Every raw log</a></li>
+<li><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/three-runs.md">The three runs, hour by hour</a></li>
+<li><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/built-with-tirion.md">Built with Tirion</a></li>
+<li><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/sonar-repair-evidence.md">SonarQube refusals and repairs</a></li>
+<li><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/omega.md">Omega, part by part</a></li>
+<li><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/recovery-evidence.md">Recovery after a kill</a></li>
+<li><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/migration-verification.md">The same upgrade, three ways</a></li>
+<li><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/docs/behaviour-findings.md">Behaviour, old and new</a></li>
+<li><a href="https://github.com/Dakshhhhh-ops/landing-crew/tree/main/runs/planted-bugs">Ten planted bugs</a></li>
+<li><a href="https://github.com/Dakshhhhh-ops/seerr/pull/5">The upgrade pull request</a></li>
+</ul>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p>Team: <a href="https://github.com/Dakshhhhh-ops">Daksh</a>, <a href="https://github.com/ayushagarwalhere">Ayush Agarwal</a>, <a href="https://github.com/harshbpathak">Harsh Bhushan Pathak</a></p>
+<p><a href="https://github.com/Dakshhhhh-ops/landing-crew/blob/main/LICENSE">MIT licence</a>. Fonts: Archivo and Geist Mono, SIL Open Font License.</p>
+<p><a href="https://github.com/Dakshhhhh-ops/landing-crew">Repository</a></p>
+</div></footer>
+<script>
+// Replays the runs once when the clock scrolls into view; without script or with reduced motion it is simply drawn.
+const clock = document.getElementById("clock");
+if ("IntersectionObserver" in globalThis && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  clock.classList.add("wait");
+  new IntersectionObserver((seen, self) => {
+    if (!seen.some((s) => s.isIntersecting)) return;
+    clock.classList.replace("wait", "play");
+    self.disconnect();
+  }, { rootMargin: "0px 0px -35% 0px" }).observe(clock);
+}
+</script>
+</body>
+</html>
