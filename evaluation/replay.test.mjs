@@ -36,6 +36,26 @@ test('a night whose records match what it reported reads as whole', async () => 
   assert.equal(lines.at(-1), 'total: 1 batch, 1 agrees, 0 differ');
 });
 
+test('public replay ignores private sessions but still catches a changed checkpoint', async () => {
+  const dir = await night();
+  writeFileSync(join(dir, 'tirion-workers.json'), 'unreadable worker data');
+  const result = await replayNight(dir, { journalOnly: true });
+  assert.match(result.lines[0], /worker sessions excluded/);
+  assert.match(result.lines[1], /4 steps as reported/);
+  assert.equal(result.differs, false);
+  const file = join(dir, 'checkpoint.json');
+  writeFileSync(file, readFileSync(file, 'utf8').replace('"sha":"abc"', '"sha":"def"'));
+  assert.equal((await replayNight(dir, { journalOnly: true })).differs, true);
+});
+
+test('public replay cannot pass without a journal and checkpoint', async () => {
+  const dir = await night();
+  rmSync(join(dir, 'checkpoint.json'));
+  await assert.rejects(replayNight(dir, { journalOnly: true }), /Missing checkpoint/);
+  rmSync(join(dir, 'tool-journal.json'));
+  await assert.rejects(replayNight(dir, { journalOnly: true }), /No recorded journal steps/);
+});
+
 test('a step cut off mid-way reads as interrupted, never as done', async () => {
   const quiet = await replayNight(await night({ cut: 'verify_b01', reported: ['migrate_b01'] }));
   assert.equal(quiet.differs, false, 'the night itself did not claim the step');
