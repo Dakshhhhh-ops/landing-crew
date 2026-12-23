@@ -360,6 +360,10 @@ Everything in [runs/](runs/) is raw output, failures included.
 | OpenRouter (free models) | flint-v1.1, glm-5.3 | Tried as Tirion's model at the start of sonar-judge5. No change came out of it. |
 | Node.js, pnpm, TypeScript, ESLint, git, GitHub CLI | Node 24 | The checks the Verifier runs, and the commits and PR. |
 
+## Team
+
+[Daksh](https://github.com/Dakshhhhh-ops) and [Ayush Agarwal](https://github.com/ayushagarwalhere).
+
 ## License
 
 MIT
