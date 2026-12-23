@@ -8,7 +8,7 @@ Landing Crew morning report for `shift9-zod-behaviour`, package `zod`. 0 of 4 ba
 Time worked: **1 h 5 min**
 Night budget: **2976925** of 12000000 tokens used; 0 batches did not start because of it.
 
-The night ran without a stop.
+The crew was not restarted during this night.
 
 ## Do this first
 

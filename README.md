@@ -1,35 +1,75 @@
 # Landing Crew
 
-**Landing Crew finishes the breaking upgrades that survive the codemod, the compiler and the tests.** Dependency bots open upgrade PRs and leave them red. This crew migrates the code overnight, checks every change, and leaves one PR and a report to read in the morning.
+[![Landing Crew. Replay the overnight TypeORM migration.](docs/assets/cover.webp)](https://dakshhhhh-ops.github.io/landing-crew/)
 
-[Website](https://dakshhhhh-ops.github.io/landing-crew/) · [Morning dashboard for the three long runs](https://dakshhhhh-ops.github.io/landing-crew/morning/) · [npm](https://www.npmjs.com/package/landing-crew)
+**Landing Crew repairs breaking dependency upgrades overnight and checks whether the app still behaves the same way.** In the morning you get one pull request in your fork, a report of what passed and a list of decisions. You control the merge.
 
-Evidence: [built with Tirion](docs/built-with-tirion.md) · [SonarQube rejections and repairs](docs/sonar-repair-evidence.md) · [recovery after a kill](docs/recovery-evidence.md) · [the same upgrade, three ways](docs/migration-verification.md) · [migration certificate with a replay of the nights](https://dakshhhhh-ops.github.io/landing-crew/certificate/) · [every raw log](runs/README.md)
+**[Replay the night](https://dakshhhhh-ops.github.io/landing-crew/)** · **[Two minutes for judges](JUDGES.md)** · **[Watch the film · 2:55](https://youtu.be/6ndPotyeu_Y)** · [Morning dashboard](https://dakshhhhh-ops.github.io/landing-crew/morning/) · [Docs](https://dakshhhhh-ops.github.io/landing-crew/docs/)
 
-## Look at these first
+## One upgrade, three builds
 
-- **A hard upgrade, finished.** 76 type errors down to 0 and [378 of 378 tests passing](#the-final-check) in a real open source app that a bot had left stuck.
-- **A bug the compiler missed.** The upgraded app gave a wrong answer with 0 type errors. We found it by [asking the old and the new app the same questions](docs/behaviour-findings.md), and Tirion fixed it.
-- **SonarQube's no goes back to the author.** One real batch went from [52.9% coverage, refused](https://github.com/Dakshhhhh-ops/seerr/runs/157849126057), to [94.4%, passed](https://github.com/Dakshhhhh-ops/seerr/runs/157852644504) in less than 5 minutes, in the same Tirion session. Nothing was planted.
-- **Omega carries the whole night.** [46 of its parts](docs/omega.md#every-part-and-what-goes-wrong-without-it) are in the crew and its checks. After [a real kill in the middle of an edit](#pull-the-plug) the night went on in the same session.
-- **Three long runs, every log published whole:** [8 h 4 min, 4 h 20 min and 6 h 30 min](#three-long-runs), each without a restart.
-- **A report that admits it.** Its first line says [NOT READY](runs/shift8-sonar-bugs/morning-report.md) when the night is not ready.
+[seerr’s dependency PR #3660](https://github.com/seerr-team/seerr/pull/3660) proposed moving TypeORM from 0.3.31 to 1.1.4. We worked in a [fork, PR #5](https://github.com/Dakshhhhh-ops/seerr/pull/5). The final build includes a supervised follow-up and a manual correction.
 
-**In five lines**
+| Version bump | With TypeORM’s codemod | Final build at [`8a328633`](runs/final-check/) |
+|---|---|---|
+| 76 TypeScript errors in 18 files | 8 errors left | **0 errors · 378/378 tests passed** |
 
-1. **The job:** [seerr's stuck upgrade](https://github.com/seerr-team/seerr/pull/3660) from TypeORM 0.3 to 1.1, with 76 compile errors in 18 files. We work in a fork.
-2. **The crew:** Tirion writes every fix. Omega runs the night and the handoffs. SonarQube scans the PR after every landed batch. Landing Crew itself is [built with Tirion](docs/built-with-tirion.md) too.
-3. **The runs:** [three long ones](#three-long-runs): 8 h 4 min, 4 h 20 min and 6 h 30 min, each without a restart.
-4. **The catch:** a bug that compiles fine (the table below).
-5. **The finish:** the first long run ended NOT READY and [shift 3](#shift-3-finishing-the-upgrade) fixed what was left. The final code passes [every check in a clean copy](#the-final-check). A person still has to review and merge it.
+**Why keep checking after it compiles?** A user added a title that was already blocked. The old app replied `412 · Item already blocklisted`. A compiling upgrade replied `409 · Something wrong`. The driver had changed how it reported duplicates. [Tirion’s repair](https://github.com/Dakshhhhh-ops/seerr/commit/cfc93f287533e13ea1570110e466fff1f24ccd8d) restored the 412.
 
-| Adding a title that is already blocklisted | seerr answers |
+Of 38 scenarios, 35 matched the original, two now return 400 by human decision and one synthetic case still differs. All 14 SQLite tables and 8 queries matched. [Compare the builds](docs/migration-verification.md) · [Inspect the routes](docs/behaviour-findings.md)
+
+## Judge's 2-minute tour
+
+| What to check | Where to look |
 |---|---|
-| Before the upgrade | 412, "Item already blocklisted" |
-| After the upgrade, with a clean compile | **409, "Something wrong"** |
-| After Tirion's fix | 412, "Item already blocklisted" |
+| The tools working together | [52.9% → 94.4% coverage in 4m 26s](docs/scoring/integration.md). Omega carried a SonarQube rejection back to the same Tirion session. |
+| Recovery during an edit | [A real force-kill](docs/recovery-evidence.md). The same session resumed 12 seconds later. |
+| What a person still had to catch | [The unsafe setting that got through](docs/finishing-the-upgrade.md), the manual fix and the new checks. |
+| How we built it | [Tirion’s contribution](docs/built-with-tirion.md) · [Omega in code](docs/omega.md) · [SonarQube repairs](docs/sonar-repair-evidence.md) · [Build journal](docs/build-journal.md) |
 
-The crew runs seerr's own routes on both versions and compares the answers: 38 scenarios, 7 differences. [Details](docs/behaviour-findings.md).
+[Migration certificate](https://dakshhhhh-ops.github.io/landing-crew/certificate/) · [Tech stack](docs/tech-stack.md) · [SonarQube](https://sonarcloud.io/dashboard?id=Dakshhhhh-ops_landing-crew) · [All judging criteria and demo evidence](docs/scoring/README.md) · [CI](https://github.com/Dakshhhhh-ops/landing-crew/actions/workflows/test.yml) · [Run monitor](https://dakshhhhh-ops.github.io/landing-crew/#monitor)
+
+## Try the scanner
+
+From a TypeScript project, preview which files need work. The [published scanner](https://www.npmjs.com/package/landing-crew) reads the project without editing it. No model key is needed.
+
+```sh
+npx landing-crew scan --pkg typeorm
+```
+
+Replace `typeorm` with your package. Add `--tsconfig server/tsconfig.json` to check a specific config. [Scan options](packages/scan/README.md) · [Try the recorded behavior check](https://dakshhhhh-ops.github.io/landing-crew/walkthrough.html#bench)
+
+## Verify the records
+
+With Node 24 and Git, from a fresh checkout of this repository, verify the published records without model credentials. Installation needs network access.
+
+```sh
+npm ci --ignore-scripts
+npm run judge-verify
+```
+
+The checks recount seven claims, inspect Omega’s public records and compare the Shift 8 journal with its checkpoint. Encrypted worker sessions are excluded. [Reproduce the checks](docs/experiments.md) or [start a real shift](docs/how-it-works.md#your-own-night).
+
+## Three long runs
+
+| Continuous window | What happened |
+|---|---|
+| [Shift 2 · 8h 04m](runs/shift2/night-shift.log#L76-L403) | The first six hours ran unattended. The behavior report said [NOT READY](runs/shift2-behaviour/morning-report.md). |
+| [Shift 8 · 4h 20m](runs/shift8/README.md) | SonarQube rejected eight batches. Three passed after repair, five were reverted. This was a separate run on server bugs. |
+| [Shift 9 · 6h 30m](runs/shift9/night-shift.log) | Three batches stayed in the fork. [The crew refused two attempts to restore the old Zod version](runs/shift9/README.md). No Zod batch landed. [Why it stalled](docs/second-target.md). |
+
+[Replay all three on one clock](https://dakshhhhh-ops.github.io/landing-crew/walkthrough.html#runs) · [Six rebuilt morning reports](docs/morning-reports/README.md) · [Original reports and logs](runs/README.md)
+
+The crew never merges. Set `LC_SHIFT_HOURS` to finish the current batch and stop taking new work at the time limit. The recorded nights predate this option.
+
+## Review the evidence
+
+Shift 3 called a build ready with an unsafe database setting. A person removed it before the final checks. Postgres remains untested. [What got through](docs/finishing-the-upgrade.md) · [All limitations](docs/how-it-works.md#limits-in-full)
+
+<details>
+<summary><strong>Architecture, Tirion, SonarQube, Omega and crash recovery</strong></summary>
+
+## How the crew works
 
 ```mermaid
 flowchart LR
@@ -44,37 +84,7 @@ flowchart LR
   H --> P([A person])
 ```
 
-Tirion is the only model in the crew. The other roles are plain code. [What each role does](docs/how-it-works.md#the-crew).
-
-## Judge's 2-minute tour
-
-| You score | What we have | Shortest proof |
-|---|---|---|
-| **Tirion + SonarQube** | Tirion wrote every fix in seerr. SonarQube rejected 8 batches in [run 2](#run-2-22-december), and each went back to its Tirion session: 3 were repaired and passed, 5 were taken out. Tirion also repaired 7 of our own pull requests after SonarQube rejected them. Nothing was planted. | Batch b03: [failed at 52.9% coverage](https://github.com/Dakshhhhh-ops/seerr/runs/157849126057), [passed at 94.4%](https://github.com/Dakshhhhh-ops/seerr/runs/157852644504) less than 5 minutes later |
-| **Omega** | It runs the whole night. [Each part](#what-omega-does-here). | [A real kill](#pull-the-plug) in the middle of a Tirion edit, resumed in the same session |
-| **The three as one crew** | Tirion makes every change, SonarQube judges what lands, and Omega carries a rejection back to the same Tirion session. | [One night's issues](docs/journeys/shift2-behaviour.md), followed from Tirion to SonarQube |
-| **Would a team leave it running?** | Two runs of 6 hours or more with nobody touching the crew, limits on everything, and it [never merges](#what-keeps-it-safe-to-leave-alone). | [The 6-hour log](runs/shift2/night-shift.log), from line 76 on |
-| **Morning report** | One page, and the first line is a verdict. It says NOT READY when it is not. | [A bad night](runs/shift8-sonar-bugs/morning-report.md) and [a good one](runs/shift3-behaviour/morning-report.md), whose verdict was wrong, and [we say how](#shift-3-finishing-the-upgrade) |
-
-### Try it on your own repo
-
-```bash
-npx landing-crew scan --pkg typeorm    # any package you want to upgrade
-```
-
-Run it inside the repo; add `--tsconfig server/tsconfig.json` if the code has its own. It counts the type errors and the deprecated uses, and shows the batches a night would make of them. It needs no key and changes nothing in your repo. [More](packages/scan/README.md).
-
-### Check it yourself
-
-No keys, no accounts and no model. `judge-verify` took 37 seconds on our laptop.
-
-```bash
-npm ci
-npm run judge-verify    # one PASS, FAIL or SKIPPED line for each check
-npm run plug-test       # kills the crew 16 times, takes minutes
-```
-
-`judge-verify` recounts this page's main numbers from the logs, reads each published night with Omega's own stores, and compares a night's report with Omega's replay. [More checks](docs/how-it-works.md#checks-you-can-run).
+Tirion writes the changes. Omega runs all six roles and keeps their checkpoints. The other five roles are ordinary code. [Architecture and safeguards](docs/how-it-works.md) · [One batch, every handoff](docs/journeys/shift2-behaviour.md)
 
 ## What each tool does
 
@@ -109,19 +119,10 @@ In [run 3](docs/omega.md#where-to-see-them-in-run-3) the lease refused an edit o
 
 In `night2` the process tree was force-killed while Tirion was editing batch 2. 12 seconds later the night went on in the same session ([log](runs/night2/log.jsonl), [timeline](docs/recovery-evidence.md)). In shift2, Omega resumed the nights 11 times and skipped 360 finished steps; no call or commit was repeated. `npm run plug-test` kills the crew 16 times with a stand-in for Tirion.
 
-## Three long runs
+</details>
 
-All three logs are published whole. [Hour by hour](docs/three-runs.md).
-
-| | [Run 1](#the-6-hour-run): 20 December | [Run 2](#run-2-22-december): 22 December | [Run 3](#run-3-23-december): 23 December |
-|---|---|---|---|
-| Log | [shift2](runs/shift2/night-shift.log), lines 76 to 403 | [shift8](runs/shift8/night-shift.log) | [shift9](runs/shift9/night-shift.log) |
-| Work | the TypeORM upgrade in seerr | 47 SonarQube bugs in seerr's old code | Zod 3 to 4 in a second project, then the server bugs run 2 could not fix, then bugs in seerr's web pages |
-| Without a restart | **8 h 4 min**, the first 6 with nobody touching it | **4 h 20 min**, until the work ran out | **6 h 30 min**, then we stopped it between two batches |
-| Batches that passed SonarQube and stayed | 16 | 9 | 3 |
-| Taken out after SonarQube said no | 0 | 5 | 7 |
-| Refused by our own checks | 1 | 2 | 12 |
-| Tirion's model | gpt-6-luna, behind a spending cap | Gemini, free | Gemini, free |
+<details>
+<summary><strong>The three recorded windows, supervised finish and planted bugs</strong></summary>
 
 ### The 6-hour run
 
@@ -165,6 +166,11 @@ Everything ran again on the final commit `8a328633`, in a fresh clone ([raw outp
 
 We put ten bugs into the final code, one at a time. The behaviour comparison caught 6, and SonarQube 1 that nothing else saw. Three got past everything: a missing owner check (a security hole), a wrong field in a notification, and a copy-paste mistake in a default. This is not a detection rate. [The full table](runs/planted-bugs/) · [a second list of 24 faults](docs/evaluation-results.md).
 
+</details>
+
+<details>
+<summary><strong>Morning reports, spending limits, stop time and known gaps</strong></summary>
+
 ## The morning report
 
 The first line is `READY FOR REVIEW`, `NOT READY` or `NOTHING LANDED`, with the reason. Then come at most three things to do first, the night hour by hour, and three boxes: **Proven**, **Not proven** and **Your decision**. Anything not measured says "not measured".
@@ -192,6 +198,11 @@ Code draws this comic from the real handoffs. This one was drawn later, from the
 - AI tools that fix breaking upgrades already exist. In the docs we read, we found none that compares old and new behaviour.
 - The night cannot tell yet when Tirion commits its own work, which our prompt forbids. [More on this](docs/how-it-works.md#limits-in-full).
 
+</details>
+
+<details>
+<summary><strong>Run a night in your fork</strong></summary>
+
 ## Run it
 
 You need Node 24, git, the [GitHub CLI](https://cli.github.com/) (signed in) and [Tirion](https://www.tirioncode.com/) 0.5 or later. For a night on your own fork, checked out at `work/<repo>` with its dependencies installed:
@@ -208,19 +219,28 @@ node --env-file=.env crew/night.mjs \
 
 It uses the free Gemini Flash tier by default. Without `--pr-repo` nothing is pushed and the gate does not run. Another package needs a short guide in [crew/migrations/](crew/migrations/). More: [options and whole shifts](docs/how-it-works.md#a-whole-shift) · [SonarQube setup](docs/sonarqube-setup.md) · [leaving it on overnight](docs/run-overnight.md).
 
+</details>
+
+<details>
+<summary><strong>Tools, versions and project credits</strong></summary>
+
 ## Tools used
 
 | Tool | Version | What it does here |
 |---|---|---|
-| [Tirion](https://www.tirioncode.com/) by Sonar | 0.5.0 | The Migrator: the only model-driven role. It wrote every seerr fix; one setting it had added was [taken out by hand](#shift-3-finishing-the-upgrade). Landing Crew's own code is built with it, too: [every session](docs/built-with-tirion.md). |
+| [Tirion](https://www.tirioncode.com/) by Sonar | 0.5.0 | The Migrator: the only model-driven role. It wrote every seerr fix; one setting it had added was [taken out by hand](docs/finishing-the-upgrade.md). Landing Crew's own code is built with it, too: [documented sessions](docs/built-with-tirion.md). |
 | [Omega](https://github.com/future-agi/omega) by Future AGI | `@future-agi/omega-core` 1.4.2 | The workflow, checkpoints, tool journal, mailbox, worker supervisor, sandbox that starts Tirion, and trace. |
 | [SonarQube Cloud](https://sonarcloud.io/) | | The Gate: a PR scan after every landed batch; also the source of the bugs phase. |
 | OpenAI gpt-6-luna | | The model Tirion used in shift2, behind a hard spending cap (`crew/providers.mjs`). |
 | Google Gemini (free tier) | gemini-3.6-flash in shift2; mostly gemini-3.5-flash-lite in shift3 | Tirion's fallback model in shift2, its only one in shift3. Google often answered with gemini-3.5-flash-lite when another model was asked for; `served_model` in each `*.tirion.json` says which one answered. |
-| Claude Code | | Wrote most of Landing Crew's own code until 21 December 2026. On 21 December it still wrote more new lines than Tirion, among them the certificate and the Zod check. From 22 December every change to the crew's code is written by Tirion, as [docs/built-with-tirion.md](docs/built-with-tirion.md) lists, and Claude Code only reviews it. It also writes the prompts for Tirion, reviews and tests what comes back, makes small edits and writes the docs. It wrote `crew/cheats.test.mjs`, because [Tirion's version](runs/tirion-build/cheats.json) never ran the Verifier. It also wrote `evaluation/check-claims.mjs`, because [Tirion's version](runs/tirion-build/check-claims.json) compared nothing. It also watched shift 3 and the small SonarQube nights, stopped and restarted them, and found and removed the [unsafe setting](#shift-3-finishing-the-upgrade). |
+| Claude Code | | Wrote most of Landing Crew's own code until 21 December 2026. On 21 December it still wrote more new lines than Tirion, among them the certificate and the Zod check. The [session ledger](docs/built-with-tirion.md) distinguishes what each tool wrote. It also writes the prompts for Tirion, reviews and tests what comes back, makes small edits and writes the docs. It wrote `crew/cheats.test.mjs`, because [Tirion's version](runs/tirion-build/cheats.json) never ran the Verifier. It also wrote `evaluation/check-claims.mjs`, because [Tirion's version](runs/tirion-build/check-claims.json) compared nothing. It also watched shift 3 and the small SonarQube nights, stopped and restarted them, and found and removed the [unsafe setting](docs/finishing-the-upgrade.md). |
 | Claude Opus 5.5 | | The model Tirion used from 22 December for Landing Crew's own code, through Tirion's Claude plan provider. The nights do not use it. |
 | OpenRouter (free models) | flint-v1.1, glm-5.3 | Tried as Tirion's model at the start of sonar-judge5. No change came out of it. |
 | Node.js, pnpm, TypeScript, ESLint, git, GitHub CLI | Node 24 | The checks the Verifier runs, and the commits and PR. |
+
+The [session ledger](docs/built-with-tirion.md) documents Tirion’s contributions. The runway website, dashboard redesign, judging guide and public journal-only replay are outside that ledger.
+
+</details>
 
 ## Team
 

@@ -45,7 +45,7 @@ Everything below is imported from `@future-agi/omega-core` 1.4.2 and runs in the
 | Permissions and audit log | 54 pushes, commits and undos allowed and recorded in [audit.json](../runs/shift9-sonar-bugs/audit.json) and [the web one](../runs/shift9-web-bugs/audit.json); nothing had to be denied |
 | Model health | [kept for each model](../runs/shift9-sonar-bugs/model-health.json); no model was bad enough to go last |
 
-Replay, trace export, the eval runner and the audit check run in our checks after a night, not during one. On run 3 the replay agrees with the report for every batch in all four steps, and the audit chain is whole: 54 decisions. Run `npm run verify` and `npm run replay -- runs/shift9-sonar-bugs` to see it.
+Replay, trace export, the eval runner and the audit check run in our checks after a night, not during one. On run 3 the replay agrees with the report for every batch in all four steps, and the audit chain is whole: 54 decisions. Run `npm run verify` and `npm run replay -- runs/shift9-sonar-bugs --journal-only` to see it.
 
 The roles' rules, the stall rule for Tirion's provider retries, the spend cap and the locks are our own code.
 

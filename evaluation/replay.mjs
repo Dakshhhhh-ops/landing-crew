@@ -5,7 +5,8 @@
 // Omega rebuilds the night's receipt from its tool journal, and each batch's steps are compared with what the night
 // reported in checkpoint.json. A batch's first and last Tirion worker session are replayed and compared.
 // With --spans <file>, the night's trace is written there as standard OpenTelemetry spans.
-// Usage: npm run replay -- runs/<night> [--spans <file>]
+// --journal-only compares public steps and checkpoints without opening the private worker store.
+// Usage: npm run replay -- runs/<night> [--journal-only] [--spans <file>]
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
@@ -138,19 +139,25 @@ async function readJournal(runDir) {
 }
 
 /** One line per batch and a total; `differs` when a record disagrees with what the night reported. */
-export async function replayNight(runDir, { spans } = {}) {
+export async function replayNight(runDir, { spans, journalOnly = false } = {}) {
   const plan = readJson(join(runDir, 'plan.json'), null);
   if (!plan) throw new Error(`no plan.json in ${runDir}: not a night's run folder`);
   const journal = await readJournal(runDir);
+  if (journalOnly && !journal.error && !journal.steps?.size) throw new Error('No recorded journal steps to replay');
+  if (journalOnly && !existsSync(join(runDir, 'checkpoint.json'))) throw new Error('Missing checkpoint.json');
   const report = reportedSteps(runDir);
   const records = ourRecords(runDir);
-  const sessions = await workerSessions(runDir);
+  const sessions = journalOnly ? null : await workerSessions(runDir);
   const batches = plan.batches.map(({ id }) => {
     if (journal.error) return { id, differs: true, text: journal.error };
     if (!journal.steps) return { id, differs: false, text: 'journal not recorded' };
     return { id, ...stepsLine(id, journal.steps, report, records) };
   });
-  const lines = batches.map((b) => `${b.id.padEnd(4)} ${b.differs ? 'DIFFERS' : 'agrees '} ${b.text}; ${workersLine(sessions, b.id)}`);
+  const lines = batches.map((b) => {
+    const workers = journalOnly ? '' : `; ${workersLine(sessions, b.id)}`;
+    return `${b.id.padEnd(4)} ${b.differs ? 'DIFFERS' : 'agrees '} ${b.text}${workers}`;
+  });
+  if (journalOnly) lines.unshift('Public journal vs checkpoint. Private Tirion worker sessions excluded.');
   const differ = batches.filter((b) => b.differs).length;
   lines.push(`total: ${plural(batches.length, 'batch', 'batches')}, ${plural(batches.length - differ, 'agrees', 'agree')}, ${differ} differ`);
   if (spans) lines.push(writeSpans(runDir, resolve(spans)));
@@ -159,9 +166,9 @@ export async function replayNight(runDir, { spans } = {}) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const [runDir, ...rest] = process.argv.slice(2);
-  if (!runDir) throw new Error('usage: node evaluation/replay.mjs runs/<night> [--spans <file>]');
+  if (!runDir) throw new Error('usage: node evaluation/replay.mjs runs/<night> [--journal-only] [--spans <file>]');
   const at = rest.indexOf('--spans');
-  const { lines, differs } = await replayNight(resolve(runDir), { spans: at < 0 ? undefined : rest[at + 1] });
+  const { lines, differs } = await replayNight(resolve(runDir), { spans: at < 0 ? undefined : rest[at + 1], journalOnly: rest.includes('--journal-only') });
   for (const line of lines) console.log(line);
   if (differs) process.exitCode = 1;
 }

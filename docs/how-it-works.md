@@ -81,7 +81,19 @@ If the shift ends before it is done, [crew/watchdog.mjs](../crew/watchdog.mjs) w
 
 ## Options for a night
 
-The commands are [in the README](../README.md#run-it).
+### Your own night
+
+You need Node 24, git, the [GitHub CLI](https://cli.github.com/) (signed in) and [Tirion](https://www.tirioncode.com/) 0.5 or later. For a night on your own fork, checked out at `work/<repo>` with its dependencies installed:
+
+```bash
+git clone https://github.com/Dakshhhhh-ops/landing-crew && cd landing-crew
+npm ci && npm test     # no keys needed
+cp .env.example .env   # add your keys
+node --env-file=.env crew/night.mjs \
+  --repo work/seerr --night night1 --pkg typeorm --tsconfig server/tsconfig.json \
+  --tsc "pnpm -s typecheck:server" --lint "pnpm -s exec eslint" --test "pnpm -s test" \
+  --pr-repo <you>/<fork> --pr-base develop --push-remote fork
+```
 
 - It uses the free Gemini Flash tier by default. `--config-set luna` picks a paid Tirion config set, under the cap.
 - Without `--pr-repo` nothing is pushed and the report says that the gate did not run.
@@ -93,13 +105,13 @@ The commands are [in the README](../README.md#run-it).
 
 ## Checks you can run
 
-None of these needs a key.
+These checks need no model credentials. The public replay skips the encrypted worker sessions. On the original machine, omit `--journal-only` to include them.
 
 ```bash
 npm run judge-verify                         # the next three in one go
 npm run check-claims                         # the README's main numbers against the logs
 npm run verify                               # what each published night recorded, read with Omega's own stores
-npm run replay -- runs/shift8-sonar-bugs     # Omega replays that night's journal and compares it with what was reported
+npm run replay -- runs/shift8-sonar-bugs --journal-only   # compare public steps with the checkpoint
 npm run judge-verify -- --full               # also preflight (seconds) and plug-test (minutes)
 npm test                                     # a minute or two
 npm run test:all                             # every night scenario, several minutes

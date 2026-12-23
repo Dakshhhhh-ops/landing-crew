@@ -7,7 +7,7 @@ The crew tried all 16 batches in 4 h 20 min of work. 9 landed and fixed 17 Sonar
 Landing Crew morning report for `shift8-sonar-bugs`, package `typeorm`. 9 of 16 batches landed. Base [`03abd169`](<https://github.com/Dakshhhhh-ops/seerr/commit/03abd169>), head [`a5d10a85`](<https://github.com/Dakshhhhh-ops/seerr/commit/a5d10a851c7d50e80eb867decfaf30fc56182017>).
 Time worked: **4 h 20 min**
 
-The night ran without a stop.
+The crew was not restarted during this night.
 
 ## Do this first
 
